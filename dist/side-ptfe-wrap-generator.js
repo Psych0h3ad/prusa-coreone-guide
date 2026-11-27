@@ -1,3 +1,4 @@
+import {fittedTextileFrame,FittedTextileBase} from './kit-642-textile.js';
 import {textileRoute,textileDefinition} from './ptfe-textile-route.js';
 import * as T from 'three';
 import {canWriteLoadedCurvedPort,writeLoadedCurvedPort,bindLoadedThermistorPair} from './loaded-curved-port.js';
@@ -39,7 +40,7 @@ function material(color){const m=new T.MeshStandardMaterial({color,roughness:.72
 class FlexibleTie {
  constructor(def){
   let profile=strapProfile(def.id);if(profile&&def.sidePtfeHoldClearanceMM)profile={...profile,circles:profile.circles.map(([u,v,r])=>[u,v,r+def.sidePtfeHoldClearanceMM])};def={...def,strapProfile:profile};
-  def=textileDefinition(def);Object.assign(this,def);this.routeModel=textileRoute(def,new TieRoute(def));this.origin=vec(def.p);this.U=vec(def.u);this.V=vec(def.v);this.W=new T.Vector3().crossVectors(this.U,this.V).normalize();this.Out=this.V;
+  def=textileDefinition(def);Object.assign(this,def);this.routeModel=textileRoute(def,def.fittedTextile?new FittedTextileBase(def):new TieRoute(def));this.origin=vec(def.p);this.U=vec(def.u);this.V=vec(def.v);this.W=new T.Vector3().crossVectors(this.U,this.V).normalize();this.Out=this.V;
   const headOffset=(segments+1)*ribbonStride+(tailSegments+1)*ribbonStride,g=new T.BufferGeometry(),lock=def.strap?createStrapBuckleGeometry(def.width):createTieLockGeometry(def.width||2.4);
   this.lockPosition=lock.attributes.position.array.slice();const lockUV=lock.attributes.uv;
   g.setAttribute('position',new T.BufferAttribute(new Float32Array((headOffset+lock.attributes.position.count)*3),3).setUsage(T.DynamicDrawUsage));
@@ -141,8 +142,9 @@ export function createFasteners(additions=[]){
 }
 
 //571: instantiate only the two existing free straps with the same source generator.
-export function createSidePtfeReferenceStrap(id,pointCADMM,cable,retainedMaterial){
+export function createSidePtfeReferenceStrap(id,pointCADMM,cable,retainedMaterial,stationTangent=null){
  const source=TIES.find(d=>d.id===id);if(!source?.free||!source.strap||!["free1","free2"].includes(id))throw Error("Unsupported anchored strap");
+ if(stationTangent)return new FlexibleTie({...source,...fittedTextileFrame(pointCADMM,stationTangent,id),retainedMaterial});
  let best=Infinity,at=0;for(let i=0;i<=2000;i++){const p=cable.curve.getPoint(i/2000),d=(p.x*1000-pointCADMM[0])**2+(p.y*1000-pointCADMM[1])**2;if(d<best){best=d;at=i/2000;}}
  const w=cable.curve.getTangent(at);w.z=0;w.normalize();if(w.x<0)w.negate();const def={...source,p:[...pointCADMM],v:[w.y,-w.x,0],retainedMaterial,sidePtfeHoldClearanceMM:id==="free2"?.55:0};def.bandSweep=createStrapSweep(cable.curve,def);return new FlexibleTie(def);
 }

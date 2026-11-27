@@ -40,11 +40,11 @@ class TextileRoute{
  state(s){return {height:this.def.rise,closed:s>=2?1:0,trimmed:false,wrapped:s>=2};}
  make(){return this;}
  grid(feed){
-  if(this.gridFeed===feed)return this.gridPoints;
+  const staged=!!this.def.fittedTextile||!!this.kitArmApproach?.();if(this.gridFeed===feed&&this.gridKit===staged)return this.gridPoints;this.gridKit=staged;
   const base=this.base,grid=[],n=320;
   // The part behind the arm and the main/PTFE contact arc remain seated.
   // Only the accessible right/front return carries a soft outward bight.
-  const stop=base.loopLength-1.9*(1-feed);
+  const stop=base.loopLength-(staged?12:1.9)*(1-feed);
   for(let i=0;i<=n;i++){
    const s=stop*i/n,f=s/base.loopLength,p=base.at(s),d=.65,c=new T.Vector3();
    if(f>.55&&f<.91){
@@ -84,11 +84,12 @@ class TextileRoute{
  makeOutsideWrap(){
   const uv=p=>{p=p.clone().sub(this.origin);return[p.dot(this.U),p.dot(this.V)];},world=([u,v])=>this.origin.clone().addScaledVector(this.U,u).addScaledVector(this.V,v);
   const hull=convex(this.points.map(uv)),offset=[];
+  const fitted=!!this.def.fittedTextile,layer=fitted?this.def.thickness+.045:.9;
   for(let i=0;i<hull.length;i++){
    const a=hull[(i+hull.length-1)%hull.length],b=hull[i],c=hull[(i+1)%hull.length],angle=p=>Math.atan2(-(p[0]-b[0]),p[1]-b[1]);
    let aa=angle(a)+Math.PI,bb=angle(c);while(bb<aa)bb+=Math.PI*2;
    const count=Math.max(1,Math.ceil((bb-aa)/.12));
-   for(let j=0;j<=count;j++){const q=aa+(bb-aa)*j/count,n=[Math.cos(q),Math.sin(q)];offset.push({p:[b[0]+.9*n[0],b[1]+.9*n[1]],n});}
+   for(let j=0;j<=count;j++){const q=aa+(bb-aa)*j/count,n=[Math.cos(q),Math.sin(q)];offset.push({p:[b[0]+layer*n[0],b[1]+layer*n[1]],n});}
   }
   offset.reverse();const entry=uv(this.entry);let cut=0,fraction=0,best=-Infinity;
   for(let i=0;i<offset.length;i++){const a=offset[i].p,b=offset[(i+1)%offset.length].p;if((a[0]-entry[0])*(b[0]-entry[0])<=0&&a[0]!==b[0]){const f=(entry[0]-a[0])/(b[0]-a[0]),v=mix(a[1],b[1],f);if(v>best){best=v;cut=i;fraction=f;}}}
@@ -102,7 +103,7 @@ class TextileRoute{
   ordered=[join,...ordered.slice(j+1,-1),...ordered.slice(0,j+1),join];
   const end=world(join.p),t=this.U.clone().multiplyScalar(join.n[1]).addScaledVector(this.V,-join.n[0]).normalize(),d=this.entry.distanceTo(end),bridge=new T.CubicBezierCurve3(this.entry,this.entry.clone().addScaledVector(this.V,Math.max(1,d*.4)),end.clone().addScaledVector(t,-Math.min(2,d*.5+.4)),end);
   this.wrapPoints=bridge.getPoints(Math.max(12,Math.ceil(d/.25)));
-  for(let turn=0;turn<3;turn++)for(let i=turn?0:1;i<ordered.length;i++){const q=ordered[i],r=.85*(turn+i/(ordered.length-1));this.wrapPoints.push(world([q.p[0]+q.n[0]*r,q.p[1]+q.n[1]*r]));}
+  for(let turn=0;turn<3;turn++)for(let i=turn?0:1;i<ordered.length;i++){const q=ordered[i],r=fitted?(this.def.thickness+.045)*(turn+smooth((i/(ordered.length-1)-.85)/.15)):.85*(turn+i/(ordered.length-1));const rise=fitted? .65*Math.exp(-((q.p[0]-entry[0]-1.8)**2+(q.p[1]-entry[1])**2)/12)*smooth((turn+i/(ordered.length-1)-.45)/.3):0;this.wrapPoints.push(world([q.p[0]+q.n[0]*(r+rise),q.p[1]+q.n[1]*(r+rise)]));}
   this.wrapLengths=lengths(this.wrapPoints);
  }
  pose(from,to,t){
@@ -120,7 +121,7 @@ class TextileRoute{
  }
  at(s,out=new T.Vector3()){
   if(s<0){
-   const d=-s,r=16,a=Math.min(Math.PI/2,d/r);
+   const d=-s,r=this.gridKit?180:16,a=Math.min(Math.PI/2,d/r);
    out.copy(this.head).addScaledVector(this.U,r*Math.sin(a)).addScaledVector(this.V,r*(1-Math.cos(a)));
    if(d>r*Math.PI/2){const a=(d-r*Math.PI/2)/45;out.addScaledVector(this.U,-45*(1-Math.cos(a))).addScaledVector(this.V,45*Math.sin(a));}
    return out;
@@ -131,5 +132,5 @@ class TextileRoute{
   // continuing the soft wrap brings it around that real edge instead.
   const x=s-this.loopLength;return sample(this.wrapPoints,this.wrapLengths,x,out);
  }
- guide(target){const r=new TextileRoute(this.def,new this.base.constructor(this.def));r.pose(target===1?0:1,target,1);return Array.from({length:129},(_,i)=>r.at(r.bodyLength*i/128));}
+ guide(target){const r=new TextileRoute(this.def,new this.base.constructor(this.def));r.kitArmApproach=this.kitArmApproach;r.pose(target===1?0:1,target,1);return Array.from({length:129},(_,i)=>r.at(r.bodyLength*i/128));}
 }

@@ -14,25 +14,29 @@ export function clearTieWorkingViewOffset(v,inactiveOnly=false){
  if(c.minDistance!==undefined&&v.controls.minDistance===28)v.controls.minDistance=c.minDistance;
  c.projection=null;c.key=null;c.minDistance=undefined;v.tieWorkingViewOffset=false;
 }
-function mapped(e,p){const q=p.clone();e.bandSweep?.map(q);return q.multiplyScalar(.001).applyMatrix4(e.mesh.matrixWorld);}
+function mapped(e,p,mesh){const q=p.clone();e.bandSweep?.map(q);return q.multiplyScalar(.001).applyMatrix4(mesh.matrixWorld);}
 export function tieWorkingFrame(v,index=v.activeOperation||0){
  if(!active(v,index))return null;
- const id=v.sceneActors[index].flex.find(id=>id==='free1'||id==='free2'),e=v.fasteners.entities.get(id);if(!e?.surface||!visible(e.mesh))return null;
+ const id=v.sceneActors[index].flex.find(id=>id==='free1'||id==='free2');const entity=v.fasteners.entities.get(id);
+ if(!entity?.surface||!visible(entity.mesh))return null;
+ const mesh=entity.mesh,owner=v.sidePtfeCompletion?.wraps.find(w=>w.e===entity);
+ const e=owner?.kitRef?.geometry===mesh.geometry?owner.kitRef:entity;
+ const world=p=>mapped(e,p,mesh);
  v.printer.updateMatrixWorld(true);
- const c=cache.get(v)||{};cache.set(v,c);const frameKey=[id,v.sceneActors[index].to,e.geometry.attributes.position.version,...e.mesh.matrixWorld.elements].join(':');if(c.frameKey===frameKey)return c.frame;
+ const c=cache.get(v)||{};cache.set(v,c);const frameKey=[id,v.sceneActors[index].to,e.geometry.attributes.position.version,mesh.geometry.uuid,...mesh.matrixWorld.elements].join(':');if(c.frameKey===frameKey)return c.frame;
  const fastening=v.sceneActors[index].to===4,workingRadius=fastening?16:8;
- const r=e.routeModel,eye=r.head.clone().addScaledVector(e.U,1.6).addScaledVector(e.V,.325),point=mapped(e,eye);
- const normal=mapped(e,eye.clone().addScaledVector(e.V,.5)).sub(point).normalize(),up=mapped(e,eye.clone().addScaledVector(e.U,.5)).sub(point).normalize(),across=mapped(e,eye.clone().addScaledVector(e.W,.5)).sub(point).normalize();
+ const r=e.routeModel,eye=r.head.clone().addScaledVector(e.U,1.6).addScaledVector(e.V,.325),point=world(eye);
+ const normal=world(eye.clone().addScaledVector(e.V,.5)).sub(point).normalize(),up=world(eye.clone().addScaledVector(e.U,.5)).sub(point).normalize(),across=world(eye.clone().addScaledVector(e.W,.5)).sub(point).normalize();
  const p=e.geometry.attributes.position,box=new T.Box3(),head=[];
  // Keep the eye and nearby loop/tube together while fastening. The loose
  // tail and the full printer envelope must not determine the working frame.
- for(let i=0;i<e.surface.a.length;i++)if(e.surface.a[i]>=e.headOffset){const q=new T.Vector3().fromBufferAttribute(p,i).applyMatrix4(e.mesh.matrixWorld);head.push(q);box.expandByPoint(q);}
+ for(let i=0;i<e.surface.a.length;i++)if(e.surface.a[i]>=e.headOffset){const q=new T.Vector3().fromBufferAttribute(p,i).applyMatrix4(mesh.matrixWorld);head.push(q);box.expandByPoint(q);}
  const nearRows=new Set();
- for(let i=0;i<e.loop.points.length;i++)if(mapped(e,e.loop.points[i]).distanceTo(point)<=workingRadius)nearRows.add(i);
- for(let i=0;i<e.surface.a.length;i++){const s=e.surface.a[i];if(s<193*8&&nearRows.has(Math.floor(s/8)))box.expandByPoint(new T.Vector3().fromBufferAttribute(p,i).applyMatrix4(e.mesh.matrixWorld));}
+ for(let i=0;i<e.loop.points.length;i++)if(world(e.loop.points[i]).distanceTo(point)<=workingRadius)nearRows.add(i);
+ for(let i=0;i<e.surface.a.length;i++){const s=e.surface.a[i];if(s<193*8&&nearRows.has(Math.floor(s/8)))box.expandByPoint(new T.Vector3().fromBufferAttribute(p,i).applyMatrix4(mesh.matrixWorld));}
  // Include a tip once it reaches the immediate6mm working area. A remote
  // unthreaded end must not pull the head back into the whole loose-loop frame.
- if(e.mesh.userData.flexState.closed===0){const tip=mapped(e,e.loop.points.at(-1));if(tip.distanceTo(point)<=6)box.expandByPoint(tip);}
+ if(e.mesh.userData.flexState.closed===0){const tip=world(e.loop.points.at(-1));if(tip.distanceTo(point)<=6)box.expandByPoint(tip);}
  box.expandByPoint(point.clone().addScaledVector(normal,3)).expandByScalar(fastening?3:1.5);
  c.frameKey=frameKey;c.frame={id,e,point,normal,up,across,head,box,fastening};return c.frame;
 }
@@ -59,7 +63,7 @@ function workingPose(v,index){
  if(!active(v,index)){clearTieWorkingViewOffset(v);return null;}
  if(v.manualCamera)return null;
  const frame=tieWorkingFrame(v,index);if(!frame)return null;
- const direction=frame.normal.clone().addScaledVector(frame.up,frame.fastening?.45:.18).addScaledVector(frame.across,frame.fastening?.30:0).normalize();
+ const direction=frame.normal.clone().addScaledVector(frame.up,frame.e.fittedTextile&&frame.fastening?.88:frame.fastening?.45:.18).addScaledVector(frame.across,frame.e.fittedTextile&&frame.fastening?1.05:frame.fastening?.30:0).normalize();
  // Select free screen area with a probe larger than the rectangle helper's
  // distance floor, then fit the real working region within that rectangle.
  const probe=new T.Box3(new T.Vector3(-50,-50,-50),new T.Vector3(50,50,50)),rect=tieWorkingRectangle(v,probe,direction);if(!rect)return null;

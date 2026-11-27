@@ -4323,8 +4323,8 @@
     },
     {
       "path": "dist/cable-assembly/text.js",
-      "bytes": 1137,
-      "sha256": "bb4d346ea5bff6824b2641fc83fb33c66a547e8f80cb45272a4f2921c47e1395",
+      "bytes": 1262,
+      "sha256": "a7c01a72aa48627592daa7a3bbd96e46fc77469750047f78e5cc371da0f332a2",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -5384,8 +5384,8 @@
     },
     {
       "path": "dist/index.html",
-      "bytes": 70386,
-      "sha256": "96e518253bcc1185af345377fcb4cfce75f15038b7a1e03aa9131b85d2cb273b"
+      "bytes": 70486,
+      "sha256": "445e4f32a1b7cbbca754b82e6a84555a33693abe9985084919eb2271a15253f5"
     },
     {
       "path": "dist/initial-setup-data.js",
@@ -5441,6 +5441,18 @@
       "bytes": 1645,
       "sha256": "895c195491bdc5054a245339ddbfbfbfe797e7f93b4906e92b09a42978759721",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "dist/kit-642-labels.js",
+      "noticeScope": "per-file-notices-no-repository-wide-grant",
+      "bytes": 2594,
+      "sha256": "1db87f124bdcff4be9818698825c8625eb8a03faf558c51998b2407cfac95f47"
+    },
+    {
+      "path": "dist/kit-642-textile.js",
+      "noticeScope": "per-file-notices-no-repository-wide-grant",
+      "bytes": 3644,
+      "sha256": "9c869ba76c3a906d5403b0b3949393428d89d498fb208c634a5a90704015d10a"
     },
     {
       "path": "dist/language.css",
@@ -5992,8 +6004,8 @@
     },
     {
       "path": "dist/maintenance.html",
-      "bytes": 67084,
-      "sha256": "93b59760181ec0d71e52cb60c1a7403c1a3a324779edf9f5285d5738ce7da24a"
+      "bytes": 67184,
+      "sha256": "2133d91e564e8a7a7340bc544e1f01a14fd6fd1b861d7e0ba968ffd4b645d98f"
     },
     {
       "path": "dist/maintenance.js",
@@ -6256,8 +6268,8 @@
     },
     {
       "path": "dist/original.html",
-      "bytes": 70327,
-      "sha256": "c2c1d87137e319971055883d141fb14ba860e629b75759f2613b0a790238e82e"
+      "bytes": 70427,
+      "sha256": "28e0142bb61d5e572fae4d2b593e0a1d5d368a4c314e529fe1d257388e076227"
     },
     {
       "path": "dist/original/alignment.js",
@@ -6383,8 +6395,8 @@
     },
     {
       "path": "dist/ptfe-textile-route.js",
-      "bytes": 8598,
-      "sha256": "fb6942fa8191910008459a7cc201e09ca303e40474a442136a341a5b60ea0c5b",
+      "bytes": 9082,
+      "sha256": "414c779df886b4aa92700f37a86e013ea95f88d13ecd7cf563de08c342c48a2f",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -6774,13 +6786,13 @@
     },
     {
       "path": "dist/side-ptfe-coupling.js",
-      "bytes": 14616,
-      "sha256": "82180948a8d16f04097cdeae12a816f98c9ccc32ba8af74ed371e4e410ca0d36"
+      "bytes": 16082,
+      "sha256": "de60404b3dde42d82bde0def00c82593c751b4e52fbcd3d921474048c3742bda"
     },
     {
       "path": "dist/side-ptfe-feed.js",
-      "bytes": 2406,
-      "sha256": "0b0efaf28d2bd621da0e67f47b7df743dfc03a9cafcd852a7674a08a255a7ec9",
+      "bytes": 3884,
+      "sha256": "bf6e229c94ab4011191dc633b3b28e0a1b3fb4ea23eadbb294e0bd855ca1eef5",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -6791,8 +6803,8 @@
     },
     {
       "path": "dist/side-ptfe-route-data.js",
-      "bytes": 4151,
-      "sha256": "2400919033d104b203ce46116c7c791f7ffc3660af5fd07e576d3b48246f0e4b",
+      "bytes": 6276,
+      "sha256": "2e6cedc0d3e9fd87fa9ca303a8d83fbad2e96c79263e293bfb88e4e3d26c55dd",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -6809,14 +6821,14 @@
     },
     {
       "path": "dist/side-ptfe-tail.js",
-      "bytes": 2851,
-      "sha256": "97151be3861fc43bf746f88b1be303585dc2dc575bdca229ad2cdabbdef99619",
+      "bytes": 4679,
+      "sha256": "c52408e29ee98518a340948f03795ec71baf9273dc0b8d7ea3dd5ac0e37e9626",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
       "path": "dist/side-ptfe-wrap-generator.js",
-      "bytes": 17631,
-      "sha256": "19c1f5a66e3a9cf1b6cea1f0cf2828955c2e860e7c700be00bc6bc0b9e623c87"
+      "bytes": 17896,
+      "sha256": "0b48c223242d6e426f9e07335a00512030227badad879d88530e0d889186a7f8"
     },
     {
       "path": "dist/side-sensor-assembly.js",
@@ -7025,8 +7037,8 @@
     },
     {
       "path": "dist/tie-working-view.js",
-      "bytes": 7217,
-      "sha256": "555ecdf7f12aadbfb13827ef270971c3a8a9bb09d9f20e5e5bb9aaf4c58d11fb",
+      "bytes": 7510,
+      "sha256": "24904570f9e765b33e162693793847315c7267e569bc6255a7eb828ab4924db7",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
