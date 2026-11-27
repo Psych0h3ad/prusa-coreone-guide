@@ -36,6 +36,20 @@ for(const message of['error loading dynamically imported module: example','Impor
 for(const error of[new TypeError('Application control missing'),new SyntaxError('Unexpected token'),new Error('Failed to fetch dynamically imported module')]){const f=fixture();await flush();f.reject(error);await flush();ok(f.reloads()===0&&f.doc.documentElement.dataset.guideStartup==='failed','application, syntax and non-TypeError failures are not hidden by reload');}
 {const f=fixture({sessionBlocked:true});await flush();f.reject(new TypeError('Failed to fetch dynamically imported module'));await flush();ok(f.reloads()===0&&f.doc.documentElement.dataset.guideStartup==='failed','blocked storage retains manual recovery without risking a reload loop');}
 for(const[page,module]of[['index','./app.js'],['original','./original/bootstrap.js'],['maintenance','./maintenance.js']]){
- const html=fs.readFileSync('dist/'+page+'.html','utf8'),entry=JSON.parse(html.split('<script type="importmap">')[1].split('</script>')[0]).imports[module];ok(typeof entry==='string'&&entry.startsWith(module+'?v='),'canonical entry belongs to the correct application or edition');ok((html.match(/id="guide-startup"/g)||[]).length===1,'one static fallback per document');ok(html.includes('guide-startup.js?v=20261118-206'),'current startup recovery helper is requested');ok(html.includes('onclick="location.reload()"'),'recovery works even if the classic helper itself cannot download');ok(html.includes('data-guide-entry="'+entry+'"'),'entry follows the canonical application module');ok(!html.includes('type="module" src="'+entry+'"'),'no eager duplicate application entry');ok(html.includes('data-no-translate><div><h2 id="guide-startup-title"'),'application translation does not alter guard labels');
+ const html=fs.readFileSync('dist/'+page+'.html','utf8');
+ const imports=JSON.parse(html.split('<script type="importmap">')[1].split('</script>')[0]).imports;
+ const entry=imports[module],startup=imports['./guide-startup.js'];
+ ok(typeof entry==='string'&&entry.startsWith(module+'?v='),'canonical entry belongs to the correct application or edition');
+ ok((html.match(/id="guide-startup"/g)||[]).length===1,'one static fallback per document');
+ ok(startup.startsWith('./guide-startup.js?v=')&&html.includes('<script defer src="'+startup+'"'),'fallback uses the same startup helper as this edition');
+ ok(html.includes('onclick="location.reload()"'),'recovery works even if the classic helper itself cannot download');
+ ok(html.includes('data-guide-entry="'+entry+'"'),'entry follows the canonical application module');
+ ok(!html.includes('type="module" src="'+entry+'"'),'no eager duplicate application entry');
+ ok(html.includes('data-no-translate><div><h2 id="guide-startup-title"'),'application translation does not alter guard labels');
+ const shared=new URL('https://guide.test/simulator/'+page+'.html?step=841662&lang=cs');
+ const base=new URL(html.match(/<base\s+href="([^"]+)"/i)?.[1]??shared.href,shared);
+ const skip=new URL(html.match(/class="skip" href="([^"]+)"/)[1],base);
+ ok(skip.pathname===shared.pathname&&skip.search===shared.search&&!!skip.hash,'skip link preserves the shared edition, language and step');
+ ok(html.includes('id="'+skip.hash.slice(1)+'" tabindex="-1"'),'keyboard focus can move to the skip destination');
 }
 console.log('PASS_GUIDE_STARTUP: '+checks+' checks; four languages, single import, slow/late success, failure, page lifecycle and exact entry ownership. Node VM; browser verification remains separate.');

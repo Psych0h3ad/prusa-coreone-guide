@@ -15,7 +15,7 @@
     "./corexy577-camera.js": "./corexy577-camera.js?v=authored2251-8ea3142b2ea4",
     "./original/model-text.js": "./original/model-text.js?v=authored2251-8ea3142b2ea4",
     "./original/authored.js": "./original/authored.js?v=authored2251-8ea3142b2ea4",
-    "./guide-startup.js": "./guide-startup.js?v=authored2251-8ea3142b2ea4",
+    "./guide-startup.js": "./guide-startup.js?v=step-focus229",
     "./assembly-director.js": "./assembly-director.js?v=20261118-223",
     "./assembly-plan-runtime.js": "./assembly-plan-runtime.js?v=20261118-214",
     "./electronics.js": "./electronics.js?v=20261115-162",
@@ -710,7 +710,7 @@
   <nav aria-label="Assembly Lab"><a data-language-link href="./" data-ui="assembly">組み立て</a><a data-language-link href="./?flow=upgrade" data-ui="upgrade">アップグレード</a><a data-language-link href="./maintenance.html?task=initial-setup&amp;view=screen&v=20261112-113" data-ui="initialSetup">初期設定</a><a href="./maintenance.html?v=20261112-113" aria-current="page" data-ui="maintenance">メンテナンス</a></nav>
   <label class="language-picker"><span class="sr-only" data-ui="language">言語</span><select id="service-language" aria-label="言語"><option value="ja">日本語</option><option value="en">English</option><option value="cs">Čeština</option><option value="de">Deutsch</option></select></label>
  </header>
- <main class="service-shell" id="service-content">
+ <main class="service-shell" id="service-content" tabindex="-1">
   <aside class="task-sidebar">
    <div class="service-intro"><p>CORE One+</p><h1 data-ui="maintenance">メンテナンス</h1><span data-ui="intro">作業を選び、説明・写真・3Dで手順を確認します。</span><p class="wip-note" data-ui="wip">WIPなので、何かあればXでコメントちょうだいね。</p></div>
    <button class="diagnostic-open" data-diagnostic-open>症状から確認する</button>
@@ -754,5 +754,5 @@
  <div class="service-toast" role="status" hidden></div>
  <style id="guide-startup-style">.guide-startup{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px max(24px,env(safe-area-inset-right)) 24px max(24px,env(safe-area-inset-left));box-sizing:border-box;background:#f5f5f2;color:#242622;font:16px/1.7 Inter,Arial,sans-serif}.guide-startup>div{max-width:440px;text-align:center}.guide-startup h2{font-size:20px;line-height:1.5;margin:0 0 12px}.guide-startup p{margin:12px 0}.guide-startup progress{width:min(280px,75vw);height:8px;accent-color:#fd5000}.guide-startup small{display:block;color:#596052;font-variant-numeric:tabular-nums}.guide-startup button{min-height:44px;margin-top:20px;padding:10px 18px;border:1px solid #fd5000;border-radius:5px;background:#fd5000;color:white;font:600 15px/1.5 Inter,Arial,sans-serif;cursor:pointer;touch-action:manipulation}.guide-startup button:focus-visible{outline:3px solid #242622;outline-offset:3px}.guide-startup [hidden]{display:none!important}</style>
 <section id="guide-startup" class="guide-startup" role="status" aria-live="polite" aria-busy="true" aria-labelledby="guide-startup-title" data-no-translate><div><h2 id="guide-startup-title">ガイドを読み込んでいます</h2><p id="guide-startup-detail">手順と操作画面を準備しています。</p><progress aria-label="ガイドを読み込んでいます"></progress><small id="guide-startup-elapsed" aria-live="off"></small><button type="button" onclick="location.reload()">もう一度読み込む</button></div></section>
-<script defer src="./guide-startup.js?v=authored2251-8ea3142b2ea4" data-guide-entry="./maintenance.js?v=20261118-220"></script>
+<script defer src="./guide-startup.js?v=step-focus229" data-guide-entry="./maintenance.js?v=20261118-220"></script>
 </body></html>

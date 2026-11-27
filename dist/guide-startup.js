@@ -20,7 +20,7 @@
  if(script.dataset.guideLanguage)selected=script.dataset.guideLanguage;
  const language=Math.max(0,languages.indexOf(selected||doc.documentElement.lang)),word=k=>words[k][language];
  const title=doc.getElementById('guide-startup-title'),detail=doc.getElementById('guide-startup-detail'),elapsed=doc.getElementById('guide-startup-elapsed'),progress=panel.querySelector('progress'),retry=panel.querySelector('button');
- const blocked=[...doc.querySelectorAll('body > header,body > main,body > nav')].map(element=>({element,inert:element.hasAttribute('inert')}));
+ const blocked=[...doc.querySelectorAll('body > .skip,body > header,body > main,body > nav')].map(element=>({element,inert:element.hasAttribute('inert')}));
  for(const item of blocked)item.element.setAttribute('inert','');
  panel.lang=languages[language];retry.textContent=word('retry');title.textContent=word('loading');detail.textContent=word('detail');progress.setAttribute('aria-label',word('loading'));
  doc.documentElement.dataset.guideStartup='loading';

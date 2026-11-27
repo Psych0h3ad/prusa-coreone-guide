@@ -5143,8 +5143,8 @@
     },
     {
       "path": "dist/guide-startup.js",
-      "bytes": 5582,
-      "sha256": "4bf318ab450fff6055d457de29d5656d1e65e0f963eb162f83efaac2581b2cad"
+      "bytes": 5595,
+      "sha256": "b919751b339689ca287a19413f3db8b9d63fa645d4927f0728190200a078f0f7"
     },
     {
       "path": "dist/hall-sensor-layout.js",
@@ -5384,8 +5384,8 @@
     },
     {
       "path": "dist/index.html",
-      "bytes": 70067,
-      "sha256": "2e8d73debe58b6e4e3208cbe729daa50b5b43a92345a6b94cbdc86e4980c9c45"
+      "bytes": 70070,
+      "sha256": "e6f3c43275ec542f25b5b0a0cd8c145fef9401aab80dcfbaa899f6e9cc2a7f6d"
     },
     {
       "path": "dist/initial-setup-data.js",
@@ -5986,8 +5986,8 @@
     },
     {
       "path": "dist/maintenance.html",
-      "bytes": 66446,
-      "sha256": "6f36ede145a6caaf644abe082334ea669a4552a40309dcc42a171b3361c2f675"
+      "bytes": 66436,
+      "sha256": "e64301b844c681f0e299694da1375a5ebafb59447d4f262dd7028d39fce343ee"
     },
     {
       "path": "dist/maintenance.js",
@@ -6250,8 +6250,8 @@
     },
     {
       "path": "dist/original.html",
-      "bytes": 70021,
-      "sha256": "caf63c68d3c0c61041271dc8d90bef2cd36338da5ff0a7637e6743d5caf02949"
+      "bytes": 69993,
+      "sha256": "d4736ad1490e166ebb1eabd7ee4f89818ce01db901a369da1765769043d266b6"
     },
     {
       "path": "dist/original/alignment.js",
@@ -7860,8 +7860,8 @@
     },
     {
       "path": "scripts/check-guide-startup.mjs",
-      "bytes": 9801,
-      "sha256": "6ef719760264e0e2fec0685e5fc5586c7652de344830c8f63ad006a51956bceb"
+      "bytes": 10440,
+      "sha256": "f0b070952f83fa3fc37eb5fd0462526bea117de4fb2952d00d80f55c9911551a"
     },
     {
       "path": "scripts/check-hall-cable.mjs",
