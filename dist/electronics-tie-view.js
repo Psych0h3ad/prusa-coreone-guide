@@ -1,3 +1,4 @@
+import {detailRectangle} from './work-detail-layout.js';
 import * as T from 'three';
 import {frameBox}from './camera.js?v=20261111-94';
 import {tieWorkingRectangle}from './tie-working-view.js?v=20261112-112';
@@ -18,11 +19,24 @@ function pose(v,index=v.activeOperation||0){
  const plan=v.operationScene?.plan,actor=v.sceneActors?.[index],id=workingTie(v,index);
  if(v.manualCamera||!id)return null;
  const e=v.fasteners.entities.get(id);if(!e?.mesh.visible)return null;
- e.mesh.updateWorldMatrix(true,false);const direction=electronicsTieDirection(e,plan);if(!direction)return null;
- const box=new T.Box3(),p=new T.Vector3(),a=e.geometry.attributes.position;
- for(let i=e.headOffset;i<a.count;i++)box.expandByPoint(p.fromBufferAttribute(a,i).applyMatrix4(e.mesh.matrixWorld));
- box.expandByScalar(3);
- const rect=tieWorkingRectangle(v,box,direction),w=v.container.clientWidth,h=v.container.clientHeight;
+ e.mesh.updateWorldMatrix(true,false);
+ const sensor=sensorTie(plan,id);
+ let box,direction;
+ if(sensor){
+  // Rear panel 66 has two 3.2 mm holes at x=-20.4 and 9.6, z=262.7.
+  // The main view frames both attachment positions and the holes below the loom.
+  // The detail camera still looks through the opening in the active locking head.
+  box=new T.Box3(new T.Vector3(-.030,.156,.251),new T.Vector3(.070,.189,.304)).applyMatrix4(v.printer.matrixWorld);
+  direction=new T.Vector3(.035,1,.11).transformDirection(v.printer.matrixWorld);
+ }else{
+  direction=electronicsTieDirection(e,plan);if(!direction)return null;
+  box=new T.Box3();
+  const p=new T.Vector3(),a=e.geometry.attributes.position;
+  for(let i=e.headOffset;i<a.count;i++)box.expandByPoint(p.fromBufferAttribute(a,i).applyMatrix4(e.mesh.matrixWorld));
+  box.expandByScalar(3);
+ }
+ const inset=sensor?detailRectangle(v):null;
+ const rect=tieWorkingRectangle(v,box,direction,inset),w=v.container.clientWidth,h=v.container.clientHeight;
  return{pose:rect?.pose||frameBox(box,direction,v.camera.fov,v.camera.aspect,1.12,42),rect,w,h,key:[index,...box.min.toArray(),...box.max.toArray(),...direction.toArray(),v.camera.aspect,rect?.l,rect?.r,rect?.t,rect?.b].join(':'),actor,box,polarLimit:sensorTie(plan,id)?Math.min(Math.PI,Math.acos(T.MathUtils.clamp(direction.y,-1,1))+.05):undefined};
 }
 function restorePolar(v,c){if(c.polarLimit!==undefined&&v.controls.maxPolarAngle===c.polarLimit)v.controls.maxPolarAngle=c.maxPolarAngle;c.polarLimit=undefined;c.maxPolarAngle=undefined;}

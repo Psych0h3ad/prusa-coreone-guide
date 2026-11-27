@@ -36,13 +36,14 @@ export function tieWorkingFrame(v,index=v.activeOperation||0){
  box.expandByPoint(point.clone().addScaledVector(normal,3)).expandByScalar(fastening?3:1.5);
  c.frameKey=frameKey;c.frame={id,e,point,normal,up,across,head,box,fastening};return c.frame;
 }
-export function tieWorkingRectangle(v,box,direction){
+export function tieWorkingRectangle(v,box,direction,inset=null){
  const stage=v.container.getBoundingClientRect?.(),w=v.container.clientWidth,h=v.container.clientHeight,obstacles=[];
  const parent=v.container.closest?.('.stage-column')||v.container.parentElement;
  for(const el of parent?.querySelectorAll?.('.stage-tools,.view-controls,.touch-model-toggle,#compact-view-toggle,#operation-panel')||[]){
   const r=el.getBoundingClientRect();if(!r.width||!r.height||!stage||r.right<=stage.left||r.left>=stage.right||r.bottom<=stage.top||r.top>=stage.bottom)continue;
   obstacles.push({l:Math.max(0,r.left-stage.left-6),r:Math.min(w,r.right-stage.left+6),t:Math.max(0,r.top-stage.top-6),b:Math.min(h,r.bottom-stage.top+6)});
  }
+ if(inset)obstacles.push({l:inset.left-6,r:inset.left+inset.width+6,t:inset.top-6,b:inset.top+inset.height+6});
  const c=cache.get(v)||{};cache.set(v,c);const rectKey=JSON.stringify([w,h,obstacles,box.min.toArray(),box.max.toArray(),direction.toArray()]);if(c.rectKey===rectKey)return c.rect;
  const xs=[6,w-6,...obstacles.flatMap(o=>[o.l,o.r])].filter(x=>x>=6&&x<=w-6).sort((a,b)=>a-b),ys=[6,h-6,...obstacles.flatMap(o=>[o.t,o.b])].filter(y=>y>=6&&y<=h-6).sort((a,b)=>a-b);
  let best=null,distance=Infinity;

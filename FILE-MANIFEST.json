@@ -4727,8 +4727,8 @@
     },
     {
       "path": "dist/electronics-tie-view.js",
-      "bytes": 4164,
-      "sha256": "6f453fc32fef9d6625a6c5cde5428cc8308d2c67905efa72fd4cb1d61753b228",
+      "bytes": 4784,
+      "sha256": "e190af52dde2da0b65cd5d069412a773aa25c5377d8d4b4663c7393e6bca931f",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -5384,8 +5384,8 @@
     },
     {
       "path": "dist/index.html",
-      "bytes": 70136,
-      "sha256": "ba2e7b50eaae26ce9b67611b359990b012316f58b827087300552d69c221bf39"
+      "bytes": 70386,
+      "sha256": "96e518253bcc1185af345377fcb4cfce75f15038b7a1e03aa9131b85d2cb273b"
     },
     {
       "path": "dist/initial-setup-data.js",
@@ -5992,8 +5992,8 @@
     },
     {
       "path": "dist/maintenance.html",
-      "bytes": 66834,
-      "sha256": "5f8155db4bd165ee2600351a970dbb5d2961b8d999ea4fcd6a1316374e989fa1"
+      "bytes": 67084,
+      "sha256": "93b59760181ec0d71e52cb60c1a7403c1a3a324779edf9f5285d5738ce7da24a"
     },
     {
       "path": "dist/maintenance.js",
@@ -6256,8 +6256,8 @@
     },
     {
       "path": "dist/original.html",
-      "bytes": 70077,
-      "sha256": "4588699f0040d5b0ad117381731c0b58a8d7083a4f3eddd1fe8aa78e73375f83"
+      "bytes": 70327,
+      "sha256": "c2c1d87137e319971055883d141fb14ba860e629b75759f2613b0a790238e82e"
     },
     {
       "path": "dist/original/alignment.js",
@@ -7025,8 +7025,8 @@
     },
     {
       "path": "dist/tie-working-view.js",
-      "bytes": 7094,
-      "sha256": "99188529b3ade34b5f80f4ee0302d0ec5c8ce1c75847f7a054754848f3335c1b",
+      "bytes": 7217,
+      "sha256": "555ecdf7f12aadbfb13827ef270971c3a8a9bb09d9f20e5e5bb9aaf4c58d11fb",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -7135,9 +7135,15 @@
       "sha256": "b14ad90c44fade78ceb3a870b7bf7020d9126c982fc992ac58450c173c53b49a"
     },
     {
+      "path": "dist/work-detail-layout.js",
+      "noticeScope": "per-file-notices-no-repository-wide-grant",
+      "bytes": 1442,
+      "sha256": "0156c5c0cd8f9f213a5f6a29e1af6ef394400adb16c30ee59328f80ef91a3e88"
+    },
+    {
       "path": "dist/work-detail.js",
-      "bytes": 4604,
-      "sha256": "18d57b9942d52e06a4a6469fc5adee0d497407cc1f757c9787504fca79e11e3a",
+      "bytes": 3246,
+      "sha256": "652252e6772ef100cd9e85952bb1751401ba3ad15cd51f8d00be099096ee8380",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
