@@ -5385,7 +5385,7 @@
     {
       "path": "dist/index.html",
       "bytes": 70136,
-      "sha256": "a9aca93e345226126227ada66a310e9f572ddc85eee08c8632f5d58bbc5786f7"
+      "sha256": "ba2e7b50eaae26ce9b67611b359990b012316f58b827087300552d69c221bf39"
     },
     {
       "path": "dist/initial-setup-data.js",
@@ -5783,6 +5783,12 @@
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
+      "path": "dist/main-loom-channel.js",
+      "noticeScope": "per-file-notices-no-repository-wide-grant",
+      "bytes": 4257,
+      "sha256": "67ebd2beb4903d3eb87ac512ac176b1edc478589c246df8fed7a63841e68905f"
+    },
+    {
       "path": "dist/main-loom-cut-view.js",
       "bytes": 9595,
       "sha256": "73c7b7e3d42df8c44a35c1fcbb45642817d3b9e0268ca4b0c4b8b8896cbc105a",
@@ -5790,8 +5796,8 @@
     },
     {
       "path": "dist/main-loom-native.js",
-      "bytes": 8666,
-      "sha256": "1170f2e26fddfcba9a2bc64532c4f8e21dd2eac259ec2578b0ff0443b5aee4c2",
+      "bytes": 9979,
+      "sha256": "40ae48ffe43ecc5e337e7a89242c8a9d9ae82a27c4c91eff5a50b965632cb9ea",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -5987,7 +5993,7 @@
     {
       "path": "dist/maintenance.html",
       "bytes": 66834,
-      "sha256": "377672df7d2c7419466e26cfe001d24fa155995d6f740b49ce404511144ffce6"
+      "sha256": "5f8155db4bd165ee2600351a970dbb5d2961b8d999ea4fcd6a1316374e989fa1"
     },
     {
       "path": "dist/maintenance.js",
@@ -6251,7 +6257,7 @@
     {
       "path": "dist/original.html",
       "bytes": 70077,
-      "sha256": "b2826406293afceab77635444d338d63ad2b386120a0f4cd8cdf57b30a4ed69a"
+      "sha256": "4588699f0040d5b0ad117381731c0b58a8d7083a4f3eddd1fe8aa78e73375f83"
     },
     {
       "path": "dist/original/alignment.js",
