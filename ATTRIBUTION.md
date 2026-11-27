@@ -19,3 +19,5 @@ Official website content is considered within the stated personal/community
 sharing scope and its exceptions in [Prusa website terms, sections 9.2 and 9.5](https://www.prusa3d.com/page/general-terms-and-conditions-of-use-of-the-prusa-websites_231226/).
 Individual material licenses and any specific exceptions remain applicable;
 this statement is not a blanket grant for other uses.
+
+Original CORE One companion instructions and inventory labels are authored by the Assembly Lab project. Each step links to its corresponding [Prusa guide](https://help.prusa3d.com/manual/prusa-core-one-kit-assembly_2251/core-one). Photographs remain credited to Prusa Research.

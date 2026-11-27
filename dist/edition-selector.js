@@ -1,6 +1,6 @@
 // Each edition opens its own document and keeps its own assembly progress.
 // The caller supplies only editions whose complete entry pages are available.
-export function mountEditionSelector({mount, current, editions, baseURL = document.baseURI}) {
+export function mountEditionSelector({mount, current, editions, baseURL = document.baseURI, navigationLanguage = () => document.documentElement.lang}) {
   if (!mount || !Array.isArray(editions) || editions.length < 2) return null;
   if (mount.querySelector('[data-edition-selector]')) throw Error('Edition selector already mounted');
   const ids = new Set();
@@ -32,7 +32,7 @@ export function mountEditionSelector({mount, current, editions, baseURL = docume
     const route = routes.get(select.value);
     if (!route || select.value === current) return;
     const target = new URL(route.href);
-    const language = document.documentElement.lang;
+    const language = navigationLanguage();
     if (['ja', 'en', 'cs', 'de'].includes(language) && !target.searchParams.has('lang')) {
       target.searchParams.set('lang', language);
     }

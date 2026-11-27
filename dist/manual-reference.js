@@ -52,7 +52,27 @@ export function instructionSentences(text,locale='ja'){
  if(pending.trim())sentences.push(pending.trim());
  return sentences;
 }
+const authoredLabels = {
+ en: ['Instructions by Assembly Lab', 'Prusa’s original step (English)', 'Parts list continues at step', 'Related links', 'Photos by Prusa Research'],
+ cs: ['Pokyny projektu Assembly Lab', 'Původní krok Prusa (anglicky)', 'Seznam dílů pokračuje v kroku', 'Související odkazy', 'Fotografie společnosti Prusa Research'],
+ de: ['Anleitung von Assembly Lab', 'Originalschritt von Prusa (Englisch)', 'Die Teileliste wird fortgesetzt in Schritt', 'Weiterführende Links', 'Fotos von Prusa Research']
+};
+export function supplyItems(step) {
+ if (!step.authored) return (step.supplies || []).map(value=>`<li>${esc(value)}</li>`).join('');
+ return step.authored.supplies.map((s,i)=>`<li data-supply-line="${s.lineID}" data-no-translate>${esc(step.supplies[i])}</li>`).join('');
+}
+function authoredReading(step) {
+ const row = step.authored, labels = authoredLabels[currentLanguage()];
+ const primary = `<a href="${esc(row.primary.url)}" hreflang="${row.primary.language}" target="_blank" rel="noopener">${labels[1]}</a>`;
+ const author = `<a href="${esc(row.authoredURL)}" rel="bookmark">${labels[0]}</a>`;
+ const related = row.references.length ? `<p>${labels[3]} · ${row.references.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^(https?:\/\/|mailto:)/,''))}</a>`).join(' · ')}</p>` : '';
+ const target = row.partsContinueAt && FLOWS.build.steps.find(s=>s.officialId===row.partsContinueAt);
+ const more = target ? `<p><a href="${esc(target.authored.authoredURL)}">${labels[2]} ${target.chapter+1}.${target.officialStep}</a></p>` : '';
+ return `<div data-no-translate><p class="step-description" data-authored-instruction="${esc(row.instruction.id)}">${esc(row.instruction.text)}</p><p class="manual-source-meta">${author} · ${primary}</p>${related}${more}</div>`;
+}
+
 export function stepInstructions(step){
+ if(step.authored)return authoredReading(step);
  if(step.primaryInstructions?.length)return `${step.description?`<p class="step-description">${esc(step.description)}</p>`:''}<ol class="step-method-list" aria-label="${esc(t('作業手順'))}">${step.primaryInstructions.map(l=>`<li data-source-line="${l.lineID}">${esc(l.text)}</li>`).join('')}</ol>`;
  const sentences=instructionSentences(step.description,currentLanguage());
  return sentences.length>1?`<ol class="step-method-list" aria-label="${esc(t('作業手順'))}">${sentences.map(sentence=>`<li>${esc(sentence)}</li>`).join('')}</ol>`:sentences.length?`<p class="step-description">${esc(sentences[0])}</p>`:'';
@@ -60,8 +80,8 @@ export function stepInstructions(step){
 
 // These are the guide's authored instructions, not a copy of the publisher's full text.
 export function stepReading(step){
- const items=(label,values)=>values?.length?`<section class="manual-reading-list"><h3>${esc(label)}</h3><ul>${values.map(value=>`<li>${esc(value)}</li>`).join('')}</ul></section>`:'';
- return `<div class="manual-step-reading">${stepInstructions(step)}${step.tip?`<aside class="tip"><div class="tip-title">${icon('tip')} 注意事項</div><p>${esc(step.tip)}</p></aside>`:''}${items('この手順で用意する部品',step.supplies)}${items('主な工具',step.tools)}${items('作業後に確認すること',step.checks)}</div>`;
+ const items=(label,values,markup)=>values?.length?`<section class="manual-reading-list"><h3>${esc(label)}</h3><ul>${markup??values.map(value=>`<li>${esc(value)}</li>`).join('')}</ul></section>`:'';
+ return `<div class="manual-step-reading">${stepInstructions(step)}${step.tip?`<aside class="tip"><div class="tip-title">${icon('tip')} 注意事項</div><p>${esc(step.tip)}</p></aside>`:''}${items('この手順で用意する部品',step.supplies,supplyItems(step))}${items('主な工具',step.tools)}${items('作業後に確認すること',step.checks)}</div>`;
 }
 
 export function createManualReference({dialog,content,modal,context,pause,inlineContainer,load=createReferenceLoader()}){
@@ -126,7 +146,7 @@ export function createManualReference({dialog,content,modal,context,pause,inline
   if(!isOpen())opener=document.activeElement;
   const token=++serial;active=reference||context();photos=[];index=selected;plain=unmarked;zoom=enlarged;requestedPhoto=selectedPhoto;photosFirst=photoFirst;if(active.returnFocus?.isConnected)opener=active.returnFocus;pause();
   const {step:s,flow:f}=active,returnLabel=active.returnLabel||'3Dに戻る';
-  modal(`<section class="manual-reference"><header class="manual-reference-header"><span class="eyebrow">手順と公式写真</span><h2 class="modal-title">${s.chapter+1}.${s.officialStep}　${esc(s.title)}</h2><div class="manual-source-meta"><span>Prusa Research · <span>マニュアル ${esc(f.revision)}</span></span>${languageControl()}</div>${photosFirst?'':stepReading(s)}</header><div data-manual-gallery aria-busy="true"><p role="status">公式写真を読み込み中です。</p></div>${photosFirst?`<div class="manual-reference-header">${stepReading(s)}</div>`:''}<div class="manual-attribution"><span>出典：Prusa Research</span><a href="${esc(s.source||f.manual)}" target="_blank" rel="noopener">公式ページ・コメント ${icon('arrow-up-right')}</a></div><footer class="manual-reference-footer"><button type="button" class="primary-button" data-close-modal>${esc(returnLabel)} ${icon('arrow-right')}</button></footer></section>`);
+  modal(`<section class="manual-reference"><header class="manual-reference-header"><span class="eyebrow">手順と公式写真</span><h2 class="modal-title">${s.chapter+1}.${s.officialStep}　${esc(s.title)}</h2><div class="manual-source-meta">${s.authored?`<span>${authoredLabels[currentLanguage()][0]}</span>`:`<span>Prusa Research · <span>マニュアル ${esc(f.revision)}</span></span>`}${languageControl()}</div>${photosFirst?'':stepReading(s)}</header><div data-manual-gallery aria-busy="true"><p role="status">公式写真を読み込み中です。</p></div>${photosFirst?`<div class="manual-reference-header">${stepReading(s)}</div>`:''}<div class="manual-attribution"><span>${s.authored?authoredLabels[currentLanguage()][4]:'出典：Prusa Research'}</span><a href="${esc(s.source||f.manual)}" target="_blank" rel="noopener">公式ページ・コメント ${icon('arrow-up-right')}</a></div><footer class="manual-reference-footer"><button type="button" class="primary-button" data-close-modal>${esc(returnLabel)} ${icon('arrow-right')}</button></footer></section>`);
   dialog.classList.add('manual-dialog');dialog.scrollTop=0;
   try{
    const result=await load(active.flowId,s.chapter,s.officialId);

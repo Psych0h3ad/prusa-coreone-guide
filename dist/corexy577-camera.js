@@ -13,7 +13,7 @@ export function installCorexyWorkingView(viewer, options={}) {
  const parent=installParent(viewer,options),move=viewer.moveCamera,hold=viewer.holdCamera,dispose=viewer.dispose,hooks=new Map();let active=true;
  const state={eyeCAD:[-198,180,268],fov:52,minDistance:28,last:null,parent};
  viewer.corexyXCamera262=state;
- const hint=document.createElement('div');hint.dataset.xWorkingView262='';hint.textContent='穴の外側から拡大表示：青いXケーブルと端子を確認';
+ const hint=document.createElement('div');hint.dataset.xWorkingView262='';hint.textContent=HINTS[currentLanguage()]||HINTS.ja;
  Object.assign(hint.style,{position:'absolute',top:'58px',left:'8px',maxWidth:'260px',padding:'6px 8px',borderRadius:'4px',background:'rgba(255,255,248,.94)',color:'#252a2b',fontSize:'12px',lineHeight:'1.45',pointerEvents:'none'});
  hint.hidden=true;viewer.renderer.domElement.insertAdjacentElement('afterend',hint);state.hint=hint;
  const world=p=>new T.Vector3(...p).multiplyScalar(.001).applyMatrix4(viewer.printer.matrixWorld);

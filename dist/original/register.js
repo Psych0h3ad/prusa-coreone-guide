@@ -5,6 +5,7 @@ import{linearRailPlan}from'../linear-rail-plan.js';
 import{FLOWS,PARTS}from'../data.js?v=20261112-113';
 import{ASSEMBLY_PLAN}from'../assembly-plan-runtime.js?v=20261113-116';
 import{SENSOR_ASSEMBLY}from'../sensor-assembly-data.js?v=20261111-94';
+import {originalEdits} from './model-text.js';
 import{ORIGINAL_PRIMARY}from'./primary.js';
 import{ORIGINAL_ALIGNMENT}from'./alignment.js';
 import{ORIGINAL_TEXT,ORIGINAL_CHECKS}from'./authoring.js';
@@ -103,6 +104,13 @@ export function installOriginal(){
    variant:null,programChapter:plan.chapter,programStep:plan.step,programOfficialId:plan.programOfficialId,programIndex:base?oldFlow.steps.indexOf(base.s):null,
    originalSource:plan.originalSource,kind:base?.s.kind||'read',tools:base?.s.tools||[],supplies:source.suppliesJa.map(text=>originalHeatbedSupply(id,text)),
    verificationRevision:'original2251-full02-ja1:'+source.verificationRevision+([843822,843942,843986,844362,844434,844583,846922].includes(id)?':rod-holders-v1':'')};
+  for(const edit of originalEdits[id]||[]){
+   const [field,index]=edit.field.split(':');
+   if(field==='check')step.checks[index]=edit.text;
+   if(field==='actor')plan.actors[index].label=edit.text;
+   if(field==='note')plan.note=edit.text;
+  }
+  if(originalEdits[id]?.some(edit=>edit.field.startsWith('check:')))step.verificationRevision+=':original-checks-01';
   if(!step.checks.length)step.checks=['部品と向きを確認した'];
   // Do not inherit Plus prose, photos, or its optional screw-handle selector.
   for(const key of ['tip','action','references'])delete step[key];

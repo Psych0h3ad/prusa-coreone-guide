@@ -27,8 +27,8 @@
     },
     {
       "path": "ATTRIBUTION.md",
-      "bytes": 2268,
-      "sha256": "26000c6fbad24e2db689333ad0fbdea18216b4a36bebeb1ef30dde29f11b944b",
+      "bytes": 2547,
+      "sha256": "bb01b4f1c39f5f192ebe49ec8611eca4340fd22262c214feb7a73dd02a013bf6",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -43,8 +43,8 @@
     },
     {
       "path": "dist/app.js",
-      "bytes": 53683,
-      "sha256": "4d1240a2856474486086e5c0b9f7a87e850413b142c7f5d68bf588e6936ed4e1"
+      "bytes": 54056,
+      "sha256": "6d51f80fd2b22e96d619191183fcaa1daaca1f9ed8c77ae5253df95dc7976f96"
     },
     {
       "path": "dist/assembly-director.js",
@@ -4607,8 +4607,8 @@
     },
     {
       "path": "dist/corexy577-camera.js",
-      "bytes": 4113,
-      "sha256": "f23ef312fd3b8db6a59f40cf1344d9f17b1bb5692c066c3c0a758859bc47c3f7",
+      "bytes": 4075,
+      "sha256": "3ae48e2f98f1f0548106a71251b1c262ad011169b3051835e02878025253c323",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -4722,8 +4722,8 @@
     },
     {
       "path": "dist/edition-selector.js",
-      "bytes": 2885,
-      "sha256": "b1fc5b48265b4d6430f74fb9fa9f324a71ded2d4e2fa27b92f559c6e69b556c4"
+      "bytes": 2934,
+      "sha256": "69b873ad679b2d59a55e3cbd5f5358609111ee60c7419d0bf8d90ce49e938994"
     },
     {
       "path": "dist/electronics-tie-view.js",
@@ -5143,8 +5143,8 @@
     },
     {
       "path": "dist/guide-startup.js",
-      "bytes": 5471,
-      "sha256": "1161508540ef4214b82a5a9eceaf4b810667922567a037c9d62ecec680083d9a"
+      "bytes": 5582,
+      "sha256": "4bf318ab450fff6055d457de29d5656d1e65e0f963eb162f83efaac2581b2cad"
     },
     {
       "path": "dist/hall-sensor-layout.js",
@@ -5361,8 +5361,8 @@
     },
     {
       "path": "dist/i18n.js",
-      "bytes": 7916,
-      "sha256": "f73e7431b37802190ab5e61906a78aa0803afd6439fed464b6adb8cf89e639a5"
+      "bytes": 9569,
+      "sha256": "4f0c9c08ed944de32fb0a3933db260196d02ab50f183b1a94f1f6ca853cd6b65"
     },
     {
       "path": "dist/icons.js",
@@ -5384,8 +5384,8 @@
     },
     {
       "path": "dist/index.html",
-      "bytes": 69204,
-      "sha256": "b6e2f20aaa21462c94628ae55be6706512fb1b8e3508a79ac790282ac2b350d6"
+      "bytes": 70067,
+      "sha256": "40e68b96bfccb81c0342d8b094b00c092e1d14936f2ea1ab43677075f0b5ee14"
     },
     {
       "path": "dist/initial-setup-data.js",
@@ -5647,6 +5647,11 @@
       "path": "dist/locales/messages.json",
       "bytes": 1005010,
       "sha256": "1948f1bd2f4121dba99c8209e52a15b1524acd59b7990b04025cc66942ba5ec9"
+    },
+    {
+      "path": "dist/locales/original2251-authored-en.json",
+      "bytes": 292928,
+      "sha256": "0e14163f04bc6e1692187bdb250e7d41d3089dd4e93d7d5b2c23ffe84cac686f"
     },
     {
       "path": "dist/loveboard-connectors.js",
@@ -5971,8 +5976,8 @@
     },
     {
       "path": "dist/maintenance.html",
-      "bytes": 65596,
-      "sha256": "95b95ddcd290b50f7854128515a5323ffe536eb02359d2cd781615f8c0920a03"
+      "bytes": 66446,
+      "sha256": "0844b3242a7d20d7d8d503aa149786996689d35268662c63eb67b569008b57af"
     },
     {
       "path": "dist/maintenance.js",
@@ -6000,8 +6005,8 @@
     },
     {
       "path": "dist/manual-reference.js",
-      "bytes": 14362,
-      "sha256": "74f9c9687d1fe0cbfff27a4c2ff24a7a775d467281de0b9453ee464bf505905c"
+      "bytes": 16393,
+      "sha256": "2e689ff55413402c00606a5180d824a9783e57d9617884a90815c7c48ca0e40c"
     },
     {
       "path": "dist/mobile.css",
@@ -6235,13 +6240,23 @@
     },
     {
       "path": "dist/original.html",
-      "bytes": 69148,
-      "sha256": "b2865944be61eb36aa47ef8cca5b8c86706c7c88a30bfda6aa33f502f69e07fd"
+      "bytes": 70015,
+      "sha256": "7c300ffa3aa0d3d5f4d198e206dcf420cc27e419e3eb9bfac1c1828b438cbdc3"
     },
     {
       "path": "dist/original/alignment.js",
       "bytes": 40492,
       "sha256": "e7ac65205e89e7e0db25e75f816bb5ef2151e31e890fdfd84d9ae05c3f605560"
+    },
+    {
+      "path": "dist/original/authored-languages.js",
+      "bytes": 585,
+      "sha256": "15d78de42e0d7097e6714219c70fe76cfd71c1f340ec792e2d2adcd98c6cfc52"
+    },
+    {
+      "path": "dist/original/authored.js",
+      "bytes": 2432,
+      "sha256": "7062d7e740771b6feb89d47937f62e0a4e704b7f4f9b493b1b51db34b6351db0"
     },
     {
       "path": "dist/original/authoring.js",
@@ -6250,8 +6265,8 @@
     },
     {
       "path": "dist/original/bootstrap.js",
-      "bytes": 671,
-      "sha256": "54a1f4dd3cb50b8ff529790ea1deae9a61fcd0d4068f974c854034ed82428dce"
+      "bytes": 807,
+      "sha256": "bb9bd914eab356ccac9cfe4f47111f492aaabcadffc4a09c7169e0ce11ac0a41"
     },
     {
       "path": "dist/original/build-source.py",
@@ -6269,14 +6284,19 @@
       "sha256": "89abfb79af81f7090df160308b23e25e0c3c2263eb141c7bdb8ba75d9c63fd57"
     },
     {
+      "path": "dist/original/model-text.js",
+      "bytes": 2792,
+      "sha256": "5cc6bec26e7b96f58563ea91bbff2ad4fef5a59c60802a0c4a7709ad2dbd333e"
+    },
+    {
       "path": "dist/original/primary.js",
       "bytes": 701206,
       "sha256": "b7ffd4e6b1c56201f2c502118a9eeb74faf595de1f2f96bf4168b89f15e8264d"
     },
     {
       "path": "dist/original/register.js",
-      "bytes": 12833,
-      "sha256": "43883efe367986f82569ea99bf793ce969cbd11c0853b0a9c5dc1d08a767b930"
+      "bytes": 13244,
+      "sha256": "285e709517f253bacb6ef11257d7fff4036a2fcf23ff320ad4fff41ed9773a64"
     },
     {
       "path": "dist/original/source-alignment.json",

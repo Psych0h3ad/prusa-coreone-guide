@@ -16,6 +16,7 @@
  const retryKey='prusa-guide-module-retry:'+new URL(script.dataset.guideEntry,script.src).href;
  const languages=['ja','en','cs','de'];let selected;
  try{selected=new URL(location.href).searchParams.get('lang')||localStorage.getItem('prusa-assembly-lab-language');}catch{}
+ if(script.dataset.guideLanguages&&!script.dataset.guideLanguages.split(',').includes(selected))selected='ja';
  if(script.dataset.guideLanguage)selected=script.dataset.guideLanguage;
  const language=Math.max(0,languages.indexOf(selected||doc.documentElement.lang)),word=k=>words[k][language];
  const title=doc.getElementById('guide-startup-title'),detail=doc.getElementById('guide-startup-detail'),elapsed=doc.getElementById('guide-startup-elapsed'),progress=panel.querySelector('progress'),retry=panel.querySelector('button');
