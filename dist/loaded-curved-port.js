@@ -4,8 +4,6 @@ import {createMountedContactConstraint} from './loaded-mounted-contact.js';
 import {SOCKETS} from './loveboard-layout.js';
 import {molexCad} from './molex-cad.js';
 import {createLeafBuffers,rewriteLeaf} from './loaded-contact-state.js';
-import {LOVEBOARD_ROUTES} from './loveboard-service-routing.js';
-import {SERVICE_FAN_ROUTES} from './service-fan-routing.js';
 import {molexSocketFrame} from './molex-frames.js';
 import {captureGeometryStorage,geometryStorageCurrent,ownDataValue,methodSnapshot,methodsCurrent} from './xbuddy-lease-guards.js';
 import {MaterialPolyline,CurvedTermination} from './loaded-material-curve.js';

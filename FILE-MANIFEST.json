@@ -4625,8 +4625,8 @@
     },
     {
       "path": "dist/credits.html",
-      "bytes": 100810,
-      "sha256": "c196c0fea4232ee90d2b5ba7166ba20819c3762911926349d9bd6ad5f56715e1"
+      "bytes": 100847,
+      "sha256": "eabbc6cda18d1d9769058bed72b54d8be2925bcb2114303927d14b906219d295"
     },
     {
       "path": "dist/credits.js",
@@ -5384,8 +5384,8 @@
     },
     {
       "path": "dist/index.html",
-      "bytes": 70486,
-      "sha256": "445e4f32a1b7cbbca754b82e6a84555a33693abe9985084919eb2271a15253f5"
+      "bytes": 70523,
+      "sha256": "0904795e9d92aabbba5922415b83e38d8ebce4039b5e40b4644a28d90bbae8d2"
     },
     {
       "path": "dist/initial-setup-data.js",
@@ -5602,8 +5602,8 @@
     },
     {
       "path": "dist/loaded-curved-port.js",
-      "bytes": 8241,
-      "sha256": "e1862e3e7c69624c6033c5c890734890a00b962674b91d4901955b88cca6aba5"
+      "bytes": 8115,
+      "sha256": "3c00e31852da19da626b9f85f5dab254256a924f3387d8fa6e41c0d1df510c74"
     },
     {
       "path": "dist/loaded-layered-geometry.js",
@@ -6004,8 +6004,8 @@
     },
     {
       "path": "dist/maintenance.html",
-      "bytes": 67184,
-      "sha256": "2133d91e564e8a7a7340bc544e1f01a14fd6fd1b861d7e0ba968ffd4b645d98f"
+      "bytes": 67221,
+      "sha256": "ff3eaf522d3a5a1016ab3c5ab0be27f9ef69820b557f28acab1e04db8e3c7009"
     },
     {
       "path": "dist/maintenance.js",
@@ -6268,8 +6268,8 @@
     },
     {
       "path": "dist/original.html",
-      "bytes": 70427,
-      "sha256": "28e0142bb61d5e572fae4d2b593e0a1d5d368a4c314e529fe1d257388e076227"
+      "bytes": 70464,
+      "sha256": "a12f775f4c44a7463d42db4683e270a758832b43610459d5941dd09692f54ad7"
     },
     {
       "path": "dist/original/alignment.js",
@@ -7114,8 +7114,8 @@
     },
     {
       "path": "dist/viewer-loader.js",
-      "bytes": 1856,
-      "sha256": "e02792fb5c816006b8ee6053d4e7dbf6d5331de07bdafdb559f43ecf66a52426",
+      "bytes": 16036,
+      "sha256": "736d30c15ad29dee67f5edab6c23901fbca497c0b0c5bb5949e6f0530a2f501f",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
