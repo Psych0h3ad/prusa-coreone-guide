@@ -4722,8 +4722,8 @@
     },
     {
       "path": "dist/edition-selector.js",
-      "bytes": 2933,
-      "sha256": "066bc1df2948bc190c983130afad81117023bc8e3cac2df422afaf7200742f1a"
+      "bytes": 2885,
+      "sha256": "b1fc5b48265b4d6430f74fb9fa9f324a71ded2d4e2fa27b92f559c6e69b556c4"
     },
     {
       "path": "dist/electronics-tie-view.js",
@@ -5362,7 +5362,7 @@
     {
       "path": "dist/i18n.js",
       "bytes": 7916,
-      "sha256": "8a10a36b30811da3769e897ff7b150ee84d4f0a208b54bab2bebcdd6693831b2"
+      "sha256": "f73e7431b37802190ab5e61906a78aa0803afd6439fed464b6adb8cf89e639a5"
     },
     {
       "path": "dist/icons.js",
@@ -5385,7 +5385,7 @@
     {
       "path": "dist/index.html",
       "bytes": 69204,
-      "sha256": "f410f505e064eb3488f505efad35721444601aa46424a0d57133430d3ef24bc6"
+      "sha256": "a88e25a2e3b8163aa00f19576036a5324a991148757e771229196d18ec547861"
     },
     {
       "path": "dist/initial-setup-data.js",
@@ -5645,8 +5645,8 @@
     },
     {
       "path": "dist/locales/messages.json",
-      "bytes": 1004660,
-      "sha256": "0fdb27415c8e9147b3f3606bda245dfb70191b1cbf6e9c07622b3fcfd69cdfb8"
+      "bytes": 1005010,
+      "sha256": "1948f1bd2f4121dba99c8209e52a15b1524acd59b7990b04025cc66942ba5ec9"
     },
     {
       "path": "dist/loveboard-connectors.js",
@@ -5972,7 +5972,7 @@
     {
       "path": "dist/maintenance.html",
       "bytes": 65596,
-      "sha256": "3bcde1cffdc1bfdc680a15dd93aa4269daad9416a76f1641b3301946150151f1"
+      "sha256": "ac2cea09a87db2c5cfc6eea4791e769c6766de99c5a516904853ffe72ffeae66"
     },
     {
       "path": "dist/maintenance.js",
@@ -6236,7 +6236,7 @@
     {
       "path": "dist/original.html",
       "bytes": 69148,
-      "sha256": "819855273d7363bbc1e371b673ad93a8aafdf33dec43f8d431268b1db3d800f8"
+      "sha256": "8c41ca31fedacdb496b35cecdf5af0051fec7e18fe5c849f4794b9ba6bd297ce"
     },
     {
       "path": "dist/original/alignment.js",

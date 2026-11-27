@@ -12747,4 +12747,21 @@
     "Nasuňte FE① na kontakt Faston LCD",
     "FE① auf die Faston-Zunge am LCD stecken"
   ]
+,
+
+  "機種": [
+    "Printer model",
+    "Model tiskárny",
+    "Druckermodell"
+  ],
+  "組み立てる機種を選ぶ": [
+    "Choose the printer model",
+    "Vyberte model tiskárny",
+    "Druckermodell auswählen"
+  ],
+  "CORE One（初代）": [
+    "CORE One (original)",
+    "CORE One (první generace)",
+    "CORE One (erste Generation)"
+  ]
 }

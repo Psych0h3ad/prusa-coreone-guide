@@ -21,7 +21,6 @@ export function mountEditionSelector({mount, current, editions, baseURL = docume
   caption.textContent = '機種';
   const select = document.createElement('select');
   select.setAttribute('aria-label', '組み立てる機種を選ぶ');
-  select.setAttribute('data-no-translate', '');
   for (const edition of editions) {
     const option = document.createElement('option');
     option.value = edition.id;
