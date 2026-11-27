@@ -133,7 +133,7 @@ export const CLOG_SYMPTOMS=[
  {id:'loading',title:l('フィラメントが入らない|Filament will not load|Filament nelze zavést|Filament lässt sich nicht laden'),indices:[0,1,2]},
  {id:'clicking',title:l('ギアがカチカチ鳴る|Extruder clicks|Extruder cvaká|Extruder klickt'),indices:[2,3,4]},
  {id:'flow',title:l('吐出が細い・途切れる|Weak or interrupted extrusion|Slabá či přerušovaná extruze|Schwache oder unterbrochene Extrusion'),indices:[2,3,4]},
- {id:'obstruction',title:l('Loading obstruction #31119|Loading obstruction #31119|Loading obstruction #31119|Loading obstruction #31119'),indices:[1]}
+ {id:'obstruction',title:l('#31119 センサーにフィラメントが残っている|Loading obstruction #31119|#31119 – Zbytek filamentu v senzoru|#31119 – Filamentrest im Sensor'),indices:[1]}
 ];
 SERVICE_TASKS.push({id:'clog',revision:2,category:2,title:l('詰まりの確認|Check for a blockage|Kontrola ucpání|Auf Verstopfung prüfen'),interval:l('症状から確認する|Inspect by symptom|Kontrola podle příznaku|Nach Symptom prüfen'),source:clogSource,steps:[
  step('側面の入口と供給側|Side inlet and filament supply|Boční vstup a přívod filamentu|Seitlicher Eingang und Filamentzufuhr','スプールの絡まり、入口の引っ掛かり、折れた先端を確認します。入口からスプールまで順に確認します。|Check for a tangled spool, a snag at the inlet or a broken tip. Inspect this supply section separately.|Zkontrolujte zamotanou cívku, zachycení ve vstupu a ulomenou špičku. Tuto přívodní část kontrolujte samostatně.|Auf verwickelte Spule, Haken am Eingang oder abgebrochene Spitze prüfen. Diesen Zuführungsabschnitt gesondert prüfen.',['sensorBody','sensorCover','sensorLever'],{camera:'sensor-mount-perspective',source:'https://help.prusa3d.com/article/stuck-filament-detection-31101-core-one-35101-core-one-l-26101-mk4s-13101-mk4-27101-mk3-9s-21101-mk3-9-17108-xl_690089'}),

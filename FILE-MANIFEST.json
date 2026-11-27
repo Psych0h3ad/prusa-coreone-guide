@@ -4625,8 +4625,8 @@
     },
     {
       "path": "dist/credits.html",
-      "bytes": 100689,
-      "sha256": "3694a0eddc77463f8fd1be223f6ca9ece756d63827ab2a972d104da804f39f0e"
+      "bytes": 100810,
+      "sha256": "c196c0fea4232ee90d2b5ba7166ba20819c3762911926349d9bd6ad5f56715e1"
     },
     {
       "path": "dist/credits.js",
@@ -4653,14 +4653,14 @@
     },
     {
       "path": "dist/diagnostic-ja.js",
-      "bytes": 36537,
-      "sha256": "c818af17a83be91fa3c62b42cd5731541394a8b9ff96367bab781deb3dfe9c25",
+      "bytes": 36695,
+      "sha256": "4a87c399fdffff996fe9be35fd76b1da1b1f68c1b7779ed0499f1c9fefb97158",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
       "path": "dist/diagnostic-locales.js",
-      "bytes": 79478,
-      "sha256": "a06153af660e8f7e17d2168a1db9c6178e789184c3ba6024db8ac0da4a668034",
+      "bytes": 79601,
+      "sha256": "20a2771d3b09d3710018d5a86973ef772f6a9a4af9edd1aa373e821422362b0e",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -5384,8 +5384,8 @@
     },
     {
       "path": "dist/index.html",
-      "bytes": 70015,
-      "sha256": "d2fc0fbe09a61fd63a50bc651f23ab9bd0c70703386c4653e1ddf9bf31ca7524"
+      "bytes": 70136,
+      "sha256": "a9aca93e345226126227ada66a310e9f572ddc85eee08c8632f5d58bbc5786f7"
     },
     {
       "path": "dist/initial-setup-data.js",
@@ -5916,13 +5916,13 @@
     },
     {
       "path": "dist/maintenance-data.js",
-      "bytes": 107026,
-      "sha256": "85977aed070fcb295196400556c596a6b9fe45472a2e4a571876558f8b05123f"
+      "bytes": 107076,
+      "sha256": "7fe7d87832344018c6fa24b8ccab910b4953cef055cc4a41c5712b4cf5d979d1"
     },
     {
       "path": "dist/maintenance-diagnostics.js",
-      "bytes": 25467,
-      "sha256": "955d5a51fa000fe244631e6f2ef6b24dc8e2e73691efc4a01b37e6ad5d5042b4",
+      "bytes": 25590,
+      "sha256": "286baf800d2d1ff7c2bf9fa3884d0b49854b569d27bd14a8c01299226bda1d80",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -5986,8 +5986,8 @@
     },
     {
       "path": "dist/maintenance.html",
-      "bytes": 66710,
-      "sha256": "3c1dbeb6b883d87bb668fd349563495a3b3d7892b1043d1653806a51ccfb9327"
+      "bytes": 66834,
+      "sha256": "377672df7d2c7419466e26cfe001d24fa155995d6f740b49ce404511144ffce6"
     },
     {
       "path": "dist/maintenance.js",
@@ -6250,8 +6250,8 @@
     },
     {
       "path": "dist/original.html",
-      "bytes": 69956,
-      "sha256": "de8a6e298a0905c8896f5c5013673f676c304cb1ba69d354135b115a7a6e0259"
+      "bytes": 70077,
+      "sha256": "b2826406293afceab77635444d338d63ad2b386120a0f4cd8cdf57b30a4ed69a"
     },
     {
       "path": "dist/original/alignment.js",

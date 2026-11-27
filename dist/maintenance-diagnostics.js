@@ -22,8 +22,8 @@ const BASE_DIAGNOSTIC_NODES={
   '実機で確認できる症状を選びます。|Choose what you can observe on the printer.|Vyberte příznak, který na tiskárně pozorujete.|Wählen Sie das am Drucker beobachtete Verhalten.',{choices:[
    choice('フィラメントが入らない|Filament will not load|Filament nelze zavést|Filament lässt sich nicht laden','location'),
    choice('吐出が細い・途切れる／ギアが鳴る|Weak extrusion or clicking|Slabá extruze nebo cvakání|Schwache Extrusion oder Klicken','flow'),
-   choice('Loading obstruction #31119|Loading obstruction #31119|Loading obstruction #31119|Loading obstruction #31119','obstruction'),
-   choice('Stuck filament #31101|Stuck filament #31101|Stuck filament #31101|Stuck filament #31101','supply'),
+   choice('#31119 センサーにフィラメントが残っている|Loading obstruction #31119|#31119 – Zbytek filamentu v senzoru|#31119 – Filamentrest im Sensor','obstruction'),
+   choice('#31101 印刷中にフィラメントが詰まった|Stuck filament #31101|#31101 – Filament se při tisku zasekl|#31101 – Filament steckt beim Drucken fest','supply'),
    choice('ファンや軸の音が気になる|Fan or axis noise|Hluk ventilátoru nebo os|Lüfter- oder Achsgeräusche','noise'),
    choice('別の症状・エラー|Another symptom or error|Jiný příznak nebo chyba|Anderes Symptom oder Fehler','support')]}),
  location:node('どこで止まりますか？|Where does it stop?|Kde se filament zastaví?|Wo bleibt das Filament stehen?',

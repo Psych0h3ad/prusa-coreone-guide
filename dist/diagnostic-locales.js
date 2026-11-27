@@ -9,8 +9,8 @@ const common={
  '改善しない・判断できない':tri('No improvement or unsure|Bez zlepšení nebo si nejsem jistý/á|Keine Besserung oder unklar'),
  '判断できない':tri('I am unsure|Nejsem si jistý/á|Ich bin unsicher'),
  '通常の流れに戻った':tri('Normal flow is restored|Normální tok je obnoven|Normaler Fluss wiederhergestellt'),
- 'Loading obstruction #31119':tri('Loading obstruction #31119|Loading obstruction #31119|Loading obstruction #31119'),
- 'Stuck filament #31101':tri('Stuck filament #31101|Stuck filament #31101|Stuck filament #31101'),
+ '#31119 センサーにフィラメントが残っている':tri('Loading obstruction #31119|#31119 – Zbytek filamentu v senzoru|#31119 – Filamentrest im Sensor'),
+ '#31101 印刷中にフィラメントが詰まった':tri('Stuck filament #31101|#31101 – Filament se při tisku zasekl|#31101 – Filament steckt beim Drucken fest'),
  'Nozzle Cleaning Failed #31834':tri('Nozzle Cleaning Failed #31834|Nozzle Cleaning Failed #31834|Nozzle Cleaning Failed #31834'),
  'Uneven bed #31111':tri('Uneven bed #31111|Uneven bed #31111|Uneven bed #31111'),
  'Failed to reach chamber temperature #31259':tri('Failed to reach chamber temperature #31259|Failed to reach chamber temperature #31259|Failed to reach chamber temperature #31259')
