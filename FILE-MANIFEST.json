@@ -4376,8 +4376,8 @@
     },
     {
       "path": "dist/cad-finishes.js",
-      "bytes": 5836,
-      "sha256": "93c2ba42ae6dd08c80b50ac5d12af4c0f4d8b3fb0b74b961b6765b3ef7794469"
+      "bytes": 5844,
+      "sha256": "e8b4c1259bd37accb03a9e033a340aa1962ac3dee4237790ce5d843e9e2b248a"
     },
     {
       "path": "dist/cad-names.js",
@@ -5384,8 +5384,8 @@
     },
     {
       "path": "dist/index.html",
-      "bytes": 70070,
-      "sha256": "e6f3c43275ec542f25b5b0a0cd8c145fef9401aab80dcfbaa899f6e9cc2a7f6d"
+      "bytes": 70085,
+      "sha256": "137566f1d750adedbb7e22f4d87cb4799ebd9d08a9e39334457c6cef9fb4942a"
     },
     {
       "path": "dist/initial-setup-data.js",
@@ -5986,8 +5986,8 @@
     },
     {
       "path": "dist/maintenance.html",
-      "bytes": 66436,
-      "sha256": "e64301b844c681f0e299694da1375a5ebafb59447d4f262dd7028d39fce343ee"
+      "bytes": 66451,
+      "sha256": "5d0d58cf232a0be4bcb3f0f4f8df187f47d5f7e0bb77e562a2dbf2b957c7d968"
     },
     {
       "path": "dist/maintenance.js",
@@ -6250,8 +6250,8 @@
     },
     {
       "path": "dist/original.html",
-      "bytes": 69993,
-      "sha256": "d4736ad1490e166ebb1eabd7ee4f89818ce01db901a369da1765769043d266b6"
+      "bytes": 70008,
+      "sha256": "83f5a7d60d48ca1df0831ef58fe41d4d16f8ac0e827006d772fb0e08d6cb1233"
     },
     {
       "path": "dist/original/alignment.js",
