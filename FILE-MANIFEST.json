@@ -5385,7 +5385,7 @@
     {
       "path": "dist/index.html",
       "bytes": 69204,
-      "sha256": "50f37e8e0b14dc8eca640534515976b7f81280232efb2ec53a776e7d914caa2f"
+      "sha256": "b6e2f20aaa21462c94628ae55be6706512fb1b8e3508a79ac790282ac2b350d6"
     },
     {
       "path": "dist/initial-setup-data.js",
@@ -5972,7 +5972,7 @@
     {
       "path": "dist/maintenance.html",
       "bytes": 65596,
-      "sha256": "435c37b9a5a558a507dbc396cff445d5142156bde4cc2fe825dde92b34c96d4a"
+      "sha256": "95b95ddcd290b50f7854128515a5323ffe536eb02359d2cd781615f8c0920a03"
     },
     {
       "path": "dist/maintenance.js",
@@ -6236,7 +6236,7 @@
     {
       "path": "dist/original.html",
       "bytes": 69148,
-      "sha256": "7e9ed48c510200339f1316a0b6027df9e5b5f0da869ce741953acbefd92d0229"
+      "sha256": "b2865944be61eb36aa47ef8cca5b8c86706c7c88a30bfda6aa33f502f69e07fd"
     },
     {
       "path": "dist/original/alignment.js",
@@ -7072,8 +7072,8 @@
     },
     {
       "path": "dist/viewer.js",
-      "bytes": 74219,
-      "sha256": "9f1728fdd9d86505188b0a4b1ab733a544b864bbb4cc74da01c07ea29bff7e0a"
+      "bytes": 74260,
+      "sha256": "664b02d1a513a07717141e9d2575179732054d220d339c15836c532050834bc9"
     },
     {
       "path": "dist/whole-earth-service.js",
