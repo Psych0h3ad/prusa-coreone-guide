@@ -43,8 +43,8 @@
     },
     {
       "path": "dist/app.js",
-      "bytes": 53658,
-      "sha256": "8bf46c9cd643b61861f9accc09d37a0da064f0070aa03cb53cfaf580df9914ee"
+      "bytes": 53683,
+      "sha256": "4d1240a2856474486086e5c0b9f7a87e850413b142c7f5d68bf588e6936ed4e1"
     },
     {
       "path": "dist/assembly-director.js",
@@ -4323,8 +4323,8 @@
     },
     {
       "path": "dist/cable-assembly/text.js",
-      "bytes": 1105,
-      "sha256": "451652103caa6f5fc040b095f36f3fa0bca2eec2b3c2a427fc3bc468e3dc947d",
+      "bytes": 1137,
+      "sha256": "bb4d346ea5bff6824b2641fc83fb33c66a547e8f80cb45272a4f2921c47e1395",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -4757,8 +4757,8 @@
     },
     {
       "path": "dist/electronics-ties/text.js",
-      "bytes": 1366,
-      "sha256": "cd26f11015becdd17c996e796787ff98accec5ba5da6cf8a4a64f3826b7ca879",
+      "bytes": 1398,
+      "sha256": "36ed17e5baf2283e687689ee619539a5ab735e14b9d1808e9662497dea95f59b",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -5385,7 +5385,7 @@
     {
       "path": "dist/index.html",
       "bytes": 69204,
-      "sha256": "a88e25a2e3b8163aa00f19576036a5324a991148757e771229196d18ec547861"
+      "sha256": "50f37e8e0b14dc8eca640534515976b7f81280232efb2ec53a776e7d914caa2f"
     },
     {
       "path": "dist/initial-setup-data.js",
@@ -5972,7 +5972,7 @@
     {
       "path": "dist/maintenance.html",
       "bytes": 65596,
-      "sha256": "ac2cea09a87db2c5cfc6eea4791e769c6766de99c5a516904853ffe72ffeae66"
+      "sha256": "435c37b9a5a558a507dbc396cff445d5142156bde4cc2fe825dde92b34c96d4a"
     },
     {
       "path": "dist/maintenance.js",
@@ -6236,7 +6236,7 @@
     {
       "path": "dist/original.html",
       "bytes": 69148,
-      "sha256": "8c41ca31fedacdb496b35cecdf5af0051fec7e18fe5c849f4794b9ba6bd297ce"
+      "sha256": "7e9ed48c510200339f1316a0b6027df9e5b5f0da869ce741953acbefd92d0229"
     },
     {
       "path": "dist/original/alignment.js",

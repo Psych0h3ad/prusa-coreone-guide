@@ -10,7 +10,7 @@ import {createViewerLoader} from './viewer-loader.js?v=20261113-118';
 import {ASSEMBLY_PLAN as sourceAssemblyPlan} from './assembly-plan-runtime.js?v=20261113-116';
 import {composeFE203GuideMetadata} from './fe-guide-sourcecarry.js';
 import {COMPACT_QUERY,navigationState} from './mobile.js?v=20261111-94';
-import {initializeLocalization,setLanguage,currentLanguage,translateDOM,languageControl,languageLoadError,t} from './cable-assembly/text.js?v=20261112-113';
+import {initializeLocalization,setLanguage,currentLanguage,translateDOM,languageControl,languageLoadError,t} from './cable-assembly/text.js?v=20261127-225';
 import {PROGRESS_KEY,restoreProgress} from './progress.js?v=20261111-94';
 import {JAPANESE_SOURCES} from './manual-ja-sources.js?v=20261111-94';
 import {createManualReference,stepInstructions} from './manual-reference.js?v=20261112-113';
@@ -272,7 +272,7 @@ $('.tab-end').innerHTML=languageControl();$('.header-right').insertAdjacentHTML(
 document.addEventListener('change',async e=>{
  if(!e.target.matches?.('[data-language]'))return;
  const select=e.target,next=select.value;select.disabled=true;
- try{if(await setLanguage(next)){const referenceOpen=manualReference.isOpen();if(!referenceOpen)$('#modal').close();render();viewer?.localize?.();translateDOM();if(referenceOpen)manualReference.reopen();}}
+ try{if(await setLanguage(next,{persist:!sharedPreview})){const referenceOpen=manualReference.isOpen();if(!referenceOpen)$('#modal').close();render();viewer?.localize?.();translateDOM();if(referenceOpen)manualReference.reopen();}}
  catch{toast(languageLoadError());}
  finally{document.querySelectorAll('[data-language]').forEach(s=>{s.disabled=false;s.value=currentLanguage();});}
 });
