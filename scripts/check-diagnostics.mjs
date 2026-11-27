@@ -294,13 +294,14 @@ function checkCriticalSafety(graph){
  assert.deepEqual(Object.entries(graph).filter(([,node])=>node.choices?.some(c=>c.next==='chamber-fan-replace')).map(([id])=>id),['chamber-fan-check'],'no unrelated or automatic chamber-fan repair entry');
  assert.deepEqual(graph['chamber-fan-replace'].sources,['chamberFanReplacement']);
  assert.equal(graph['chamber-fan-replace'].taskSteps['chamber-fan'],0,'open the complete repair from its beginning');
+ expectedTasks(graph,'side-sensor',['electronics']);
  const inspectionCases=[
-  ['supply',0,['sensorBody','sensorCover','sensorLever']],
-  ['side-sensor',0,['sensorBody','sensorCover','sensorLever']],
+  ['supply',0,['sideSensorInputPtfe']],
+  ['side-sensor',0,['sideSensorInputPtfe']],
   ['obstruction',1,[817]],['sensor-test',1,[817]],
-  ['gear',2,['pgAssembly','idlerBearing1','idlerBearing2']],
-  ['fragment-check',3,['regionTube','regionHeatbreak']],
-  ['hotend-path',3,['regionTube','regionHeatbreak']],
+  ['gear',2,[798,799,805,815,'idlerBearing1','idlerBearing2']],
+  ['fragment-check',3,['regionTube']],
+  ['hotend-path',4,['regionTip']],
   ['flow',4,['regionTip']]
  ];
  for(const [id,index,refs] of inspectionCases){

@@ -12,7 +12,30 @@ export const FILAMENT_COPY={
  success:l('流れが戻り、試したPLAも抜けた → 締め戻す|Flow restored and test PLA removed → reassemble|Tok obnoven a zkušební PLA vyjmuto → sestavit|Fluss wiederhergestellt und Test-PLA entfernt → zusammenbauen'),
  failure:l('流れが戻らない／PLAが抜けない → 詰まりの分岐へ|No flow / PLA will not withdraw → blockage checks|Bez toku / PLA nelze vytáhnout → kontrola ucpání|Kein Fluss / PLA nicht entfernbar → Verstopfung prüfen')
 };
+function loadingChecks(clog) {
+ const [supply, inlet, drive, tube] = clog.steps;
+ const timeout = 'https://help.prusa3d.com/article/loading-timeout-31836-core-one-35836-core-one-l-17836-xl-26836-mk4s-13836-mk4-27836-mk3-9s-21836-mk3-9-28836-mk3-5s-23836-mk3-5-12836-mini_916160';
+ clog.revision++;
+ Object.assign(supply, {
+  refs: ['sideSensorInputPtfe'],
+  source: timeout,
+  body: l('右ハンドル下の短いPTFEチューブが入口です。スプールが自由に回り、フィラメントが入口やガイドチューブで引っ掛かっていないか確認します。抵抗があれば押し込まず、通るようになったらNextruderの入口へ進みます。通常のロードは待機画面の「フィラメント」から開始します。初回のセンサー校正中は、画面で挿入を求められるまでフィラメントを抜いておきます。|Find the short PTFE inlet below the right handle. Check that the spool unwinds freely and that filament travels through the inlet and guide tube without snagging. Stop if it catches. Once the supply path is clear, check the Nextruder inlet. For normal loading, choose Filament → Load Filament on the idle printer. During first-use sensor calibration, leave the path empty until the display asks you to insert filament.|Krátká vstupní PTFE trubička je pod pravým madlem. Ověřte, že se cívka volně odvíjí a filament projde vstupem i vodicí trubičkou. Pokud se zadrhne, netlačte. Je-li přívod volný, zkontrolujte vstup do Nextruderu. Pro běžné zavedení zvolte na nečinné tiskárně Filament → Zavést filament. Při prvotní kalibraci senzorů nechte dráhu prázdnou, dokud vás displej nevyzve k zasunutí filamentu.|Unter dem rechten Griff sitzt der kurze PTFE-Einlassschlauch. Prüfen Sie, ob die Spule frei abrollt und das Filament durch Einlass und Führungsschlauch gleitet. Bei Widerstand nicht weiterdrücken. Ist die Zufuhr frei, prüfen Sie den Eingang am Nextruder. Zum normalen Laden am betriebsbereiten Drucker Filament → Filament laden wählen. Bei der ersten Sensorkalibrierung den Filamentweg leer lassen, bis das Display zum Einführen auffordert.'),
+  firmwareActions: ['load'],
+  related: ['initial-setup'],
+  relatedTargets: {'initial-setup': {officialStep: 12, label: l('初回設定：センサー校正の画面へ|First setup: sensor calibration display|První nastavení: kalibrace senzorů na displeji|Ersteinrichtung: Display zur Sensorkalibrierung')}}
+ });
+ inlet.refs = [817, 'hallBall'];
+ drive.refs = [798, 799, 805, 815, 'idlerBearing1', 'idlerBearing2'];
+ drive.source = 'https://help.prusa3d.com/article/idler-screw-tension_177367';
+ drive.body = l('フィラメントが送りギアに届いても進まなければ、アイドラーが閉じてロックされているか確認します。調整したことがある場合は、ばね付きネジ2本の先端をアイドラーナットの前面にそろえます。工場設定ならむやに締めません。ギアの溝に削り粉があれば清掃し、歯やベアリングには注油しません。ギアを通過する場合は、その下のチューブ入口を確認します。|If filament reaches the drive gear but the gear cannot feed it, check that the idler is shut and latched. If its tension was adjusted, check both spring-loaded screws: their tips should be flush with the front face of the idler nut. Leave the factory setting alone otherwise. Clean debris from the gear grooves and keep oil off the teeth and bearings. If filament passes the gear, inspect the tube entrance below it.|Pokud filament dosáhne k podávacímu kolu, ale kolo jej neposouvá, ověřte, že je přítlačná páka zavřená a zajištěná. Pokud jste měnili přítlak, zkontrolujte oba šrouby s pružinami. Jejich konce mají lícovat s přední plochou matice přítlačné páky. Jinak ponechte tovární nastavení. Vyčistěte drážky kola, zuby ani ložiska nemažte. Projde-li filament za kolo, prohlédněte vstup do trubičky pod ním.|Erreicht das Filament das Antriebsrad, wird aber nicht eingezogen, prüfen Sie, ob der Idler geschlossen und verriegelt ist. Wurde die Spannung verstellt, müssen die Spitzen beider Federschrauben bündig mit der Vorderfläche der Idler-Mutter abschließen. Andernfalls die Werkseinstellung belassen. Abrieb aus den Zahnrillen entfernen, Zähne und Lager nicht ölen. Läuft das Filament am Rad vorbei, prüfen Sie den Rohreingang darunter.');
+ drive.supplementalSources = [...(drive.supplementalSources || []), {label: drive.title, url: clog.source}];
+ tube.refs = ['regionTube'];
+ tube.body = l('スイベルを持ち上げてアイドラーを開き、送りギアの下にあるノズルチューブの口を見ます。つかめる長さのフィラメントが突き出ていれば「破片を取り除く」へ。見えないときはペンチを差し込まず、次にノズル先端で吐出を確認します。|Lift the swivel and open the idler. Look at the mouth of the nozzle tube below the drive gear. If enough broken filament sticks out to grip, follow the fragment-removal procedure. If you cannot see a grippable end, keep pliers out of the tube and check the nozzle outlet next.|Zvedněte západku a otevřete přítlačnou páku. Pod podávacím kolem prohlédněte ústí trubičky trysky. Vyčnívá-li úlomek natolik, že jej lze uchopit, přejděte k postupu pro jeho vytažení. Jinak do trubičky nezasouvejte kleště a zkontrolujte výstup trysky.|Die Verriegelung anheben und den Idler öffnen. Unter dem Antriebsrad in die obere Öffnung des Düsenrohrs schauen. Ragt ein greifbares Filamentstück heraus, dem Verfahren zum Entfernen des Bruchstücks folgen. Ist kein Ende greifbar, keine Zange ins Rohr stecken. Als Nächstes den Düsenaustritt prüfen.');
+ tube.related = ['fragment'];
+}
+
 export function completeFilamentMaintenance(tasks){
+ loadingChecks(tasks.find(task => task.id === 'clog'));
  const feed=tasks.find(t=>t.id==='feed-clear'),fragment=tasks.find(t=>t.id==='fragment');
  for(const task of tasks.filter(t=>FILAMENT_TASKS.includes(t.id)))task.filamentMaintenance=true;
  feed.revision++;

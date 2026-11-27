@@ -4405,8 +4405,8 @@
     },
     {
       "path": "dist/camera.js",
-      "bytes": 3875,
-      "sha256": "e25eda50705b881d7514482bd493cd91b04c4043b75854e02266600bc44cdcde",
+      "bytes": 3977,
+      "sha256": "c07c15fa8f10c46ec3094b87fada265c08882a105ec4ffbc34f2fe881ad7a350",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -4654,7 +4654,7 @@
     {
       "path": "dist/diagnostic-ja.js",
       "bytes": 36537,
-      "sha256": "e30ed14ae69c222972520a3f878d143d50779f1b3224b5c110d80b6de216f17b",
+      "sha256": "c818af17a83be91fa3c62b42cd5731541394a8b9ff96367bab781deb3dfe9c25",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -4964,8 +4964,8 @@
     {
       "path": "dist/filament-maintenance-data.js",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
-      "bytes": 9586,
-      "sha256": "2222fd368c6c6363c95aa82d7adcb75236f1e619324cddb0c5c82d28c2c5c27d"
+      "bytes": 15515,
+      "sha256": "951c34bf6747d4389f6d476aa0c6c297dd141bd79121277d165e21f0bae60710"
     },
     {
       "path": "dist/filament-maintenance-mechanism.js",
@@ -4976,8 +4976,8 @@
     {
       "path": "dist/filament-maintenance-model.js",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
-      "bytes": 5179,
-      "sha256": "94d617ebad15e9135ae3217e964e1496527b4eb7f26253d59b22c3cd78f91e56"
+      "bytes": 7043,
+      "sha256": "bf99fac7ea47a0fac8109b87cf3b3727e44f5f3a424cf1b1095dbdb7a63ffb62"
     },
     {
       "path": "dist/filament-maintenance-owner.js",
@@ -5986,13 +5986,13 @@
     },
     {
       "path": "dist/maintenance.html",
-      "bytes": 66451,
-      "sha256": "5d0d58cf232a0be4bcb3f0f4f8df187f47d5f7e0bb77e562a2dbf2b957c7d968"
+      "bytes": 66767,
+      "sha256": "999b08e8eba87e85bb3f947b09f5f3dcf5f3f25993877d58edeb0a587efbf6d6"
     },
     {
       "path": "dist/maintenance.js",
-      "bytes": 43161,
-      "sha256": "7e84a8336e645fe8f3a78127834ebc528d2c2563c20fbcef89bdcf6faedd6906",
+      "bytes": 43448,
+      "sha256": "44e35b38d63e4b2421d11e6f9e6aaddf5c7190603ec5bcfa0c4b85900cd6431f",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -7102,8 +7102,8 @@
     },
     {
       "path": "dist/viewer.js",
-      "bytes": 74260,
-      "sha256": "664b02d1a513a07717141e9d2575179732054d220d339c15836c532050834bc9"
+      "bytes": 74631,
+      "sha256": "f50ce0eb314054387e62c37a6f186df5684ca2752d2c8ec607ca6f932e52acfb"
     },
     {
       "path": "dist/whole-earth-service.js",
@@ -7748,8 +7748,8 @@
     },
     {
       "path": "scripts/check-diagnostics.mjs",
-      "bytes": 24502,
-      "sha256": "3e73c96a9f1baa6893e8e2f3e9cfc0671e0c95350337f575bb9e70b1951e0fd2"
+      "bytes": 24483,
+      "sha256": "2d3190a48fb741414b6b1de8e017e660fb162bd47650be2370eb56f6a1f49d93"
     },
     {
       "path": "scripts/check-door-hinges.mjs",
@@ -9618,8 +9618,8 @@
     {
       "path": "source/filament-maintenance/SOURCES.json",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
-      "bytes": 2925,
-      "sha256": "9b3cc7e6e5911ab3d61aba1142685a308ae94c9d54a5edef4947c6d261aec74d"
+      "bytes": 3051,
+      "sha256": "5367222271a4bfd028406936dd3948bda3aeb6b748c96c6b17f63bbc19e2fbd1"
     },
     {
       "path": "source/filament-maintenance/build.mjs",
@@ -9654,8 +9654,8 @@
     {
       "path": "source/filament-maintenance/runtime/filament-maintenance-data.js",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
-      "bytes": 9586,
-      "sha256": "2222fd368c6c6363c95aa82d7adcb75236f1e619324cddb0c5c82d28c2c5c27d"
+      "bytes": 15515,
+      "sha256": "951c34bf6747d4389f6d476aa0c6c297dd141bd79121277d165e21f0bae60710"
     },
     {
       "path": "source/filament-maintenance/runtime/filament-maintenance-mechanism.js",
@@ -9666,8 +9666,8 @@
     {
       "path": "source/filament-maintenance/runtime/filament-maintenance-model.js",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
-      "bytes": 5179,
-      "sha256": "94d617ebad15e9135ae3217e964e1496527b4eb7f26253d59b22c3cd78f91e56"
+      "bytes": 7043,
+      "sha256": "bf99fac7ea47a0fac8109b87cf3b3727e44f5f3a424cf1b1095dbdb7a63ffb62"
     },
     {
       "path": "source/filament-maintenance/runtime/filament-maintenance-owner.js",

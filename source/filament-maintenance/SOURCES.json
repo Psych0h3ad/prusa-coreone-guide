@@ -28,10 +28,10 @@
     {
       "path": "dist/filament-maintenance-data.js",
       "preferred": "runtime/filament-maintenance-data.js",
-      "bytes": 9586,
-      "sha256": "2222fd368c6c6363c95aa82d7adcb75236f1e619324cddb0c5c82d28c2c5c27d",
-      "frozenReuse": true,
-      "acceptedBeforeSHA256": null
+      "bytes": 15515,
+      "sha256": "951c34bf6747d4389f6d476aa0c6c297dd141bd79121277d165e21f0bae60710",
+      "frozenReuse": false,
+      "acceptedBeforeSHA256": "2222fd368c6c6363c95aa82d7adcb75236f1e619324cddb0c5c82d28c2c5c27d"
     },
     {
       "path": "dist/filament-maintenance-mechanism.js",
@@ -44,10 +44,10 @@
     {
       "path": "dist/filament-maintenance-model.js",
       "preferred": "runtime/filament-maintenance-model.js",
-      "bytes": 5179,
-      "sha256": "94d617ebad15e9135ae3217e964e1496527b4eb7f26253d59b22c3cd78f91e56",
+      "bytes": 7043,
+      "sha256": "bf99fac7ea47a0fac8109b87cf3b3727e44f5f3a424cf1b1095dbdb7a63ffb62",
       "frozenReuse": false,
-      "acceptedBeforeSHA256": null
+      "acceptedBeforeSHA256": "94d617ebad15e9135ae3217e964e1496527b4eb7f26253d59b22c3cd78f91e56"
     },
     {
       "path": "dist/filament-maintenance-owner.js",

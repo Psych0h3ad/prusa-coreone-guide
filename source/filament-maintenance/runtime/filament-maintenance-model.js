@@ -3,7 +3,35 @@ import {FILAMENT_COPY as C} from './filament-maintenance-data.js';
 const rotate=(refs,pivot,y)=>({refs,pivot,rotation:[0,y,0],offset:[0,0,0]});
 const ref='workingPLA',broken='workingFragment';
 function material(plan,id,from,to,label,text){plan.actors.push({refs:[id],flex:[id],fromStates:{[id]:from},to,label:text(label),axis:[0,0,-1],distance:0,showBefore:true,focusMotion:true,focusBounds:[-38,-113,315,40,-30,507],focusMinDistance:145,camera:'service-drive-side'});if(to===435)plan.actors.push({refs:[id],flex:[id],fromStates:{[id]:435},to:515,label:text(['抜いた材料全体を入口から離す','Move all removed material clear of the inlet','Přemístit celý vyjmutý materiál mimo vstup','Vollständig entferntes Material vom Einlass wegnehmen']),axis:[1,0,0],distance:0,showBefore:true,focusMotion:true,camera:'service-drive-side'});}
+function tubeEntranceInspection(text) {
+ // CAD millimetres at the top annulus of the installed nozzle-tube mesh.
+ // Preserve the hole: clip the rim, without filling the bore or posing the drive.
+ const tube = 'regionTube';
+ const context = [tube,'regionHeatbreak','idlerBearing1','idlerBearing2','pgAssembly'];
+ const label = ['ノズルチューブ上端','Nozzle tube entrance','Ústí trubičky trysky','Obere Öffnung des Düsenrohrs'];
+ return {plan:{workspace:'printer', pose:'printer-standing', chapter:10, step:4,
+  camera:'clog-tube-mouth', headOnly:true, undersideView:true, actors:[], focus:[tube], inspectRefs:[tube],
+  inspectionBounds:[-4.44,-59.89,383.16,-1.44,-56.90,383.21], inspectionPadding:1.5,
+  inspectionLabel:text(label), solidRefs:context, transparentRefs:[], contextOpacity:.1,
+  calloutAvoidBounds:[-12,-61,381,9,-56,399], viewBounds:[-13,-65,377,7,-52,398], viewMinDistance:49},
+  isolated:context, hidden:[], disconnect:false, flexStates:{}};
+}
+
+function nozzleTipInspection(step,text) {
+ // The visible cone is below the sock (z 309.60) and heater block (z 310.60).
+ const tip = 'regionTip';
+ const context = [tip,'regionHeatbreak','serviceBlock','serviceSock'];
+ return {plan:{workspace:'printer', pose:'printer-standing', chapter:10, step:5,
+  camera:'hotend-perspective', headOnly:true, undersideView:true, actors:[], focus:[tip], inspectRefs:[tip],
+  inspectionBounds:[-5,-61,305,-1,-56,309], inspectionPadding:.45, inspectionLabel:text(step.title),
+  solidRefs:context, transparentRefs:[], calloutAvoidBounds:[-7,-63,304,2,-54,312],
+  viewBounds:[-12,-67,299,6,-50,320], viewMinDistance:60},
+  isolated:context, hidden:[], disconnect:false, flexStates:{}};
+}
+
 export function filamentMaintenanceScene(task,index,text){
+ if(task.id === 'clog' && index === 3) return tubeEntranceInspection(text);
+ if(task.id === 'clog' && index === 4) return nozzleTipInspection(task.steps[index],text);
  if(!task.filamentMaintenance)return null;
  const step=task.steps[index],feed=task.id==='feed-clear',fragment=task.id==='fragment',manual=task.id==='coldpull-manual',id=step.id;
  if(manual)return null; // Existing stable-ID cold-pull access phases are decorated below.

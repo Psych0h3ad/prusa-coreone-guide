@@ -34,6 +34,8 @@ directions['splitter-lift-perspective']=[0,520,-1400];
 directions['fe-ground-perspective']=[520,150,-1400];
 directions['service-print-perspective']=[-800,450,-1100];
 directions['service-drive-side']=[-600,300,-1000];
+// View into the nozzle tube from above the idler side.
+directions['clog-tube-mouth']=[120,960,-960];
 directions['service-fan-connect']=[-1050,380,800];
 directions['service-ntc-hook']=[1100,180,300];
 directions['door-sensor-inside']=[950,-300,-300];

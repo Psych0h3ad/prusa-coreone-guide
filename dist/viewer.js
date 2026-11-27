@@ -369,7 +369,7 @@ export class PrinterViewer{
    const rows=scene.restPoses?.[mesh.userData.part];
    if(rows){const matrix=new THREE.Matrix4().set(...rows.flat());for(const i of [12,13,14])matrix.elements[i]*=.001;matrix.decompose(mesh.position,mesh.quaternion,mesh.scale);}
    for(const pose of scene.instanceOffsets||[])if(mesh.userData.cadIndex===pose.cadIndex)mesh.position.add(vec(pose.offset).multiplyScalar(.001));
-   mesh.visible=visible.has(mesh);mesh.userData.active=this.inspectionNodes.has(mesh);
+   mesh.visible=visible.has(mesh);mesh.userData.active=!scene.plan.inspectionBounds&&this.inspectionNodes.has(mesh);
   }
   for(const pose of scene.plan.workpiecePoses||[]){
    const angle=vec(pose.rotation),q=new THREE.Quaternion();if(angle.length())q.setFromAxisAngle(angle.clone().normalize(),THREE.MathUtils.degToRad(angle.length()));
@@ -420,7 +420,17 @@ export class PrinterViewer{
  buildGuides(){
   this.guideGroups=[];
   if(this.inspectionNodes?.size){
-   const b=new THREE.Box3();for(const m of this.inspectionNodes)b.union(new THREE.Box3().setFromObject(m));b.expandByScalar(this.operationScene.plan.inspectionPadding??3);
+   const plan=this.operationScene.plan,b=new THREE.Box3();
+   const region=plan.inspectionBounds?operationRegion(this.inspectionNodes,plan.inspectionBounds):null;
+   if(region){
+    region.matrix.copy(this.printer.matrixWorld);
+    region.matrixWorldNeedsUpdate=true;
+    this.arrowLayer.add(region);
+    b.setFromObject(region);
+   }else{
+    for(const m of this.inspectionNodes)b.expandByObject(m);
+   }
+   b.expandByScalar(plan.inspectionPadding??3);
    const size=b.getSize(new THREE.Vector3()),center=b.getCenter(new THREE.Vector3()),boxGeometry=new THREE.BoxGeometry(...size.toArray()),edges=new THREE.EdgesGeometry(boxGeometry);boxGeometry.dispose();
    const outline=new THREE.LineSegments(edges,new THREE.LineDashedMaterial({color:0xfd5000,dashSize:3,gapSize:2,transparent:true,depthTest:false,depthWrite:false}));outline.position.copy(center);outline.computeLineDistances();outline.renderOrder=22;outline.userData.ownedGeometry=true;outline.userData.inspection=true;this.arrowLayer.add(outline);
    const el=document.createElement('div');el.className='operation-callout';el.textContent=this.operationScene.plan.inspectionLabel;document.getElementById('hotspots').append(el);const avoidWorldPoints=[];for(const x of[b.min.x,b.max.x])for(const y of[b.min.y,b.max.y])for(const z of[b.min.z,b.max.z])avoidWorldPoints.push(vec([x,y,z]));this.guideLabels.push({el,point:center,index:-1,inspection:true,avoidWorldPoints});
@@ -574,7 +584,7 @@ export class PrinterViewer{
    if(el.hidden)continue;
    let size=this.calloutLayout.measurements.get(el);
    if(!size||size.text!==el.textContent){size={text:el.textContent,width:el.offsetWidth||Math.min(200,w*.6),height:el.offsetHeight||60};this.calloutLayout.measurements.set(el,size);}
-   const obstacles=[...this.calloutLayout.obstacles],bounds=actor?.calloutAvoidBounds;
+   const obstacles=[...this.calloutLayout.obstacles],bounds=actor?.calloutAvoidBounds||(inspection&&this.operationScene.plan.calloutAvoidBounds);
    if(avoidWorldPoints){const area=workAreaObstacle(avoidWorldPoints.map(p=>p.clone().project(this.camera)),w,h);if(area)obstacles.push(area);}
    if(bounds){
     const points=[];
