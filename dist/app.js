@@ -256,7 +256,25 @@ function toggle(id,fn){const b=$(id);b.onclick=()=>{const on=b.getAttribute('ari
 function placeOperationPanel(){const expanded=document.fullscreenElement||$('#stage').classList.contains('is-expanded');$('#fullscreen').setAttribute('aria-expanded',String(!!expanded));if(expanded){$('#stage').append($('#operation-panel'));$('#stage').append($('.mobile-bottom'));}else{$('#model-panel').insertBefore($('#operation-panel'),$('.step-navigation'));document.body.append($('.mobile-bottom'));}requestAnimationFrame(()=>viewer?.resize());}
 document.addEventListener('fullscreenchange',()=>{const wasExpanded=$('#fullscreen').getAttribute('aria-expanded')==='true';placeOperationPanel();if(wasExpanded&&!document.fullscreenElement&&!$('#stage').classList.contains('is-expanded'))$('#fullscreen').focus({preventScroll:true});});
 $('#screenshot').onclick=()=>{if(viewer?.loaded){viewer.saveImage();toast('3D画像を保存しました');}else toast('3Dモデルを準備中です');};async function closeModelFullscreen(){if(document.fullscreenElement){try{await document.exitFullscreen();}catch{if(document.fullscreenElement){$('#model-fullscreen-close').focus({preventScroll:true});return;}}}$('#stage').classList.remove('is-expanded');document.body.classList.remove('model-expanded');placeOperationPanel();requestAnimationFrame(()=>{viewer?.resize();$('#fullscreen').focus({preventScroll:true});});}
-$('#fullscreen').onclick=async()=>{if(document.fullscreenElement||$('#stage').classList.contains('is-expanded')){await closeModelFullscreen();return;}try{if($('#stage').requestFullscreen){await $('#stage').requestFullscreen();placeOperationPanel();$('#model-fullscreen-close').focus({preventScroll:true});return;}}catch{}$('#stage').classList.add('is-expanded');document.body.classList.add('model-expanded');placeOperationPanel();$('#model-fullscreen-close').focus({preventScroll:true});requestAnimationFrame(()=>viewer?.resize());};
+$('#fullscreen').onclick=async()=>{
+ const stage=$('#stage'),close=$('#model-fullscreen-close');
+ if(document.fullscreenElement||stage.classList.contains('is-expanded')){
+  await closeModelFullscreen();
+  return;
+ }
+ if(!compact.matches&&stage.requestFullscreen){
+  try{
+   await stage.requestFullscreen();
+   placeOperationPanel();
+   close.focus({preventScroll:true});
+   return;
+  }catch{}
+ }
+ stage.classList.add('is-expanded');
+ document.body.classList.add('model-expanded');
+ placeOperationPanel();
+ close.focus({preventScroll:true});
+};
 $('#model-fullscreen-close').onclick=()=>closeModelFullscreen();
 
 $('#reset-progress').onclick=()=>{modal(`<h2 class="modal-title">このガイドを最初から</h2><p class="modal-intro">「${esc(FLOWS[state.flow].title)}」の進捗とチェックをリセットします。もう一方のガイドの進捗は残ります。</p><div class="reset-dialog-actions"><button class="subtle-button" data-close-modal>キャンセル</button><button class="primary-button" id="confirm-reset">最初からはじめる</button></div>`);$('#confirm-reset').onclick=()=>{sharedPreview=false;state[state.flow]={...state[state.flow],index:0,done:[],checks:{}};$('#modal').close();explore=false;render();viewer?.setView('perspective');toast('このガイドの進捗をリセットしました');};};
