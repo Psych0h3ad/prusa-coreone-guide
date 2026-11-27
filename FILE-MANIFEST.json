@@ -5384,8 +5384,8 @@
     },
     {
       "path": "dist/index.html",
-      "bytes": 70085,
-      "sha256": "137566f1d750adedbb7e22f4d87cb4799ebd9d08a9e39334457c6cef9fb4942a"
+      "bytes": 70090,
+      "sha256": "c6b98956b4bcaa1273963a42775159f5e68e0ec88a24c37d440090b7e0707a79"
     },
     {
       "path": "dist/initial-setup-data.js",
@@ -6020,8 +6020,8 @@
     },
     {
       "path": "dist/mobile.css",
-      "bytes": 21924,
-      "sha256": "c40b786d83b8fde0a3ad9cbca3996b80afb2a07ba4e2a8f3c1fa8f28443753e5"
+      "bytes": 23682,
+      "sha256": "36242d60b6f49f7d615248b537967b8785f0efcf80e20fe69d2704a54971d402"
     },
     {
       "path": "dist/mobile.js",
@@ -6250,8 +6250,8 @@
     },
     {
       "path": "dist/original.html",
-      "bytes": 70008,
-      "sha256": "83f5a7d60d48ca1df0831ef58fe41d4d16f8ac0e827006d772fb0e08d6cb1233"
+      "bytes": 70013,
+      "sha256": "f0314472e5550566ee59a358d0e87915ddb78febcd2218b01b4a64c797517dd9"
     },
     {
       "path": "dist/original/alignment.js",
