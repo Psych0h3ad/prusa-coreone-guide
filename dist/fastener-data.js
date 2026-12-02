@@ -14,7 +14,12 @@ for(const [i,x,y]of [[1,-105.41,-117.71],[2,-107.41,-39.76],[3,-107.41,45.19]])t
 tie('bed','ヒートベッドのスリーブ',[103,157.9,255.6],[1,0,0],[0,1,0],5,{depth:2,rise:13,headSetback:3});
 tie('motorY','Yモーターのケーブル',[196.63738748021,182.30000011309218,342.0004212155016],[Math.SQRT1_2,Math.SQRT1_2,0],[-Math.SQRT1_2,Math.SQRT1_2,0],4,{depth:4,rise:1.7,loose:17,headSetback:1.5,headHeight:1.8,route:'arch',tailDirection:[-Math.SQRT1_2,Math.SQRT1_2,0]});
 tie('motorX','Xモーターのケーブル',[-192.635,186.3,341.9],[.7071067812,-.7071067812,0],[.7071067812,.7071067812,0],4.7,{depth:4.7,rise:5,loose:17,route:'arch',tailDirection:[0,0,1]});
-for(const [i,y]of [-141.65,-16.65,108.35].entries())tie(`xy${i+1}`,`CoreXYプレート ${i+1}`,[-193,y,334],[-1,0,0],[0,0,-1],4,{rise:7,loose:22,tailDirection:[0,0,-1]});
+// The free end turns down just beyond the lock to clear the moving Y carriage.
+for (const [i,y] of [-141.65,-16.65,108.35].entries()) {
+  tie(`xy${i+1}`,`CoreXYプレート ${i+1}`,[-193,y,334],[-1,0,0],[0,0,-1],4,{
+    rise:7,loose:22,tailDirection:[0,0,-1],approachLead:1.15,tailBend:1.8
+  });
+}
 tie('doorWire','ドアセンサーのケーブル',[-186,-191.2,347.65],[0,1,0],[-1,0,0],3,{depth:2.9,rise:5,loose:16,route:'arch',openRise:5,approach:[0,0,1],tailDirection:[0,0,1]});
 for(const [i,x]of [128,58,-12].entries())tie(`arm${i+1}`,`スイングアーム ${i+1}`,[x,156.3,463.95],[0,0,1],[0,-1,0],8,{depth:3.5,rise:i?8.5:8,loose:27,strap:true,width:10,thickness:.65,...(i?{flareRight:3}:{})});
 for(const [i,p]of [[1,[-45,156,467.5]],[2,[-125,96,467.5]]])tie(`free${i}`,`メインケーブル・PTFE ${i}`,p,[0,0,1],[0,-1,0],12,{free:true,freeDepth:6,rise:1.5,loose:24,strap:true,width:10,thickness:.65,approach:[0,0,1],alignCable:'mainSleeve'});

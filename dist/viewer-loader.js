@@ -99,7 +99,7 @@ electronics-ties/plan.js
 electronics-ties/plan.js?v=box4-v1
 electronics-ties/text.js?v=20261127-225
 electronics.js?v=20261115-162
-fastener-data.js?v=20261117-188
+fastener-data.js?v=xy-tie-clearance242
 fastener-spin.js?v=20261117-180
 fasteners.js?v=20261118-223
 fe-box1-guide.js
