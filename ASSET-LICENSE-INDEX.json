@@ -350,7 +350,10 @@
         "dist/original/register.js",
         "dist/bed-cover-bare-wires.js",
         "dist/original-bed-transfer.js",
-        "dist/heatbed-assembly.js"
+        "dist/heatbed-assembly.js",
+        "dist/gen2/bed-mount-program.js",
+        "dist/gen2/bed-mount-labels.js",
+        "dist/gen2/bed-bearing-reference.js"
       ],
       "terms": [
         "MIT for original controller and procedure adapter code",

@@ -89,7 +89,7 @@ export function followOriginalBedMountOpening(viewer){
   e.bearing.position.copy(e.bearing.userData.sceneRestPosition).add(new T.Vector3(e.spec.matrixMM[0][0],e.spec.matrixMM[1][0],e.spec.matrixMM[2][0]).multiplyScalar(delta*.001));
   receipt.push({mountCAD:e.spec.ownerCAD,bearing:e.spec.component,openingDeltaMM:delta,completeNativeFaces:(e.geometry.index?.count??e.p.count)/3,wholeBearingTriangles:8400});
  }
- viewer.originalBedMountOpeningReceipt={sourceStepID:842336,notchLineID:1042363,illustrativeKinematics:true,notFEM:true,parameters:BED_OPENING,rows:receipt};
+ viewer.originalBedMountOpeningReceipt={sourceStepID:viewer.operationScene.plan.gen2Source?.stepID??842336,notchLineID:viewer.operationScene.plan.gen2Source?.lineIDs[2]??1042363,illustrativeKinematics:true,notFEM:true,parameters:BED_OPENING,rows:receipt};
 }
 export function focusOriginalBedMountView(viewer,view,instant){
  const plan=viewer.operationScene?.plan,actor=viewer.sceneActors?.[viewer.activeOperation||0];

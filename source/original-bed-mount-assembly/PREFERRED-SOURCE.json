@@ -17,7 +17,7 @@
     },
     {
       "path": "dist/original-bed-mount-bearing.js",
-      "sha256": "e453fed9b4ad9f491138402457898ea9d259bd05065fad27419e341082e405e4"
+      "sha256": "e662f9feb63c47b9683cd718e482e30315289fd7d4bbb2fd56cf21a1dabbc4e5"
     },
     {
       "path": "dist/original-bed-mount-data.js",
@@ -25,11 +25,11 @@
     },
     {
       "path": "dist/original-bed-mount-model.js",
-      "sha256": "e51fadd6623dcc52620e69fee4e0e301055c3ebe1d67444c546c2c4f9d23c45f"
+      "sha256": "b314852cd7fa37d8a6b6016751cb3255ed1d2a466aa8f8e531df53580aa166d1"
     },
     {
       "path": "dist/original-bed-mount-opening.js",
-      "sha256": "a45b92219e0c1d97b49713195ca95878747ffef627ad24d842569454b45e47bb"
+      "sha256": "772c521055692d76932c8c8a80b7d0c22fc9c9f459e998cae1f755064e49c0b0"
     },
     {
       "path": "dist/original-bed-mount-plan.js",

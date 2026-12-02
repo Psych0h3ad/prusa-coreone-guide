@@ -4,7 +4,7 @@ import {readSurfaceBuffer} from './surface-transfer.js';
 
 // Both instances share the complete exported twenty-face body. No surrogate
 // ball rows, cropped skin, seam suppression or per-instance geometry scaling.
-export async function loadOriginalBedBearings(materialSource,{isCurrent=()=>true}={}){
+export async function loadOriginalBedBearings(materialSource,{isCurrent=()=>true,manualID=D.manualID}={}){
  const current=()=>{if(!isCurrent())throw new DOMException('Original bed preparation stopped','AbortError');};
  current();
  const pinned=D.bearingSource,response=await fetch(pinned.manifestURL);
@@ -36,7 +36,7 @@ export async function loadOriginalBedBearings(materialSource,{isCurrent=()=>true
    const mesh=new T.Mesh(geometry,material),matrix=new T.Matrix4().set(...r.matrixMM.flat());
    for(const i of [12,13,14])matrix.elements[i]*=.001;
    matrix.decompose(mesh.position,mesh.quaternion,mesh.scale);
-   mesh.userData={part:'bedSupport',component:r.component,componentOnly:true,cadPath:[],cadName:'LM8UU / '+r.component,preserveCadName:true,originalBedMountComponent:true,originalBedMountOwner:r.ownerCAD,sourceFaces:8400,sourceCAD:null,materialStock:'LM8UU',manualID:2251,assemblyPrimitive:'original-bed-mount401',geometryProvenance:pinned.provenance,sourceWholeSHA256:spec.sha256,bearingBallRowsModeled:false,bearingPoseQualification:'External body static frame only; no ball-row orientation or elastic fit certificate.'};
+   mesh.userData={part:'bedSupport',component:r.component,componentOnly:true,cadPath:[],cadName:'LM8UU / '+r.component,preserveCadName:true,originalBedMountComponent:true,originalBedMountOwner:r.ownerCAD,sourceFaces:8400,sourceCAD:null,materialStock:'LM8UU',manualID,assemblyPrimitive:'original-bed-mount401',geometryProvenance:pinned.provenance,sourceWholeSHA256:spec.sha256,bearingBallRowsModeled:false,bearingPoseQualification:'External body static frame only; no ball-row orientation or elastic fit certificate.'};
    mesh.castShadow=true;mesh.receiveShadow=true;parts.push(mesh);
   }
   return parts;

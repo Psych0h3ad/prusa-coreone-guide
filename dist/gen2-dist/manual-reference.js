@@ -1,3 +1,4 @@
+import {bedBearingReference} from '../gen2/bed-bearing-reference.js';
 import {coverageNote} from '../gen2/public-coverage.js';
 import {referenceKeyFor} from './edition-context.js';
 import {FLOWS} from './data.js?v=20261112-113';
@@ -108,10 +109,15 @@ export function stepReading(step){
  return `<div class="manual-step-reading">${stepInstructions(step)}${step.tip?`<aside class="tip"><div class="tip-title">${icon('tip')} 注意事項</div><p>${esc(step.tip)}</p></aside>`:''}${items('この手順で用意する部品',step.supplies)}${items('主な工具',step.tools)}${items('作業後に確認すること',step.checks)}</div>`;
 }
 
-function publicFigures(step) {
+function publicFigures(step, preferredPhoto) {
  const names={ja:'公式写真',en:'Official photo',cs:'Oficiální fotografie',de:'Offizielles Foto'};
  const label=names[currentLanguage()]||names.ja;
- return '<div class="manual-source-meta" data-no-translate>'+step.figureLinks.map((p,i)=>'<a href="'+esc(p.href)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' '+(i+1)+'</a>').join(' · ')+'</div>';
+ const inspection=step.officialId===1123149?bedBearingReference(currentLanguage()):'';
+ const links=step.figureLinks.map((p,i)=>{
+  const link='<a href="'+esc(p.href)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' '+(i+1)+'</a>';
+  return p.id===preferredPhoto?'<strong data-inspection-photo="'+p.id+'">'+link+'</strong>':link;
+ });
+ return inspection+'<div class="manual-source-meta" data-no-translate>'+links.join(' · ')+'</div>';
 }
 export function createManualReference({dialog,content,modal,context,pause,inlineContainer,load=createReferenceLoader()}){
  let serial=0,photos=[],index=0,plain=false,zoom=false,active,opener,requestedPhoto,photosFirst=false;
@@ -179,7 +185,7 @@ export function createManualReference({dialog,content,modal,context,pause,inline
   modal(`<section class="manual-reference"><header class="manual-reference-header"><span class="eyebrow">手順と公式写真</span><h2 class="modal-title">${s.chapter+1}.${s.officialStep}　${esc(s.title)}</h2><div class="manual-source-meta"><span>${s.figureLinks?'Assembly Lab':'Prusa Research'} · <span>マニュアル ${esc(f.revision)}</span></span>${languageControl()}</div>${photosFirst?'':stepReading(s)}</header><div data-manual-gallery aria-busy="true"><p role="status">公式写真を読み込み中です。</p></div>${photosFirst?`<div class="manual-reference-header">${stepReading(s)}</div>`:''}<div class="manual-attribution"><span>出典：Prusa Research</span><a href="${esc(s.source||f.manual)}" target="_blank" rel="noopener">公式ページ・コメント ${icon('arrow-up-right')}</a></div><footer class="manual-reference-footer"><button type="button" class="primary-button" data-close-modal>${esc(returnLabel)} ${icon('arrow-right')}</button></footer></section>`);
   dialog.classList.add('manual-dialog');dialog.scrollTop=0;
   try{
-   if(s.figureLinks){gallery().innerHTML=publicFigures(s);gallery().setAttribute('aria-busy','false');return;}
+   if(s.figureLinks){gallery().innerHTML=publicFigures(s,requestedPhoto);gallery().setAttribute('aria-busy','false');return;}
    const result=await load(active.flowId,s.chapter,s.officialId);
    if(token!==serial||!isOpen())return;
    photos=result;index=Math.max(0,Math.min(selected,photos.length-1));

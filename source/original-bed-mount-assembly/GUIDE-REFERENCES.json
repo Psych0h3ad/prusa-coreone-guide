@@ -141,5 +141,64 @@
       ]
     }
   },
-  "terms": "Official text, photographs and marks retain their separate terms. These references grant no additional reuse rights."
+  "terms": "Official text, photographs and marks retain their separate terms. These references grant no additional reuse rights.",
+  "gen2Kit": {
+    "guideURL": "https://help.prusa3d.com/guide/4-heatbed-assembly_1117439",
+    "steps": [
+      {
+        "stepID": 1123097,
+        "url": "https://help.prusa3d.com/guide/4-heatbed-assembly_1117439#1123097",
+        "lineIDs": [
+          1123109,
+          1123117,
+          1123141,
+          1123133,
+          1123125
+        ],
+        "photoIDs": [
+          1123098,
+          1123100
+        ]
+      },
+      {
+        "stepID": 1123149,
+        "url": "https://help.prusa3d.com/guide/4-heatbed-assembly_1117439#1123149",
+        "lineIDs": [
+          1123163,
+          1123171,
+          1123179,
+          1123187,
+          1123195,
+          1123203
+        ],
+        "photoIDs": [
+          1123150,
+          1123152,
+          1123154
+        ]
+      },
+      {
+        "stepID": 1123211,
+        "url": "https://help.prusa3d.com/guide/4-heatbed-assembly_1117439#1123211",
+        "lineIDs": [
+          1123221,
+          1123229
+        ],
+        "photoIDs": [
+          1123212
+        ]
+      },
+      {
+        "stepID": 1123237,
+        "url": "https://help.prusa3d.com/guide/4-heatbed-assembly_1117439#1123237",
+        "lineIDs": [
+          1123247,
+          1123255
+        ],
+        "photoIDs": [
+          1123238
+        ]
+      }
+    ]
+  }
 }

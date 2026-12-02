@@ -1,3 +1,4 @@
+import {kitBedMount} from './bed-mount-program.js';
 import {rightLowerProfile} from './lower-profile.js';
 import {prepareGen2JapanesePrimary,localizeGen2JapanesePlan} from './ja-completion.js';
 import {gen2RailProgram} from './rail-program.js';
@@ -48,6 +49,10 @@ export function installGen2Kit(){
   const base=BASE_BUILD.steps.find(s=>s.officialId===source.programOfficialId),primitive=BASE_BUILD_PLANS[source.programOfficialId];
   let program=kitBedJig(primary)||gen2KitHotendProgram(primary.officialId,primary)||gen2ZSequenceProgram(primary.officialId,BASE_BUILD_PLANS)||gen2ZMotorProgram(primary.officialId)||gen2CoreBedProgram(primary.officialId,{heatbedTransferPrimitive:BASE_BUILD_PLANS[988016]}),audit=null,mode='primary-without-dedicated-actor';
   if(program){audit=program.gen2KitBedJig?'Official R1 alignment fork, printed face uppermost, against the MK52 edge; native bed screws and registered nominal metal joints.':program.gen2KitConnection?'Kit 6.51, source lines 1130667 and 1130675. Route and seat the two pairs in source order.':program.gen2KitHotend?'Actual2454/6.49 source-specific hotend insertion and individual thumbscrew programme, retained complete parts. Prior assembled head context is visible; current source stock/contact scopes remain separate.':program.gen2ZSequence?'Dedicated1118596/1118674/1118718/1118780 source programme: individual complete7-leaf packets,12 separate base screws, whole rod-mount90-degree lock and disclosed original13/16 tool. No whole-fit claim.':program.gen2ZMotorProgram?'Source1118534: three complete native motor/rod bodies, both leaves per mount, twelve individual M3x8; no former pads. Source shaft facets rotate independently; registration/contact limits are separate.':'Explicit new Gen248-part source program; retained full stock. Registered endpoint is not alignment-tool/contact proof.';mode='new-gen2-program';}
+  else if([1123097,1123149,1123211,1123237].includes(primary.officialId)){
+   program=kitBedMount(primary,primitive);mode='new-gen2-program';
+   audit='Gen 2 guide 1117439, steps 4.16–4.19: LM8UU, clamp hardware and ten M3nN nuts. Check ball-row orientation in the step photograph.';
+  }
   else if(primary.officialId===1119052){program=rightLowerProfile(primary,primitive);mode='new-gen2-program';audit='Right lower profile rests over the rear flange and under the front profile. Secure rear and front with one M3x4rT each.';}
   else if(primary.officialId===1129759){program=kitHeadDuct(primary,primitive);mode='new-gen2-program';audit='Four LoveBoard main-cable operations, including the half-turn, rigid turnover and mount channel.';}
   else if(primary.officialId===1129365){program=kitNextruderMount(primary,primitive);mode='new-gen2-program';audit='Kit 6.23: install the three spacers, transfer the assembled head and secure each M3x10.';}

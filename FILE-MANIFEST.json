@@ -22,8 +22,8 @@
     },
     {
       "path": "ASSET-LICENSE-INDEX.json",
-      "bytes": 30870,
-      "sha256": "ce68a85226b4995a27d3ff7ca585aa8d686b604c694d857a36a9a90067bf0101"
+      "bytes": 30999,
+      "sha256": "6a8b383fad14c4b679225574a02bea74a7375899baf178f3e9688847543dd9bd"
     },
     {
       "path": "ATTRIBUTION.md",
@@ -5273,8 +5273,8 @@
     },
     {
       "path": "dist/gen2-dist/assembly-director.js",
-      "bytes": 13449,
-      "sha256": "77bb4cb5fef4ae5b697aeb4612fd3a60a2480e8bdb5a7b3778b010e01e33cf4d"
+      "bytes": 13516,
+      "sha256": "4707fb00407bc4d78a3d0ae1cf7af6e0b15b7db09169fee2eeef67d670d5e1b0"
     },
     {
       "path": "dist/gen2-dist/assembly-teaching-camera.js",
@@ -5393,8 +5393,8 @@
     },
     {
       "path": "dist/gen2-dist/manual-reference.js",
-      "bytes": 19136,
-      "sha256": "6c04a3cb1808187f0406116360ada33fbc8058390bd47d333b3ee2f46e61b249"
+      "bytes": 19472,
+      "sha256": "8b409f0ea976ee509e6cdf5f702e6318675aee54c4862ade101564ee85adac46"
     },
     {
       "path": "dist/gen2-dist/mobile.css",
@@ -5588,13 +5588,31 @@
     },
     {
       "path": "dist/gen2.html",
-      "bytes": 257491,
-      "sha256": "78dcd216d38b96eaa5f8ad91c93d3c13ed40958b9e27d83c6667f81d220be462"
+      "bytes": 260659,
+      "sha256": "2ca92ba3cb8421946ef4669804639641ae9ecada6d5ff2e4ef6ec7049f6de903"
     },
     {
       "path": "dist/gen2/base-programs.js",
       "bytes": 2544,
       "sha256": "c9f8f64e02490d84996bdca72978f7d9418ea9edf12b04e3aab8cc7a7cae6207"
+    },
+    {
+      "path": "dist/gen2/bed-bearing-reference.js",
+      "noticeScope": "SPDX:MIT",
+      "bytes": 2036,
+      "sha256": "f19c5a60370f2115ad55a3bb3adf9de9764a3b2d320ac82bc40dab850c3092e5"
+    },
+    {
+      "path": "dist/gen2/bed-mount-labels.js",
+      "noticeScope": "SPDX:MIT",
+      "bytes": 4767,
+      "sha256": "851526665e8dcd91629759a2b3e93678f66f229d21fd19cfac80382df614765d"
+    },
+    {
+      "path": "dist/gen2/bed-mount-program.js",
+      "noticeScope": "SPDX:MIT",
+      "bytes": 1732,
+      "sha256": "a1299153af0eafc9c7c123f2cb085ea224cf887f8bf0e38efb5883e21324ddff"
     },
     {
       "path": "dist/gen2/bootstrap.js",
@@ -5838,13 +5856,13 @@
     },
     {
       "path": "dist/gen2/public-coverage.js",
-      "bytes": 5384,
-      "sha256": "aee34d0259b6a7713d7e01168e7a7686a95290c321ccdfd2a153e682c0691922"
+      "bytes": 5352,
+      "sha256": "e9b550b2579f3f6e7f702b12bebcc9fb73ea02a1844911dc914eb32168e939d1"
     },
     {
       "path": "dist/gen2/public-display.js",
-      "bytes": 97095,
-      "sha256": "0a390d5aaed11499d3d2ca2c1b59ad57d0f90d06bfdd88a9ad48a592106490b9"
+      "bytes": 97162,
+      "sha256": "40e89b71dbe044c254de483855b915385f47d3f14204103a0c93fe5e4917d2ca"
     },
     {
       "path": "dist/gen2/public-headers.js",
@@ -5908,8 +5926,8 @@
     },
     {
       "path": "dist/gen2/register-kit.js",
-      "bytes": 10380,
-      "sha256": "5b6b23e78f7f0a7f34638fd075921d5bbd2d932a7f10224877da01a045a4c663"
+      "bytes": 10651,
+      "sha256": "643a605ef2ee1a6afec032586b93688b8296c50662d056a15f8080a7a0154239"
     },
     {
       "path": "dist/gen2/register-upgrade.js",
@@ -7299,8 +7317,8 @@
     },
     {
       "path": "dist/original-bed-mount-bearing.js",
-      "bytes": 3699,
-      "sha256": "e453fed9b4ad9f491138402457898ea9d259bd05065fad27419e341082e405e4"
+      "bytes": 3714,
+      "sha256": "e662f9feb63c47b9683cd718e482e30315289fd7d4bbb2fd56cf21a1dabbc4e5"
     },
     {
       "path": "dist/original-bed-mount-data.js",
@@ -7309,13 +7327,13 @@
     },
     {
       "path": "dist/original-bed-mount-model.js",
-      "bytes": 4513,
-      "sha256": "e51fadd6623dcc52620e69fee4e0e301055c3ebe1d67444c546c2c4f9d23c45f"
+      "bytes": 4560,
+      "sha256": "b314852cd7fa37d8a6b6016751cb3255ed1d2a466aa8f8e531df53580aa166d1"
     },
     {
       "path": "dist/original-bed-mount-opening.js",
-      "bytes": 8761,
-      "sha256": "a45b92219e0c1d97b49713195ca95878747ffef627ad24d842569454b45e47bb"
+      "bytes": 8859,
+      "sha256": "772c521055692d76932c8c8a80b7d0c22fc9c9f459e998cae1f755064e49c0b0"
     },
     {
       "path": "dist/original-bed-mount-plan.js",
@@ -11561,8 +11579,8 @@
     },
     {
       "path": "source/original-bed-mount-assembly/GUIDE-REFERENCES.json",
-      "bytes": 4598,
-      "sha256": "6fef80b04c7ef22157a94320fe362970eca22697189cac5f87f857393b47f52a"
+      "bytes": 5893,
+      "sha256": "4a31be635d45a7e4f8ee0eef15e825b4a87056bd39645f893b206461b1812f5e"
     },
     {
       "path": "source/original-bed-mount-assembly/MIT.txt",
@@ -11582,7 +11600,7 @@
     {
       "path": "source/original-bed-mount-assembly/PREFERRED-SOURCE.json",
       "bytes": 4614,
-      "sha256": "d03df4a3a0d3f66030a9d1a51d09de7a5b03c5b9e30e48ba099b2b50350d970a"
+      "sha256": "c619a71af685eedb062172dbf4a4b6018ea799f855d1fbba5560cdfb94217c02"
     },
     {
       "path": "source/original-bed-mount-assembly/README.txt",
