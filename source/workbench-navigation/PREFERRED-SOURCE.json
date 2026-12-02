@@ -1,0 +1,79 @@
+{
+  "runtime": [
+    {
+      "source": "source/workbench-navigation/runtime/step-finder.js",
+      "distribution": "dist/step-finder.js",
+      "sha256": "ae38b9d04ef234104092eef82b444fd35108eefe3b4b3a881e9759aae767ac77"
+    },
+    {
+      "source": "source/workbench-navigation/runtime/step-finder.css",
+      "distribution": "dist/step-finder.css",
+      "sha256": "d3942d23a39936d859377c42b11d6bdc2c218b25e2a702ca1deadeda77252d5f"
+    },
+    {
+      "source": "source/workbench-navigation/runtime/operation-nav.js",
+      "distribution": "dist/operation-nav.js",
+      "sha256": "00834a6ffdf26f4f49aa2c47c394b34b711249cfcbe458be89e2ffbe259709a8"
+    },
+    {
+      "source": "source/workbench-navigation/runtime/operation-nav.css",
+      "distribution": "dist/operation-nav.css",
+      "sha256": "06aae609b098039e5b9bb620a7522caf09ad16e64fa79ead470e246f134cfce6"
+    },
+    {
+      "source": "source/workbench-navigation/runtime/model-reading.js",
+      "distribution": "dist/model-reading.js",
+      "sha256": "02634e9fcf628ed7d30ea8c6e950cd01d7aa64da160d4e08d7951537cccc6864"
+    },
+    {
+      "source": "source/workbench-navigation/runtime/model-reading.css",
+      "distribution": "dist/model-reading.css",
+      "sha256": "007a839c5defe7dfde400a4533b1997c58ef4b9e10d680a4f20d7fd2940c6be3"
+    },
+    {
+      "source": "source/workbench-navigation/runtime/service-task-finder.js",
+      "distribution": "dist/service-task-finder.js",
+      "sha256": "52650d491ab7b8ac8cbe01dd0622ed7b6e59c04a2d333cce1eba82f58daf147f"
+    },
+    {
+      "source": "source/workbench-navigation/runtime/service-task-finder.css",
+      "distribution": "dist/service-task-finder.css",
+      "sha256": "5495dff3c699f9f6fa33f4f1760a9da48a381e2b6fa978bf7ed423ce856a4577"
+    },
+    {
+      "source": "source/workbench-navigation/runtime/classic-step-fragments-97de20633496.json",
+      "distribution": "dist/classic-step-fragments-97de20633496.json",
+      "sha256": "97de206334966eebbaa56dc6281b2f9d881afa0fe80fc034b718eaab35b3f0ee"
+    }
+  ],
+  "hosts": [
+    {
+      "path": "dist/index.html",
+      "sha256": "def5af884541544d173a79a35c32f89cbe57982d4d7137da96eeba9086583657"
+    },
+    {
+      "path": "dist/original.html",
+      "sha256": "53a24a1f346a4badc6f483be836d12814db533efad362c908719bb5c2053954b"
+    },
+    {
+      "path": "dist/gen2.html",
+      "sha256": "4bedaf7e693fa60c98a2268a5b243fb05f828d6f499b180bf0ab60f0f6c22371"
+    },
+    {
+      "path": "dist/maintenance.html",
+      "sha256": "af080a84534f9c0eaa9134309010a1c6dca0f3cc351fd0323bdb3d626e450ed6"
+    },
+    {
+      "path": "dist/app.js",
+      "sha256": "fc911e083b858fbf718d4136cfe3a11a1bc3598ee9bbb4ea5e5582c3effdaeb8"
+    },
+    {
+      "path": "dist/gen2-dist/app.js",
+      "sha256": "132e7e5534157515ec231c7bf741132c54b698d788a9b065e3a36d61dd52ee98"
+    },
+    {
+      "path": "dist/maintenance.js",
+      "sha256": "1b8e4504fc5e324fbc747d59167b3d6e10476437a4adc029f9801fe110650476"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# Workbench navigation
+
+The editable JavaScript and CSS in runtime implement step search, operation navigation, mobile step reading and maintenance task search. PREFERRED-SOURCE.json maps them to the distributed files and lists the host pages and app modules. The fact table records numeric step anchors from the official Prusa Help Plus manual URLs in dist/manual-ja-sources.js and dist/locales/manual-{en,cs,de}.json. Each English step ID maps to the Japanese, Czech and German IDs in that order. Run python verify-fragments.py PATH_TO_DIST to verify or reproduce the table bytes. Existing guide text, images and models retain their respective terms.

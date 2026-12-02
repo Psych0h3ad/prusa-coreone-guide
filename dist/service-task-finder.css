@@ -1,0 +1,21 @@
+.task-finder-trigger{min-height:44px;padding:8px 14px;border:1px solid #585a53;border-radius:8px;background:#fff;color:#222;font:inherit;font-weight:650;cursor:pointer}
+.task-sidebar>.task-finder-trigger{width:100%;margin:8px 0}
+.task-picker.finder-ready>label[for=service-task],.task-picker.finder-ready>#service-task{display:none}
+.task-picker>.task-finder-trigger{flex:1;min-width:0;line-height:1.15}
+#service-finder{box-sizing:border-box;width:min(35rem,calc(100% - 1rem));max-height:min(85dvh,46rem);padding:0;border:1px solid #aaa99f;border-radius:12px;background:#fff;color:#262722;overflow:auto}
+#service-finder::backdrop{background:rgb(0 0 0 / .46)}
+#service-finder .finder-controls{position:sticky;top:0;z-index:1;display:grid;gap:8px;padding:16px;background:#fff;border-bottom:1px solid #ddd}
+#service-finder .finder-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#service-finder h2{font-size:1.18rem;line-height:1.3;margin:0}
+#service-finder button,#service-finder select,#service-finder input{font:inherit;min-height:44px}
+#service-finder input,#service-finder select{width:100%;box-sizing:border-box;border:1px solid #777;border-radius:6px;padding:7px 10px;color:inherit;background:#fff}
+#service-finder label{display:grid;gap:4px;font-weight:600}
+#service-finder button{color:inherit;background:transparent;border:0;cursor:pointer}
+#service-finder [data-find-results]{display:grid}
+#service-finder [data-find-results]>button{text-align:start;padding:10px 16px;border-bottom:1px solid #e5e5df;line-height:1.4}
+#service-finder [data-find-results]>button:is(:hover,:focus-visible){background:#f2f3ee}
+#service-finder small{display:block;font-size:.85em;color:#565850}
+#service-finder .finder-feedback{padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#service-finder [data-find-clear]{text-decoration:underline}
+#service-finder :focus-visible,.task-finder-trigger:focus-visible{outline:2px solid #075d91;outline-offset:-2px}
+@media(max-height:510px){#service-finder{max-height:95dvh}#service-finder .finder-controls{position:static;gap:4px;padding:8px 12px}}

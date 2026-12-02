@@ -1,0 +1,12 @@
+#operation-panel .op-choice{display:contents}
+#operation-panel .op-enabled{display:flex;align-items:center;gap:6px;height:auto;min-height:44px;max-height:none;overflow:visible}
+#operation-panel .op-enabled .op-choice{display:flex;align-items:center;gap:8px;position:relative;min-width:0;flex:1}
+#operation-panel .op-choose{min-height:44px;padding:0 6px;border-radius:4px;box-sizing:border-box}
+#operation-panel .op-choose::after{content:"";width:6px;height:6px;flex:none;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);color:#555}
+#operation-panel .op-choice #operation-title{min-width:0;flex:1;max-height:3.4em;overflow:auto;line-height:1.5}
+#operation-panel .op-choice select{font:inherit;position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#operation-panel .op-choice:focus-within,#operation-panel .op-replay:focus-visible{outline:2px solid #a83d00;outline-offset:-2px}
+#operation-panel .op-replay{min-height:44px;min-width:44px;padding:0 9px;border:1px solid #c9cfc5;border-radius:4px;background:white;color:#292e28;font:600 12px/1.2 inherit;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer}
+#operation-panel .op-replay[hidden],#operation-panel .op-choice select[hidden]{display:none}
+@media (hover:hover){#operation-panel .op-choose:hover,#operation-panel .op-replay:hover{background:#f2f4ee}}
+

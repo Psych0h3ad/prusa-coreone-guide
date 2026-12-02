@@ -1,3 +1,6 @@
+import {createStepFinder} from '../step-finder.js';
+import {installOperationNav} from '../operation-nav.js';
+import {createModelReading} from '../model-reading.js';
 import {attachResourceMonitor} from './resource-monitor.js';
 import {mountEditionSelector} from './edition-selector.js?v=20261116-172';
 import {readAssemblyStepLink,applyAssemblyStepLink,buildAssemblyStepURL,operationAnchor,resolveShareOperation,shareOperationPosition} from './step-share.js';
@@ -69,6 +72,7 @@ let mobileView='guide',viewerStarted=false,pendingFocus,pendingOperation,refresh
 mobileView=initialSharedStep.view||mobileView;
 let viewerStatus='idle',viewerAttempt=0;
 const loadViewer=createViewerLoader();let moduleLoading,viewerModuleReload=false;
+const reading=createModelReading({button:$('#mobile-model-context'),instructions:stepInstructions,translate:translateDOM,showDetails:showStepReview});
 function navState(){const l=state[state.flow];return navigationState({steps:FLOWS[state.flow].steps,index:l.index,variant:state.build.variant,done:l.done,checked:l.checks[l.index]||[],view:mobileView});}
 function updateMobile(){
  const n=navState(),s=current();
@@ -79,7 +83,7 @@ function updateMobile(){
  $('#mobile-complete').disabled=n.disabled;$('#mobile-complete').textContent=n.label;
  $('#mobile-position').textContent=`第${s.chapter+1}章 · 手順${s.officialStep} / ${s.chapterSteps}　（全体 ${n.position} / ${n.total}）`;
  $('#mobile-action-hint').textContent=n.previewNext?'3D表示のまま次の手順へ進みます。':n.readFirst?'作業内容と注意事項を確認してください。':n.verified?'この手順は確認済みです。':!n.valid?'説明を読み、手順末尾のチェックを入れてください。':'確認済みにして次の手順へ進みます。';
- $('#mobile-model-context').innerHTML=`<span>${s.chapter+1}.${s.officialStep}　${esc(s.title)}</span><small>手順を確認する</small>`;
+ reading.update(s,currentLanguage(),state.flow,state.build.variant,compact.matches&&mobileView==='model');
  $('#page-title').textContent=pageTitleFor(FLOWS,state.flow);
  translateDOM($('#mobile-workbar'));translateDOM($('.mobile-bottom'));translateDOM($('#page-title'));translateDOM($('#mobile-model-context'));
 }
@@ -159,9 +163,22 @@ function setMobileView(view,scroll=true){
  requestAnimationFrame(()=>{viewer?.resize();if(scroll&&compact.matches&&view==='guide')$('#mobile-workbar').scrollIntoView({block:'start',behavior:'instant'});});
 }
 function chapterPicker(){
- const f=FLOWS[state.flow],l=state[state.flow];
- modal(`<h2 class="modal-title">工程一覧</h2><p class="modal-intro">${esc(f.title)}</p>${languageControl()}<div class="chapter-menu-actions"><button data-flow="build">${FLOWS.build.manualID===2454?esc(FLOWS.build.title):FLOWS.build.manualID===2251?FLOWS.build.title:'CORE One+ 組み立て'}</button><button data-flow="upgrade">${FLOWS.upgrade.manualID===2435?esc(FLOWS.upgrade.title):'CORE One → CORE One+'}</button><button data-first-unfinished>未確認の手順へ</button><button data-open-library>パーツライブラリ</button></div><div class="chapter-menu" id="chapter-menu">${f.chapters.map((title,c)=>{const steps=f.steps.map((s,i)=>({...s,title:displayStep(s).title,i})).filter(s=>s.chapter===c&&applicable(s.i));return `<details ${current().chapter===c?'open':''}><summary><span>${c+1}. </span><span>${esc(title)}</span><small>${steps.filter(s=>l.done.includes(s.i)).length} / ${steps.length} 手順確認済み</small></summary>${steps.map(s=>`<button data-step="${s.i}" ${s.i===l.index?'aria-current="step"':''}><span class="step-status ${l.done.includes(s.i)?'done':''}">${l.done.includes(s.i)?'✓':s.officialStep}</span><span>${esc(s.title)}</span></button>`).join('')}</details>`;}).join('')}</div>`);
+ const f=FLOWS[state.flow];
+ pauseForReference();
+ modal(`<h2 class="modal-title">工程一覧</h2><p class="modal-intro">${esc(f.title)}</p>
+   <div data-finder-anchor hidden></div>
+   <div class="chapter-menu-actions"><button data-first-unfinished>未確認の手順へ</button><button data-open-library>パーツライブラリ</button></div>
+   <details class="chapter-settings"><summary data-no-translate>${stepFinder.settingsLabel()}</summary>${languageControl()}<div class="chapter-menu-actions"><button data-flow="build">${FLOWS.build.manualID===2454?esc(FLOWS.build.title):FLOWS.build.manualID===2251?FLOWS.build.title:'CORE One+ 組み立て'}</button><button data-flow="upgrade">${FLOWS.upgrade.manualID===2435?esc(FLOWS.upgrade.title):'CORE One → CORE One+'}</button></div></details>
+   <div class="chapter-menu" id="chapter-menu"></div>`);
+ stepFinder.mountPicker($('#chapter-menu'));
 }
+const stepFinder=createStepFinder({
+ getContext:()=>({book:FLOWS[state.flow],flow:state.flow,lang:currentLanguage(),variant:state.build.variant,
+   currentIndex:state[state.flow].index,done:state[state.flow].done,applicable,project:displayStep,
+   partNames:s=>(s.parts??[]).flatMap(k=>[PARTS[k]?.name,PARTS[k]?.en]),
+   actors:s=>ASSEMBLY_PLAN[state.flow][s.officialId]?.actors??[]}),
+ select:i=>go(i),openChapters:chapterPicker,isCompact:()=>compact.matches
+});
 function save(){if(sharedPreview){$('#save-status').innerHTML=`<i></i> ${t('共有リンクで表示中')}`;return;}let ok=true;try{localStorage.setItem(key,JSON.stringify(encodeEditionProgress(state,FLOWS)));}catch{ok=false;}$('#save-status').innerHTML=`<i></i> ${ok?'進捗を保存済み':'このセッションで進捗を保持'}`;}
 function toast(s){$('#toast').textContent=t(s);$('#toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('visible'),3000);}
 const current=()=>displayStep(FLOWS[state.flow].steps[state[state.flow].index]);
@@ -189,6 +206,7 @@ function sharedContext(withOperation=true){
  return context;
 }
 function syncSharedLocation(){
+ refreshOperationNav();
  const context=sharedContext(mobileView==='model'||!compact.matches),canonical=new URL(buildAssemblyStepURL(location.href,context)),route=canonical.pathname.split('/').at(-1),local=new URL(route||'index.html',location.href);local.search=canonical.search;local.hash='';
  if(local.href!==location.href)history[nextHistoryMode==='push'?'pushState':'replaceState'](null,'',local);nextHistoryMode='replace';
 }
@@ -199,6 +217,11 @@ function assemblyShareLinks(){
 }
 const stepSharing=createStepSharing({language:currentLanguage,beforeOpen:pauseForReference,getLinks:assemblyShareLinks,summary:shareSummary});
 $('.stage-actions').append(stepSharing.button());
+const refreshOperationNav=installOperationNav({
+ panel:$('#operation-panel'),language:currentLanguage,translate:t,position:shareOperationPosition,
+ getViewer:()=>!referenceOnly()&&!explore&&comparison!=='before'&&viewer?.state?.flow===state.flow&&viewer.state.index===state[state.flow].index?viewer:null,
+ onNavigate:()=>{pendingSharedStep=null;pendingOperation=undefined;pendingFocus=undefined;},syncLink:syncSharedLocation
+});
 function referenceOnly(){return ASSEMBLY_PLAN[state.flow][current().officialId]?.readingOnly===true;}
 function render(){
  if(!applicable(state[state.flow].index)){const next=eligible().find(i=>i>=state[state.flow].index);state[state.flow].index=next??eligible().at(-1);}
@@ -211,6 +234,7 @@ function render(){
  $('#guide-heading').textContent=f.guide;$('#chapter-count').textContent=`${f.chapters.length}章`;$('#progress-percent').textContent=`${pct}%`;$('#progress-fill').style.transform=`scaleX(${pct/100})`;$('#progress-label').textContent=`${finished.length} / ${active.length} 手順確認済み`;
  document.querySelectorAll('[data-flow]').forEach(b=>{const active=b.dataset.flow===state.flow;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));});
  $('#chapters').innerHTML=f.chapters.map((title,c)=>{const list=f.steps.map((s,i)=>({...s,title:displayStep(s).title,i})).filter(s=>s.chapter===c&&applicable(s.i)),active=s.chapter===c,complete=list.every(s=>l.done.includes(s.i));return `<div class="chapter"><button class="chapter-button ${active?'current':''}" data-chapter="${c}" aria-expanded="${active}"><span class="chapter-number">${complete?icon('check'):String(c+1).padStart(2,'0')}</span><span>${gen2Preview?esc(title):title}</span><span class="chapter-arrow">${icon(active?'chevron-down':'chevron-right')}</span></button>${active?`<div class="chapter-steps">${list.map(s=>`<button class="chapter-step ${s.i===l.index?'current':''} ${l.done.includes(s.i)?'done':''}" data-step="${s.i}" ${s.i===l.index?'aria-current="step"':''}><span class="official-step-number">${s.officialStep}</span>${esc(s.title.replace('\n',''))}</button>`).join('')}</div>`:''}</div>`;}).join('');
+ stepFinder.sync();
  const list=checks(s),checked=Array.isArray(l.checks[l.index])?l.checks[l.index]:[],valid=list.every((_,i)=>checked.includes(i));
  const compare=state.flow==='upgrade'?`<div class="comparison" aria-label="アップグレード比較"><button data-compare="before" class="${comparison==='before'?'active':''}" aria-pressed="${comparison==='before'}">${f.manualID===2435?'CORE One+':'CORE One'}</button><button data-compare="after" class="${comparison==='after'?'active':''}" aria-pressed="${comparison==='after'}">${s.final?(f.editionLabel||'CORE One+'):'このステップ'}</button></div>`:'';
  $('#instructions').innerHTML=`<div class="instruction-content"><div class="step-meta"><span class="eyebrow">第${s.chapter+1}章 · 手順 ${s.officialStep} / ${s.chapterSteps}</span><span class="step-time">マニュアル ${f.revision}</span></div>${compare}<h2>${esc(s.title).replace('\n','<br>')}</h2>${stepInstructions(s)}${s.tip?`<div class="tip"><div class="tip-title">${icon('tip')} 注意事項</div><p>${esc(s.tip)}</p></div>`:''}${stepReferences(s)}${s.chooseVariant?`<label class="variant-choice">ドアハンドルの固定方式<select id="handle-variant"><option value="screw" ${state.build.variant==='screw'?'selected':''}>ネジ固定式</option><option value="glued" ${state.build.variant==='glued'?'selected':''}>接着式</option></select></label>`:''}<section class="inline-manual-photos" aria-label="この手順の写真"><div data-step-photos></div></section>${officialReferenceActions(s)}${s.supplies?.length?`<details class="supplies" open><summary>この手順で用意する部品 <span>${s.supplies.length}種類</span></summary><ul>${s.supplies.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></details>`:''}${ASSEMBLY_PLAN[state.flow][s.officialId].actors.length?`<div class="parts-section"><div class="section-label">この手順の動き<span>${ASSEMBLY_PLAN[state.flow][s.officialId].actors.length}操作</span></div>${ASSEMBLY_PLAN[state.flow][s.officialId].actors.map((a,i)=>`<button class="part-line" data-operation="${i}"><span class="part-mini operation-number">${i+1}</span><span class="part-line-name">${esc(a.label)}</span><span>${icon('play')}</span></button>`).join('')}</div>`:''}${s.tools.length?`<div class="tools-section"><div class="section-label">主な工具<span></span></div><div class="tools-row">${s.tools.map(t=>`<span class="tool-chip">${icon('wrench')}${esc(t)}</span>`).join('')}</div>`:''}${list.length?`<div class="checklist">${list.map((c,i)=>`<label><input type="checkbox" data-check="${i}" ${checked.includes(i)?'checked':''}><span>${esc(c)}</span></label>`).join('')}</div>`:''}</div><div class="instruction-bottom"><button class="primary-button ${done?'completed':''}" id="complete-step" ${!valid&&!done?'disabled':''}>${icon(done?'check':s.overview&&!s.final?'arrow-right':s.remove?.length?'minus':'check')}<span>${done?'このステップは確認済み':s.action||(s.final?'ガイドの確認を完了':'この手順を確認')}</span></button>${(s.parts.length||ASSEMBLY_PLAN[state.flow][s.officialId].actors.length)&&!s.overview?`<button class="animation-button" id="${ASSEMBLY_PLAN[state.flow][s.officialId].actors.length?'play-animation':'focus-reference'}">${icon(ASSEMBLY_PLAN[state.flow][s.officialId].actors.length?'play':'focus')}${ASSEMBLY_PLAN[state.flow][s.officialId].actors.length?'この手順の動きを再生':'この手順を3Dで確認'}</button>`:`<button class="animation-button" id="learn-controls">${icon('mouse')}3Dの操作方法を見る</button>`}<a class="manual-link" href="${s.source||f.manual}" target="_blank" rel="noopener">出典：Prusa Research · 公式ページ ${icon('arrow-up-right')}</a></div>`;
@@ -237,7 +261,7 @@ document.addEventListener('click',e=>{
  if(b.id==='retry-model'){if(viewerModuleReload)location.reload();else ensureViewer(true);return;}
  if(b.dataset.mobileView){setMobileView(b.dataset.mobileView);return;}
  if(b.id==='mobile-chapters'){chapterPicker();return;}
- if(b.id==='mobile-model-context'){showStepReview();return;}
+ if(b.id==='mobile-model-context'){reading.toggle();return;}
  if(b.id==='review-complete'){if(reviewIsCurrent()&&checks(current()).every((_,i)=>(state[state.flow].checks[state[state.flow].index]||[]).includes(i))){$('#modal').close();complete();}return;}
  if(b.hasAttribute('data-first-unfinished')){const i=eligible().find(i=>!state[state.flow].done.includes(i));$('#modal').close();if(i!==undefined)go(i);return;}
  if(b.hasAttribute('data-open-library')){library();return;}

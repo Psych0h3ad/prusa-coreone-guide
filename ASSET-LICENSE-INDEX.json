@@ -816,6 +816,28 @@
       "notices": [
         "source/y-carriage-stock/README.md"
       ]
+    },
+    {
+      "id": "workbench-navigation",
+      "paths": [
+        "source/workbench-navigation/",
+        "dist/classic-step-fragments-97de20633496.json",
+        "dist/step-finder.js",
+        "dist/step-finder.css",
+        "dist/operation-nav.js",
+        "dist/operation-nav.css",
+        "dist/model-reading.js",
+        "dist/model-reading.css",
+        "dist/service-task-finder.js",
+        "dist/service-task-finder.css"
+      ],
+      "terms": [
+        "MIT for original navigation, search and reading code. The numeric step references identify official Prusa Help manual anchors."
+      ],
+      "evidence": [
+        "source/workbench-navigation/LICENSE.txt",
+        "source/workbench-navigation/PREFERRED-SOURCE.json"
+      ]
     }
   ]
 }

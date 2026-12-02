@@ -53,7 +53,7 @@
     },
     {
       "path": "dist/original-bed-transfer.js",
-      "sha256": "64fcfe6bf44fb908f1c49a2ea0dc2f419b15ffd99a44026eda9b361f8a0ee51e"
+      "sha256": "2bc52ef56e4423bff9ab4b02808856c9ba4c0ff32e0ff2fdefb4e7ffbd7055cc"
     },
     {
       "path": "dist/original-heatbed-loose-rgb.js",
@@ -94,7 +94,7 @@
     {
       "path": "runtime/dist/original-bed-transfer.js",
       "applicationPath": "dist/original-bed-transfer.js",
-      "sha256": "64fcfe6bf44fb908f1c49a2ea0dc2f419b15ffd99a44026eda9b361f8a0ee51e"
+      "sha256": "2bc52ef56e4423bff9ab4b02808856c9ba4c0ff32e0ff2fdefb4e7ffbd7055cc"
     },
     {
       "path": "runtime/dist/original-heatbed-loose-rgb.js",

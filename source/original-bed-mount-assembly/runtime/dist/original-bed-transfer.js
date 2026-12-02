@@ -2,8 +2,11 @@ import * as T from 'three';
 import {FLOWS} from './data.js?v=20261112-113';
 // During the source-marked handover, the carrier/packet is disconnected from
 // the box. Its staging translation is a rigid handover, not extra wire stock.
-const viewerBedOnly=v=>v.operationScene?.plan.originalHeatbedMountAssembly===true;
-const selected=v=>v.operationScene?.plan.detachedBedPacket===true&&!v.operationScene.full;
+// In One+ 4.23 the heatbed is lifted onto the carrier before the box is wired.
+// Its RGB lead belongs to the carrier, independently of the moving bed.
+const plusBedMount=v=>v.state?.flow==='build'&&v.operationScene?.plan.workspace==='carrier'&&FLOWS.build.steps[v.state.index]?.officialId===988016;
+const viewerBedOnly=v=>v.operationScene?.plan.originalHeatbedMountAssembly===true||plusBedMount(v);
+const selected=v=>!v.operationScene?.full&&(v.operationScene?.plan.detachedBedPacket===true||plusBedMount(v));
 function toPrinter(v,node){const m=new T.Matrix4();for(;node&&node!==v.printer;node=node.parent){if(node.matrixAutoUpdate)node.updateMatrix();m.premultiply(node.matrix);}if(node!==v.printer)throw Error('Detached bed must remain in printer hierarchy');return m;}
 function authored(v,bed){return toPrinter(v,bed.parent).multiply(new T.Matrix4().compose(bed.userData.sceneRestPosition,bed.userData.sceneRestQuaternion,bed.scale));}
 export function detachedBedDatum(v,bed,box){

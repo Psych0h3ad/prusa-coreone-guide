@@ -1,6 +1,7 @@
 import {attachResourceMonitor} from './resource-monitor.js';
 import {filamentOutcomeHTML,filamentOutcome} from './filament-maintenance-controls.js';
 import {createMaintenanceSharing} from './maintenance-step-share.js';
+import {createTaskFinder} from './service-task-finder.js?v=finder01';
 import {isZMotorChoice,zMotorPickerTasks} from './z-motor-choice.js';
 import {createZMotorChoiceUI} from './z-motor-choice-ui.js';
 import {createXBuddyReadiness,xBuddyPrepared,XBUDDY_ASSET_ERROR_COPY} from './xbuddy-service-ready.js';
@@ -142,7 +143,9 @@ async function ensureViewer(){
 }
 function setView(next){view=next==='screen'&&!firmwareGuide.available?'guide':next;$('.service-workspace').dataset.serviceView=view;document.querySelectorAll('button[data-service-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.serviceView===view)));$('#firmware-open').setAttribute('aria-pressed',String(view==='screen'));if(view==='model'||!compact.matches&&!firmwareGuide.available&&view!=='screen')ensureViewer();else if(viewer){viewer.playing=false;viewer.autoplayPending=false;}requestAnimationFrame(()=>viewer?.resize());save();updateBottom();}
 function updateBottom(){const a=task(),r=record(),indices=eligible(),last=r.index===indices.at(-1),all=r.checked.length===a.steps.length;const nativeModel=initialModelNativeFrame();$('#service-previous').disabled=r.index===indices[0]&&!(nativeModel&&firmwareGuide.hasPrevious);$('#service-next-preview').disabled=last;$('#service-next').disabled=view==='guide'&&!r.checked.includes(r.index);$('#service-next').textContent=(view==='screen'||nativeModel)&&firmwareGuide.hasNext?u('nextScreen'):view!=='guide'?(last?u('review'):a.id==='clog'?u('nextArea'):u('previewNext')):last?(all?u('finish'):u('remaining')):u('next');updateInitialPhaseCaption();}
+const taskFinder=createTaskFinder({dialog:$('#service-finder'),triggers:[...document.querySelectorAll('[data-task-finder-open]')],tasks,categories,symptoms:CLOG_SYMPTOMS,language:currentLanguage,current:()=>state.task});
 function render(){
+ taskFinder.refresh();
  const a=task(),r=record();if(!eligible().includes(r.index))r.index=eligible()[0];const s=a.steps[r.index];
  document.title=`${text(a.title)} — Prusa CORE One+`;
  document.querySelectorAll('[data-ui]').forEach(el=>el.textContent=u(el.dataset.ui));
