@@ -1,0 +1,11 @@
+{
+  "outerDiameterMM": 6,
+  "nominalBoreDiameterMM": 3,
+  "heightMM": 10,
+  "circumferenceSegments": 128,
+  "sourceGuideID": 1117439,
+  "sourceStepID": 1123329,
+  "sourceLineID": 1123355,
+  "sourceURL": "https://help.prusa3d.com/guide/4-heatbed-assembly_1117439#1123329",
+  "qualification": "Nominal BOM annulus only. Supplier chamfers, tolerances, screw clearance and installed fit are unverified; not official source CAD."
+}

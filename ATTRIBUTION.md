@@ -21,3 +21,5 @@ Individual material licenses and any specific exceptions remain applicable;
 this statement is not a blanket grant for other uses.
 
 Original CORE One companion instructions and inventory labels are authored by the Assembly Lab project. Each step links to its corresponding [Prusa guide](https://help.prusa3d.com/manual/prusa-core-one-kit-assembly_2251/core-one). Photographs remain credited to Prusa Research.
+
+CORE One+ (Gen 2) — [per-model credits](dist/gen2-model-credits.json). Prusa Research supplies the eleven GPLv2 printed parts. CORE One Community Guide contributors provide the original nominal models, simulator operations and independently written guide text. Official step and photograph links appear with each step.

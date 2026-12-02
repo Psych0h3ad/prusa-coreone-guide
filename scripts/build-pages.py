@@ -29,6 +29,7 @@ import argparse, hashlib, json, shutil, zipfile
 
 GEOMETRY = {'.glb', '.stl', '.bin', '.gz', '.f64'}
 PREFERRED_GEOMETRY_SOURCE = {'source/side-ir-service/geometry/M2x8-source.stl', 'source/fe-harness-runtime/inputs/terminal2.bin', 'source/fe-harness-runtime/inputs/terminal4-index.bin', 'source/fe-harness-runtime/inputs/terminal4-normal.bin', 'source/fe-harness-runtime/inputs/terminal4-position.bin', 'source/fe-harness-runtime/inputs/wire12.bin', 'source/fe-harness-runtime/inputs/wire34.bin'}
+PREFERRED_GEOMETRY_SOURCE.update(['source/edition-gen2/official-gpl/C1+_FILAMENT_SENSOR_BODY_R2.stl', 'source/edition-gen2/official-gpl/C1+_UPG_VENT_BLOCK_R1-A.stl', 'source/edition-gen2/official-gpl/Cable-clip-R1.stl', 'source/edition-gen2/official-gpl/Expansion-joint-asembly-tool-R1.stl', 'source/edition-gen2/official-gpl/GT1.5-pulley-offset-tool_R1.stl', 'source/edition-gen2/official-gpl/Nozzle-wiper-holder-R1.stl', 'source/edition-gen2/official-gpl/c1+-filament-sensor-lever-r1.stl', 'source/edition-gen2/official-gpl/c1+-filament-sensor-switch-r1.stl', 'source/edition-gen2/official-gpl/c1_filament_sensor_cover_r1.stl', 'source/edition-gen2/official-gpl/c1_printhead_cover_right_lever_r1.stl', 'source/edition-gen2/official-gpl/puck-universal-r1.stl'])
 PRIVATE = {'.git', '.github', '.local', '.codex', '.venv', 'venv', 'research',
            'node_modules', '__pycache__', '.pages-build'}
 ROOT_FILES = {'.gitattributes', '.gitignore', 'README.md', 'LICENSES.md',

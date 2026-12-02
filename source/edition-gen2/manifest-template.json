@@ -1,0 +1,132 @@
+{
+  "parts": [
+    {
+      "key": "gt15-offset-tool",
+      "component": "gen2-gt15-offset-tool",
+      "file": "./gt15-offset-tool.glb",
+      "sourceModelID": 1167816,
+      "sourceFileID": 7692194,
+      "sourceURL": "https://www.printables.com/model/1167816/files",
+      "sourceSHA256": "b604b32ee0913a839f389f397943d60daa0794f6653f8d3b7c2c211cd72145a5",
+      "license": "GPL-2.0-only",
+      "assetSHA256": "a7182c90b80d253b2df94050447aa44b14e09b97141f795a8d688f87d489f161"
+    },
+    {
+      "key": "wiper-holder",
+      "component": "gen2-wiper-holder",
+      "file": "./wiper-holder.glb",
+      "sourceModelID": 1167816,
+      "sourceFileID": 7692195,
+      "sourceURL": "https://www.printables.com/model/1167816/files",
+      "sourceSHA256": "ae5767d76685cf4daa9b8f366a20c394d6aacc3f8194ceafed7732afcb175ed4",
+      "license": "GPL-2.0-only",
+      "assetSHA256": "7a022bdbd19c519f48b6489dda0a0b3133a2571534ae75d52ceac3f2fecb1e1b"
+    },
+    {
+      "key": "expansion-joint-tool",
+      "component": "gen2-expansion-joint-tool",
+      "file": "./expansion-joint-tool.glb",
+      "sourceModelID": 1167816,
+      "sourceFileID": 7692193,
+      "sourceURL": "https://www.printables.com/model/1167816/files",
+      "sourceSHA256": "ce8331a72d30811b266111afefb64e90921740bf1e2509a160266c5cd1324380",
+      "license": "GPL-2.0-only",
+      "assetSHA256": "b235697a8ed0e0249fc81994d72253658234bcc7d4cfd57e14ebedabbccedf51"
+    },
+    {
+      "key": "cable-clip",
+      "component": "gen2-cable-clip",
+      "file": "./cable-clip.glb",
+      "sourceModelID": 1167816,
+      "sourceFileID": 7692192,
+      "sourceURL": "https://www.printables.com/model/1167816/files",
+      "sourceSHA256": "85188b978b51844c8477fac11fd280aa40ef449a13cb51837a0ff62fdd096fd1",
+      "license": "GPL-2.0-only",
+      "assetSHA256": "147bb154ba70a3c1c79a6879118d878a98690361fb25f2accace1cc832338378"
+    },
+    {
+      "key": "printhead-right-lever",
+      "component": "gen2-printhead-right-lever",
+      "file": "./printhead-right-lever.glb",
+      "sourceModelID": 1167816,
+      "sourceFileID": 6381384,
+      "sourceURL": "https://www.printables.com/model/1167816/files",
+      "sourceSHA256": "fe6ae6dd70488d9db8dd5bff963fe24d6992cd36b30c107542d16975763a26a7",
+      "license": "GPL-2.0-only",
+      "assetSHA256": "32d82b7c286a825dfba94015ad4974396f09a8aa2215dcaf29adb089fb773578"
+    },
+    {
+      "key": "vent-block",
+      "component": "gen2-vent-block",
+      "file": "./vent-block.glb",
+      "sourceModelID": 1167816,
+      "sourceFileID": 6381385,
+      "sourceURL": "https://www.printables.com/model/1167816/files",
+      "sourceSHA256": "b685c6b7307ad08accaf890e8350ce6028e0efacdc609b0c2e6956fc1910258e",
+      "license": "GPL-2.0-only",
+      "assetSHA256": "3ce9aa62746f5845f0d9d4a943e462b6b0086783c73c31eed41601aaeb3e8889"
+    },
+    {
+      "key": "filament-body-r2",
+      "component": "gen2-filament-body-r2",
+      "file": "./filament-body-r2.glb",
+      "sourceModelID": 1167816,
+      "sourceFileID": 6599216,
+      "sourceURL": "https://www.printables.com/model/1167816/files",
+      "sourceSHA256": "514b72a7342a6d173287e4b93a3c79ba0f9b50a3c455dc96fcd30e7f1a4d0e93",
+      "license": "GPL-2.0-only",
+      "assetSHA256": "db49aa770016e1e3678b18c7f0c654d621023d3536f48f4a1ec86578c56e93fb"
+    },
+    {
+      "key": "filament-switch",
+      "component": "gen2-filament-switch",
+      "file": "./filament-switch.glb",
+      "sourceModelID": 1167816,
+      "sourceFileID": 6381383,
+      "sourceURL": "https://www.printables.com/model/1167816/files",
+      "sourceSHA256": "c06d3ddfeec30580020b7c1f83d30c83a1dd638587400355f85f7e9c675ddcd4",
+      "license": "GPL-2.0-only",
+      "assetSHA256": "5fee0a360b659c202f12655bf0fd7384b92cf9eb8221c4e6e73e91632b702a93"
+    },
+    {
+      "key": "filament-lever",
+      "component": "gen2-filament-lever",
+      "file": "./filament-lever.glb",
+      "sourceModelID": 1167816,
+      "sourceFileID": 6381386,
+      "sourceURL": "https://www.printables.com/model/1167816/files",
+      "sourceSHA256": "1675852f138a63dd9bce1164958d91bab56fee68b0691ac6c16d5a48192b8380",
+      "license": "GPL-2.0-only",
+      "assetSHA256": "d8cc04cff506bed24bbefcd432a68ddf0414874c5baf3a37199c7823f88b1333"
+    },
+    {
+      "key": "filament-cover",
+      "component": "gen2-filament-cover",
+      "file": "./filament-cover.glb",
+      "sourceModelID": 1167816,
+      "sourceFileID": 6381388,
+      "sourceURL": "https://www.printables.com/model/1167816/files",
+      "sourceSHA256": "a44dbe428bc31e7bbf19c66d29e30871f8ce924c0e88f69d3befa73adfc22071",
+      "license": "GPL-2.0-only",
+      "assetSHA256": "93b09462273463acbf8f1d78229579128781f1f7a5a2bc2c6f1da400b2fe8ab6"
+    },
+    {
+      "key": "puck-universal",
+      "component": "gen2-puck-universal",
+      "file": "./puck-universal.glb",
+      "sourceModelID": 1167816,
+      "sourceFileID": 6381389,
+      "sourceURL": "https://www.printables.com/model/1167816/files",
+      "sourceSHA256": "0725d3c8228318a64cebd69942249bfd753339c80bf255fbb624db49cd96ad52",
+      "license": "GPL-2.0-only",
+      "assetSHA256": "74d57ae4308d50ad6941b47f839ee8dc88e8e8a4e55c81a7d6a59b0730804b94"
+    },
+    {
+      "key": "nominal-spacer-6x3x10",
+      "component": "gen2-nominal-spacer",
+      "file": "./nominal-spacer-6x3x10.glb",
+      "license": "GPL-2.0-only",
+      "assetSHA256": "baa50fbf0af0787f871886fc47759bf93012ccc29e8cd1cf403375f9fe6838b4"
+    }
+  ]
+}

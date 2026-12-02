@@ -1,0 +1,199 @@
+{
+  "units": "mm",
+  "parts": [
+    {
+      "key": "nominal-t21-1p5-drive",
+      "kind": "pulley",
+      "parameters": {
+        "teeth": 21,
+        "pitchMM": 1.5,
+        "retainedShaftDiameterMM": 5,
+        "inferredRootOffsetMM": 0.7822186342054884,
+        "inferredCrestOffsetMM": 0.18975101249683046,
+        "bandStartMM": 7,
+        "bandLengthMM": 7.9,
+        "inferredHubRadiusMM": 6,
+        "inferredFlangeRadiusMM": 6.95,
+        "inferredSetScrewDiameterMM": 3,
+        "inferredSetScrewAxialMM": 3.5
+      },
+      "displayColor": [
+        0.67,
+        0.69,
+        0.71,
+        1
+      ],
+      "displayMetallic": 0.7
+    },
+    {
+      "key": "nominal-grub-screw",
+      "kind": "grub",
+      "parameters": {
+        "diameterMM": 3,
+        "lengthMM": 2.5,
+        "inferredSocketAcrossFlatsMM": 1.5
+      },
+      "displayColor": [
+        0.67,
+        0.69,
+        0.71,
+        1
+      ],
+      "displayMetallic": 0.7
+    },
+    {
+      "key": "nominal-new-expansion-joint",
+      "kind": "joint",
+      "parameters": {
+        "inferredWidthMM": 15.5,
+        "inferredDepthMM": 10,
+        "inferredHeightMM": 10,
+        "inferredWallMM": 1.2,
+        "inferredBendRadiusMM": 2,
+        "inferredSlotMM": 3.4,
+        "nominalTopPortMM": 3
+      },
+      "displayColor": [
+        0.67,
+        0.69,
+        0.71,
+        1
+      ],
+      "displayMetallic": 0.7
+    },
+    {
+      "key": "nominal-joint-shoulder-screw",
+      "kind": "shoulder",
+      "parameters": {
+        "inferredThreadDiameterMM": 3,
+        "inferredThreadLengthMM": 4,
+        "inferredShoulderDiameterMM": 3.2,
+        "inferredShoulderLengthMM": 2.4,
+        "inferredHeadDiameterMM": 6,
+        "inferredHeadHeightMM": 1.5,
+        "inferredRecessRadiusMM": 1.15
+      },
+      "displayColor": [
+        0.67,
+        0.69,
+        0.71,
+        1
+      ],
+      "displayMetallic": 0.7
+    },
+    {
+      "key": "nominal-ptfe-m3-washer",
+      "kind": "washer",
+      "parameters": {
+        "inferredOuterDiameterMM": 6,
+        "inferredBoreMM": 3.2,
+        "inferredThicknessMM": 0.5
+      },
+      "displayColor": [
+        0.93,
+        0.94,
+        0.92,
+        1
+      ],
+      "displayMetallic": 0
+    },
+    {
+      "key": "nominal-m3x14ct",
+      "kind": "countersunk",
+      "parameters": {
+        "nominalDiameterMM": 3,
+        "lengthIncludingHeadMM": 14,
+        "inferredHeadDiameterMM": 6,
+        "inferredHeadHeightMM": 1.7,
+        "inferredRecessRadiusMM": 1.3
+      },
+      "displayColor": [
+        0.67,
+        0.69,
+        0.71,
+        1
+      ],
+      "displayMetallic": 0.7
+    },
+    {
+      "key": "nominal-m3x6r",
+      "kind": "button",
+      "parameters": {
+        "nominalDiameterMM": 3,
+        "underHeadLengthMM": 6,
+        "inferredHeadDiameterMM": 5.7,
+        "inferredHeadHeightMM": 1.65,
+        "socketAcrossFlatsMM": 2
+      },
+      "displayColor": [
+        0.67,
+        0.69,
+        0.71,
+        1
+      ],
+      "displayMetallic": 0.7
+    },
+    {
+      "key": "nominal-top-cover-latch",
+      "kind": "latch",
+      "parameters": {
+        "inferredWidthMM": 7.5,
+        "inferredLengthMM": 34,
+        "inferredBaseThicknessMM": 2.4,
+        "inferredFlexSlotMM": 2,
+        "nominalM3ClearanceMM": 3.2,
+        "retainedCoverThicknessMM": 2,
+        "inferredHookDropMM": 2.4
+      },
+      "displayColor": [
+        0.22,
+        0.23,
+        0.24,
+        1
+      ],
+      "displayMetallic": 0
+    },
+    {
+      "key": "nominal-wiper-pad",
+      "kind": "pad",
+      "parameters": {
+        "inferredLengthMM": 39.5,
+        "inferredWidthMM": 8,
+        "inferredRoundedEndRadiusMM": 1,
+        "inferredBaseThicknessMM": 0.6,
+        "inferredRibPitchMM": 2,
+        "inferredRibWidthMM": 1.35,
+        "inferredRibHeightMM": 1.5,
+        "inferredFilmThicknessMM": 0.08
+      },
+      "displayColor": [
+        0.42,
+        0.44,
+        0.43,
+        1
+      ],
+      "displayMetallic": 0
+    },
+    {
+      "key": "nominal-wiper-release-film",
+      "kind": "film",
+      "parameters": {
+        "inferredLengthMM": 39.5,
+        "inferredWidthMM": 8,
+        "inferredRoundedEndRadiusMM": 1,
+        "inferredBaseThicknessMM": 0.6,
+        "inferredRibPitchMM": 2,
+        "inferredRibWidthMM": 1.35,
+        "inferredRibHeightMM": 1.5,
+        "inferredFilmThicknessMM": 0.08
+      },
+      "displayColor": [
+        0.36,
+        0.67,
+        0.82,
+        1
+      ],
+      "displayMetallic": 0
+    }
+  ]
+}

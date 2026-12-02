@@ -1,0 +1,84 @@
+{
+  "parts": [
+    {
+      "key": "nominal-t21-1p5-drive",
+      "component": "gen2-nominal-t21-1p5-drive",
+      "file": "./nominal-t21-1p5-drive.glb",
+      "manufacturerCAD": false,
+      "license": "GPL-2.0-only",
+      "assetSHA256": "12250117b6a192ddad1459c397de20c9de6a546fa59399bfb2b0605c0915a562"
+    },
+    {
+      "key": "nominal-grub-screw",
+      "component": "gen2-nominal-grub-screw",
+      "file": "./nominal-grub-screw.glb",
+      "manufacturerCAD": false,
+      "license": "GPL-2.0-only",
+      "assetSHA256": "5ccbcd5880b9fcf181a044aafe3faa3975ccd3938d889c4b1a7f57e213631793"
+    },
+    {
+      "key": "nominal-new-expansion-joint",
+      "component": "gen2-nominal-new-expansion-joint",
+      "file": "./nominal-new-expansion-joint.glb",
+      "manufacturerCAD": false,
+      "license": "GPL-2.0-only",
+      "assetSHA256": "e20b928ec8c06932038cefb9ec4ffa0e1d6a72dbd6239a6e95f3c9d61c8ed2f8"
+    },
+    {
+      "key": "nominal-joint-shoulder-screw",
+      "component": "gen2-nominal-joint-shoulder-screw",
+      "file": "./nominal-joint-shoulder-screw.glb",
+      "manufacturerCAD": false,
+      "license": "GPL-2.0-only",
+      "assetSHA256": "76fd779dac53ddfb2063a825ebd159fe3040327dcf0988ec1268c83eee5342fa"
+    },
+    {
+      "key": "nominal-ptfe-m3-washer",
+      "component": "gen2-nominal-ptfe-m3-washer",
+      "file": "./nominal-ptfe-m3-washer.glb",
+      "manufacturerCAD": false,
+      "license": "GPL-2.0-only",
+      "assetSHA256": "0ebb2d18f6a8f0b7abef1f636226dece3e976e82419b6c332c70c8feb68f7ce7"
+    },
+    {
+      "key": "nominal-m3x14ct",
+      "component": "gen2-nominal-m3x14ct",
+      "file": "./nominal-m3x14ct.glb",
+      "manufacturerCAD": false,
+      "license": "GPL-2.0-only",
+      "assetSHA256": "8e62f6c87d7f52ae0531ed238b2dfb681d4fdb4f886b3380e4bc8736d13b6603"
+    },
+    {
+      "key": "nominal-m3x6r",
+      "component": "gen2-nominal-m3x6r",
+      "file": "./nominal-m3x6r.glb",
+      "manufacturerCAD": false,
+      "license": "GPL-2.0-only",
+      "assetSHA256": "e5c826f01b8080c61a27923009ddbb1e9fd1e837b1e090ceea2bc558bee9934e"
+    },
+    {
+      "key": "nominal-top-cover-latch",
+      "component": "gen2-nominal-top-cover-latch",
+      "file": "./nominal-top-cover-latch.glb",
+      "manufacturerCAD": false,
+      "license": "GPL-2.0-only",
+      "assetSHA256": "f14ae0cd4e5455a2d40c6b063fb4ef7606396a7a2bb6a9957be9909760d45b79"
+    },
+    {
+      "key": "nominal-wiper-pad",
+      "component": "gen2-nominal-wiper-pad",
+      "file": "./nominal-wiper-pad.glb",
+      "manufacturerCAD": false,
+      "license": "GPL-2.0-only",
+      "assetSHA256": "f69327d12a6113ae9135b646211aceb2aacde46bd991c252cae4ac9c0b7cba4f"
+    },
+    {
+      "key": "nominal-wiper-release-film",
+      "component": "gen2-nominal-wiper-release-film",
+      "file": "./nominal-wiper-release-film.glb",
+      "manufacturerCAD": false,
+      "license": "GPL-2.0-only",
+      "assetSHA256": "f2171589cf5a226a9e5d585734c6937cc2658d65daf2d14bbaa583da6dd6bb5a"
+    }
+  ]
+}

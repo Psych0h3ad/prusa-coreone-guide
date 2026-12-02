@@ -1,0 +1,32 @@
+// Each column follows the language selector's order.
+export const wiperText = {
+ holder:['ホルダーを作業台に置く','Set out the holder','Položte držák na pracovní stůl','Den Halter bereitlegen'],
+ pad:['保護シート付きのパッドを用意する','Set out the pad with its liner','Připravte stěrku s ochrannou fólií','Das Wischpad mit Schutzfolie bereitlegen'],
+ nut:['M3nNナットを用意する','Set out the M3nN locknut','Připravte pojistnou matici M3nN','Die M3nN-Sicherungsmutter bereitlegen'],
+ short:['M3×6rねじを用意する','Set out the M3×6r screw','Připravte šroub M3×6r','Die Schraube M3×6r bereitlegen'],
+ long:['M3×10ねじを用意する','Set out the M3×10 screw','Připravte šroub M3×10','Die Schraube M3×10 bereitlegen'],
+ joint:['エクスパンションジョイントを用意する','Set out the expansion joint','Připravte dilatační spojku','Das Dehnungselement bereitlegen'],
+ load:['ねじ頭を先にしてM3×6rをジョイントに入れる','Feed the M3×6r head first into the joint','Vložte šroub M3×6r do spojky hlavou napřed','Die M3×6r mit dem Kopf voran in das Dehnungselement einsetzen'],
+ key:['反対側のねじ穴から2 mm六角レンチを差し込む','Reach the screw through the opposite threaded hole with the 2 mm hex key','Prostrčte 2mm imbus protějším závitovým otvorem až do hlavy šroubu','Den 2-mm-Inbusschlüssel durch die gegenüberliegende Gewindebohrung in den Schraubenkopf stecken'],
+ engage:['ジョイントとねじをホルダーの穴に合わせる','Bring the joint and screw to the holder','Přiložte spojku se šroubem k otvoru v držáku','Das Dehnungselement mit der Schraube an der Halterbohrung ansetzen'],
+ tighten:['M3×6rを締めすぎないように固定する','Tighten the M3×6r gently','Šroub M3×6r lehce dotáhněte','Die M3×6r behutsam festziehen'],
+ withdraw:['2 mm六角レンチを抜く','Withdraw the 2 mm hex key','Vytáhněte 2mm imbus','Den 2-mm-Inbusschlüssel herausziehen'],
+ insertNut:['ホルダーの六角穴にM3nNを入れる','Seat the M3nN in the hexagonal pocket','Vložte matici M3nN do šestihranné kapsy','Die M3nN in die Sechskanttasche setzen'],
+ lift:['ヒートベッド一式の右手前をそっと持ち上げる','Gently lift the front-right corner of the heatbed assembly','Opatrně nadzvedněte pravý přední roh sestavy vyhřívané podložky','Die vordere rechte Ecke der Heizbettbaugruppe vorsichtig anheben'],
+ support:['右手前を柔らかい梱包材で支える','Support the raised corner with packing foam','Podepřete zvednutý roh pěnou z obalu','Die angehobene Ecke mit Verpackungsschaum abstützen'],
+ slide:['ワイパーをヒートベッドに沿わせて差し込む','Slide the assembled wiper against the heatbed','Přisuňte sestavenou stěrku k vyhřívané podložce','Den montierten Wischer an das Heizbett schieben'],
+ bolt:['Zキャリッジの下からM3×10を入れて締める','Insert and tighten the M3×10 from below the Z-carriage','Zespodu zasuňte do vozíku Z šroub M3×10 a dotáhněte jej','Die M3×10 von unten durch den Z-Schlitten stecken und festziehen'],
+ unkey:['六角レンチを下へ抜く','Withdraw the hex key downward','Vytáhněte imbus směrem dolů','Den Inbusschlüssel nach unten herausziehen'],
+ unprop:['ヒートベッドを支えながら梱包材を抜く','Support the heatbed and remove the foam','Přidržte podložku a vysuňte pěnovou podpěru','Das Heizbett halten und den Schaum herausziehen'],
+ lower:['ヒートベッド一式を作業台へ戻す','Lower the assembly onto the bench','Položte sestavu zpět na pracovní stůl','Die Baugruppe wieder auf der Werkbank absetzen'],
+ peel:['粘着面に触れずに保護シートをはがす','Peel back the liner without touching the adhesive','Sloupněte fólii a nedotýkejte se lepidla','Die Schutzfolie abziehen, ohne die Klebefläche zu berühren'],
+ seat:['パッドの丸い角をくぼみに合わせて貼る','Match the rounded corners and seat the pad in the recess','Zarovnejte zaoblené rohy a usaďte stěrku do vybrání','Die abgerundeten Ecken ausrichten und das Pad in die Vertiefung legen'],
+ press:['パッド全体を端から端まで数回押さえる','Press along the full length of the pad several times','Několikrát přitlačte stěrku po celé délce','Das Pad mehrmals über die ganze Länge andrücken'],
+};
+const parts={'キャリッジとホルダーの現物のはめ合いは公式写真で確認してください。':['Check the holder’s fit on the carriage against the official photo.','Uložení držáku na vozíku ověřte podle oficiální fotografie.','Den Sitz des Halters auf dem Schlitten mit dem offiziellen Foto abgleichen.'],
+ 'ノズルワイパーホルダー':['Nozzle wiper holder','Držák stěrky trysky','Düsenwischerhalter'],
+ 'エクスパンションジョイント':['Expansion joint','Dilatační spojka','Dehnungselement'],
+ 'ノズルワイパーパッド':['Nozzle wiper pad','Stěrka trysky','Düsenwischpad'],
+ '保護シート':['Release liner','Ochranná fólie','Schutzfolie'],'2 mm六角レンチ':['2 mm hex key','2mm imbus','2-mm-Inbusschlüssel'],
+ '2.5 mm六角レンチ':['2.5 mm hex key','2,5mm imbus','2,5-mm-Inbusschlüssel'],'梱包用フォーム':['Packing foam','Pěna z obalu','Verpackungsschaum']};
+export const wiperTranslations = {...parts,...Object.fromEntries(Object.values(wiperText).map(([ja,...rest])=>[ja,rest]))};

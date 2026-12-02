@@ -23,7 +23,8 @@ await initializeLocalization({flows:FLOWS,parts:PARTS,plan:ASSEMBLY_PLAN},{persi
 const currentEdition=FLOWS.build.manualID===2251?'original2251':'plus';
 mountEditionSelector({mount:document.querySelector('.header-right'),current:currentEdition,navigationLanguage:()=>currentEdition==='original2251'?originalExitLanguage(document.documentElement.lang):document.documentElement.lang,editions:[
  {id:'original2251',label:'CORE One（初代）',href:'./original.html?flow=build',languages:originalLanguages},
- {id:'plus',label:'CORE One+',href:'./index.html?flow=build',languages:['ja','en','cs','de']}
+ {id:'plus',label:'CORE One+',href:'./index.html?flow=build',languages:['ja','en','cs','de']},
+ {id:'core-one-plus-gen2',label:'CORE One+ (Gen 2)',href:'./gen2.html?flow=build',languages:['ja','en','cs','de']}
 ]});
 const $=s=>document.querySelector(s);
 // On a short phone held sideways, keep presets available without covering

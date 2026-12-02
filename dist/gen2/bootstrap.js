@@ -1,0 +1,12 @@
+import {installGen2Kit} from './register-kit.js';
+import {installGen2Upgrade} from './register-upgrade.js';
+const kit=installGen2Kit(),upgrade=installGen2Upgrade();
+const url=new URL(location.href);if(!['build','upgrade'].includes(url.searchParams.get('flow')))url.searchParams.set('flow','build');history.replaceState(null,'',url);
+document.documentElement.dataset.edition=kit.edition;
+document.documentElement.dataset.gen2Preview='true';
+const count=url.searchParams.get('flow')==='upgrade'?upgrade.stages:kit.stages;
+const progress=document.querySelector('#progress-label'),position=document.querySelector('#step-position');
+if(progress)progress.textContent=`0 / ${count} 手順確認済み`;if(position)position.textContent=`1 / ${count}`;
+const build=document.querySelector('[data-flow="build"]'),up=document.querySelector('[data-flow="upgrade"]');if(build)build.textContent='Gen2 組み立て';if(up)up.textContent='Plus → Gen2';
+globalThis.gen2Registration={kit,upgrade};
+await import('../app.js?v=20261113-118');

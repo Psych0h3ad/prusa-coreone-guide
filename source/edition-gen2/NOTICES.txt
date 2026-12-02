@@ -1,0 +1,2 @@
+Eleven original printed-part STL files: Prusa Research, Printables model 1167816, GNU GPL version 2. See source-index.json and the original preferred STL files. https://www.printables.com/model/1167816/files
+Nominal hardware and converter code: Copyright 2026 CORE One Community Guide contributors. GPL-2.0-only. See GPL-2.0.txt.

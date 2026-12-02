@@ -1,0 +1,1 @@
+Nominal hardware and converter code: Copyright 2026 CORE One Community Guide contributors. GPL-2.0-only. See GPL-2.0.txt.

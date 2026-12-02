@@ -1,0 +1,69 @@
+{
+  "units": "mm",
+  "parts": [
+    {
+      "key": "nominal-new-expansion-joint-9p5",
+      "kind": "joint",
+      "parameters": {
+        "inferredWidthMM": 15.5,
+        "inferredDepthMM": 10,
+        "inferredHeightMM": 9.5,
+        "inferredWallMM": 1.2,
+        "inferredBendRadiusMM": 2,
+        "inferredSlotMM": 3.4,
+        "nominalTopPortMM": 3
+      },
+      "displayColor": [
+        0.67,
+        0.69,
+        0.71,
+        1
+      ],
+      "displayMetallic": 0.7
+    },
+    {
+      "key": "nominal-wiper-pad-fit-v2",
+      "kind": "pad",
+      "parameters": {
+        "inferredLengthMM": 36.2,
+        "inferredWidthMM": 7.7,
+        "inferredRoundedEndRadiusMM": 1.8,
+        "inferredBaseThicknessMM": 0.6,
+        "inferredRibPitchMM": 2,
+        "inferredRibWidthMM": 1.35,
+        "inferredRibHeightMM": 3.4,
+        "inferredFilmThicknessMM": 0.08,
+        "roundedLongSide": true
+      },
+      "displayColor": [
+        0.42,
+        0.44,
+        0.43,
+        1
+      ],
+      "displayMetallic": 0
+    },
+    {
+      "key": "nominal-wiper-film-fit-v2",
+      "kind": "film",
+      "parameters": {
+        "inferredLengthMM": 36.2,
+        "inferredWidthMM": 7.7,
+        "inferredRoundedEndRadiusMM": 1.8,
+        "inferredBaseThicknessMM": 0.6,
+        "inferredRibPitchMM": 2,
+        "inferredRibWidthMM": 1.35,
+        "inferredRibHeightMM": 3.4,
+        "inferredFilmThicknessMM": 0.08,
+        "roundedLongSide": true
+      },
+      "displayColor": [
+        0.36,
+        0.67,
+        0.82,
+        1
+      ],
+      "displayMetallic": 0
+    }
+  ]
+}

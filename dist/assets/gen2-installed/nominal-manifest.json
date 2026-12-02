@@ -1,0 +1,28 @@
+{
+  "parts": [
+    {
+      "key": "nominal-new-expansion-joint-9p5",
+      "component": "gen2-nominal-new-expansion-joint-9p5",
+      "file": "./nominal-new-expansion-joint-9p5.glb",
+      "manufacturerCAD": false,
+      "license": "GPL-2.0-only",
+      "assetSHA256": "2bd3aba997087b722fc80cd69afd8b8232ef5ac027e7ba2b9fb927498f7fe541"
+    },
+    {
+      "key": "nominal-wiper-pad-fit-v2",
+      "component": "gen2-nominal-wiper-pad-fit-v2",
+      "file": "./nominal-wiper-pad-fit-v2.glb",
+      "manufacturerCAD": false,
+      "license": "GPL-2.0-only",
+      "assetSHA256": "ded81061ebde490c7524d60afd84d8da96d2852edb6b239e75fec68906ed5d14"
+    },
+    {
+      "key": "nominal-wiper-film-fit-v2",
+      "component": "gen2-nominal-wiper-film-fit-v2",
+      "file": "./nominal-wiper-film-fit-v2.glb",
+      "manufacturerCAD": false,
+      "license": "GPL-2.0-only",
+      "assetSHA256": "9a9aa705f836f20c1c188409b92c8d8667cc2491b8196174381bb120f32bccd9"
+    }
+  ]
+}

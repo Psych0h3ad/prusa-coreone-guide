@@ -1,0 +1,398 @@
+{
+  "models": [
+    {
+      "model": "gt15-offset-tool",
+      "file": "assets/edition-gen2/gt15-offset-tool.glb",
+      "sha256": "a7182c90b80d253b2df94050447aa44b14e09b97141f795a8d688f87d489f161",
+      "author": "Prusa Research",
+      "license": "GPL-2.0-only",
+      "sourceDirectory": "source/edition-gen2/",
+      "modelURL": "https://www.printables.com/model/1167816/files",
+      "fileID": 7692194,
+      "sourceSHA256": "b604b32ee0913a839f389f397943d60daa0794f6653f8d3b7c2c211cd72145a5"
+    },
+    {
+      "model": "wiper-holder",
+      "file": "assets/edition-gen2/wiper-holder.glb",
+      "sha256": "7a022bdbd19c519f48b6489dda0a0b3133a2571534ae75d52ceac3f2fecb1e1b",
+      "author": "Prusa Research",
+      "license": "GPL-2.0-only",
+      "sourceDirectory": "source/edition-gen2/",
+      "modelURL": "https://www.printables.com/model/1167816/files",
+      "fileID": 7692195,
+      "sourceSHA256": "ae5767d76685cf4daa9b8f366a20c394d6aacc3f8194ceafed7732afcb175ed4"
+    },
+    {
+      "model": "expansion-joint-tool",
+      "file": "assets/edition-gen2/expansion-joint-tool.glb",
+      "sha256": "b235697a8ed0e0249fc81994d72253658234bcc7d4cfd57e14ebedabbccedf51",
+      "author": "Prusa Research",
+      "license": "GPL-2.0-only",
+      "sourceDirectory": "source/edition-gen2/",
+      "modelURL": "https://www.printables.com/model/1167816/files",
+      "fileID": 7692193,
+      "sourceSHA256": "ce8331a72d30811b266111afefb64e90921740bf1e2509a160266c5cd1324380"
+    },
+    {
+      "model": "cable-clip",
+      "file": "assets/edition-gen2/cable-clip.glb",
+      "sha256": "147bb154ba70a3c1c79a6879118d878a98690361fb25f2accace1cc832338378",
+      "author": "Prusa Research",
+      "license": "GPL-2.0-only",
+      "sourceDirectory": "source/edition-gen2/",
+      "modelURL": "https://www.printables.com/model/1167816/files",
+      "fileID": 7692192,
+      "sourceSHA256": "85188b978b51844c8477fac11fd280aa40ef449a13cb51837a0ff62fdd096fd1"
+    },
+    {
+      "model": "printhead-right-lever",
+      "file": "assets/edition-gen2/printhead-right-lever.glb",
+      "sha256": "32d82b7c286a825dfba94015ad4974396f09a8aa2215dcaf29adb089fb773578",
+      "author": "Prusa Research",
+      "license": "GPL-2.0-only",
+      "sourceDirectory": "source/edition-gen2/",
+      "modelURL": "https://www.printables.com/model/1167816/files",
+      "fileID": 6381384,
+      "sourceSHA256": "fe6ae6dd70488d9db8dd5bff963fe24d6992cd36b30c107542d16975763a26a7"
+    },
+    {
+      "model": "vent-block",
+      "file": "assets/edition-gen2/vent-block.glb",
+      "sha256": "3ce9aa62746f5845f0d9d4a943e462b6b0086783c73c31eed41601aaeb3e8889",
+      "author": "Prusa Research",
+      "license": "GPL-2.0-only",
+      "sourceDirectory": "source/edition-gen2/",
+      "modelURL": "https://www.printables.com/model/1167816/files",
+      "fileID": 6381385,
+      "sourceSHA256": "b685c6b7307ad08accaf890e8350ce6028e0efacdc609b0c2e6956fc1910258e"
+    },
+    {
+      "model": "filament-body-r2",
+      "file": "assets/edition-gen2/filament-body-r2.glb",
+      "sha256": "db49aa770016e1e3678b18c7f0c654d621023d3536f48f4a1ec86578c56e93fb",
+      "author": "Prusa Research",
+      "license": "GPL-2.0-only",
+      "sourceDirectory": "source/edition-gen2/",
+      "modelURL": "https://www.printables.com/model/1167816/files",
+      "fileID": 6599216,
+      "sourceSHA256": "514b72a7342a6d173287e4b93a3c79ba0f9b50a3c455dc96fcd30e7f1a4d0e93"
+    },
+    {
+      "model": "filament-switch",
+      "file": "assets/edition-gen2/filament-switch.glb",
+      "sha256": "5fee0a360b659c202f12655bf0fd7384b92cf9eb8221c4e6e73e91632b702a93",
+      "author": "Prusa Research",
+      "license": "GPL-2.0-only",
+      "sourceDirectory": "source/edition-gen2/",
+      "modelURL": "https://www.printables.com/model/1167816/files",
+      "fileID": 6381383,
+      "sourceSHA256": "c06d3ddfeec30580020b7c1f83d30c83a1dd638587400355f85f7e9c675ddcd4"
+    },
+    {
+      "model": "filament-lever",
+      "file": "assets/edition-gen2/filament-lever.glb",
+      "sha256": "d8cc04cff506bed24bbefcd432a68ddf0414874c5baf3a37199c7823f88b1333",
+      "author": "Prusa Research",
+      "license": "GPL-2.0-only",
+      "sourceDirectory": "source/edition-gen2/",
+      "modelURL": "https://www.printables.com/model/1167816/files",
+      "fileID": 6381386,
+      "sourceSHA256": "1675852f138a63dd9bce1164958d91bab56fee68b0691ac6c16d5a48192b8380"
+    },
+    {
+      "model": "filament-cover",
+      "file": "assets/edition-gen2/filament-cover.glb",
+      "sha256": "93b09462273463acbf8f1d78229579128781f1f7a5a2bc2c6f1da400b2fe8ab6",
+      "author": "Prusa Research",
+      "license": "GPL-2.0-only",
+      "sourceDirectory": "source/edition-gen2/",
+      "modelURL": "https://www.printables.com/model/1167816/files",
+      "fileID": 6381388,
+      "sourceSHA256": "a44dbe428bc31e7bbf19c66d29e30871f8ce924c0e88f69d3befa73adfc22071"
+    },
+    {
+      "model": "puck-universal",
+      "file": "assets/edition-gen2/puck-universal.glb",
+      "sha256": "74d57ae4308d50ad6941b47f839ee8dc88e8e8a4e55c81a7d6a59b0730804b94",
+      "author": "Prusa Research",
+      "license": "GPL-2.0-only",
+      "sourceDirectory": "source/edition-gen2/",
+      "modelURL": "https://www.printables.com/model/1167816/files",
+      "fileID": 6381389,
+      "sourceSHA256": "0725d3c8228318a64cebd69942249bfd753339c80bf255fbb624db49cd96ad52"
+    },
+    {
+      "model": "nominal-spacer-6x3x10",
+      "file": "assets/edition-gen2/nominal-spacer-6x3x10.glb",
+      "sha256": "baa50fbf0af0787f871886fc47759bf93012ccc29e8cd1cf403375f9fe6838b4",
+      "author": "CORE One Community Guide contributors",
+      "license": "GPL-2.0-only",
+      "sourceDirectory": "source/edition-gen2/"
+    },
+    {
+      "model": "nominal-t21-1p5-drive",
+      "file": "assets/edition-gen2/nominal-t21-1p5-drive.glb",
+      "sha256": "12250117b6a192ddad1459c397de20c9de6a546fa59399bfb2b0605c0915a562",
+      "author": "CORE One Community Guide contributors",
+      "license": "GPL-2.0-only",
+      "sourceDirectory": "source/edition-gen2/"
+    },
+    {
+      "model": "nominal-grub-screw",
+      "file": "assets/edition-gen2/nominal-grub-screw.glb",
+      "sha256": "5ccbcd5880b9fcf181a044aafe3faa3975ccd3938d889c4b1a7f57e213631793",
+      "author": "CORE One Community Guide contributors",
+      "license": "GPL-2.0-only",
+      "sourceDirectory": "source/edition-gen2/"
+    },
+    {
+      "model": "nominal-new-expansion-joint",
+      "file": "assets/edition-gen2/nominal-new-expansion-joint.glb",
+      "sha256": "e20b928ec8c06932038cefb9ec4ffa0e1d6a72dbd6239a6e95f3c9d61c8ed2f8",
+      "author": "CORE One Community Guide contributors",
+      "license": "GPL-2.0-only",
+      "sourceDirectory": "source/edition-gen2/"
+    },
+    {
+      "model": "nominal-joint-shoulder-screw",
+      "file": "assets/edition-gen2/nominal-joint-shoulder-screw.glb",
+      "sha256": "76fd779dac53ddfb2063a825ebd159fe3040327dcf0988ec1268c83eee5342fa",
+      "author": "CORE One Community Guide contributors",
+      "license": "GPL-2.0-only",
+      "sourceDirectory": "source/edition-gen2/"
+    },
+    {
+      "model": "nominal-ptfe-m3-washer",
+      "file": "assets/edition-gen2/nominal-ptfe-m3-washer.glb",
+      "sha256": "0ebb2d18f6a8f0b7abef1f636226dece3e976e82419b6c332c70c8feb68f7ce7",
+      "author": "CORE One Community Guide contributors",
+      "license": "GPL-2.0-only",
+      "sourceDirectory": "source/edition-gen2/"
+    },
+    {
+      "model": "nominal-m3x14ct",
+      "file": "assets/edition-gen2/nominal-m3x14ct.glb",
+      "sha256": "8e62f6c87d7f52ae0531ed238b2dfb681d4fdb4f886b3380e4bc8736d13b6603",
+      "author": "CORE One Community Guide contributors",
+      "license": "GPL-2.0-only",
+      "sourceDirectory": "source/edition-gen2/"
+    },
+    {
+      "model": "nominal-m3x6r",
+      "file": "assets/edition-gen2/nominal-m3x6r.glb",
+      "sha256": "e5c826f01b8080c61a27923009ddbb1e9fd1e837b1e090ceea2bc558bee9934e",
+      "author": "CORE One Community Guide contributors",
+      "license": "GPL-2.0-only",
+      "sourceDirectory": "source/edition-gen2/"
+    },
+    {
+      "model": "nominal-top-cover-latch",
+      "file": "assets/edition-gen2/nominal-top-cover-latch.glb",
+      "sha256": "f14ae0cd4e5455a2d40c6b063fb4ef7606396a7a2bb6a9957be9909760d45b79",
+      "author": "CORE One Community Guide contributors",
+      "license": "GPL-2.0-only",
+      "sourceDirectory": "source/edition-gen2/"
+    },
+    {
+      "model": "nominal-wiper-pad",
+      "file": "assets/edition-gen2/nominal-wiper-pad.glb",
+      "sha256": "f69327d12a6113ae9135b646211aceb2aacde46bd991c252cae4ac9c0b7cba4f",
+      "author": "CORE One Community Guide contributors",
+      "license": "GPL-2.0-only",
+      "sourceDirectory": "source/edition-gen2/"
+    },
+    {
+      "model": "nominal-wiper-release-film",
+      "file": "assets/edition-gen2/nominal-wiper-release-film.glb",
+      "sha256": "f2171589cf5a226a9e5d585734c6937cc2658d65daf2d14bbaa583da6dd6bb5a",
+      "author": "CORE One Community Guide contributors",
+      "license": "GPL-2.0-only",
+      "sourceDirectory": "source/edition-gen2/"
+    },
+    {
+      "model": "nominal-new-expansion-joint-9p5",
+      "file": "assets/gen2-installed/nominal-new-expansion-joint-9p5.glb",
+      "sha256": "2bd3aba997087b722fc80cd69afd8b8232ef5ac027e7ba2b9fb927498f7fe541",
+      "author": "CORE One Community Guide contributors",
+      "license": "GPL-2.0-only",
+      "sourceDirectory": "source/gen2-installed/"
+    },
+    {
+      "model": "nominal-wiper-pad-fit-v2",
+      "file": "assets/gen2-installed/nominal-wiper-pad-fit-v2.glb",
+      "sha256": "ded81061ebde490c7524d60afd84d8da96d2852edb6b239e75fec68906ed5d14",
+      "author": "CORE One Community Guide contributors",
+      "license": "GPL-2.0-only",
+      "sourceDirectory": "source/gen2-installed/"
+    },
+    {
+      "model": "nominal-wiper-film-fit-v2",
+      "file": "assets/gen2-installed/nominal-wiper-film-fit-v2.glb",
+      "sha256": "9a9aa705f836f20c1c188409b92c8d8667cc2491b8196174381bb120f32bccd9",
+      "author": "CORE One Community Guide contributors",
+      "license": "GPL-2.0-only",
+      "sourceDirectory": "source/gen2-installed/"
+    },
+    {
+      "model": "rear-fan-cover-mesh.js",
+      "file": "gen2/rear-fan-cover-mesh.js",
+      "author": "CORE One Community Guide contributors",
+      "license": "GPL-2.0-only",
+      "sourceDirectory": "source/gen2-public-models/",
+      "sha256": "18ff2e5105386f57467270c5b383b2144df7bdb312a5f8155c769345ccd4c372"
+    },
+    {
+      "model": "wiper-pad.js",
+      "file": "gen2/wiper-pad.js",
+      "author": "CORE One Community Guide contributors",
+      "license": "GPL-2.0-only",
+      "sourceDirectory": "source/gen2-public-models/",
+      "sha256": "23bc64625f4762b0bb61da7ddd3a36f49abcda00f2a8b34cbd522839a75dce12"
+    }
+  ],
+  "proceduralModules": [
+    {
+      "path": "gen2/intro-stock-source.js",
+      "sha256": "c33a6d86a11448692df3f4404e3940d810fbfb2c84dd2ad7c922c3f3b0d9605d",
+      "construction": [
+        "BoxGeometry",
+        "BufferGeometry",
+        "ExtrudeGeometry"
+      ],
+      "source": "Readable simulator module in source.zip",
+      "author": "CORE One Community Guide contributors"
+    },
+    {
+      "path": "gen2/kit-chamber-fan-leads.js",
+      "sha256": "1179b02f5205bc76eb85167c926bf66ed643935515d0370b1750cc2fb1539126",
+      "construction": [
+        "BufferGeometry"
+      ],
+      "source": "Readable simulator module in source.zip",
+      "author": "CORE One Community Guide contributors"
+    },
+    {
+      "path": "gen2/kit-fan-exit.js",
+      "sha256": "538a4fded4963716c2e62a0cf50636754629d145f7fa0ef31b6bd362ea3dfba6",
+      "construction": [
+        "BufferGeometry"
+      ],
+      "source": "Readable simulator module in source.zip",
+      "author": "CORE One Community Guide contributors"
+    },
+    {
+      "path": "gen2/kit-head-duct.js",
+      "sha256": "ce96eced418c6ea586bcad6d1fdae01645a1325bdcca2828d57fe7f4377f6798",
+      "construction": [
+        "BufferGeometry"
+      ],
+      "source": "Readable simulator module in source.zip",
+      "author": "CORE One Community Guide contributors"
+    },
+    {
+      "path": "gen2/kit-hotend-fan-routing.js",
+      "sha256": "ef6037981777ffd7933be1148907dd2c9f8a2dd74c30d4d9687cf11d887e032c",
+      "construction": [
+        "BufferGeometry"
+      ],
+      "source": "Readable simulator module in source.zip",
+      "author": "CORE One Community Guide contributors"
+    },
+    {
+      "path": "gen2/kit-wiper-stock.js",
+      "sha256": "cf6c789f8a7b822879ed8f48dfc1d81d2769357aa729c0f2375d78d71bec38f6",
+      "construction": [
+        "BufferGeometry"
+      ],
+      "source": "Readable simulator module in source.zip",
+      "author": "CORE One Community Guide contributors"
+    },
+    {
+      "path": "gen2/nextruder-runtime.js",
+      "sha256": "dce1cb52d8857226a50c010e31f9d8f03e17fd9b7c60f70b21631e5b46c7639d",
+      "construction": [
+        "BoxGeometry"
+      ],
+      "source": "Readable simulator module in source.zip",
+      "author": "CORE One Community Guide contributors"
+    },
+    {
+      "path": "gen2/rail-stock.js",
+      "sha256": "5b7c1d11c2e63bb6582e9150304de8a8f97e7eaa93009602ed727c5f92d7da26",
+      "construction": [
+        "BufferGeometry",
+        "LatheGeometry"
+      ],
+      "source": "Readable simulator module in source.zip",
+      "author": "CORE One Community Guide contributors"
+    },
+    {
+      "path": "gen2/rear-fan-housing.js",
+      "sha256": "33bce0163b589b6d979f7ff7a1ffc1ef92f7d61b2169cbfa068fb492e3ebb1df",
+      "construction": [
+        "BufferGeometry"
+      ],
+      "source": "Readable simulator module in source.zip",
+      "author": "CORE One Community Guide contributors"
+    },
+    {
+      "path": "gen2/rear-fan-sensor.js",
+      "sha256": "bd1daa2c0c4873bcb743e54a163643cbb7292556e0b82a2f6a8c70098dbd3e79",
+      "construction": [
+        "BufferGeometry"
+      ],
+      "source": "Readable simulator module in source.zip",
+      "author": "CORE One Community Guide contributors"
+    },
+    {
+      "path": "gen2/upgrade-ptfe-port.js",
+      "sha256": "c68c319281f80cb536e37767874f679c2ec24db93de4312c6ef7174617b623ec",
+      "construction": [
+        "ExtrudeGeometry"
+      ],
+      "source": "Readable simulator module in source.zip",
+      "author": "CORE One Community Guide contributors"
+    },
+    {
+      "path": "gen2/upgrade-rivet-geometry.js",
+      "sha256": "c4bc8ab756ad49bbf9589cdf36ad4799e4d4c97372c854de97d74d661aedd191",
+      "construction": [
+        "BufferGeometry",
+        "CylinderGeometry",
+        "ExtrudeGeometry"
+      ],
+      "source": "Readable simulator module in source.zip",
+      "author": "CORE One Community Guide contributors"
+    },
+    {
+      "path": "gen2/wiper-key.js",
+      "sha256": "51a26fd05de216b01eb24cc5d06909cb8446b6db3e7b2e12b0eb3ad2cc8e7cb1",
+      "construction": [
+        "BufferGeometry"
+      ],
+      "source": "Readable simulator module in source.zip",
+      "author": "CORE One Community Guide contributors"
+    },
+    {
+      "path": "gen2/wiper-soft.js",
+      "sha256": "0f32fa00606c823f322eea0308c51a5fd9b4a2a2b05cb48d247a11baf07e5e20",
+      "construction": [
+        "BufferGeometry"
+      ],
+      "source": "Readable simulator module in source.zip",
+      "author": "CORE One Community Guide contributors"
+    },
+    {
+      "path": "gen2/z-motor-sequence-tool.js",
+      "sha256": "4f87fafc0f4a22a4fc4d1c0db4fff354b6ac774ee17a90c5ab78b831f5a4911e",
+      "construction": [
+        "ExtrudeGeometry"
+      ],
+      "source": "Readable simulator module in source.zip",
+      "author": "CORE One Community Guide contributors"
+    }
+  ],
+  "bearing": "LM10LUU teaching exterior generated by rail-stock.js from a 19 mm outside diameter, 55 mm length and 10 mm shaft; native housing and rod retain their existing terms.",
+  "nativeGeometry": "Shared printer bodies, screws and inherited CAD datums retain the separate terms identified in the main product credits. Runtime fitting, animation or referencing a mesh does not change those terms.",
+  "sourceArchive": "./source.zip"
+}

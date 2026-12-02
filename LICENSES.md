@@ -50,3 +50,5 @@ The supplied notices do not relicense unrelated application code or give
 additional rights to third-party documents, photographs, artwork or trademarks.
 
 Protective-earth terminal reference geometry and authored route parameters are CC BY-SA 4.0, CORE One Community Guide contributors. Original runtime, generation and guide metadata code is MIT. Native Prusa CAD and source-derived mating frames retain Open Community License v1. See [harness sources and notices](source/fe-harness-runtime/NOTICE.md), [terminal geometry](source/fe-functional-receptacles/NOTICE.md) and [guide metadata](source/fe-guide-sourcecarry/NOTICES.md).
+
+Gen2 printed-part meshes by Prusa Research and original nominal hardware by CORE One Community Guide contributors use GPL-2.0-only. The [per-model index](dist/gen2-model-credits.json) identifies each model and matching source. The existing model-specific terms for shared printer CAD continue to apply.

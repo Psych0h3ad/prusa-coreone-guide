@@ -757,6 +757,48 @@
         "source/fe-harness-runtime/LICENSE-CC-BY-SA-4.0.txt",
         "source/fe-harness-runtime/LICENSE-OCL-1.0.txt"
       ]
+    },
+    {
+      "id": "gen2-models",
+      "paths": [
+        "dist/assets/edition-gen2/gt15-offset-tool.glb",
+        "dist/assets/edition-gen2/wiper-holder.glb",
+        "dist/assets/edition-gen2/expansion-joint-tool.glb",
+        "dist/assets/edition-gen2/cable-clip.glb",
+        "dist/assets/edition-gen2/printhead-right-lever.glb",
+        "dist/assets/edition-gen2/vent-block.glb",
+        "dist/assets/edition-gen2/filament-body-r2.glb",
+        "dist/assets/edition-gen2/filament-switch.glb",
+        "dist/assets/edition-gen2/filament-lever.glb",
+        "dist/assets/edition-gen2/filament-cover.glb",
+        "dist/assets/edition-gen2/puck-universal.glb",
+        "dist/assets/edition-gen2/nominal-spacer-6x3x10.glb",
+        "dist/assets/edition-gen2/nominal-t21-1p5-drive.glb",
+        "dist/assets/edition-gen2/nominal-grub-screw.glb",
+        "dist/assets/edition-gen2/nominal-new-expansion-joint.glb",
+        "dist/assets/edition-gen2/nominal-joint-shoulder-screw.glb",
+        "dist/assets/edition-gen2/nominal-ptfe-m3-washer.glb",
+        "dist/assets/edition-gen2/nominal-m3x14ct.glb",
+        "dist/assets/edition-gen2/nominal-m3x6r.glb",
+        "dist/assets/edition-gen2/nominal-top-cover-latch.glb",
+        "dist/assets/edition-gen2/nominal-wiper-pad.glb",
+        "dist/assets/edition-gen2/nominal-wiper-release-film.glb",
+        "dist/assets/gen2-installed/nominal-new-expansion-joint-9p5.glb",
+        "dist/assets/gen2-installed/nominal-wiper-pad-fit-v2.glb",
+        "dist/assets/gen2-installed/nominal-wiper-film-fit-v2.glb",
+        "dist/gen2/rear-fan-cover-mesh.js",
+        "dist/gen2/wiper-pad.js"
+      ],
+      "terms": [
+        "GPL-2.0-only for the listed models; existing shared CAD retains its own terms."
+      ],
+      "evidence": [
+        "dist/gen2-model-credits.json",
+        "source/edition-gen2/NOTICES.txt",
+        "source/gen2-public-models/README.txt",
+        "source/gen2-installed/README.txt",
+        "source/edition-gen2/GPL-2.0.txt"
+      ]
     }
   ]
 }

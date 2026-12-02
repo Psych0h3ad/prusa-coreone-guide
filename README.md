@@ -10,6 +10,8 @@ Zモーター交換は前左・前右・後方・前側2個・全3個から選�
 
 [CORE Oneの組み立て](https://psych0h3ad.github.io/prusa-coreone-guide/original.html) · [CORE One+の組み立て・アップグレード](https://psych0h3ad.github.io/prusa-coreone-guide/)
 
+[CORE One+ Gen 2 の組み立て](https://psych0h3ad.github.io/prusa-coreone-guide/gen2.html?flow=build&step=1117497&view=guide&lang=ja) · [CORE One+ から Gen 2 へのアップグレード](https://psych0h3ad.github.io/prusa-coreone-guide/gen2.html?flow=upgrade&step=1116634&view=guide&lang=ja)
+
 - `dist/`：ブラウザー用コード、表示データ、GLB・STL・BINモデル。
 - `scripts/`：データ生成・確認用のソース。
 - `source/`：firmware原典と[再生成の案内](source/SOURCES.md)。
