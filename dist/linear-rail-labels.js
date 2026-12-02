@@ -60,11 +60,6 @@ export const LINEAR_RAIL_LABELS={
     "Každou pojistku lehce stiskněte úzkými kleštěmi a vytáhněte. Vyjmuté pojistky už nebudete potřebovat.",
     "Jeden Stift mit einer Spitzzange leicht zusammendrücken und herausziehen. Die entfernten Stifte werden nicht mehr benötigt."
   ],
-  "レールを下へ押さえながら、公式写真の1〜6の順にM3×6を本締めしてください。": [
-    "Press the rail down and firmly tighten the M3×6 screws in order 1–6 shown in the official photo.",
-    "Kolejnici tlačte dolů a šrouby M3×6 dotáhněte v pořadí 1–6 podle oficiální fotografie.",
-    "Schiene nach unten drücken und M3×6 in der Reihenfolge 1–6 auf dem offiziellen Foto festziehen."
-  ],
   "両端から3番目の穴へM3×6を1本入れる": [
     "Insert one M3×6 in the third holes from both ends",
     "Vložte jeden šroub M3×6 do třetího otvoru od obou konců",
@@ -80,64 +75,69 @@ export const LINEAR_RAIL_LABELS={
     "Vložte jeden šroub M3×6 do prvního otvoru na obou koncích",
     "Eine M3×6 in die erste Bohrung an beiden Enden einsetzen"
   ],
-  "公式写真の順番 1：M3×6を本締めする": [
-    "Official photo order 1: firmly tighten the M3×6",
-    "Pořadí na fotografii 1: dotáhněte M3×6",
-    "Fotoreihenfolge 1: M3×6 festziehen"
-  ],
   "後ろ側からM3×8rTを1本ずつ締める 1 / 6": [
     "Tighten one M3×8rT from the back: 1 / 6",
     "Zezadu utáhněte jeden M3×8rT: 1 / 6",
     "M3×8rT einzeln von hinten festziehen: 1 / 6"
-  ],
-  "公式写真の順番 2：M3×6を本締めする": [
-    "Official photo order 2: firmly tighten the M3×6",
-    "Pořadí na fotografii 2: dotáhněte M3×6",
-    "Fotoreihenfolge 2: M3×6 festziehen"
   ],
   "後ろ側からM3×8rTを1本ずつ締める 2 / 6": [
     "Tighten one M3×8rT from the back: 2 / 6",
     "Zezadu utáhněte jeden M3×8rT: 2 / 6",
     "M3×8rT einzeln von hinten festziehen: 2 / 6"
   ],
-  "公式写真の順番 3：M3×6を本締めする": [
-    "Official photo order 3: firmly tighten the M3×6",
-    "Pořadí na fotografii 3: dotáhněte M3×6",
-    "Fotoreihenfolge 3: M3×6 festziehen"
-  ],
   "後ろ側からM3×8rTを1本ずつ締める 3 / 6": [
     "Tighten one M3×8rT from the back: 3 / 6",
     "Zezadu utáhněte jeden M3×8rT: 3 / 6",
     "M3×8rT einzeln von hinten festziehen: 3 / 6"
-  ],
-  "公式写真の順番 4：M3×6を本締めする": [
-    "Official photo order 4: firmly tighten the M3×6",
-    "Pořadí na fotografii 4: dotáhněte M3×6",
-    "Fotoreihenfolge 4: M3×6 festziehen"
   ],
   "後ろ側からM3×8rTを1本ずつ締める 4 / 6": [
     "Tighten one M3×8rT from the back: 4 / 6",
     "Zezadu utáhněte jeden M3×8rT: 4 / 6",
     "M3×8rT einzeln von hinten festziehen: 4 / 6"
   ],
-  "公式写真の順番 5：M3×6を本締めする": [
-    "Official photo order 5: firmly tighten the M3×6",
-    "Pořadí na fotografii 5: dotáhněte M3×6",
-    "Fotoreihenfolge 5: M3×6 festziehen"
-  ],
   "後ろ側からM3×8rTを1本ずつ締める 5 / 6": [
     "Tighten one M3×8rT from the back: 5 / 6",
     "Zezadu utáhněte jeden M3×8rT: 5 / 6",
     "M3×8rT einzeln von hinten festziehen: 5 / 6"
   ],
-  "公式写真の順番 6：M3×6を本締めする": [
-    "Official photo order 6: firmly tighten the M3×6",
-    "Pořadí na fotografii 6: dotáhněte M3×6",
-    "Fotoreihenfolge 6: M3×6 festziehen"
-  ],
   "後ろ側からM3×8rTを1本ずつ締める 6 / 6": [
     "Tighten one M3×8rT from the back: 6 / 6",
     "Zezadu utáhněte jeden M3×8rT: 6 / 6",
     "M3×8rT einzeln von hinten festziehen: 6 / 6"
+  ],
+  "正面から見て左端、右端の順に始め、左右交互に中央へ進みます。レールを下へ押さえたまま、M3×6を1本ずつ本締めしてください。": [
+    "Face the front of the printer. Hold the rail down and tighten one M3×6 at a time, starting at the far left, then the far right. Alternate sides as you work toward the centre.",
+    "Postavte se před tiskárnu. Tlačte kolejnici dolů a postupně dotahujte šrouby M3×6. Začněte krajním levým a pak krajním pravým šroubem. Střídejte strany směrem ke středu.",
+    "Blicken Sie von vorn auf den Drucker. Drücken Sie die Schiene nach unten. Ziehen Sie zuerst die Schraube M3×6 ganz links und dann die ganz rechts fest. Arbeiten Sie abwechselnd von beiden Seiten zur Mitte."
+  ],
+  "左端のM3×6を本締めする": [
+    "Tighten the leftmost M3×6 screw",
+    "Dotáhněte šroub M3×6 zcela vlevo",
+    "Schraube M3×6 ganz links festziehen"
+  ],
+  "右端のM3×6を本締めする": [
+    "Tighten the rightmost M3×6 screw",
+    "Dotáhněte šroub M3×6 zcela vpravo",
+    "Schraube M3×6 ganz rechts festziehen"
+  ],
+  "左から2本目のM3×6を本締めする": [
+    "Tighten the second M3×6 screw from the left",
+    "Dotáhněte druhý šroub M3×6 zleva",
+    "Zweite Schraube M3×6 von links festziehen"
+  ],
+  "右から2本目のM3×6を本締めする": [
+    "Tighten the second M3×6 screw from the right",
+    "Dotáhněte druhý šroub M3×6 zprava",
+    "Zweite Schraube M3×6 von rechts festziehen"
+  ],
+  "左から3本目のM3×6を本締めする": [
+    "Tighten the third M3×6 screw from the left",
+    "Dotáhněte třetí šroub M3×6 zleva",
+    "Dritte Schraube M3×6 von links festziehen"
+  ],
+  "右から3本目のM3×6を本締めする": [
+    "Tighten the third M3×6 screw from the right",
+    "Dotáhněte třetí šroub M3×6 zprava",
+    "Dritte Schraube M3×6 von rechts festziehen"
   ]
 };

@@ -4625,8 +4625,8 @@
     },
     {
       "path": "dist/credits.html",
-      "bytes": 100847,
-      "sha256": "eabbc6cda18d1d9769058bed72b54d8be2925bcb2114303927d14b906219d295"
+      "bytes": 100845,
+      "sha256": "c27a0c8e5340c755cbdd83e5faafb0d5cc2a3c3c6adde7d3fcb20138ae2f4c73"
     },
     {
       "path": "dist/credits.js",
@@ -5384,8 +5384,8 @@
     },
     {
       "path": "dist/index.html",
-      "bytes": 70523,
-      "sha256": "0904795e9d92aabbba5922415b83e38d8ebce4039b5e40b4644a28d90bbae8d2"
+      "bytes": 70521,
+      "sha256": "53e819558b873fe05202dac15469634b377a414d29fe27135b3ad5030db86c66"
     },
     {
       "path": "dist/initial-setup-data.js",
@@ -5562,8 +5562,8 @@
     },
     {
       "path": "dist/linear-rail-labels.js",
-      "bytes": 8274,
-      "sha256": "0abae67dce77b7e24fa25f9071b029b10460b5fd54c24b9c967895c3ce1d5d7f",
+      "bytes": 8509,
+      "sha256": "3d0618c05497a2ba8bfe427a0275d15c5d074af705d6f430ae4db0cf0ca0d3d0",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -5574,8 +5574,8 @@
     },
     {
       "path": "dist/linear-rail-plan.js",
-      "bytes": 5545,
-      "sha256": "5151fb8d78e3fbbc12759fcbffe6fb34a2af19bf94351e12573916bfc4f9c2b5",
+      "bytes": 5753,
+      "sha256": "f2c9edc993f2efd5e58536c432f31fbe8c471c8ac97620e8d58e644c87729a45",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -6004,8 +6004,8 @@
     },
     {
       "path": "dist/maintenance.html",
-      "bytes": 67221,
-      "sha256": "ff3eaf522d3a5a1016ab3c5ab0be27f9ef69820b557f28acab1e04db8e3c7009"
+      "bytes": 67219,
+      "sha256": "3673accf95f0434e4d23571ae8a4f7f80b2b962ba55388364dd8d270158f0124"
     },
     {
       "path": "dist/maintenance.js",
@@ -6268,8 +6268,8 @@
     },
     {
       "path": "dist/original.html",
-      "bytes": 70464,
-      "sha256": "a12f775f4c44a7463d42db4683e270a758832b43610459d5941dd09692f54ad7"
+      "bytes": 70462,
+      "sha256": "bc3ca7a0cb288f7140319dc60c2bc146e6f666db191bdd08b5b0cab553406c27"
     },
     {
       "path": "dist/original/alignment.js",
@@ -7114,8 +7114,8 @@
     },
     {
       "path": "dist/viewer-loader.js",
-      "bytes": 16036,
-      "sha256": "736d30c15ad29dee67f5edab6c23901fbca497c0b0c5bb5949e6f0530a2f501f",
+      "bytes": 16046,
+      "sha256": "f46dfc1465486536e89b4e7782cbb25ae0986bcd5b5a7b5afb22bf23488fd077",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
