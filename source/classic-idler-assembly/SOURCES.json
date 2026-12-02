@@ -1,0 +1,65 @@
+{
+  "publisher": "Prusa Research",
+  "steps": [
+    {
+      "book": 2251,
+      "step": 3,
+      "url": "https://help.prusa3d.com/guide/6-nextruder-assembly_849034#849110"
+    },
+    {
+      "book": 2251,
+      "step": 11,
+      "url": "https://help.prusa3d.com/guide/6-nextruder-assembly_849034#849522"
+    },
+    {
+      "book": 2251,
+      "step": 15,
+      "url": "https://help.prusa3d.com/guide/6-nextruder-assembly_849034#849693"
+    },
+    {
+      "book": 2251,
+      "step": 16,
+      "url": "https://help.prusa3d.com/guide/6-nextruder-assembly_849034#849769"
+    },
+    {
+      "book": 2251,
+      "step": 17,
+      "url": "https://help.prusa3d.com/guide/6-nextruder-assembly_849034#849813"
+    },
+    {
+      "book": 2251,
+      "step": 18,
+      "url": "https://help.prusa3d.com/guide/6-nextruder-assembly_849034#849851"
+    },
+    {
+      "book": 2321,
+      "step": 3,
+      "url": "https://help.prusa3d.com/guide/6-nextruder-assembly_982284#993064"
+    },
+    {
+      "book": 2321,
+      "step": 11,
+      "url": "https://help.prusa3d.com/guide/6-nextruder-assembly_982284#993468"
+    },
+    {
+      "book": 2321,
+      "step": 15,
+      "url": "https://help.prusa3d.com/guide/6-nextruder-assembly_982284#993631"
+    },
+    {
+      "book": 2321,
+      "step": 16,
+      "url": "https://help.prusa3d.com/guide/6-nextruder-assembly_982284#993707"
+    },
+    {
+      "book": 2321,
+      "step": 17,
+      "url": "https://help.prusa3d.com/guide/6-nextruder-assembly_982284#993751"
+    },
+    {
+      "book": 2321,
+      "step": 18,
+      "url": "https://help.prusa3d.com/guide/6-nextruder-assembly_982284#993789"
+    }
+  ]
+}

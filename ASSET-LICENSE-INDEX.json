@@ -838,6 +838,30 @@
         "source/workbench-navigation/LICENSE.txt",
         "source/workbench-navigation/PREFERRED-SOURCE.json"
       ]
+    },
+    {
+      "id": "classic-idler-assembly",
+      "paths": [
+        "source/classic-idler-assembly/",
+        "dist/classic-idler-viewer.js",
+        "dist/cable-assembly/classic-idler-text.js",
+        "dist/classic-idler-spring-hardware.js",
+        "dist/classic-idler-mount.js",
+        "dist/classic-idler-words.js",
+        "dist/classic-idler-viewer-loader.js"
+      ],
+      "terms": [
+        "MIT for original program and guide metadata contributions",
+        "Existing component notices apply to the integrated viewer and referenced assets",
+        "Prusa Research OCL v1 for native CAD and source-derived frames"
+      ],
+      "evidence": [
+        "source/classic-idler-assembly/NOTICES.md",
+        "source/classic-idler-assembly/PREFERRED-SOURCE.json",
+        "source/classic-idler-assembly/SOURCES.json",
+        "source/classic-idler-assembly/LICENSE-MIT.txt",
+        "dist/licenses/OCL-1.0.txt"
+      ]
     }
   ]
 }

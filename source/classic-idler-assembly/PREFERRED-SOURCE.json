@@ -1,0 +1,34 @@
+{
+  "runtime": [
+    {
+      "distribution": "dist/classic-idler-viewer.js",
+      "source": "source/classic-idler-assembly/runtime/classic-idler-viewer.js",
+      "sha256": "f2a0c259514e6435c4441f47c8e70891ef4a3c6b2f686a8601e4239de80b9a15"
+    },
+    {
+      "distribution": "dist/cable-assembly/classic-idler-text.js",
+      "source": "source/classic-idler-assembly/runtime/cable-assembly/classic-idler-text.js",
+      "sha256": "dfa9a511f2472f6d262ed72ddc3761714f4b3e2244d0077814f998e4c94b7545"
+    },
+    {
+      "distribution": "dist/classic-idler-spring-hardware.js",
+      "source": "source/classic-idler-assembly/runtime/classic-idler-spring-hardware.js",
+      "sha256": "975de58039b81fcbc46d83321b77fa8016eda0dd6ee6867746ded88dfda9057a"
+    },
+    {
+      "distribution": "dist/classic-idler-mount.js",
+      "source": "source/classic-idler-assembly/runtime/classic-idler-mount.js",
+      "sha256": "05d3ac5520c4ef57e909174401c669f66cc78c25700f559f2ac98fc2077d62cc"
+    },
+    {
+      "distribution": "dist/classic-idler-words.js",
+      "source": "source/classic-idler-assembly/runtime/classic-idler-words.js",
+      "sha256": "5235672a5b64bab281a912daf5c97f9c863e2d45df57e56d85753cf6db39cf5e"
+    },
+    {
+      "distribution": "dist/classic-idler-viewer-loader.js",
+      "source": "source/classic-idler-assembly/runtime/classic-idler-viewer-loader.js",
+      "sha256": "3914b773cd6ed4ab9441cc6ccbe32a9d57b1ec70c16c472c8f33fe0a5552b169"
+    }
+  ]
+}
