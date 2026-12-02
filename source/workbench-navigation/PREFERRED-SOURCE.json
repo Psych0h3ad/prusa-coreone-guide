@@ -54,36 +54,61 @@
       "source": "source/workbench-navigation/runtime/guide-access.css",
       "distribution": "dist/guide-access.css",
       "sha256": "3c06f873f0fc585ceca39bf050a4525d837689700562fed27e6ae3bebb7a7b91"
+    },
+    {
+      "source": "source/workbench-navigation/runtime/maintenance-assembly-return.js",
+      "distribution": "dist/maintenance-assembly-return.js",
+      "sha256": "a42ab06e4458fc0bf5f9a32a3a72b6a9a96f1bf9448bf5234775e1913faab937"
     }
   ],
   "hosts": [
     {
       "path": "dist/index.html",
-      "sha256": "73c061a62dd81fb7e05a0ed1bd5ef4f6115eb05db9e52dc33096e06c7f164c65"
+      "sha256": "18c3a81fd98d8029934cd00e77cc6c42dae6808bc09304de28227b0a85129017"
     },
     {
       "path": "dist/original.html",
-      "sha256": "c079bcc19c5e7f264f0d9a3d8c378c48e5ae9a5e824170914493234696df0829"
+      "sha256": "14269426acfbb1a9dfe3aae19e23b77b77a8a14397274e0f7e17f457ab6e464b"
     },
     {
       "path": "dist/gen2.html",
-      "sha256": "1941a0edcf764285bd3bbaec6238d13088c638def2c934eb3a98b6605a5b7a98"
+      "sha256": "d2d371a600425b3806890ffe7943e4b02548c80b9abf6d15c39d3c4acb418b8f"
     },
     {
       "path": "dist/maintenance.html",
-      "sha256": "44ec10268858a7cdcfc718b02041fc7476814affd67423342330c97baddf1c3a"
+      "sha256": "0bbcf51181ae7e96a1faef04b22b18b2f8c36b36bac2f793aef4997cd2106d38"
     },
     {
       "path": "dist/app.js",
-      "sha256": "314aa87c7c39a304204f6e5642911191ee3ce6a48849b97b57c084d0eb9600af"
+      "sha256": "815c91e4c7f1efa569a95d6018e41f9cd8ef256d7918f6c4cbd9e25b92b1180b"
     },
     {
       "path": "dist/gen2-dist/app.js",
-      "sha256": "6f6e0f6cbcf5b7c6dcae490310f346ca4b95b356c96c1694bbfa48aa2c407ecf"
+      "sha256": "fb549a6fe93422b69e2ee1c3327287dc1086f1fa25c50d69fe0500ce2babbe5c"
     },
     {
       "path": "dist/maintenance.js",
-      "sha256": "4a68ffd97d993a58b5410aca5b065cb5f7736e7aad586e4f66f6c5bf8ae63417"
+      "sha256": "bf6cc52ddf409c51b51b882a18d918665e335b7e25ccf8b5dcd3c3c67b1a81c5"
+    },
+    {
+      "path": "dist/maintenance.css",
+      "sha256": "bdb6d334ab8b36a0915b3811873dc3bfa14f3a3151b67a7d11bea865822c3678"
+    },
+    {
+      "path": "dist/original/bootstrap.js",
+      "sha256": "fd496383e9326ad486738d319c645e33ad26d5246a3a563b2e3a0ec8c4bf90f7"
+    },
+    {
+      "path": "dist/gen2/bootstrap.js",
+      "sha256": "0a48c48f0d29ac93ade2e093655c793c7de221a476a9a451d4f1f112a184fb2a"
+    },
+    {
+      "path": "dist/i18n.js",
+      "sha256": "b546640170e2da72530ef89a3f530327a0d4e7675d572ec1f2c905efe0fcfacb"
+    },
+    {
+      "path": "dist/gen2-dist/i18n.js",
+      "sha256": "3dcf8b61719d6739108f5e2e74e850fe3c8f445f69b0dd6e100eafefd9048e35"
     }
   ]
 }

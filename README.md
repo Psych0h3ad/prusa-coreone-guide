@@ -1,14 +1,14 @@
 # CORE One ガイドのソース
 
-公開プレビュー。
+公開プレビュー。 [ガイド一覧（同じブラウザーで続きから再開）](https://psych0h3ad.github.io/prusa-coreone-guide/)
 
-CORE One（初代）とCORE One+の組み立て、CORE OneからCORE One+へのアップグレード、メンテナンスのガイドです。
+CORE One（初代）、CORE One+、CORE One+ Gen 2の組み立て、初代からCORE One+、CORE One+からGen 2へのアップグレード、メンテナンスのガイドです。
 公式手順に対応する説明と写真をサイト内で確認できます。
 Zモーター交換は前左・前右・後方・前側2個・全3個から選べます。端子を通す穴や取り付け方向を3Dで確認できます。
 
 [Zモーターの交換手順](https://psych0h3ad.github.io/prusa-coreone-guide/maintenance.html?task=z-motor-replacement&step=1&view=guide&lang=ja)
 
-[CORE Oneの組み立て](https://psych0h3ad.github.io/prusa-coreone-guide/original.html) · [CORE One+の組み立て・アップグレード](https://psych0h3ad.github.io/prusa-coreone-guide/)
+[CORE Oneの組み立て](https://psych0h3ad.github.io/prusa-coreone-guide/original.html) · [CORE One+の組み立て](https://psych0h3ad.github.io/prusa-coreone-guide/index.html?flow=build&lang=ja) · [CORE OneからCORE One+へのアップグレード](https://psych0h3ad.github.io/prusa-coreone-guide/index.html?flow=upgrade&lang=ja)
 
 [CORE One+ Gen 2 の組み立て](https://psych0h3ad.github.io/prusa-coreone-guide/gen2.html?flow=build&step=1117497&view=guide&lang=ja) · [CORE One+ から Gen 2 へのアップグレード](https://psych0h3ad.github.io/prusa-coreone-guide/gen2.html?flow=upgrade&step=1116634&view=guide&lang=ja)
 

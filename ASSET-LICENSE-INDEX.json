@@ -831,7 +831,8 @@
         "dist/service-task-finder.js",
         "dist/service-task-finder.css",
         "dist/guide-access.js",
-        "dist/guide-access.css"
+        "dist/guide-access.css",
+        "dist/maintenance-assembly-return.js"
       ],
       "terms": [
         "MIT for original navigation, search and reading code. The numeric step references identify official Prusa Help manual anchors."

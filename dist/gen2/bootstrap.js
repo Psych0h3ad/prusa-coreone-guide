@@ -1,7 +1,7 @@
 import {installGen2Kit} from './register-kit.js';
 import {installGen2Upgrade} from './register-upgrade.js';
 const kit=installGen2Kit(),upgrade=installGen2Upgrade();
-const url=new URL(location.href);if(!['build','upgrade'].includes(url.searchParams.get('flow')))url.searchParams.set('flow','build');history.replaceState(null,'',url);
+const url=new URL(location.href);if(!['build','upgrade'].includes(url.searchParams.get('flow')))url.searchParams.set('flow','build');history.replaceState(history.state,'',url);
 document.documentElement.dataset.edition=kit.edition;
 document.documentElement.dataset.gen2Preview='true';
 const count=url.searchParams.get('flow')==='upgrade'?upgrade.stages:kit.stages;

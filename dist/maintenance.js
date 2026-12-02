@@ -1,3 +1,4 @@
+import {assemblyReturnLink} from './maintenance-assembly-return.js?v=return-a42ab06e4458fc';
 import {guideLink, localizeGuideLinks, rememberGuide} from './guide-access.js?v=guide251-ad227e87aea9b9';
 import {attachResourceMonitor} from './resource-monitor.js';
 import {filamentOutcomeHTML,filamentOutcome} from './filament-maintenance-controls.js';
@@ -31,6 +32,7 @@ Object.assign(UI,{nextScreen:'次の画面|Next screen|Další obrazovka|Nächst
 Object.assign(UI,{photoCount:'写真|Photo|Fotografie|Foto',previousPhoto:'前の写真|Previous photo|Předchozí fotografie|Vorheriges Foto',nextPhoto:'次の写真|Next photo|Další fotografie|Nächstes Foto',enlargePhoto:'写真を拡大|Enlarge photo|Zvětšit fotografii|Foto vergrößern',reducePhoto:'拡大を解除|Reduce photo|Zmenšit fotografii|Foto verkleinern',photoError:'写真を読み込めませんでした。|The photo could not load.|Fotografii se nepodařilo načíst.|Das Foto konnte nicht geladen werden.',retryPhoto:'写真を再読み込み|Retry photo|Znovu načíst fotografii|Foto erneut laden',returnToTask:'作業に戻る|Return to task|Zpět k úkonu|Zurück zur Aufgabe',sources:'公式原文・出典|Original guide & sources|Původní návod a zdroje|Originalanleitung und Quellen'});
 Object.assign(UI,{photoLoading:'写真を読み込んでいます…|Loading photo…|Načítání fotografie…|Foto wird geladen…'});
 for(const k in UI)UI[k]=UI[k].split('|');
+const updateAssemblyReturn=assemblyReturnLink();
 const u=k=>text(UI[k]),KEY='prusa-assembly-lab-maintenance-v1';
 function openFirmwarePractice(){openDialog(text(['プリンターの画面操作','Printer screen controls','Ovládání displeje tiskárny','Bedienung des Druckerdisplays']),'<div id="firmware-dialog-content"></div>');createFirmwareNavigation($('#firmware-dialog-content'),{language:currentLanguage}).update(task(),task().steps[record().index]);}
 const firmwareGuide=createFirmwareStepGuide($('#firmware-step-guide'),{language:currentLanguage,onPractice:openFirmwarePractice,onChange:event=>{syncInitialSetupFrame(event);updateBottom();}});
@@ -63,7 +65,7 @@ function save(){
      rememberGuide('service');
    }catch{toast(u('storageError'));}
  }
- const url=new URL(location.href);url.searchParams.set('task',state.task);url.searchParams.set('step',record().index+1);url.searchParams.set('view',view);if(state.task==='clog')url.searchParams.set('symptom',state.symptom);else url.searchParams.delete('symptom');maintenanceSharing.updateURL(url);history.replaceState(null,'',url);}
+ const url=new URL(location.href);url.searchParams.set('task',state.task);url.searchParams.set('step',record().index+1);url.searchParams.set('view',view);if(state.task==='clog')url.searchParams.set('symptom',state.symptom);else url.searchParams.delete('symptom');maintenanceSharing.updateURL(url);history.replaceState(history.state,'',url);}
 import {renderSideIRControls} from './side-ir-service-controls.js';
 import {renderTensionerControls} from './tensioner-service-controls.js';
 import {tensionerServicePrepared,waitForTensionerService,cancelTensionerServiceWait} from './tensioner-service-runtime.js';
@@ -150,7 +152,7 @@ async function ensureViewer(){
  try{const [{prepareServiceCoverAssets},{installMaintenanceModel,prepareXBuddyCompleteAssets},{PrinterViewer}]=await Promise.all([import('./service-cover-variant.js?v=20261112-105'),import('./maintenance-model.js?v=20261113-116'),import('./viewer.js?v=20261113-116')]);if(requestedCoverVariant()==='early'){await prepareServiceCoverAssets();if(requestedCoverVariant()==='early')setCoverVariant('early',{persist:!maintenanceSharing.preview});}if(xBuddyReady.disposed){preparation.finish();loading=false;return;}viewer=new PrinterViewer($('#canvas-container'),key=>{$('#cad-context').textContent=PARTS[key]?.name||'CORE One+';},ok=>{preparation.finish();loading=false;if(!ok){failed=true;$('#service-model-error').hidden=false;return;}modelBinding=installMaintenanceModel(viewer,tasks,text);renderModel();viewer.resize();});preparation.handoff();}
  catch(error){console.error('3D startup failed',error);preparation.finish();loading=false;if(xBuddyReady.disposed)return;failed=true;$('#service-model-error').hidden=false;}
 }
-function setView(next){view=next==='screen'&&!firmwareGuide.available?'guide':next;$('.service-workspace').dataset.serviceView=view;document.querySelectorAll('button[data-service-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.serviceView===view)));$('#firmware-open').setAttribute('aria-pressed',String(view==='screen'));if(view==='model'||!compact.matches&&!firmwareGuide.available&&view!=='screen')ensureViewer();else if(viewer){viewer.playing=false;viewer.autoplayPending=false;}requestAnimationFrame(()=>viewer?.resize());save();updateBottom();}
+function setView(next){view=next==='screen'&&!firmwareGuide.available?'guide':next;$('.service-workspace').dataset.serviceView=view;updateAssemblyReturn?.(currentLanguage(),view);document.querySelectorAll('button[data-service-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.serviceView===view)));$('#firmware-open').setAttribute('aria-pressed',String(view==='screen'));if(view==='model'||!compact.matches&&!firmwareGuide.available&&view!=='screen')ensureViewer();else if(viewer){viewer.playing=false;viewer.autoplayPending=false;}requestAnimationFrame(()=>viewer?.resize());save();updateBottom();}
 function updateBottom(){const a=task(),r=record(),indices=eligible(),last=r.index===indices.at(-1),all=r.checked.length===a.steps.length;const nativeModel=initialModelNativeFrame();$('#service-previous').disabled=r.index===indices[0]&&!(nativeModel&&firmwareGuide.hasPrevious);$('#service-next-preview').disabled=last;$('#service-next').disabled=view==='guide'&&!r.checked.includes(r.index);$('#service-next').textContent=(view==='screen'||nativeModel)&&firmwareGuide.hasNext?u('nextScreen'):view!=='guide'?(last?u('review'):a.id==='clog'?u('nextArea'):u('previewNext')):last?(all?u('finish'):u('remaining')):u('next');updateInitialPhaseCaption();}
 const taskFinder=createTaskFinder({dialog:$('#service-finder'),triggers:[...document.querySelectorAll('[data-task-finder-open]')],tasks,categories,symptoms:CLOG_SYMPTOMS,language:currentLanguage,current:()=>state.task});
 function render(){

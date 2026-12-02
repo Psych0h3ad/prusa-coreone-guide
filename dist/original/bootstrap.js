@@ -1,7 +1,7 @@
 import {originalExitLanguage} from './authored-languages.js';
 import {installOriginal} from './register.js';
 const registration=installOriginal();
-const url=new URL(location.href);url.searchParams.set('flow','build');history.replaceState(null,'',url);
+const url=new URL(location.href);url.searchParams.set('flow','build');history.replaceState(history.state,'',url);
 // Other editions start a fresh document with their own canonical module graph.
 document.addEventListener('click',event=>{
  const button=event.target.closest('[data-flow="upgrade"]');if(!button)return;

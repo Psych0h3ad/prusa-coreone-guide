@@ -1,3 +1,4 @@
+import {workingAssemblyEntry,bindMaintenanceDeparture} from '../maintenance-assembly-return.js?v=return-a42ab06e4458fc';
 import {guideLink, localizeGuideLinks, rememberGuide} from '../guide-access.js?v=guide251-ad227e87aea9b9';
 import {createStepFinder} from '../step-finder.js';
 import {installOperationNav} from '../operation-nav.js';
@@ -57,7 +58,7 @@ let state=restoreProgress(storedProgress,FLOWS);
 const requestedFlow=new URL(location.href).searchParams.get('flow');if(['build','upgrade'].includes(requestedFlow)&&!new URL(location.href).searchParams.has('step'))state.flow=requestedFlow;
 const initialSharedStep=readAssemblyStepLink(location.href,FLOWS,{defaultFlow:state.flow});
 state=applyAssemblyStepLink(state,initialSharedStep);
-let sharedPreview=initialSharedStep.requested,pendingSharedStep=initialSharedStep.valid?initialSharedStep:null,nextHistoryMode='replace';
+let sharedPreview=initialSharedStep.requested&&!workingAssemblyEntry(location.href),pendingSharedStep=initialSharedStep.valid?initialSharedStep:null,nextHistoryMode='replace';
 const recheckCount=Object.entries(FLOWS).reduce((count,[flow,f])=>{
  const prior=storedProgress?.[flow];
  return count+f.steps.filter((s,i)=>(Array.isArray(prior?.done)&&prior.done.includes(i)&&!state[flow].done.includes(i))||(
@@ -168,7 +169,7 @@ function chapterPicker(){
  pauseForReference();
  modal(`<h2 class="modal-title">工程一覧</h2><p class="modal-intro">${esc(f.title)}</p>
    <div data-finder-anchor hidden></div>
-   <div class="chapter-menu-actions"><button data-first-unfinished>未確認の手順へ</button><button data-open-library>パーツライブラリ</button>${guideLink(currentLanguage())}</div>
+   <div class="chapter-menu-actions"><button data-first-unfinished>未確認の手順へ</button><button data-open-library>パーツライブラリ</button>${guideLink(currentLanguage())}<a class="guide-access-link" data-maintenance-departure data-language-link data-no-translate href="${esc($('.maintenance-entry').href)}">${esc(t('メンテナンス'))}</a></div>
    <details class="chapter-settings"><summary data-no-translate>${stepFinder.settingsLabel()}</summary>${languageControl()}<div class="chapter-menu-actions"><button data-flow="build">${FLOWS.build.manualID===2454?esc(FLOWS.build.title):FLOWS.build.manualID===2251?FLOWS.build.title:'CORE One+ 組み立て'}</button><button data-flow="upgrade">${FLOWS.upgrade.manualID===2435?esc(FLOWS.upgrade.title):'CORE One → CORE One+'}</button></div></details>
    <div class="chapter-menu" id="chapter-menu"></div>`);
  stepFinder.mountPicker($('#chapter-menu'));
@@ -186,7 +187,7 @@ function save(){if(sharedPreview){$('#save-status').innerHTML=`<i></i> ${t('共�
    localStorage.setItem(key,JSON.stringify(encodeEditionProgress(state,FLOWS)));
    rememberGuide(state.flow === 'upgrade' ? 'gen2-upgrade' : 'gen2-build');
  }catch{ok=false;}
- $('#save-status').innerHTML=`<i></i> ${ok?'進捗を保存済み':'このセッションで進捗を保持'}`;}
+ $('#save-status').innerHTML=`<i></i> ${t(ok?'進捗を保存済み':'このセッションで進捗を保持')}`;}
 function toast(s){$('#toast').textContent=t(s);$('#toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('visible'),3000);}
 const current=()=>displayStep(FLOWS[state.flow].steps[state[state.flow].index]);
 const checks=s=>s.checks||['公式の同じ手順を確認した'];
@@ -215,7 +216,7 @@ function sharedContext(withOperation=true){
 function syncSharedLocation(){
  refreshOperationNav();
  const context=sharedContext(mobileView==='model'||!compact.matches),canonical=new URL(buildAssemblyStepURL(location.href,context)),route=canonical.pathname.split('/').at(-1),local=new URL(route||'index.html',location.href);local.search=canonical.search;local.hash='';
- if(local.href!==location.href)history[nextHistoryMode==='push'?'pushState':'replaceState'](null,'',local);nextHistoryMode='replace';
+ if(local.href!==location.href)history[nextHistoryMode==='push'?'pushState':'replaceState'](nextHistoryMode==='push'?null:history.state,'',local);nextHistoryMode='replace';
 }
 function shareSummary(){const s=current();return `${FLOWS[state.flow].title} · ${s.chapter+1}.${s.officialStep} ${s.title}`;}
 function assemblyShareLinks(){
@@ -224,6 +225,7 @@ function assemblyShareLinks(){
 }
 const stepSharing=createStepSharing({language:currentLanguage,beforeOpen:pauseForReference,getLinks:assemblyShareLinks,summary:shareSummary});
 $('.stage-actions').append(stepSharing.button());
+bindMaintenanceDeparture(()=>!sharedPreview,syncSharedLocation);
 const refreshOperationNav=installOperationNav({
  panel:$('#operation-panel'),language:currentLanguage,translate:t,position:shareOperationPosition,
  getViewer:()=>!referenceOnly()&&!explore&&comparison!=='before'&&viewer?.state?.flow===state.flow&&viewer.state.index===state[state.flow].index?viewer:null,
@@ -351,7 +353,7 @@ addEventListener('popstate',()=>{
   const target=readAssemblyStepLink(href,FLOWS,{defaultFlow:state.flow});
   if(!target.valid){if(target.invalid)toast('指定された手順が見つかりませんでした。工程一覧から選択してください。');return;}
   $('#modal').close();document.querySelector('.step-share-dialog[open]')?.close();
-  state=applyAssemblyStepLink(state,target);sharedPreview=target.requested;pendingSharedStep=target;comparison=target.comparison;explore=target.explore;mobileView=target.view||mobileView;nextHistoryMode='replace';pendingFocus=undefined;pendingOperation=undefined;render();if(mobileView==='model'||!compact.matches)ensureViewer();
+  state=applyAssemblyStepLink(state,target);sharedPreview=target.requested&&!workingAssemblyEntry(href);pendingSharedStep=target;comparison=target.comparison;explore=target.explore;mobileView=target.view||mobileView;nextHistoryMode='replace';pendingFocus=undefined;pendingOperation=undefined;render();if(mobileView==='model'||!compact.matches)ensureViewer();
  }).catch(error=>console.error(error));
 });
 if(initialSharedStep.invalid)toast('指定された手順が見つかりませんでした。工程一覧から選択してください。');

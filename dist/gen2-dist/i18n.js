@@ -110,7 +110,7 @@ export async function setLanguage(next,{persist=true}={}){
  if(token!==request)return false;
  language=next;untranslated.clear();applyData(pack);document.documentElement.lang=next;
  if(persist)try{localStorage.setItem(storageKey,next);}catch{}
- try{const url=new URL(location.href);url.searchParams.set('lang',next);history.replaceState(null,'',url);
+ try{const url=new URL(location.href);url.searchParams.set('lang',next);history.replaceState(history.state,'',url);
   for(const link of document.querySelectorAll('a[data-language-link]')){const target=new URL(link.getAttribute('href'),url);if(target.origin===url.origin){target.searchParams.set('lang',next);link.setAttribute('href',target.href);}}
  }catch{}
  for(const select of document.querySelectorAll('[data-language]'))select.value=next;
