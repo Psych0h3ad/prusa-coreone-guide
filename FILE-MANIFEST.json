@@ -4625,8 +4625,8 @@
     },
     {
       "path": "dist/credits.html",
-      "bytes": 100845,
-      "sha256": "c27a0c8e5340c755cbdd83e5faafb0d5cc2a3c3c6adde7d3fcb20138ae2f4c73"
+      "bytes": 100875,
+      "sha256": "c9168c390cd7d4f26f569385ca4b08e5d272b1e212835d12d412eeb1b9a9a2d4"
     },
     {
       "path": "dist/credits.js",
@@ -5384,8 +5384,8 @@
     },
     {
       "path": "dist/index.html",
-      "bytes": 70521,
-      "sha256": "53e819558b873fe05202dac15469634b377a414d29fe27135b3ad5030db86c66"
+      "bytes": 70551,
+      "sha256": "4d9ac2086d0e1a036679880b7f0fb23d20d7320ebf1bface75f3c9b500a49dc4"
     },
     {
       "path": "dist/initial-setup-data.js",
@@ -6004,8 +6004,8 @@
     },
     {
       "path": "dist/maintenance.html",
-      "bytes": 67219,
-      "sha256": "3673accf95f0434e4d23571ae8a4f7f80b2b962ba55388364dd8d270158f0124"
+      "bytes": 67249,
+      "sha256": "b17d09ff9d433be7f3f14a2a8dc3065fef5988f926b8fbae398f090936f6f2b8"
     },
     {
       "path": "dist/maintenance.js",
@@ -6150,8 +6150,8 @@
     },
     {
       "path": "dist/official-maintenance-ja.js",
-      "bytes": 13326,
-      "sha256": "c2777f23d211cdee32bb73fc420dc79c7028ecd1330eb72f3c7d33d11f95ded4",
+      "bytes": 13345,
+      "sha256": "bf43a313f2e6b6197a2ec4480cef1d9ce2522c02eb83321c9e6a884e656149c1",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -6268,8 +6268,8 @@
     },
     {
       "path": "dist/original.html",
-      "bytes": 70462,
-      "sha256": "bc3ca7a0cb288f7140319dc60c2bc146e6f666db191bdd08b5b0cab553406c27"
+      "bytes": 70492,
+      "sha256": "78b4cb3501661cfe47420253ea38d6fe902ef76278e93a2d3d61aa6c3e641b60"
     },
     {
       "path": "dist/original/alignment.js",
@@ -7978,8 +7978,8 @@
     },
     {
       "path": "scripts/check-maintenance-library.mjs",
-      "bytes": 5537,
-      "sha256": "5f3d5aa1560f1b5fc6b6b2019d829652391c6c0cc03ae888a75a289b34781378",
+      "bytes": 5575,
+      "sha256": "d4f2f178881d50b87cc22403db3d70a1827fcdf0bca4af6d6548ff662921e4be",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
