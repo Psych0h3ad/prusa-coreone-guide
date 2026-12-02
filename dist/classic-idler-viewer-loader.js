@@ -4,10 +4,10 @@ const transient = new Set([408, 500, 502, 503, 504]);
 // Keeping this as text avoids allocating a module registry on the guide-only path.
 const staticGraph = `
 cable-assembly/classic-idler-text.js?v=idler249-dfa9a511f2472f
-classic-idler-mount.js?v=idler249-05d3ac5520c4ef
+classic-idler-mount.js?v=idler250-3b46d9f31a42d4
 classic-idler-spring-hardware.js?v=idler249-975de58039b81f
 classic-idler-viewer.js?v=idler249-f2a0c259514e64
-classic-idler-words.js?v=idler249-5235672a5b64ba
+classic-idler-words.js?v=idler250-689084f4b9ac7a
 assembly-director.js?v=20261118-223
 assembly-plan-compiled.js?v=20261116-173
 assembly-plan-runtime.js?v=20261118-214

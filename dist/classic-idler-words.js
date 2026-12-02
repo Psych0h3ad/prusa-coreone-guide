@@ -11,10 +11,10 @@ const rows = [
    'Snug the M3nN nut on the other side and check that the swivels pivot freely',
    'Z druhé strany lehce dotáhněte matici M3nN a ověřte, že se ramena volně otáčejí',
    'Die M3nN-Mutter auf der Gegenseite leicht anziehen und die Schwenkarme auf freie Bewegung prüfen'],
-  ['ばね付きM3x30ねじ2本をヒートシンクに通し、先端を少し出す',
-   'Pass both spring-loaded M3x30 screws through the heatsink so their tips protrude',
-   'Oba šrouby M3x30 s pružinami prostrčte chladičem, aby jejich konce vyčnívaly',
-   'Beide M3x30-Schrauben mit Federn durch den Kühlkörper stecken, bis die Spitzen herausragen'],
+  ['M3×30ねじに15×5 mmのばねを1本ずつ通す。ヒートシンクのねじ山のない穴に差し、ねじ先を少し出す',
+   'Slide one 15 × 5 mm spring onto each M3×30 screw. Push the screws through the unthreaded holes in the heatsink until the tips just protrude',
+   'Na každý šroub M3×30 nasuňte pružinu 15 × 5 mm. Prostrčte šrouby otvory bez závitu v chladiči tak, aby špičky mírně vyčnívaly',
+   'Je eine Feder (15 × 5 mm) auf die beiden M3×30-Schrauben schieben. Die Schrauben durch die Bohrungen ohne Gewinde im Kühlkörper stecken, bis die Spitzen leicht herausragen'],
   ['刻印が見える向きで、組み立てたナットを2本のねじ先に合わせる',
    'With the marking visible, align the nut assembly with both screw tips',
    'Natočte sestavu matice označením ven a přiložte ji ke koncům obou šroubů',
@@ -34,11 +34,11 @@ const rows = [
 ];
 export const CLASSIC_IDLER_LABELS=Object.fromEntries(rows.map(([ja,...translations])=>[ja,translations]));
 export function applyClassicIdlerLabels({flows,plan}) {
-  for (const [ids,start] of [[[993751,849813],0],[[993789,849851],3]]) {
+  for (const [ids,start] of [[[993751,849813,1129141],0],[[993789,849851,1129179],3]]) {
     const id=ids.find(id=>flows.build?.steps.some(s=>s.officialId===id));
     if (id) plan.build[id].actors.forEach((actor,i)=>{actor.label=rows[start+i][0];});
   }
-  for (const [ids,actor,row] of [[[993707,849769],3,6],[[993064,849110],1,7]]) {
+  for (const [ids,actor,row] of [[[993707,849769,1129097],3,6],[[993064,849110,1128438],1,7]]) {
     const id=ids.find(id=>flows.build?.steps.some(s=>s.officialId===id));
     if (id) plan.build[id].actors[actor].label=rows[row][0];
   }

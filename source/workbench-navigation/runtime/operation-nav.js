@@ -11,7 +11,7 @@ export function installOperationNav({panel,getViewer,language,translate,position
  let picker,replay,choice,lastActors,lastLanguage,stopBound;
  function mount(){
   const style=document.createElement('link');style.rel='stylesheet';
-  style.href=new URL('./operation-nav.css?v=ux248-06aae609b09803',import.meta.url).href;document.head.append(style);
+  style.href=new URL('./operation-nav.css?v=action-7adc05f688ad73',import.meta.url).href;document.head.append(style);
   choice=document.createElement('div');choice.className='op-choice';
   picker=document.createElement('select');picker.dataset.noTranslate='';
   replay=document.createElement('button');replay.type='button';replay.className='op-replay';replay.dataset.noTranslate='';

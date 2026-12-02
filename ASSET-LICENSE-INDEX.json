@@ -848,7 +848,9 @@
         "dist/classic-idler-spring-hardware.js",
         "dist/classic-idler-mount.js",
         "dist/classic-idler-words.js",
-        "dist/classic-idler-viewer-loader.js"
+        "dist/classic-idler-viewer-loader.js",
+        "dist/gen2-dist/viewer.js",
+        "dist/gen2-dist/cable-assembly/text.js"
       ],
       "terms": [
         "MIT for original program and guide metadata contributions",

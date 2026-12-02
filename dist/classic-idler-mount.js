@@ -29,6 +29,17 @@ const rest = [pose(arm,axle,armAngle,0),pose(fork,hinge,forkAngle,nutX),
 
 export function classicIdlerScene(viewer,scene,state,step,book) {
   if (state.flow!=='build' || ![982324,860180].includes(book.steps[0]?.officialId)) return scene;
+  return idlerMountScene(viewer,scene,step);
+}
+
+export function gen2IdlerScene(viewer,scene,state,step,book) {
+  if(state.flow!=='build'||book.manualID!==2454)return scene;
+  const source=scene.plan?.gen2Source;
+  if(source&&(source.manualID!==2454||source.stepID!==step.officialId))return scene;
+  return idlerMountScene(viewer,scene,step);
+}
+
+function idlerMountScene(viewer,scene,step) {
   if (scene.visible.some(m=>m.userData.cadIndex===793)) {
     const mounted=scene.full || step.chapter>5 || (step.chapter===5 && step.officialStep>=11);
     const seating=mounted?mountedSeat:benchSeat;
@@ -36,7 +47,7 @@ export function classicIdlerScene(viewer,scene,state,step,book) {
   }
   // The usual destination ghost has depth testing disabled. Here it paints
   // the entire future shaft through the opaque cheeks before the screw enters.
-  if (!scene.full && [993751,849813].includes(step.officialId))
+  if (!scene.full && [993751,849813,1129141].includes(step.officialId))
     return {...scene,actors:scene.actors.map(actor=>({...actor,guideGhost:false}))};
   if ((!scene.full && (step.chapter<5 || (step.chapter===5 && step.officialStep<11))) ||
       !scene.visible.some(m=>m.userData.cadIndex===796)) return scene;
@@ -48,7 +59,7 @@ export function classicIdlerScene(viewer,scene,state,step,book) {
   }
   const plan={...scene.plan, workpiecePoses:[...rest,...(scene.plan.workpiecePoses||[])],
     idlerSpringMinimum:13.9+screwX};
-  if (scene.full || ![849851,993789].includes(step.officialId)) return {...scene,plan};
+  if (scene.full || ![849851,993789,1129179].includes(step.officialId)) return {...scene,plan};
   const standOff=entryX-nutX, pickup=exposedX-screwX;
   const paths=[
     [[35+pickup,0,0],[pickup,0,0]],
@@ -94,7 +105,27 @@ export function followIdlerPresentation(viewer,current) {
     }
   }
   const joint=viewer.operationScene.idlerPresentation;
-  if (!joint || current.index!==1 || current.t>=1/3) return;
+  if (!joint) return;
+  if (current.index===0) {
+    // Start with two loose 15 x 5 mm springs beyond the screw tips. Thread
+    // each spring over its stationary shank before inserting both screws.
+    const actor=viewer.sceneActors[0],t=current.t;
+    const fraction=value=>Math.max(0,Math.min(1,value));
+    const insert=fraction((t-.60)/.40);
+    const stock=poseOnPath(actor.path,t),staged=poseOnPath(actor.path,insert);
+    const dx=staged.x-stock.x;
+    for(const node of actor.nodes){
+      node.position.x+=dx;
+      const spring=node.userData.springShape;
+      if (!spring)continue;
+      const start=spring.screw===805?0:.30;
+      const u=fraction((t-start)/.28);
+      // Head-to-tip length is 30 mm; allow 2 mm before the first coil.
+      node.position.x-=.032*(1-u*u*(3-2*u));
+    }
+    return;
+  }
+  if (current.index!==1 || current.t>=1/3) return;
   const u=current.t*3;
   unwind(joint.fork,[hinge[0]+nutX,hinge[1],hinge[2]],forkAngle,1-u*u*(3-2*u),
     joint.axis,joint.point,joint.turn);

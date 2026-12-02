@@ -60,6 +60,58 @@
       "book": 2321,
       "step": 18,
       "url": "https://help.prusa3d.com/guide/6-nextruder-assembly_982284#993789"
+    },
+    {
+      "book": 2454,
+      "step": 3,
+      "url": "https://help.prusa3d.com/guide/6-nextruder-assembly_1117463#1128438",
+      "lineIDs": [
+        1128458,
+        1128450,
+        1128466,
+        1128474
+      ]
+    },
+    {
+      "book": 2454,
+      "step": 11,
+      "url": "https://help.prusa3d.com/guide/6-nextruder-assembly_1117463#1128850",
+      "lineIDs": [
+        1128862,
+        1128870
+      ]
+    },
+    {
+      "book": 2454,
+      "step": 16,
+      "url": "https://help.prusa3d.com/guide/6-nextruder-assembly_1117463#1129097",
+      "lineIDs": [
+        1129109,
+        1129117,
+        1129125,
+        1129133
+      ]
+    },
+    {
+      "book": 2454,
+      "step": 17,
+      "url": "https://help.prusa3d.com/guide/6-nextruder-assembly_1117463#1129141",
+      "lineIDs": [
+        1129155,
+        1129163,
+        1129171
+      ]
+    },
+    {
+      "book": 2454,
+      "step": 18,
+      "url": "https://help.prusa3d.com/guide/6-nextruder-assembly_1117463#1129179",
+      "lineIDs": [
+        1129217,
+        1129193,
+        1129201,
+        1129209
+      ]
     }
   ]
 }

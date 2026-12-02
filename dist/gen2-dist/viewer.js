@@ -78,7 +78,8 @@ import {createNextruderSensor} from './nextruder-sensor.js?v=20261112-113';
 import {installNextruderCables}from './loveboard-service-cables.js?v=20261112-113';
 import {installAssemblyFanCables}from './service-fan-cables.js?v=20261111-94';
 import {createIdlerSwivelSpacer} from './idler-swivel-hardware.js?v=20261111-94';
-import {createIdlerSprings,followIdlerSprings}from './idler-spring-hardware.js?v=20261111-94';
+import {gen2IdlerScene,followIdlerPresentation} from '../classic-idler-mount.js';
+import {createIdlerSprings,followIdlerSprings}from '../classic-idler-spring-hardware.js';
 import {ventConfiguration,VENT_DATUM} from './vent-configuration.js?v=20261111-94';
 import {createVentHardware} from './vent-hardware.js?v=20261111-94';
 import {createSensorInternals,sensorBenchQuaternion} from './sensor-assembly.js?v=20261111-94';
@@ -353,6 +354,7 @@ export class PrinterViewer{
   this.ventHardware?.apply(ventConfiguration(state,FLOWS[state.flow].steps[state.index]));
   this.sensorHardware?.apply(retainedPlusHardware(state)??(state.edition==='original2251'?'original':state.flow==='upgrade'||state.comparison==='before'?'upgrade':'kit'));
   this.operationScene=upgradeWiperScene(this,state,withGen2NextruderState(this,state,withKitMountContext(this,state,withGen2UpgradeA01Guide(this,state,pulleyScene(this,this.director.scene(state))))));
+  this.operationScene=gen2IdlerScene(this,this.operationScene,state,FLOWS[state.flow].steps[state.index],FLOWS.build);
   if(this.kitRailStock)this.operationScene=withKitRailWiring(this.kitRailStock,this.operationScene,FLOWS.build.steps[state.index]);
   const scene=this.operationScene;
   this.solidNodes=new Set(this.director.resolve(scene.plan.solidRefs||[]));
@@ -514,6 +516,7 @@ export class PrinterViewer{
    }
    if(this.guideGroups?.[i]){this.guideGroups[i].visible=Boolean(i===current.index&&this.labels&&(this.operationProgress<1||actor.inspection||actor.keepGuide));for(const child of this.guideGroups[i].children)if(child.userData.targetGhost)child.visible=t<.98;}
   });
+  followIdlerPresentation(this,current);
   updateWiperFlex(this,current.index,current.t);followUpgradeWiper(this,current.index,current.t);
   preparePairedPowerFlex(this,flexUpdates);for(const [id,q]of flexUpdates){const e=this.fasteners.entities.get(id);e.update(q.from,q.to,q.t);e.mesh.visible=q.visible;e.mesh.userData.active=q.active;}
   followMainLoom(this);

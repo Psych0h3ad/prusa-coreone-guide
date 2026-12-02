@@ -18,17 +18,27 @@
     {
       "distribution": "dist/classic-idler-mount.js",
       "source": "source/classic-idler-assembly/runtime/classic-idler-mount.js",
-      "sha256": "05d3ac5520c4ef57e909174401c669f66cc78c25700f559f2ac98fc2077d62cc"
+      "sha256": "3b46d9f31a42d4ef35e7319a9abb05e6fcb8bd402d1cc891970b75d2dd0c14a8"
     },
     {
       "distribution": "dist/classic-idler-words.js",
       "source": "source/classic-idler-assembly/runtime/classic-idler-words.js",
-      "sha256": "5235672a5b64bab281a912daf5c97f9c863e2d45df57e56d85753cf6db39cf5e"
+      "sha256": "689084f4b9ac7a6be18a9d60bd919a7360527a5eb427fb4af7ed192c86dcb845"
     },
     {
       "distribution": "dist/classic-idler-viewer-loader.js",
       "source": "source/classic-idler-assembly/runtime/classic-idler-viewer-loader.js",
-      "sha256": "3914b773cd6ed4ab9441cc6ccbe32a9d57b1ec70c16c472c8f33fe0a5552b169"
+      "sha256": "27212c54b78a80492583ab55f76ea0a2cd67a7f2545b0457994bcb17efef02b9"
+    },
+    {
+      "distribution": "dist/gen2-dist/viewer.js",
+      "source": "source/classic-idler-assembly/runtime/gen2-dist/viewer.js",
+      "sha256": "c0edea5cb1ac0476cc186e0a90e41f1a64c58b08a3b5e073a53f965622a51333"
+    },
+    {
+      "distribution": "dist/gen2-dist/cable-assembly/text.js",
+      "source": "source/classic-idler-assembly/runtime/gen2-dist/cable-assembly/text.js",
+      "sha256": "79b2f5c5b427587c49a6d581bb34a73c4ea6e7802bcd549f93ee9e51dcf0ce26"
     }
   ]
 }
