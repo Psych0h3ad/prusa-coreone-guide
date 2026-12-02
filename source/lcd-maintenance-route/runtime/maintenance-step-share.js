@@ -31,6 +31,10 @@ export function readMaintenanceStepLink(href,index){
  if(['task','step','sid','view','lang','action','op','at','symptom','beltDirection'].some(k=>p.getAll(k).length>1))return{requested,valid:false};
  if(p.has('step')&&(!/^[1-9]\d*$/.test(p.get('step')||'')||!Number.isSafeInteger(Number(p.get('step')))||Number(p.get('step'))>10000))return{requested,valid:false};
  if(!entry)return{requested,valid:false};
+ // A task entry resumes the native record. A shared step carries a step or operation anchor.
+ if (!['step','sid','action','op','at','beltDirection'].some(key => p.has(key))) {
+   return {requested:false,valid:false};
+ }
  let step=-1;
  if(p.has('sid'))step=entry.byID.get(p.get('sid'))??-1;
  else if(/^[1-9]\d*$/.test(p.get('step')||'')){const n=Number(p.get('step'));if(Number.isSafeInteger(n)&&n<=entry.task.steps.length)step=n-1;}

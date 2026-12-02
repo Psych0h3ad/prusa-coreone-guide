@@ -1,0 +1,13 @@
+<script>
+    // Open the directory for the site's front door; old step URLs retain their original reader.
+    (() => {
+      const here = new URL(location.href);
+      if (!here.pathname.endsWith('/') || here.hash) return;
+      const entries = [...here.searchParams];
+      if (entries.length && !(entries.length === 1 && entries[0][0] === 'lang' &&
+          ['ja', 'en', 'cs', 'de'].includes(entries[0][1]))) return;
+      const directory = new URL('guides.html', here);
+      directory.search = here.search;
+      location.replace(directory);
+    })();
+  </script>

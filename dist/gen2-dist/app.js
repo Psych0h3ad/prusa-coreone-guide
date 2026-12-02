@@ -1,3 +1,4 @@
+import {guideLink, localizeGuideLinks, rememberGuide} from '../guide-access.js?v=guide251-ad227e87aea9b9';
 import {createStepFinder} from '../step-finder.js';
 import {installOperationNav} from '../operation-nav.js';
 import {createModelReading} from '../model-reading.js';
@@ -167,7 +168,7 @@ function chapterPicker(){
  pauseForReference();
  modal(`<h2 class="modal-title">工程一覧</h2><p class="modal-intro">${esc(f.title)}</p>
    <div data-finder-anchor hidden></div>
-   <div class="chapter-menu-actions"><button data-first-unfinished>未確認の手順へ</button><button data-open-library>パーツライブラリ</button></div>
+   <div class="chapter-menu-actions"><button data-first-unfinished>未確認の手順へ</button><button data-open-library>パーツライブラリ</button>${guideLink(currentLanguage())}</div>
    <details class="chapter-settings"><summary data-no-translate>${stepFinder.settingsLabel()}</summary>${languageControl()}<div class="chapter-menu-actions"><button data-flow="build">${FLOWS.build.manualID===2454?esc(FLOWS.build.title):FLOWS.build.manualID===2251?FLOWS.build.title:'CORE One+ 組み立て'}</button><button data-flow="upgrade">${FLOWS.upgrade.manualID===2435?esc(FLOWS.upgrade.title):'CORE One → CORE One+'}</button></div></details>
    <div class="chapter-menu" id="chapter-menu"></div>`);
  stepFinder.mountPicker($('#chapter-menu'));
@@ -179,7 +180,13 @@ const stepFinder=createStepFinder({
    actors:s=>ASSEMBLY_PLAN[state.flow][s.officialId]?.actors??[]}),
  select:i=>go(i),openChapters:chapterPicker,isCompact:()=>compact.matches
 });
-function save(){if(sharedPreview){$('#save-status').innerHTML=`<i></i> ${t('共有リンクで表示中')}`;return;}let ok=true;try{localStorage.setItem(key,JSON.stringify(encodeEditionProgress(state,FLOWS)));}catch{ok=false;}$('#save-status').innerHTML=`<i></i> ${ok?'進捗を保存済み':'このセッションで進捗を保持'}`;}
+function save(){if(sharedPreview){$('#save-status').innerHTML=`<i></i> ${t('共有リンクで表示中')}`;return;}
+ let ok=true;
+ try{
+   localStorage.setItem(key,JSON.stringify(encodeEditionProgress(state,FLOWS)));
+   rememberGuide(state.flow === 'upgrade' ? 'gen2-upgrade' : 'gen2-build');
+ }catch{ok=false;}
+ $('#save-status').innerHTML=`<i></i> ${ok?'進捗を保存済み':'このセッションで進捗を保持'}`;}
 function toast(s){$('#toast').textContent=t(s);$('#toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('visible'),3000);}
 const current=()=>displayStep(FLOWS[state.flow].steps[state[state.flow].index]);
 const checks=s=>s.checks||['公式の同じ手順を確認した'];
@@ -224,6 +231,7 @@ const refreshOperationNav=installOperationNav({
 });
 function referenceOnly(){return ASSEMBLY_PLAN[state.flow][current().officialId]?.readingOnly===true;}
 function render(){
+ localizeGuideLinks(currentLanguage());
  if(!applicable(state[state.flow].index)){const next=eligible().find(i=>i>=state[state.flow].index);state[state.flow].index=next??eligible().at(-1);}
  const f=FLOWS[state.flow],l=state[state.flow],s=current(),done=l.done.includes(l.index),active=eligible(),finished=l.done.filter(i=>active.includes(i)),pct=Math.round(finished.length/active.length*100);
  const only=referenceOnly();

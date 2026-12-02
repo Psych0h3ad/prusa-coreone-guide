@@ -44,36 +44,46 @@
       "source": "source/workbench-navigation/runtime/classic-step-fragments-97de20633496.json",
       "distribution": "dist/classic-step-fragments-97de20633496.json",
       "sha256": "97de206334966eebbaa56dc6281b2f9d881afa0fe80fc034b718eaab35b3f0ee"
+    },
+    {
+      "source": "source/workbench-navigation/runtime/guide-access.js",
+      "distribution": "dist/guide-access.js",
+      "sha256": "ad227e87aea9b9d37abcd0507721c0e61e6e33299c28e35307d487d0f1707839"
+    },
+    {
+      "source": "source/workbench-navigation/runtime/guide-access.css",
+      "distribution": "dist/guide-access.css",
+      "sha256": "3c06f873f0fc585ceca39bf050a4525d837689700562fed27e6ae3bebb7a7b91"
     }
   ],
   "hosts": [
     {
       "path": "dist/index.html",
-      "sha256": "c8098211cd2e69d390e8d8e2e7a813ba589c5a6e19765956920e8efc53cd3101"
+      "sha256": "73c061a62dd81fb7e05a0ed1bd5ef4f6115eb05db9e52dc33096e06c7f164c65"
     },
     {
       "path": "dist/original.html",
-      "sha256": "ea171f417e6a443ea8acc79f89ef507b2d6daeed00b9f895965938b060be2663"
+      "sha256": "c079bcc19c5e7f264f0d9a3d8c378c48e5ae9a5e824170914493234696df0829"
     },
     {
       "path": "dist/gen2.html",
-      "sha256": "82f0dba0da124d198f11c48434562f0abe910930cdef8e90caa72581a4bfc107"
+      "sha256": "1941a0edcf764285bd3bbaec6238d13088c638def2c934eb3a98b6605a5b7a98"
     },
     {
       "path": "dist/maintenance.html",
-      "sha256": "af080a84534f9c0eaa9134309010a1c6dca0f3cc351fd0323bdb3d626e450ed6"
+      "sha256": "44ec10268858a7cdcfc718b02041fc7476814affd67423342330c97baddf1c3a"
     },
     {
       "path": "dist/app.js",
-      "sha256": "fc911e083b858fbf718d4136cfe3a11a1bc3598ee9bbb4ea5e5582c3effdaeb8"
+      "sha256": "314aa87c7c39a304204f6e5642911191ee3ce6a48849b97b57c084d0eb9600af"
     },
     {
       "path": "dist/gen2-dist/app.js",
-      "sha256": "132e7e5534157515ec231c7bf741132c54b698d788a9b065e3a36d61dd52ee98"
+      "sha256": "6f6e0f6cbcf5b7c6dcae490310f346ca4b95b356c96c1694bbfa48aa2c407ecf"
     },
     {
       "path": "dist/maintenance.js",
-      "sha256": "1b8e4504fc5e324fbc747d59167b3d6e10476437a4adc029f9801fe110650476"
+      "sha256": "4a68ffd97d993a58b5410aca5b065cb5f7736e7aad586e4f66f6c5bf8ae63417"
     }
   ]
 }

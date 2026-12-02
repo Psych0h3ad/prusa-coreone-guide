@@ -829,7 +829,9 @@
         "dist/model-reading.js",
         "dist/model-reading.css",
         "dist/service-task-finder.js",
-        "dist/service-task-finder.css"
+        "dist/service-task-finder.css",
+        "dist/guide-access.js",
+        "dist/guide-access.css"
       ],
       "terms": [
         "MIT for original navigation, search and reading code. The numeric step references identify official Prusa Help manual anchors."
@@ -862,6 +864,38 @@
         "source/classic-idler-assembly/PREFERRED-SOURCE.json",
         "source/classic-idler-assembly/SOURCES.json",
         "source/classic-idler-assembly/LICENSE-MIT.txt",
+        "dist/licenses/OCL-1.0.txt"
+      ]
+    },
+    {
+      "id": "guide-directory",
+      "paths": [
+        "dist/guide-directory.css",
+        "dist/guide-directory.js",
+        "dist/guides.html",
+        "source/guide-directory/"
+      ],
+      "terms": [
+        "MIT for independently authored guide directory HTML, styles, code and root navigation."
+      ],
+      "evidence": [
+        "source/guide-directory/LICENSE.txt",
+        "source/guide-directory/PREFERRED-SOURCE.json"
+      ]
+    },
+    {
+      "id": "guide-directory-image",
+      "paths": [
+        "dist/assets/guide-directory/core-one-plus.webp",
+        "source/guide-directory-image/"
+      ],
+      "terms": [
+        "OCL v1 for the CAD-derived illustration. The component credits and their individual terms are listed in NOTICES.md. MIT for the original capture script."
+      ],
+      "evidence": [
+        "source/guide-directory-image/NOTICES.md",
+        "source/guide-directory-image/MIT.txt",
+        "source/guide-directory-image/SCENE.json",
         "dist/licenses/OCL-1.0.txt"
       ]
     }

@@ -1,0 +1,40 @@
+/* SPDX-License-Identifier: MIT */
+.brand.guide-home {
+  flex-direction: column;
+  gap: 2px;
+  min-height: 44px;
+  padding-block: 3px;
+  text-decoration: none;
+}
+.guide-home [data-guide-label] {
+  color: #40453e;
+  font: 600 12px/1.25 system-ui, sans-serif;
+  white-space: nowrap;
+}
+.guide-access-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 8px;
+  color: #974000;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.guide-home:focus-visible, .guide-access-link:focus-visible {
+  outline: 2px solid #974000;
+  outline-offset: 2px;
+}
+.service-screen > .guide-access-link { display: none; }
+@media (max-width: 360px) {
+  .service-header {
+    column-gap: 8px;
+    padding-left: max(8px, env(safe-area-inset-left));
+    padding-right: max(8px, env(safe-area-inset-right));
+  }
+}
+@media (max-width: 960px), (max-height: 600px) {
+  .service-workspace[data-service-view="screen"] .service-screen > .guide-access-link {
+    display: inline-flex;
+  }
+}

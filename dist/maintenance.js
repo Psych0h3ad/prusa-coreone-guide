@@ -1,6 +1,7 @@
+import {guideLink, localizeGuideLinks, rememberGuide} from './guide-access.js?v=guide251-ad227e87aea9b9';
 import {attachResourceMonitor} from './resource-monitor.js';
 import {filamentOutcomeHTML,filamentOutcome} from './filament-maintenance-controls.js';
-import {createMaintenanceSharing} from './maintenance-step-share.js';
+import {createMaintenanceSharing} from './maintenance-step-share.js?v=guide251-499a5f073d1b5f';
 import {createTaskFinder} from './service-task-finder.js?v=finder01';
 import {isZMotorChoice,zMotorPickerTasks} from './z-motor-choice.js';
 import {createZMotorChoiceUI} from './z-motor-choice-ui.js';
@@ -54,7 +55,15 @@ const library=createMaintenanceLibrary({dialog:$('#service-dialog'),body:$('#ser
 const eligible=()=>task().id==='clog'?CLOG_SYMPTOMS.find(s=>s.id===state.symptom).indices:task().steps.map((_,i)=>i);
 const moveStep=delta=>{if(delta>0&&task().steps[record().index].filamentChoices){$('#service-related').querySelector('[data-filament-choice]')?.focus();return;}const indices=eligible(),p=indices.indexOf(record().index);goto(indices[Math.max(0,Math.min(indices.length-1,p+delta))]);};
 let toastTimer;function toast(value){clearTimeout(toastTimer);$('.service-toast').textContent=value;$('.service-toast').hidden=false;toastTimer=setTimeout(()=>$('.service-toast').hidden=true,4500);}
-function save(){state.view=view;if(!maintenanceSharing.preview)try{localStorage.setItem(KEY,JSON.stringify(state));}catch{toast(u('storageError'));}const url=new URL(location.href);url.searchParams.set('task',state.task);url.searchParams.set('step',record().index+1);url.searchParams.set('view',view);if(state.task==='clog')url.searchParams.set('symptom',state.symptom);else url.searchParams.delete('symptom');maintenanceSharing.updateURL(url);history.replaceState(null,'',url);}
+function save(){
+ state.view=view;
+ if(!maintenanceSharing.preview){
+   try{
+     localStorage.setItem(KEY,JSON.stringify(state));
+     rememberGuide('service');
+   }catch{toast(u('storageError'));}
+ }
+ const url=new URL(location.href);url.searchParams.set('task',state.task);url.searchParams.set('step',record().index+1);url.searchParams.set('view',view);if(state.task==='clog')url.searchParams.set('symptom',state.symptom);else url.searchParams.delete('symptom');maintenanceSharing.updateURL(url);history.replaceState(null,'',url);}
 import {renderSideIRControls} from './side-ir-service-controls.js';
 import {renderTensionerControls} from './tensioner-service-controls.js';
 import {tensionerServicePrepared,waitForTensionerService,cancelTensionerServiceWait} from './tensioner-service-runtime.js';
@@ -92,7 +101,7 @@ function sourceLinks(){
  return numbering+web+(a.id==='hotend'?`<button class="service-library-entry" data-hotend-selector>${esc(text(HOTEND_SELECTOR_COPY.entry))} →</button>`:'')+`<button class="service-library-entry" data-library-open>${esc(text(LIBRARY_COPY.entry))}</button>`+pdf+supplemental;
 }
 function openDialog(title,html){$('#service-dialog').dataset.mode='reference';$('#service-dialog-title').textContent=title;$('#service-dialog-body').innerHTML=html;$('#service-dialog').showModal();}
-function listSteps(){const a=task();openDialog(text(a.title),`<div class="step-menu">${eligible().map(i=>{const s=a.steps[i];return `<button data-service-step="${i}" ${i===record().index?'aria-current="step"':''}><span>${i+1}</span><span>${esc(text(s.title))}</span>${record().checked.includes(i)?'<small>✓</small>':''}</button>`;}).join('')}</div>`);}
+function listSteps(){const a=task();openDialog(text(a.title),`${guideLink(currentLanguage())}<div class="step-menu">${eligible().map(i=>{const s=a.steps[i];return `<button data-service-step="${i}" ${i===record().index?'aria-current="step"':''}><span>${i+1}</span><span>${esc(text(s.title))}</span>${record().checked.includes(i)?'<small>✓</small>':''}</button>`;}).join('')}</div>`);}
 function initialModelNativeFrame(){
  if(view!=='model'||task().id!=='initial-setup'||![9,10,11,12].includes(task().steps[record().index].officialStep))return null;
  const event=readInitialSetupFrame();return ['gearbox','initial-setup'].includes(event?.frame?.kind)?event:null;
@@ -145,6 +154,7 @@ function setView(next){view=next==='screen'&&!firmwareGuide.available?'guide':ne
 function updateBottom(){const a=task(),r=record(),indices=eligible(),last=r.index===indices.at(-1),all=r.checked.length===a.steps.length;const nativeModel=initialModelNativeFrame();$('#service-previous').disabled=r.index===indices[0]&&!(nativeModel&&firmwareGuide.hasPrevious);$('#service-next-preview').disabled=last;$('#service-next').disabled=view==='guide'&&!r.checked.includes(r.index);$('#service-next').textContent=(view==='screen'||nativeModel)&&firmwareGuide.hasNext?u('nextScreen'):view!=='guide'?(last?u('review'):a.id==='clog'?u('nextArea'):u('previewNext')):last?(all?u('finish'):u('remaining')):u('next');updateInitialPhaseCaption();}
 const taskFinder=createTaskFinder({dialog:$('#service-finder'),triggers:[...document.querySelectorAll('[data-task-finder-open]')],tasks,categories,symptoms:CLOG_SYMPTOMS,language:currentLanguage,current:()=>state.task});
 function render(){
+ localizeGuideLinks(currentLanguage());
  taskFinder.refresh();
  const a=task(),r=record();if(!eligible().includes(r.index))r.index=eligible()[0];const s=a.steps[r.index];
  document.title=`${text(a.title)} — Prusa CORE One+`;
@@ -200,6 +210,18 @@ window.addEventListener('pagehide',()=>{maintenanceSharing.destroy();xBuddyReady
 try{await initializeLocalization({flows:{},parts:PARTS,plan:{}},{persist:!maintenanceSharing.preview});}catch{toast(u('languageError'));}
 mountServiceCoverUI(tasks,text,{translate:t});
 render();setView(view);
+if (params.get('choose') === 'task') {
+ const url = new URL(location.href);
+ url.searchParams.delete('choose');
+ history.replaceState(history.state, '', url);
+ const triggers = [...document.querySelectorAll('[data-task-finder-open]')];
+ const visible = triggers.find(button => button.getClientRects().length);
+ // Focus the workspace on return when the saved model or LCD layout hides both triggers.
+ if (!visible) $('#service-finder').addEventListener('close', () => {
+   $('#service-content').focus({preventScroll:true});
+ }, {once:true});
+ (visible || triggers[0]).click();
+}
 document.addEventListener('click',event=>{
  const button=event.target.closest('button');if(!button)return;
  if(button.hasAttribute('data-service-photo-open')){openStepReference({enlargePhoto:true});return;}

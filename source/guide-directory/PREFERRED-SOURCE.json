@@ -1,0 +1,24 @@
+{
+  "runtime": [
+    {
+      "source": "source/guide-directory/runtime/guide-directory.css",
+      "distribution": "dist/guide-directory.css",
+      "sha256": "d626f29d754ae1bc4708575c06e990ab51a5ab9411d7507bfb4f9031bdc3d0d8"
+    },
+    {
+      "source": "source/guide-directory/runtime/guide-directory.js",
+      "distribution": "dist/guide-directory.js",
+      "sha256": "238508fa38524d4c4c08cb8674aa5090e2d54d8c0fdfbce2001bd9c51b12e3f9"
+    },
+    {
+      "source": "source/guide-directory/runtime/guides.html",
+      "distribution": "dist/guides.html",
+      "sha256": "47d8c534909bd092a0fd34a7ed02012220654385acb8a33d7826cd9bf8a7bf39"
+    }
+  ],
+  "root": {
+    "source": "source/guide-directory/root-route.html",
+    "target": "dist/index.html",
+    "sha256": "9eb8dd03844164def1f711f13e5d2b4925e31b67b0a3d4cc1c9e9cb6f06801ad"
+  }
+}
