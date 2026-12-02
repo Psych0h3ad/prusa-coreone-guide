@@ -22,14 +22,24 @@
     },
     {
       "path": "ASSET-LICENSE-INDEX.json",
-      "bytes": 30486,
-      "sha256": "47134b2908f4bdeaaf6f170ee8c2c650a8410fe4964ee6043aa7209b405aba5e"
+      "bytes": 30870,
+      "sha256": "ce68a85226b4995a27d3ff7ca585aa8d686b604c694d857a36a9a90067bf0101"
     },
     {
       "path": "ATTRIBUTION.md",
       "bytes": 2869,
       "sha256": "2598ed2cf9ec3898c8f641d25ae9c6693f12f54918a6569e1c8f2700ee88ab0f",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "LICENSES.md",
+      "bytes": 10257,
+      "sha256": "8771fe58ec81556acc159b0d458f3db0f9dbd4e7ba4173ddf781a917458aef56"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2048,
+      "sha256": "e2662c0973ff7f8845f5e7889998a5b4c9f65ba67b211e62803069797dcd2f11"
     },
     {
       "path": "dist/app.js",
@@ -92,143 +102,6 @@
       "bytes": 22584,
       "sha256": "c59cce5f7afa4dca6405283f4bc3f6e5482b629a9c3321c6347391e7761e5865",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "dist/assets/cad-surfaces/bowden-guide.stl",
-      "bytes": 147184,
-      "sha256": "4088a105d1826a8d6c66faa6291217458d76f795847238e1b23b9cb257830808",
-      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
-    },
-    {
-      "path": "dist/assets/cad-surfaces/display-grounding-screw.stl",
-      "bytes": 37984,
-      "sha256": "6a4127147a308dcf724d4c037b75e0eaf181dc8956eb8d7143744c86c7f751d6",
-      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
-    },
-    {
-      "path": "dist/assets/cad-surfaces/door-14.stl",
-      "bytes": 333084,
-      "sha256": "3a998d415e2e02c4cec19a8310d2f4c7ec5598219412602cb6d66b50833d3c4e",
-      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
-    },
-    {
-      "path": "dist/assets/cad-surfaces/door-574.stl",
-      "bytes": 941584,
-      "sha256": "5bea4c0c76f6c4319ceffd8582d066260c3ff7d77d60fcb54610f425a25508c7",
-      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
-    },
-    {
-      "path": "dist/assets/cad-surfaces/door-575.stl",
-      "bytes": 613684,
-      "sha256": "49e2db97ebde47c203baa2629cb7a35ee9b6a1ebfdec9bcee0e4f32dc2297d46",
-      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
-    },
-    {
-      "path": "dist/assets/cad-surfaces/door-576.stl",
-      "bytes": 1162084,
-      "sha256": "fb8393eee29b1436c08238a8bc0c0511ced4cf9eda75abf62920a8af0548c127",
-      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
-    },
-    {
-      "path": "dist/assets/cad-surfaces/door-577.stl",
-      "bytes": 2135184,
-      "sha256": "b12cba49eb183313a0448f8294d096114bab586f625584e60f720a24cb96e756",
-      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
-    },
-    {
-      "path": "dist/assets/cad-surfaces/heatbed-cable-cover.stl",
-      "bytes": 1344584,
-      "sha256": "0ccd5cee1bb10ba61972f31e3545c21353bdcca5b1e0036bd85f8b0cd8ca171a",
-      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
-    },
-    {
-      "path": "dist/assets/cad-surfaces/heatbed-carrier.stl",
-      "bytes": 845084,
-      "sha256": "5bde799c1cf6d4bee7af0cf62ec02795029615f1190c5deeb0981c4d54b3a37b",
-      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
-    },
-    {
-      "path": "dist/assets/cad-surfaces/loveboard-mount.stl",
-      "bytes": 661384,
-      "sha256": "fbe3c5d35f72e67d7ed1252160a8adb20ec4f926c93ee4bd704e6553739fac49",
-      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
-    },
-    {
-      "path": "dist/assets/cad-surfaces/m2_5x6r.stl",
-      "bytes": 211184,
-      "sha256": "04ca150e57fb920acda4029efe223a7fe49e53b371201537f5ec1f43319c00bd",
-      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
-    },
-    {
-      "path": "dist/assets/cad-surfaces/m3x4rt.stl",
-      "bytes": 294184,
-      "sha256": "fdb629b8d8e20acbbdd39885be770829df861f4cbd89fa61fc5a963f030dbd36",
-      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
-    },
-    {
-      "path": "dist/assets/cad-surfaces/manifest.json",
-      "bytes": 22549,
-      "sha256": "1a73f173c0f820c5d15e957b040d744006fc3bacd4b5f8125a52cfb762f6c91b"
-    },
-    {
-      "path": "dist/assets/cad-surfaces/motor-mount-left.stl",
-      "bytes": 783784,
-      "sha256": "b949cbff83ddc36d51d0d22e61a286399dac1de20c5bfeac7b4de8680751f3f6",
-      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
-    },
-    {
-      "path": "dist/assets/cad-surfaces/motor-mount-right.stl",
-      "bytes": 925284,
-      "sha256": "762550ee7a820c0d40094a19c8142384c7317d5caca7a1047789c88a7bec0ff8",
-      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
-    },
-    {
-      "path": "dist/assets/cad-surfaces/nextruder-heatsink.stl",
-      "bytes": 1804684,
-      "sha256": "9f7abe583a6cca743125d884ab12208a388db567f44224b64323c7f1fb77b372",
-      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
-    },
-    {
-      "path": "dist/assets/cad-surfaces/nextruder-spacer.stl",
-      "bytes": 56284,
-      "sha256": "2638fb26ea95f8ad65ee6b0f1a5789b57d279c2e09b396ee228c55b41a61f1bb",
-      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
-    },
-    {
-      "path": "dist/assets/cad-surfaces/original-spool-holder.stl",
-      "bytes": 462884,
-      "sha256": "96df36fdd43ffa739e110c3a5bd8688097b8b2cd9c45ae0a27f20d467d9ea1fc",
-      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
-    },
-    {
-      "path": "dist/assets/cad-surfaces/pg-front-case.stl",
-      "bytes": 3037184,
-      "sha256": "5c692fa2db0a2c54b559bbcbf4bbacae2799abffa2b5daa56ac7396bc20d6534",
-      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
-    },
-    {
-      "path": "dist/assets/cad-surfaces/power-supply.stl",
-      "bytes": 5813984,
-      "sha256": "b8e031b345b016c1afcb81f23f054566c2cdb6d7c78774f041c163fcbeadfeec",
-      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
-    },
-    {
-      "path": "dist/assets/cad-surfaces/printhead-rear-cover.stl",
-      "bytes": 1326184,
-      "sha256": "9913789ce17882c2dfd47e78e8240ea104b52315877f76ee390f0fec625002b8",
-      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
-    },
-    {
-      "path": "dist/assets/cad-surfaces/swing-arm-bracket.stl",
-      "bytes": 174684,
-      "sha256": "d99b651f413a53b4b4b2d79d59a1e30a698697d72647b8ee49a35829962952cb",
-      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
-    },
-    {
-      "path": "dist/assets/cad-surfaces/xlcd-cover.stl",
-      "bytes": 7448884,
-      "sha256": "55590e091b9a3e6a6b6dd288d4118e6b522d57b0204435720b1238ad7a1a230c",
-      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
     },
     {
       "path": "dist/assets/cad-surfaces-ready/manifest-0489a416f11a84c6.json",
@@ -603,16 +476,141 @@
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
-      "path": "dist/assets/chamber-fan-anatomy/fan-anatomy.bin",
-      "bytes": 288288,
-      "sha256": "2a3e8002280f9bf249e32384cfe0e40118cfd8e3944141406445d45e9259adb9",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
+      "path": "dist/assets/cad-surfaces/bowden-guide.stl",
+      "bytes": 147184,
+      "sha256": "4088a105d1826a8d6c66faa6291217458d76f795847238e1b23b9cb257830808",
+      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
     },
     {
-      "path": "dist/assets/chamber-fan-anatomy/fan-anatomy.json",
-      "bytes": 2388,
-      "sha256": "487e99db1433a6b4c1e8aa7de04847f11a1bfb0813de8c29b3e28bc29d88c8e3",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
+      "path": "dist/assets/cad-surfaces/display-grounding-screw.stl",
+      "bytes": 37984,
+      "sha256": "6a4127147a308dcf724d4c037b75e0eaf181dc8956eb8d7143744c86c7f751d6",
+      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
+    },
+    {
+      "path": "dist/assets/cad-surfaces/door-14.stl",
+      "bytes": 333084,
+      "sha256": "3a998d415e2e02c4cec19a8310d2f4c7ec5598219412602cb6d66b50833d3c4e",
+      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
+    },
+    {
+      "path": "dist/assets/cad-surfaces/door-574.stl",
+      "bytes": 941584,
+      "sha256": "5bea4c0c76f6c4319ceffd8582d066260c3ff7d77d60fcb54610f425a25508c7",
+      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
+    },
+    {
+      "path": "dist/assets/cad-surfaces/door-575.stl",
+      "bytes": 613684,
+      "sha256": "49e2db97ebde47c203baa2629cb7a35ee9b6a1ebfdec9bcee0e4f32dc2297d46",
+      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
+    },
+    {
+      "path": "dist/assets/cad-surfaces/door-576.stl",
+      "bytes": 1162084,
+      "sha256": "fb8393eee29b1436c08238a8bc0c0511ced4cf9eda75abf62920a8af0548c127",
+      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
+    },
+    {
+      "path": "dist/assets/cad-surfaces/door-577.stl",
+      "bytes": 2135184,
+      "sha256": "b12cba49eb183313a0448f8294d096114bab586f625584e60f720a24cb96e756",
+      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
+    },
+    {
+      "path": "dist/assets/cad-surfaces/heatbed-cable-cover.stl",
+      "bytes": 1344584,
+      "sha256": "0ccd5cee1bb10ba61972f31e3545c21353bdcca5b1e0036bd85f8b0cd8ca171a",
+      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
+    },
+    {
+      "path": "dist/assets/cad-surfaces/heatbed-carrier.stl",
+      "bytes": 845084,
+      "sha256": "5bde799c1cf6d4bee7af0cf62ec02795029615f1190c5deeb0981c4d54b3a37b",
+      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
+    },
+    {
+      "path": "dist/assets/cad-surfaces/loveboard-mount.stl",
+      "bytes": 661384,
+      "sha256": "fbe3c5d35f72e67d7ed1252160a8adb20ec4f926c93ee4bd704e6553739fac49",
+      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
+    },
+    {
+      "path": "dist/assets/cad-surfaces/m2_5x6r.stl",
+      "bytes": 211184,
+      "sha256": "04ca150e57fb920acda4029efe223a7fe49e53b371201537f5ec1f43319c00bd",
+      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
+    },
+    {
+      "path": "dist/assets/cad-surfaces/m3x4rt.stl",
+      "bytes": 294184,
+      "sha256": "fdb629b8d8e20acbbdd39885be770829df861f4cbd89fa61fc5a963f030dbd36",
+      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
+    },
+    {
+      "path": "dist/assets/cad-surfaces/manifest.json",
+      "bytes": 22549,
+      "sha256": "1a73f173c0f820c5d15e957b040d744006fc3bacd4b5f8125a52cfb762f6c91b"
+    },
+    {
+      "path": "dist/assets/cad-surfaces/motor-mount-left.stl",
+      "bytes": 783784,
+      "sha256": "b949cbff83ddc36d51d0d22e61a286399dac1de20c5bfeac7b4de8680751f3f6",
+      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
+    },
+    {
+      "path": "dist/assets/cad-surfaces/motor-mount-right.stl",
+      "bytes": 925284,
+      "sha256": "762550ee7a820c0d40094a19c8142384c7317d5caca7a1047789c88a7bec0ff8",
+      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
+    },
+    {
+      "path": "dist/assets/cad-surfaces/nextruder-heatsink.stl",
+      "bytes": 1804684,
+      "sha256": "9f7abe583a6cca743125d884ab12208a388db567f44224b64323c7f1fb77b372",
+      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
+    },
+    {
+      "path": "dist/assets/cad-surfaces/nextruder-spacer.stl",
+      "bytes": 56284,
+      "sha256": "2638fb26ea95f8ad65ee6b0f1a5789b57d279c2e09b396ee228c55b41a61f1bb",
+      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
+    },
+    {
+      "path": "dist/assets/cad-surfaces/original-spool-holder.stl",
+      "bytes": 462884,
+      "sha256": "96df36fdd43ffa739e110c3a5bd8688097b8b2cd9c45ae0a27f20d467d9ea1fc",
+      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
+    },
+    {
+      "path": "dist/assets/cad-surfaces/pg-front-case.stl",
+      "bytes": 3037184,
+      "sha256": "5c692fa2db0a2c54b559bbcbf4bbacae2799abffa2b5daa56ac7396bc20d6534",
+      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
+    },
+    {
+      "path": "dist/assets/cad-surfaces/power-supply.stl",
+      "bytes": 5813984,
+      "sha256": "b8e031b345b016c1afcb81f23f054566c2cdb6d7c78774f041c163fcbeadfeec",
+      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
+    },
+    {
+      "path": "dist/assets/cad-surfaces/printhead-rear-cover.stl",
+      "bytes": 1326184,
+      "sha256": "9913789ce17882c2dfd47e78e8240ea104b52315877f76ee390f0fec625002b8",
+      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
+    },
+    {
+      "path": "dist/assets/cad-surfaces/swing-arm-bracket.stl",
+      "bytes": 174684,
+      "sha256": "d99b651f413a53b4b4b2d79d59a1e30a698697d72647b8ee49a35829962952cb",
+      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
+    },
+    {
+      "path": "dist/assets/cad-surfaces/xlcd-cover.stl",
+      "bytes": 7448884,
+      "sha256": "55590e091b9a3e6a6b6dd288d4118e6b522d57b0204435720b1238ad7a1a230c",
+      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
     },
     {
       "path": "dist/assets/chamber-fan-anatomy/MIT.txt",
@@ -633,6 +631,18 @@
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
+      "path": "dist/assets/chamber-fan-anatomy/fan-anatomy.bin",
+      "bytes": 288288,
+      "sha256": "2a3e8002280f9bf249e32384cfe0e40118cfd8e3944141406445d45e9259adb9",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "dist/assets/chamber-fan-anatomy/fan-anatomy.json",
+      "bytes": 2388,
+      "sha256": "487e99db1433a6b4c1e8aa7de04847f11a1bfb0813de8c29b3e28bc29d88c8e3",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
       "path": "dist/assets/chamber-fan-replacement/lead-bank.bin.gz",
       "bytes": 4745112,
       "sha256": "3edd420ed52120a0e75e7842f9bda74a188c60d99c2b05c984a29b345d8de9ec",
@@ -645,15 +655,39 @@
       "noticeScope": "Original fan procedure adapters and model code MIT; original reference geometry, parameters and editable route coordinates CC BY-SA4.0. Component source ATTRIBUTION.md preserves separate native CAD and official text/photograph terms."
     },
     {
-      "path": "dist/assets/chamber-fan-replacement/source/anatomy/build.py",
-      "bytes": 7044,
-      "sha256": "1d43257b6b6b0e7d99a0a8b50dd176114a986ef88bf45364881f3a4b7de37599",
+      "path": "dist/assets/chamber-fan-replacement/source/ATTRIBUTION.md",
+      "bytes": 1697,
+      "sha256": "4e4b7194d6460edc82a24ac422f489589584532975234df751050bd6e03d8655",
+      "noticeScope": "Original fan procedure adapters and model code MIT; original reference geometry, parameters and editable route coordinates CC BY-SA4.0. Component source ATTRIBUTION.md preserves separate native CAD and official text/photograph terms."
+    },
+    {
+      "path": "dist/assets/chamber-fan-replacement/source/INPUT-CLOSURE.json",
+      "bytes": 4683,
+      "sha256": "e44285c5fef8d6a21d44fd1d1d1ac470078b9552b53128e65f68aef2b9d6a199",
+      "noticeScope": "Original fan procedure adapters and model code MIT; original reference geometry, parameters and editable route coordinates CC BY-SA4.0. Component source ATTRIBUTION.md preserves separate native CAD and official text/photograph terms."
+    },
+    {
+      "path": "dist/assets/chamber-fan-replacement/source/README.md",
+      "bytes": 3307,
+      "sha256": "82ae6bd23e93ee212bfd94aab1ff018b3ad70dc3ad369c1c013254cc11fdc1c9",
       "noticeScope": "Original fan procedure adapters and model code MIT; original reference geometry, parameters and editable route coordinates CC BY-SA4.0. Component source ATTRIBUTION.md preserves separate native CAD and official text/photograph terms."
     },
     {
       "path": "dist/assets/chamber-fan-replacement/source/anatomy/NOTICES.txt",
       "bytes": 732,
       "sha256": "6a2b8f4a0a28947aa00e3470fc4775cd170bcc75e206c6f87e9546da75f6b916",
+      "noticeScope": "Original fan procedure adapters and model code MIT; original reference geometry, parameters and editable route coordinates CC BY-SA4.0. Component source ATTRIBUTION.md preserves separate native CAD and official text/photograph terms."
+    },
+    {
+      "path": "dist/assets/chamber-fan-replacement/source/anatomy/SOURCES.json",
+      "bytes": 1031,
+      "sha256": "b7ac37fbffd1b9523f886de42d08cdd9ff40185af46ac032f280e559326341f0",
+      "noticeScope": "Original fan procedure adapters and model code MIT; original reference geometry, parameters and editable route coordinates CC BY-SA4.0. Component source ATTRIBUTION.md preserves separate native CAD and official text/photograph terms."
+    },
+    {
+      "path": "dist/assets/chamber-fan-replacement/source/anatomy/build.py",
+      "bytes": 7044,
+      "sha256": "1d43257b6b6b0e7d99a0a8b50dd176114a986ef88bf45364881f3a4b7de37599",
       "noticeScope": "Original fan procedure adapters and model code MIT; original reference geometry, parameters and editable route coordinates CC BY-SA4.0. Component source ATTRIBUTION.md preserves separate native CAD and official text/photograph terms."
     },
     {
@@ -669,27 +703,9 @@
       "noticeScope": "Original fan procedure adapters and model code MIT; original reference geometry, parameters and editable route coordinates CC BY-SA4.0. Component source ATTRIBUTION.md preserves separate native CAD and official text/photograph terms."
     },
     {
-      "path": "dist/assets/chamber-fan-replacement/source/anatomy/SOURCES.json",
-      "bytes": 1031,
-      "sha256": "b7ac37fbffd1b9523f886de42d08cdd9ff40185af46ac032f280e559326341f0",
-      "noticeScope": "Original fan procedure adapters and model code MIT; original reference geometry, parameters and editable route coordinates CC BY-SA4.0. Component source ATTRIBUTION.md preserves separate native CAD and official text/photograph terms."
-    },
-    {
-      "path": "dist/assets/chamber-fan-replacement/source/ATTRIBUTION.md",
-      "bytes": 1697,
-      "sha256": "4e4b7194d6460edc82a24ac422f489589584532975234df751050bd6e03d8655",
-      "noticeScope": "Original fan procedure adapters and model code MIT; original reference geometry, parameters and editable route coordinates CC BY-SA4.0. Component source ATTRIBUTION.md preserves separate native CAD and official text/photograph terms."
-    },
-    {
       "path": "dist/assets/chamber-fan-replacement/source/build-bank.mjs",
       "bytes": 4511,
       "sha256": "fc77b569024dbd39d57d826e880495baacefd9d500d841e5d773b49358b3b071",
-      "noticeScope": "Original fan procedure adapters and model code MIT; original reference geometry, parameters and editable route coordinates CC BY-SA4.0. Component source ATTRIBUTION.md preserves separate native CAD and official text/photograph terms."
-    },
-    {
-      "path": "dist/assets/chamber-fan-replacement/source/INPUT-CLOSURE.json",
-      "bytes": 4683,
-      "sha256": "e44285c5fef8d6a21d44fd1d1d1ac470078b9552b53128e65f68aef2b9d6a199",
       "noticeScope": "Original fan procedure adapters and model code MIT; original reference geometry, parameters and editable route coordinates CC BY-SA4.0. Component source ATTRIBUTION.md preserves separate native CAD and official text/photograph terms."
     },
     {
@@ -714,12 +730,6 @@
       "path": "dist/assets/chamber-fan-replacement/source/package.json",
       "bytes": 150,
       "sha256": "db5d29c55af1f47b12db63faf1457c39acbebfb1ea6a435c3396b144bc865f56",
-      "noticeScope": "Original fan procedure adapters and model code MIT; original reference geometry, parameters and editable route coordinates CC BY-SA4.0. Component source ATTRIBUTION.md preserves separate native CAD and official text/photograph terms."
-    },
-    {
-      "path": "dist/assets/chamber-fan-replacement/source/README.md",
-      "bytes": 3307,
-      "sha256": "82ae6bd23e93ee212bfd94aab1ff018b3ad70dc3ad369c1c013254cc11fdc1c9",
       "noticeScope": "Original fan procedure adapters and model code MIT; original reference geometry, parameters and editable route coordinates CC BY-SA4.0. Component source ATTRIBUTION.md preserves separate native CAD and official text/photograph terms."
     },
     {
@@ -1893,6 +1903,24 @@
       "noticeScope": "firmware-artwork-CC-BY-NC-SA-4.0-and-separate-font-terms"
     },
     {
+      "path": "dist/assets/firmware-ui/IPA-Font-License.txt",
+      "bytes": 20447,
+      "sha256": "272f7f805dfafd3cd9b7c5d99f38133664caacdf5b6ae1ed059f1b051ecad3c2",
+      "noticeScope": "firmware-artwork-CC-BY-NC-SA-4.0-and-separate-font-terms"
+    },
+    {
+      "path": "dist/assets/firmware-ui/Liberation-OFL.txt",
+      "bytes": 4414,
+      "sha256": "93fed46019c38bbe566b479d22148e2e8a1e85ada614accb0211c37b2c61c19b",
+      "noticeScope": "firmware-artwork-CC-BY-NC-SA-4.0-and-separate-font-terms"
+    },
+    {
+      "path": "dist/assets/firmware-ui/README.txt",
+      "bytes": 1930,
+      "sha256": "59cee2f11da3e9245a5a0d6374699930398739f2be9248558fcd5903a1920740",
+      "noticeScope": "firmware-artwork-CC-BY-NC-SA-4.0-and-separate-font-terms"
+    },
+    {
       "path": "dist/assets/firmware-ui/atlas.json",
       "bytes": 6999,
       "sha256": "ec5f54428d3ba997b4e49c19187789a178f5c88a40ed14e0a326592bfd0ec856",
@@ -2061,6 +2089,12 @@
       "noticeScope": "firmware-artwork-CC-BY-NC-SA-4.0-and-separate-font-terms"
     },
     {
+      "path": "dist/assets/firmware-ui/initial-setup/README.txt",
+      "bytes": 1087,
+      "sha256": "641900be4aa6f579f73ac4ba1e75d7968f98bb83540ceacefaf7aa6b45b1beb9",
+      "noticeScope": "firmware-artwork-CC-BY-NC-SA-4.0-and-separate-font-terms"
+    },
+    {
       "path": "dist/assets/firmware-ui/initial-setup/glyph-requirements.json",
       "bytes": 282,
       "sha256": "01dafd511a96dda550e161621da779a73ccf5b221b4c148d49f6e0f93f3bc597",
@@ -2070,24 +2104,6 @@
       "path": "dist/assets/firmware-ui/initial-setup/glyphs.json",
       "bytes": 589,
       "sha256": "7207fd8519c6a14bab6aaf67250198ea7b36cb5ed6cc76f21bef93fbc0fe6e6a",
-      "noticeScope": "firmware-artwork-CC-BY-NC-SA-4.0-and-separate-font-terms"
-    },
-    {
-      "path": "dist/assets/firmware-ui/initial-setup/README.txt",
-      "bytes": 1087,
-      "sha256": "641900be4aa6f579f73ac4ba1e75d7968f98bb83540ceacefaf7aa6b45b1beb9",
-      "noticeScope": "firmware-artwork-CC-BY-NC-SA-4.0-and-separate-font-terms"
-    },
-    {
-      "path": "dist/assets/firmware-ui/IPA-Font-License.txt",
-      "bytes": 20447,
-      "sha256": "272f7f805dfafd3cd9b7c5d99f38133664caacdf5b6ae1ed059f1b051ecad3c2",
-      "noticeScope": "firmware-artwork-CC-BY-NC-SA-4.0-and-separate-font-terms"
-    },
-    {
-      "path": "dist/assets/firmware-ui/Liberation-OFL.txt",
-      "bytes": 4414,
-      "sha256": "93fed46019c38bbe566b479d22148e2e8a1e85ada614accb0211c37b2c61c19b",
       "noticeScope": "firmware-artwork-CC-BY-NC-SA-4.0-and-separate-font-terms"
     },
     {
@@ -2127,6 +2143,12 @@
       "noticeScope": "firmware-artwork-CC-BY-NC-SA-4.0-and-separate-font-terms"
     },
     {
+      "path": "dist/assets/firmware-ui/maintenance-native/README.txt",
+      "bytes": 785,
+      "sha256": "9ad9471787f71fdc83a7222cd67c066f5afcc7ce4e5e676077148604a7cbbbd6",
+      "noticeScope": "firmware-artwork-CC-BY-NC-SA-4.0-and-separate-font-terms"
+    },
+    {
       "path": "dist/assets/firmware-ui/maintenance-native/glyph-requirements.json",
       "bytes": 198,
       "sha256": "50b7d3d4b8c6f1717eb157e1b0ae99e2554cfdc7a8cfeecebf2383ebce3b0dba",
@@ -2136,18 +2158,6 @@
       "path": "dist/assets/firmware-ui/maintenance-native/glyphs.json",
       "bytes": 505,
       "sha256": "9adfffbe79963014b50bbc35e968101a466f54e8365f378ccb0aee9946d16319",
-      "noticeScope": "firmware-artwork-CC-BY-NC-SA-4.0-and-separate-font-terms"
-    },
-    {
-      "path": "dist/assets/firmware-ui/maintenance-native/README.txt",
-      "bytes": 785,
-      "sha256": "9ad9471787f71fdc83a7222cd67c066f5afcc7ce4e5e676077148604a7cbbbd6",
-      "noticeScope": "firmware-artwork-CC-BY-NC-SA-4.0-and-separate-font-terms"
-    },
-    {
-      "path": "dist/assets/firmware-ui/README.txt",
-      "bytes": 1930,
-      "sha256": "59cee2f11da3e9245a5a0d6374699930398739f2be9248558fcd5903a1920740",
       "noticeScope": "firmware-artwork-CC-BY-NC-SA-4.0-and-separate-font-terms"
     },
     {
@@ -2315,12 +2325,6 @@
       "noticeScope": "authored-reference-provenance-no-added-grant"
     },
     {
-      "path": "dist/assets/j13/source/build_models.py",
-      "bytes": 19724,
-      "sha256": "5c54861ca865155f887d67328123b7e965c1f0b69d0118cbdb66d1a7496f28b1",
-      "noticeScope": "Original authored connector code MIT; original reference geometry and authored parameters CC BY-SA4.0. Component NOTICES define scope; manufacturer documents retain their terms."
-    },
-    {
       "path": "dist/assets/j13/source/CC-BY-SA-4.0.txt",
       "bytes": 20137,
       "sha256": "23ee78c8bae49cf08ea2f0c84945c66b987ebe4520881fb51b3dad4fb43d07c2",
@@ -2339,16 +2343,22 @@
       "noticeScope": "Original authored connector code MIT; original reference geometry and authored parameters CC BY-SA4.0. Component NOTICES define scope; manufacturer documents retain their terms."
     },
     {
-      "path": "dist/assets/j13/source/parameters.json",
-      "bytes": 350,
-      "sha256": "a16f8cf4037f20cc2d23a02ad550f432f28c41eeefe4cab6c7a359ebb4ec5c29",
-      "noticeScope": "authored-reference-provenance-no-added-grant"
-    },
-    {
       "path": "dist/assets/j13/source/README.txt",
       "bytes": 1335,
       "sha256": "b35a43668b3acf7597c4a3cd152339cb130b11b2685698f3de86e86ada234693",
       "noticeScope": "Original authored connector code MIT; original reference geometry and authored parameters CC BY-SA4.0. Component NOTICES define scope; manufacturer documents retain their terms."
+    },
+    {
+      "path": "dist/assets/j13/source/build_models.py",
+      "bytes": 19724,
+      "sha256": "5c54861ca865155f887d67328123b7e965c1f0b69d0118cbdb66d1a7496f28b1",
+      "noticeScope": "Original authored connector code MIT; original reference geometry and authored parameters CC BY-SA4.0. Component NOTICES define scope; manufacturer documents retain their terms."
+    },
+    {
+      "path": "dist/assets/j13/source/parameters.json",
+      "bytes": 350,
+      "sha256": "a16f8cf4037f20cc2d23a02ad550f432f28c41eeefe4cab6c7a359ebb4ec5c29",
+      "noticeScope": "authored-reference-provenance-no-added-grant"
     },
     {
       "path": "dist/assets/linear-bearings/lm8uu-exterior-2081a3ed0a331d1e.bin.gz",
@@ -2633,6 +2643,18 @@
       "noticeScope": "official-photo-provenance-community-use-specific-exceptions"
     },
     {
+      "path": "dist/assets/loveboard-replacement/README.md",
+      "bytes": 309,
+      "sha256": "84f08681af1ca22f31994fc9e35db561c52c7b0b9f06e304e1a7ce2955af49d4",
+      "noticeScope": "official-photo-provenance-community-use-specific-exceptions"
+    },
+    {
+      "path": "dist/assets/loveboard-replacement/SOURCES.json",
+      "bytes": 35996,
+      "sha256": "ce0de6f3a0c00980dcdeeb0993bb1569fc58f7a746c472dd86fbf70a00064351",
+      "noticeScope": "official-photo-provenance-community-use-specific-exceptions"
+    },
+    {
       "path": "dist/assets/loveboard-replacement/a57625c6bbe8c9bd_painted-533x400.jpeg",
       "bytes": 39435,
       "sha256": "51776c637265d5d1181fc4bc42cab1b8eac50c914ff7a42fad52d371713e478a",
@@ -2690,18 +2712,6 @@
       "path": "dist/assets/loveboard-replacement/f023e625029c2746537ab0d3cf5cde6f_painted-533x400.jpeg",
       "bytes": 11927,
       "sha256": "668238cfd7e7863c72734bc48cc27e8b966e9a6a2390bec3a2ee6c0cd79caf6d",
-      "noticeScope": "official-photo-provenance-community-use-specific-exceptions"
-    },
-    {
-      "path": "dist/assets/loveboard-replacement/README.md",
-      "bytes": 309,
-      "sha256": "84f08681af1ca22f31994fc9e35db561c52c7b0b9f06e304e1a7ce2955af49d4",
-      "noticeScope": "official-photo-provenance-community-use-specific-exceptions"
-    },
-    {
-      "path": "dist/assets/loveboard-replacement/SOURCES.json",
-      "bytes": 35996,
-      "sha256": "ce0de6f3a0c00980dcdeeb0993bb1569fc58f7a746c472dd86fbf70a00064351",
       "noticeScope": "official-photo-provenance-community-use-specific-exceptions"
     },
     {
@@ -2777,6 +2787,18 @@
       "noticeScope": "official-photo-provenance-community-use-specific-exceptions"
     },
     {
+      "path": "dist/assets/maintenance-alerts/README.md",
+      "bytes": 683,
+      "sha256": "e5ee62b82cad7781f903a7e31a19392ed9d09124d47229efcb6f68f70727f518",
+      "noticeScope": "official-photo-provenance-community-use-specific-exceptions"
+    },
+    {
+      "path": "dist/assets/maintenance-alerts/SOURCES.json",
+      "bytes": 18907,
+      "sha256": "b70f772b8659501b805db4ff0878c8f40f2a45d86964521dea153795568598d1",
+      "noticeScope": "official-photo-provenance-community-use-specific-exceptions"
+    },
+    {
       "path": "dist/assets/maintenance-alerts/a1e0c2854bb2846a66f143f2beb46992.jpg",
       "bytes": 368333,
       "sha256": "5f9efe3a09bfadaa7bfbf4c2bb4ff71300a22e157d11ac3908b0da73b2e38732",
@@ -2834,18 +2856,6 @@
       "path": "dist/assets/maintenance-alerts/f9466efb8f02ccdff72c8a70a9785867_painted-533x400.jpeg",
       "bytes": 38557,
       "sha256": "3d98db4cf99c92bcec6127359117410093dde95ad3282a3354ef36db621c052b",
-      "noticeScope": "official-photo-provenance-community-use-specific-exceptions"
-    },
-    {
-      "path": "dist/assets/maintenance-alerts/README.md",
-      "bytes": 683,
-      "sha256": "e5ee62b82cad7781f903a7e31a19392ed9d09124d47229efcb6f68f70727f518",
-      "noticeScope": "official-photo-provenance-community-use-specific-exceptions"
-    },
-    {
-      "path": "dist/assets/maintenance-alerts/SOURCES.json",
-      "bytes": 18907,
-      "sha256": "b70f772b8659501b805db4ff0878c8f40f2a45d86964521dea153795568598d1",
       "noticeScope": "official-photo-provenance-community-use-specific-exceptions"
     },
     {
@@ -3022,6 +3032,28 @@
       "sha256": "63a5c83074a294c2f417bf5929886b74086c5b648629b8bcd9cbefd6951bf04f"
     },
     {
+      "path": "dist/assets/molex/source/CC-BY-SA-4.0.txt",
+      "bytes": 20138,
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5",
+      "noticeScope": "single-row-source-notices"
+    },
+    {
+      "path": "dist/assets/molex/source/MIT.txt",
+      "bytes": 1115,
+      "sha256": "f116eea925b7651f8275d535f95b9806698dff2a39f3df54dfa6c594cdb67c81",
+      "noticeScope": "single-row-source-notices"
+    },
+    {
+      "path": "dist/assets/molex/source/README.txt",
+      "bytes": 2406,
+      "sha256": "cbd76211ec9a1a13998741707292ac7bfdca46cd0e90b335955267b244a3ac3e"
+    },
+    {
+      "path": "dist/assets/molex/source/SOURCE-MANIFEST.json",
+      "bytes": 4375,
+      "sha256": "2493af20bef9b7674ee721dc82c8444654723cfbc7968eb7a1b93ea0f8ff36e1"
+    },
+    {
       "path": "dist/assets/molex/source/build_all.py",
       "bytes": 724,
       "sha256": "dd9d74ae6b220917f034f9cf995fe3464d08e4dc534a8656283c53e4e35fc4a2",
@@ -3039,41 +3071,15 @@
       "noticeScope": "scoped-original-code-MIT"
     },
     {
-      "path": "dist/assets/molex/source/CC-BY-SA-4.0.txt",
-      "bytes": 20138,
-      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5",
-      "noticeScope": "single-row-source-notices"
-    },
-    {
       "path": "dist/assets/molex/source/factual-references.json",
       "bytes": 1465,
       "sha256": "696980f63e51bab2fdd37c5a954b629890c89793fa9deb725d4fa0cc2a5c40e9",
       "noticeScope": "single-row-source-notices"
     },
     {
-      "path": "dist/assets/molex/source/functional-reference/analytic-shell.py",
-      "bytes": 9836,
-      "sha256": "b6bf2f3bc283c782084e3f8065b968901a7755076e4b9f625c30f28d75ae677d"
-    },
-    {
-      "path": "dist/assets/molex/source/functional-reference/build.py",
-      "bytes": 5451,
-      "sha256": "f3d555ee90201db49da2c2e35315ee1a2347796cbe211345717c578d2b601abb"
-    },
-    {
       "path": "dist/assets/molex/source/functional-reference/CC-BY-SA-4.0.txt",
       "bytes": 20138,
       "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
-    },
-    {
-      "path": "dist/assets/molex/source/functional-reference/functional-model.py",
-      "bytes": 7688,
-      "sha256": "0b8a8a6beaba82747a60e20bb9b9e9f01f86bd08b616fc2641d7cc7368aa9e0c"
-    },
-    {
-      "path": "dist/assets/molex/source/functional-reference/functional-parameters.json",
-      "bytes": 2582,
-      "sha256": "94216596b729f6d0f4e040de9c2cd402fd0081750fc1d36696a382a2dfa08a31"
     },
     {
       "path": "dist/assets/molex/source/functional-reference/MIT.txt",
@@ -3089,6 +3095,26 @@
       "path": "dist/assets/molex/source/functional-reference/README.txt",
       "bytes": 2885,
       "sha256": "99425e2646068c86929d5906233e1efa7dd2461b1a8249132cf02dd78bb7df9d"
+    },
+    {
+      "path": "dist/assets/molex/source/functional-reference/analytic-shell.py",
+      "bytes": 9836,
+      "sha256": "b6bf2f3bc283c782084e3f8065b968901a7755076e4b9f625c30f28d75ae677d"
+    },
+    {
+      "path": "dist/assets/molex/source/functional-reference/build.py",
+      "bytes": 5451,
+      "sha256": "f3d555ee90201db49da2c2e35315ee1a2347796cbe211345717c578d2b601abb"
+    },
+    {
+      "path": "dist/assets/molex/source/functional-reference/functional-model.py",
+      "bytes": 7688,
+      "sha256": "0b8a8a6beaba82747a60e20bb9b9e9f01f86bd08b616fc2641d7cc7368aa9e0c"
+    },
+    {
+      "path": "dist/assets/molex/source/functional-reference/functional-parameters.json",
+      "bytes": 2582,
+      "sha256": "94216596b729f6d0f4e040de9c2cd402fd0081750fc1d36696a382a2dfa08a31"
     },
     {
       "path": "dist/assets/molex/source/functional-reference/reference-profiles.py",
@@ -3124,25 +3150,15 @@
       "noticeScope": "scoped-original-code-MIT"
     },
     {
-      "path": "dist/assets/molex/source/MIT.txt",
-      "bytes": 1115,
-      "sha256": "f116eea925b7651f8275d535f95b9806698dff2a39f3df54dfa6c594cdb67c81",
-      "noticeScope": "single-row-source-notices"
-    },
-    {
       "path": "dist/assets/molex/source/part-metadata.json",
       "bytes": 5860,
       "sha256": "03fcd48345d3e9cbe4bd95b82e78aa3f2949f25b6ea970b467a49da6ee6d10cd"
     },
     {
-      "path": "dist/assets/molex/source/README.txt",
-      "bytes": 2406,
-      "sha256": "cbd76211ec9a1a13998741707292ac7bfdca46cd0e90b335955267b244a3ac3e"
-    },
-    {
-      "path": "dist/assets/molex/source/SOURCE-MANIFEST.json",
-      "bytes": 4375,
-      "sha256": "2493af20bef9b7674ee721dc82c8444654723cfbc7968eb7a1b93ea0f8ff36e1"
+      "path": "dist/assets/nextruder/PG-assembly-adapter.stl",
+      "bytes": 308184,
+      "sha256": "a20cd6bdb59f1c225cf24331bbf346f9938dcc0e6bff3e3775398898c595dc36",
+      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
     },
     {
       "path": "dist/assets/nextruder/bowden-bend-r1-source.stl",
@@ -3217,18 +3233,6 @@
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
-      "path": "dist/assets/nextruder/PG-assembly-adapter.stl",
-      "bytes": 308184,
-      "sha256": "a20cd6bdb59f1c225cf24331bbf346f9938dcc0e6bff3e3775398898c595dc36",
-      "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
-    },
-    {
-      "path": "dist/assets/nextruder/pg-reference/build-profile.py",
-      "bytes": 2659,
-      "sha256": "6df3633140e3bc6e581ab33402b1511150e0cde0bed4d3afca08c483923a9c93",
-      "noticeScope": "Original runtime/generator code MIT; native-derived profile data OCL v1. Component NOTICES.md defines source scopes and reference limitations."
-    },
-    {
       "path": "dist/assets/nextruder/pg-reference/MIT.txt",
       "bytes": 1088,
       "sha256": "084dedbb9bc4bf02415493ef8fa3d4d74b06c8597347ee080b92891cb499e750",
@@ -3238,6 +3242,12 @@
       "path": "dist/assets/nextruder/pg-reference/NOTICES.md",
       "bytes": 2607,
       "sha256": "d083ac3d60e6cccd5dc6afe18e9daa57e8eeaa3f5a9c3777d85f319f274c826c",
+      "noticeScope": "Original runtime/generator code MIT; native-derived profile data OCL v1. Component NOTICES.md defines source scopes and reference limitations."
+    },
+    {
+      "path": "dist/assets/nextruder/pg-reference/build-profile.py",
+      "bytes": 2659,
+      "sha256": "6df3633140e3bc6e581ab33402b1511150e0cde0bed4d3afca08c483923a9c93",
       "noticeScope": "Original runtime/generator code MIT; native-derived profile data OCL v1. Component NOTICES.md defines source scopes and reference limitations."
     },
     {
@@ -3496,14 +3506,14 @@
       "sha256": "7ac4bcf7c50ba54580e6194579cb4592ae618cdcd264dc500429ad3107d47dbf"
     },
     {
-      "path": "dist/assets/tensioner-service/source/extract-switch.py",
-      "bytes": 2986,
-      "sha256": "c0e3e013cf16aaa4282845e6fb675ae02cf36d2c0b90e48850b655794878c013"
-    },
-    {
       "path": "dist/assets/tensioner-service/SOURCE.json",
       "bytes": 1430,
       "sha256": "887c47983665177a20cbda59a9f987a0f8fa7c647a05a0a5474bbef317f6ca41"
+    },
+    {
+      "path": "dist/assets/tensioner-service/source/extract-switch.py",
+      "bytes": 2986,
+      "sha256": "c0e3e013cf16aaa4282845e6fb675ae02cf36d2c0b90e48850b655794878c013"
     },
     {
       "path": "dist/assets/tensioner-service/switch-0-0.stl",
@@ -3564,6 +3574,12 @@
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
+      "path": "dist/assets/upgrade-placements.json",
+      "bytes": 2108,
+      "sha256": "1338b2a0e0ff210dff4cd58a29ace8bcabedfca2a87a5585b42a272d3857c320",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
       "path": "dist/assets/upgrade/C1+_FILAMENT_SENSOR_COVER_R1.stl",
       "bytes": 99884,
       "sha256": "a44dbe428bc31e7bbf19c66d29e30871f8ce924c0e88f69d3befa73adfc22071",
@@ -3616,12 +3632,6 @@
       "bytes": 677284,
       "sha256": "3d48dc7b67b15c8239f13487d302f3c5018ce6c28281caa39672c133494bbbc8",
       "noticeScope": "per-component-manifest-and-credits-no-blanket-grant"
-    },
-    {
-      "path": "dist/assets/upgrade-placements.json",
-      "bytes": 2108,
-      "sha256": "1338b2a0e0ff210dff4cd58a29ace8bcabedfca2a87a5585b42a272d3857c320",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
       "path": "dist/assets/xbuddy-replacement/headers/manifest.json",
@@ -3976,11 +3986,6 @@
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
-      "path": "dist/assets/xy-mount/assembly-multi-tool-r2.stl",
-      "bytes": 567484,
-      "sha256": "021f1e360e008ff9e95a6016bfab4b4856c51dcb1f3db35482ac8d02d0327559"
-    },
-    {
       "path": "dist/assets/xy-mount/CREDITS.md",
       "bytes": 1243,
       "sha256": "6f14608987ec8eca14b602ca67036ddf072696397b1ce02085718b673de140d7"
@@ -3989,6 +3994,11 @@
       "path": "dist/assets/xy-mount/LICENSE-GPL-2.0.txt",
       "bytes": 17984,
       "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6"
+    },
+    {
+      "path": "dist/assets/xy-mount/assembly-multi-tool-r2.stl",
+      "bytes": 567484,
+      "sha256": "021f1e360e008ff9e95a6016bfab4b4856c51dcb1f3db35482ac8d02d0327559"
     },
     {
       "path": "dist/base-hardware.js",
@@ -4195,6 +4205,12 @@
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
+      "path": "dist/cable-assembly/earth-path/fe23-path-v105.js",
+      "bytes": 4347,
+      "sha256": "993ac6d51fce7e6a1a5a1bce8001e48a183811b02ee929978583e14d24cb8e96",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
       "path": "dist/cable-assembly/earth/curves.js",
       "bytes": 4723,
       "sha256": "9e7c774c3b8604f9fc23066f74b7d7c112343fcc9676a2a5df38d1e419158e77",
@@ -4213,24 +4229,6 @@
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
-      "path": "dist/cable-assembly/earth-path/fe23-path-v105.js",
-      "bytes": 4347,
-      "sha256": "993ac6d51fce7e6a1a5a1bce8001e48a183811b02ee929978583e14d24cb8e96",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "dist/cable-assembly/entry/entry-family.js",
-      "bytes": 10795,
-      "sha256": "7e265576cc2f08360fb712b63cccdebce42a074ca29aa453640bac78d1c5bb80",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "dist/cable-assembly/entry/entry-program.js",
-      "bytes": 1448,
-      "sha256": "833c19bdeaaada5737c22035b7417f6ec59fb0c484addfb4bfd54adfbfd4b83f",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
       "path": "dist/cable-assembly/entry-earth/compose-entry.js",
       "bytes": 854,
       "sha256": "6ecf39117c6c299f11690664061c30b70df40e1676d0835baf194bd72ae2df63",
@@ -4246,6 +4244,18 @@
       "path": "dist/cable-assembly/entry-earth/selected-relief-v4.js",
       "bytes": 180,
       "sha256": "22a7bb40cb45674a93982ff35c0a116cf5256e44f753e0224b0dc65cfe0d39a4",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "dist/cable-assembly/entry/entry-family.js",
+      "bytes": 10795,
+      "sha256": "7e265576cc2f08360fb712b63cccdebce42a074ca29aa453640bac78d1c5bb80",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "dist/cable-assembly/entry/entry-program.js",
+      "bytes": 1448,
+      "sha256": "833c19bdeaaada5737c22035b7417f6ec59fb0c484addfb4bfd54adfbfd4b83f",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -4302,12 +4312,6 @@
       "noticeScope": "authored-reference-provenance-no-added-grant"
     },
     {
-      "path": "dist/cable-assembly/native/models/source/build_models.py",
-      "bytes": 15090,
-      "sha256": "0dabc51d9a43fb64d7ce82b02b147894cb88f6e37461f08d87f47bf142f7d9b3",
-      "noticeScope": "Original authored connector code MIT; original reference geometry and authored parameters CC BY-SA4.0. Component NOTICES define scope; manufacturer documents retain their terms."
-    },
-    {
       "path": "dist/cable-assembly/native/models/source/CC-BY-SA-4.0.txt",
       "bytes": 20137,
       "sha256": "23ee78c8bae49cf08ea2f0c84945c66b987ebe4520881fb51b3dad4fb43d07c2",
@@ -4326,15 +4330,21 @@
       "noticeScope": "Original authored connector code MIT; original reference geometry and authored parameters CC BY-SA4.0. Component NOTICES define scope; manufacturer documents retain their terms."
     },
     {
-      "path": "dist/cable-assembly/native/models/source/parameters.json",
-      "bytes": 4254,
-      "sha256": "85d2f8cf6d0b3476811594b89fa03530f9d3c386f30fea1196bc1e16b9c4b3bd",
-      "noticeScope": "Original authored connector code MIT; original reference geometry and authored parameters CC BY-SA4.0. Component NOTICES define scope; manufacturer documents retain their terms."
-    },
-    {
       "path": "dist/cable-assembly/native/models/source/README.txt",
       "bytes": 1056,
       "sha256": "89b400ca9943e2986127085f22b6ff5b0dbabed94fdf70a1bbfa6834f36317af",
+      "noticeScope": "Original authored connector code MIT; original reference geometry and authored parameters CC BY-SA4.0. Component NOTICES define scope; manufacturer documents retain their terms."
+    },
+    {
+      "path": "dist/cable-assembly/native/models/source/build_models.py",
+      "bytes": 15090,
+      "sha256": "0dabc51d9a43fb64d7ce82b02b147894cb88f6e37461f08d87f47bf142f7d9b3",
+      "noticeScope": "Original authored connector code MIT; original reference geometry and authored parameters CC BY-SA4.0. Component NOTICES define scope; manufacturer documents retain their terms."
+    },
+    {
+      "path": "dist/cable-assembly/native/models/source/parameters.json",
+      "bytes": 4254,
+      "sha256": "85d2f8cf6d0b3476811594b89fa03530f9d3c386f30fea1196bc1e16b9c4b3bd",
       "noticeScope": "Original authored connector code MIT; original reference geometry and authored parameters CC BY-SA4.0. Component NOTICES define scope; manufacturer documents retain their terms."
     },
     {
@@ -5252,6 +5262,336 @@
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
+      "path": "dist/gen2-core-stock.js",
+      "bytes": 7569,
+      "sha256": "6eb0a83c5ad1e8662c39c066f5db1ffab11c8f2896a09d8df4754b8bf7500304"
+    },
+    {
+      "path": "dist/gen2-dist/app.js",
+      "bytes": 55590,
+      "sha256": "14c29dde652de72fa833e9233ad30fa87f34f00d5a9b89f5383d272e7556956d"
+    },
+    {
+      "path": "dist/gen2-dist/assembly-director.js",
+      "bytes": 13449,
+      "sha256": "77bb4cb5fef4ae5b697aeb4612fd3a60a2480e8bdb5a7b3778b010e01e33cf4d"
+    },
+    {
+      "path": "dist/gen2-dist/assembly-teaching-camera.js",
+      "bytes": 7420,
+      "sha256": "f451aae22d36aea635f8cfcff0e18bda8e8cca4ee2fdcb521f5bd162a6f75dce"
+    },
+    {
+      "path": "dist/gen2-dist/cable-assembly/controller.js",
+      "bytes": 7827,
+      "sha256": "c5fb666b2588b8e3dfa9d2fe39d94efa82a2a227f751c6d290692ec31bd864b1"
+    },
+    {
+      "path": "dist/gen2-dist/cable-assembly/inputs.js",
+      "bytes": 3938,
+      "sha256": "882e879c54786e85a07b1faa1711838105ae942826f9b8b2bb3f549d4c76a025"
+    },
+    {
+      "path": "dist/gen2-dist/cable-assembly/text.js",
+      "bytes": 1075,
+      "sha256": "bcc6340d7d9c26209be802fb12032d89e7bf33053c9d7a2543fc48d44f3f7cfc"
+    },
+    {
+      "path": "dist/gen2-dist/cable-assembly/viewer.js",
+      "bytes": 3168,
+      "sha256": "b2e99ef22ab79b35f6ff6d4d13438deac575e09ea1840c1de59bea96fe646e84"
+    },
+    {
+      "path": "dist/gen2-dist/cad-finishes.js",
+      "bytes": 5836,
+      "sha256": "93c2ba42ae6dd08c80b50ac5d12af4c0f4d8b3fb0b74b961b6765b3ef7794469"
+    },
+    {
+      "path": "dist/gen2-dist/camera.js",
+      "bytes": 3875,
+      "sha256": "e25eda50705b881d7514482bd493cd91b04c4043b75854e02266600bc44cdcde"
+    },
+    {
+      "path": "dist/gen2-dist/corexy577-camera.js",
+      "bytes": 4113,
+      "sha256": "f23ef312fd3b8db6a59f40cf1344d9f17b1bb5692c066c3c0a758859bc47c3f7"
+    },
+    {
+      "path": "dist/gen2-dist/electronics-tie-view.js",
+      "bytes": 4164,
+      "sha256": "6f453fc32fef9d6625a6c5cde5428cc8308d2c67905efa72fd4cb1d61753b228"
+    },
+    {
+      "path": "dist/gen2-dist/electronics-ties/text.js",
+      "bytes": 1432,
+      "sha256": "3782ace53ef331f23483238a1b63c5f1dc5cefb650484d0fc81ea61355651cf8"
+    },
+    {
+      "path": "dist/gen2-dist/fastener-data.js",
+      "bytes": 8157,
+      "sha256": "de6675e73e80e2ab64be910f2f157bbd5477f6d5bb1066876a907417b5c0800c"
+    },
+    {
+      "path": "dist/gen2-dist/fasteners.js",
+      "bytes": 19184,
+      "sha256": "59fc36a4c73925ff37c6b0adfa1e71a891818c16bf45262955ffc506b5fbd033"
+    },
+    {
+      "path": "dist/gen2-dist/glued-handle-plan.js",
+      "bytes": 3050,
+      "sha256": "96bc196edaa96716b11a9a67da482ef510a2a2ca3d9f573ef9d37554bc57ad0d"
+    },
+    {
+      "path": "dist/gen2-dist/heatbed-assembly.js",
+      "bytes": 18070,
+      "sha256": "63eea2025f50fda8c8eb1a1f1bd45217386eb16c8d4c3c7d8a223725450ae137"
+    },
+    {
+      "path": "dist/gen2-dist/heatbed-signal-routes.js",
+      "bytes": 7266,
+      "sha256": "d84649dbc06f22612c02dfccea0b3f07b9944674c665cea38b45cae216072499"
+    },
+    {
+      "path": "dist/gen2-dist/hotend-plug.js",
+      "bytes": 2808,
+      "sha256": "b288ff545700fccf1e4e8fd74767331cb08a391fc5998e66339816253dec4309"
+    },
+    {
+      "path": "dist/gen2-dist/i18n.js",
+      "bytes": 9912,
+      "sha256": "550827cfda1176085241090ee22830605acc64404a2afb15b33afb4b9d49f2dd"
+    },
+    {
+      "path": "dist/gen2-dist/linear-rail-data.js",
+      "bytes": 1629,
+      "sha256": "2bdb4d3010e09c43e7a9eaa5680a99964057bf34b34d8f89642a622b3473f509"
+    },
+    {
+      "path": "dist/gen2-dist/linear-rail-labels.js",
+      "bytes": 8274,
+      "sha256": "0abae67dce77b7e24fa25f9071b029b10460b5fd54c24b9c967895c3ce1d5d7f"
+    },
+    {
+      "path": "dist/gen2-dist/linear-rail-plan.js",
+      "bytes": 5545,
+      "sha256": "5151fb8d78e3fbbc12759fcbffe6fb34a2af19bf94351e12573916bfc4f9c2b5"
+    },
+    {
+      "path": "dist/gen2-dist/loaded-curved-port.js",
+      "bytes": 8241,
+      "sha256": "e1862e3e7c69624c6033c5c890734890a00b962674b91d4901955b88cca6aba5"
+    },
+    {
+      "path": "dist/gen2-dist/loaded-layered-geometry.js",
+      "bytes": 9540,
+      "sha256": "a8a9d0cf32e86a9b1524309c35ec00836f755eb775ea59c096c6cc73f1266370"
+    },
+    {
+      "path": "dist/gen2-dist/main-loom-native.js",
+      "bytes": 8932,
+      "sha256": "7cd86432c9391cb7d32793ef4eb148669a109b1aff88511607217c7c09e46ac0"
+    },
+    {
+      "path": "dist/gen2-dist/manual-reference.js",
+      "bytes": 19136,
+      "sha256": "6c04a3cb1808187f0406116360ada33fbc8058390bd47d333b3ee2f46e61b249"
+    },
+    {
+      "path": "dist/gen2-dist/mobile.css",
+      "bytes": 21924,
+      "sha256": "c40b786d83b8fde0a3ad9cbca3996b80afb2a07ba4e2a8f3c1fa8f28443753e5"
+    },
+    {
+      "path": "dist/gen2-dist/nextruder.js",
+      "bytes": 14206,
+      "sha256": "8b169737e62a04d30bc7af861c1ac65b3fcf0747de2236463dcc23b2823a5fd7"
+    },
+    {
+      "path": "dist/gen2-dist/part-markings.js",
+      "bytes": 4634,
+      "sha256": "9ff41e489b45e0be88b2040e3b53685b7ef916ebb5b095e7bd8192625a050a71"
+    },
+    {
+      "path": "dist/gen2-dist/progress.js",
+      "bytes": 1931,
+      "sha256": "5eae387d3609cd455fcdfd3bf1488ee883ef47bae80743b1c49d88a859fde23f"
+    },
+    {
+      "path": "dist/gen2-dist/ptfe-hardware.js",
+      "bytes": 6371,
+      "sha256": "f5ebb829919d982353efd91441c3c7d6aa562197114d4865f1a890e98c4cb3a6"
+    },
+    {
+      "path": "dist/gen2-dist/ptfe-textile-route.js",
+      "bytes": 8598,
+      "sha256": "fb6942fa8191910008459a7cc201e09ca303e40474a442136a341a5b60ea0c5b"
+    },
+    {
+      "path": "dist/gen2-dist/pulley-setup.js",
+      "bytes": 8965,
+      "sha256": "fb74fc889fb72c1286ec01fabe07c905950bccf933c15e1cec2d6c68996a6903"
+    },
+    {
+      "path": "dist/gen2-dist/r15-bed-family.js",
+      "bytes": 14958,
+      "sha256": "9ceb046ccda4f86a5a9490f98bc4be0beabe59ec8ebe6415e4894e983e21a385"
+    },
+    {
+      "path": "dist/gen2-dist/rear-main-flows.js",
+      "bytes": 4040,
+      "sha256": "706f188bcf0b76948c5923375695ba464fd506b9c41880458332105a7a5639ba"
+    },
+    {
+      "path": "dist/gen2-dist/rear-main-motion.js",
+      "bytes": 10440,
+      "sha256": "29f718f174d8b21d8dfc20f8ae3090acce87c316fd109851eb6ad101fc9629d3"
+    },
+    {
+      "path": "dist/gen2-dist/rear-main-reference.js",
+      "bytes": 113226,
+      "sha256": "287692eba18a74027883b7e44e4e48a18fcffebf93fb3eaf97ea24b6efa84e70"
+    },
+    {
+      "path": "dist/gen2-dist/resource-monitor.js",
+      "bytes": 18199,
+      "sha256": "937242e2dc267eb31e7e8e08801558b0d482099a72f050bdd48d891e84b4669e"
+    },
+    {
+      "path": "dist/gen2-dist/sensor-retention-route.js",
+      "bytes": 13323,
+      "sha256": "3594f4289a6c9d507de7b2aa6ec09f69404072aae08438b5518df5934a68e5a9"
+    },
+    {
+      "path": "dist/gen2-dist/side-ir-service-wire-bundle.js",
+      "bytes": 3162,
+      "sha256": "3e021cd6b4ce972c12e247ac58b85ef75a40275e430d523410d20f6a8ed9daa0"
+    },
+    {
+      "path": "dist/gen2-dist/side-ptfe-coupling.js",
+      "bytes": 16465,
+      "sha256": "70eb9a4479f20c47ca1cda3b164a7805ce445609035b6c936962fefd33fb861a"
+    },
+    {
+      "path": "dist/gen2-dist/side-ptfe-feed.js",
+      "bytes": 2406,
+      "sha256": "0b0efaf28d2bd621da0e67f47b7df743dfc03a9cafcd852a7674a08a255a7ec9"
+    },
+    {
+      "path": "dist/gen2-dist/side-ptfe-route-data.js",
+      "bytes": 4151,
+      "sha256": "2400919033d104b203ce46116c7c791f7ffc3660af5fd07e576d3b48246f0e4b"
+    },
+    {
+      "path": "dist/gen2-dist/side-ptfe-tail.js",
+      "bytes": 2851,
+      "sha256": "97151be3861fc43bf746f88b1be303585dc2dc575bdca229ad2cdabbdef99619"
+    },
+    {
+      "path": "dist/gen2-dist/side-ptfe-wrap-generator.js",
+      "bytes": 18185,
+      "sha256": "644a8a0c8e62a5c6ae4b7017c32fd4bfd0dbf37325d20b7ba2dc38927f124911"
+    },
+    {
+      "path": "dist/gen2-dist/step-share.js",
+      "bytes": 8250,
+      "sha256": "863ed60479dc461bad632b4cf319bc5fc6f7fbd21143faefefb7dbc7a05b630c"
+    },
+    {
+      "path": "dist/gen2-dist/tie-working-view.js",
+      "bytes": 7094,
+      "sha256": "99188529b3ade34b5f80f4ee0302d0ec5c8ce1c75847f7a054754848f3335c1b"
+    },
+    {
+      "path": "dist/gen2-dist/vent-configuration.js",
+      "bytes": 938,
+      "sha256": "a79135ba449d3cdc53ffef0aa00a6625caf1e6f9d3e491f5c6817bde7e585acd"
+    },
+    {
+      "path": "dist/gen2-dist/viewer-loader.js",
+      "bytes": 595,
+      "sha256": "1581a1a2b5928afa2b71fd3b52409d2283cebb88c8be0efdd318d165e544f48f"
+    },
+    {
+      "path": "dist/gen2-dist/viewer.js",
+      "bytes": 78481,
+      "sha256": "e963e88c5827891b6373e354eed09b9ccbec72446e900c4f3a2f5cb6acba94b8"
+    },
+    {
+      "path": "dist/gen2-dist/work-detail.js",
+      "bytes": 4604,
+      "sha256": "18d57b9942d52e06a4a6469fc5adee0d497407cc1f757c9787504fca79e11e3a"
+    },
+    {
+      "path": "dist/gen2-dist/x-pulley-setup.js",
+      "bytes": 8615,
+      "sha256": "74132ec34476234b6a60fb972834e7109b07943fb2693705cedb3b117dcabe69"
+    },
+    {
+      "path": "dist/gen2-dist/xbuddy-complete-owner.js",
+      "bytes": 58732,
+      "sha256": "c80d7a2533c715dc032b54abdec6c2360d0d6e36da352c4b39b5adfaeb91e0eb"
+    },
+    {
+      "path": "dist/gen2-dist/xbuddy-y-entry03.js",
+      "bytes": 14430,
+      "sha256": "d09b97e53508a29d48e3a1b6ffad2f39d3b8e4cf99a154df49b69b372d3eca4a"
+    },
+    {
+      "path": "dist/gen2-drive-programs.js",
+      "bytes": 3469,
+      "sha256": "f9c832fea9bef63675e8e5eb300e10850e054ede6137491239d617729f793835"
+    },
+    {
+      "path": "dist/gen2-installed-core.json",
+      "bytes": 9918,
+      "sha256": "600a0fac5b84207e5ecca2169be1eabc74ee59ab1295f160219b2c4d291245e7"
+    },
+    {
+      "path": "dist/gen2-installed-frames.js",
+      "bytes": 17720,
+      "sha256": "ef82ef7ec6aefcf7f3780beef2eb21987ad6a7555a809ad7ed222bf56fc884a0"
+    },
+    {
+      "path": "dist/gen2-model-credits.json",
+      "bytes": 16048,
+      "sha256": "035a63061a90a9b602e9b5df6874ef4dd85c0d53834b699e676f6f529807b3cb"
+    },
+    {
+      "path": "dist/gen2-offset-tool-data.js",
+      "bytes": 547,
+      "sha256": "cd37f6a50a7d3197c6001b9b3a3ced3562f9fe920509e8580c4dfa1032a18857"
+    },
+    {
+      "path": "dist/gen2-preparation-ptfe-joint.js",
+      "bytes": 194,
+      "sha256": "49ea83d4ebff1280e9651e0a7038e865a32cd7cce3845a157f031b48e5d7b570"
+    },
+    {
+      "path": "dist/gen2-preparation-ptfe-material.js",
+      "bytes": 5219,
+      "sha256": "f87feb77cebd1236835ceb6216b175a20846de99ea526017b559b9c7af9a89de"
+    },
+    {
+      "path": "dist/gen2-prior-stock.js",
+      "bytes": 472,
+      "sha256": "dafe2516b6ea9bf637ae84308793530ebda3bcef70162e9b7cbf43487ddd61bc"
+    },
+    {
+      "path": "dist/gen2-upgrade-a01-guide.js",
+      "bytes": 10196,
+      "sha256": "d0ee131b4d39416a25ba110416ab4ec4a44d99912fcf8e3981551a7ff2b7be33"
+    },
+    {
+      "path": "dist/gen2-upgrade-a01-port-motion.js",
+      "bytes": 3205,
+      "sha256": "04a8c5d90fe697642047efc789a13971391f31898befae81b942488e3b2d9fbb"
+    },
+    {
+      "path": "dist/gen2.html",
+      "bytes": 257491,
+      "sha256": "78dcd216d38b96eaa5f8ad91c93d3c13ed40958b9e27d83c6667f81d220be462"
+    },
+    {
       "path": "dist/gen2/base-programs.js",
       "bytes": 2544,
       "sha256": "c9f8f64e02490d84996bdca72978f7d9418ea9edf12b04e3aab8cc7a7cae6207"
@@ -5867,331 +6207,6 @@
       "sha256": "ef8d33b8eb309f938fb92ee87cc43af97883c4416494ada5c35e3598a7f1cdeb"
     },
     {
-      "path": "dist/gen2-core-stock.js",
-      "bytes": 7569,
-      "sha256": "6eb0a83c5ad1e8662c39c066f5db1ffab11c8f2896a09d8df4754b8bf7500304"
-    },
-    {
-      "path": "dist/gen2-dist/app.js",
-      "bytes": 55590,
-      "sha256": "14c29dde652de72fa833e9233ad30fa87f34f00d5a9b89f5383d272e7556956d"
-    },
-    {
-      "path": "dist/gen2-dist/assembly-director.js",
-      "bytes": 13449,
-      "sha256": "77bb4cb5fef4ae5b697aeb4612fd3a60a2480e8bdb5a7b3778b010e01e33cf4d"
-    },
-    {
-      "path": "dist/gen2-dist/assembly-teaching-camera.js",
-      "bytes": 7420,
-      "sha256": "f451aae22d36aea635f8cfcff0e18bda8e8cca4ee2fdcb521f5bd162a6f75dce"
-    },
-    {
-      "path": "dist/gen2-dist/cable-assembly/controller.js",
-      "bytes": 7827,
-      "sha256": "c5fb666b2588b8e3dfa9d2fe39d94efa82a2a227f751c6d290692ec31bd864b1"
-    },
-    {
-      "path": "dist/gen2-dist/cable-assembly/inputs.js",
-      "bytes": 3938,
-      "sha256": "882e879c54786e85a07b1faa1711838105ae942826f9b8b2bb3f549d4c76a025"
-    },
-    {
-      "path": "dist/gen2-dist/cable-assembly/text.js",
-      "bytes": 1075,
-      "sha256": "bcc6340d7d9c26209be802fb12032d89e7bf33053c9d7a2543fc48d44f3f7cfc"
-    },
-    {
-      "path": "dist/gen2-dist/cable-assembly/viewer.js",
-      "bytes": 3168,
-      "sha256": "b2e99ef22ab79b35f6ff6d4d13438deac575e09ea1840c1de59bea96fe646e84"
-    },
-    {
-      "path": "dist/gen2-dist/cad-finishes.js",
-      "bytes": 5836,
-      "sha256": "93c2ba42ae6dd08c80b50ac5d12af4c0f4d8b3fb0b74b961b6765b3ef7794469"
-    },
-    {
-      "path": "dist/gen2-dist/camera.js",
-      "bytes": 3875,
-      "sha256": "e25eda50705b881d7514482bd493cd91b04c4043b75854e02266600bc44cdcde"
-    },
-    {
-      "path": "dist/gen2-dist/corexy577-camera.js",
-      "bytes": 4113,
-      "sha256": "f23ef312fd3b8db6a59f40cf1344d9f17b1bb5692c066c3c0a758859bc47c3f7"
-    },
-    {
-      "path": "dist/gen2-dist/electronics-tie-view.js",
-      "bytes": 4164,
-      "sha256": "6f453fc32fef9d6625a6c5cde5428cc8308d2c67905efa72fd4cb1d61753b228"
-    },
-    {
-      "path": "dist/gen2-dist/electronics-ties/text.js",
-      "bytes": 1432,
-      "sha256": "3782ace53ef331f23483238a1b63c5f1dc5cefb650484d0fc81ea61355651cf8"
-    },
-    {
-      "path": "dist/gen2-dist/fastener-data.js",
-      "bytes": 8157,
-      "sha256": "de6675e73e80e2ab64be910f2f157bbd5477f6d5bb1066876a907417b5c0800c"
-    },
-    {
-      "path": "dist/gen2-dist/fasteners.js",
-      "bytes": 19184,
-      "sha256": "59fc36a4c73925ff37c6b0adfa1e71a891818c16bf45262955ffc506b5fbd033"
-    },
-    {
-      "path": "dist/gen2-dist/glued-handle-plan.js",
-      "bytes": 3050,
-      "sha256": "96bc196edaa96716b11a9a67da482ef510a2a2ca3d9f573ef9d37554bc57ad0d"
-    },
-    {
-      "path": "dist/gen2-dist/heatbed-assembly.js",
-      "bytes": 18070,
-      "sha256": "63eea2025f50fda8c8eb1a1f1bd45217386eb16c8d4c3c7d8a223725450ae137"
-    },
-    {
-      "path": "dist/gen2-dist/heatbed-signal-routes.js",
-      "bytes": 7266,
-      "sha256": "d84649dbc06f22612c02dfccea0b3f07b9944674c665cea38b45cae216072499"
-    },
-    {
-      "path": "dist/gen2-dist/hotend-plug.js",
-      "bytes": 2808,
-      "sha256": "b288ff545700fccf1e4e8fd74767331cb08a391fc5998e66339816253dec4309"
-    },
-    {
-      "path": "dist/gen2-dist/i18n.js",
-      "bytes": 9912,
-      "sha256": "550827cfda1176085241090ee22830605acc64404a2afb15b33afb4b9d49f2dd"
-    },
-    {
-      "path": "dist/gen2-dist/linear-rail-labels.js",
-      "bytes": 8274,
-      "sha256": "0abae67dce77b7e24fa25f9071b029b10460b5fd54c24b9c967895c3ce1d5d7f"
-    },
-    {
-      "path": "dist/gen2-dist/linear-rail-plan.js",
-      "bytes": 5545,
-      "sha256": "5151fb8d78e3fbbc12759fcbffe6fb34a2af19bf94351e12573916bfc4f9c2b5"
-    },
-    {
-      "path": "dist/gen2-dist/loaded-curved-port.js",
-      "bytes": 8241,
-      "sha256": "e1862e3e7c69624c6033c5c890734890a00b962674b91d4901955b88cca6aba5"
-    },
-    {
-      "path": "dist/gen2-dist/loaded-layered-geometry.js",
-      "bytes": 9540,
-      "sha256": "a8a9d0cf32e86a9b1524309c35ec00836f755eb775ea59c096c6cc73f1266370"
-    },
-    {
-      "path": "dist/gen2-dist/main-loom-native.js",
-      "bytes": 8932,
-      "sha256": "7cd86432c9391cb7d32793ef4eb148669a109b1aff88511607217c7c09e46ac0"
-    },
-    {
-      "path": "dist/gen2-dist/manual-reference.js",
-      "bytes": 19136,
-      "sha256": "6c04a3cb1808187f0406116360ada33fbc8058390bd47d333b3ee2f46e61b249"
-    },
-    {
-      "path": "dist/gen2-dist/mobile.css",
-      "bytes": 21924,
-      "sha256": "c40b786d83b8fde0a3ad9cbca3996b80afb2a07ba4e2a8f3c1fa8f28443753e5"
-    },
-    {
-      "path": "dist/gen2-dist/nextruder.js",
-      "bytes": 14206,
-      "sha256": "8b169737e62a04d30bc7af861c1ac65b3fcf0747de2236463dcc23b2823a5fd7"
-    },
-    {
-      "path": "dist/gen2-dist/part-markings.js",
-      "bytes": 4634,
-      "sha256": "9ff41e489b45e0be88b2040e3b53685b7ef916ebb5b095e7bd8192625a050a71"
-    },
-    {
-      "path": "dist/gen2-dist/progress.js",
-      "bytes": 1931,
-      "sha256": "5eae387d3609cd455fcdfd3bf1488ee883ef47bae80743b1c49d88a859fde23f"
-    },
-    {
-      "path": "dist/gen2-dist/ptfe-hardware.js",
-      "bytes": 6371,
-      "sha256": "f5ebb829919d982353efd91441c3c7d6aa562197114d4865f1a890e98c4cb3a6"
-    },
-    {
-      "path": "dist/gen2-dist/ptfe-textile-route.js",
-      "bytes": 8598,
-      "sha256": "fb6942fa8191910008459a7cc201e09ca303e40474a442136a341a5b60ea0c5b"
-    },
-    {
-      "path": "dist/gen2-dist/pulley-setup.js",
-      "bytes": 8965,
-      "sha256": "fb74fc889fb72c1286ec01fabe07c905950bccf933c15e1cec2d6c68996a6903"
-    },
-    {
-      "path": "dist/gen2-dist/r15-bed-family.js",
-      "bytes": 14958,
-      "sha256": "9ceb046ccda4f86a5a9490f98bc4be0beabe59ec8ebe6415e4894e983e21a385"
-    },
-    {
-      "path": "dist/gen2-dist/rear-main-flows.js",
-      "bytes": 4040,
-      "sha256": "706f188bcf0b76948c5923375695ba464fd506b9c41880458332105a7a5639ba"
-    },
-    {
-      "path": "dist/gen2-dist/rear-main-motion.js",
-      "bytes": 10440,
-      "sha256": "29f718f174d8b21d8dfc20f8ae3090acce87c316fd109851eb6ad101fc9629d3"
-    },
-    {
-      "path": "dist/gen2-dist/rear-main-reference.js",
-      "bytes": 113226,
-      "sha256": "287692eba18a74027883b7e44e4e48a18fcffebf93fb3eaf97ea24b6efa84e70"
-    },
-    {
-      "path": "dist/gen2-dist/resource-monitor.js",
-      "bytes": 18199,
-      "sha256": "937242e2dc267eb31e7e8e08801558b0d482099a72f050bdd48d891e84b4669e"
-    },
-    {
-      "path": "dist/gen2-dist/sensor-retention-route.js",
-      "bytes": 13323,
-      "sha256": "3594f4289a6c9d507de7b2aa6ec09f69404072aae08438b5518df5934a68e5a9"
-    },
-    {
-      "path": "dist/gen2-dist/side-ir-service-wire-bundle.js",
-      "bytes": 3162,
-      "sha256": "3e021cd6b4ce972c12e247ac58b85ef75a40275e430d523410d20f6a8ed9daa0"
-    },
-    {
-      "path": "dist/gen2-dist/side-ptfe-coupling.js",
-      "bytes": 16465,
-      "sha256": "70eb9a4479f20c47ca1cda3b164a7805ce445609035b6c936962fefd33fb861a"
-    },
-    {
-      "path": "dist/gen2-dist/side-ptfe-feed.js",
-      "bytes": 2406,
-      "sha256": "0b0efaf28d2bd621da0e67f47b7df743dfc03a9cafcd852a7674a08a255a7ec9"
-    },
-    {
-      "path": "dist/gen2-dist/side-ptfe-route-data.js",
-      "bytes": 4151,
-      "sha256": "2400919033d104b203ce46116c7c791f7ffc3660af5fd07e576d3b48246f0e4b"
-    },
-    {
-      "path": "dist/gen2-dist/side-ptfe-tail.js",
-      "bytes": 2851,
-      "sha256": "97151be3861fc43bf746f88b1be303585dc2dc575bdca229ad2cdabbdef99619"
-    },
-    {
-      "path": "dist/gen2-dist/side-ptfe-wrap-generator.js",
-      "bytes": 18185,
-      "sha256": "644a8a0c8e62a5c6ae4b7017c32fd4bfd0dbf37325d20b7ba2dc38927f124911"
-    },
-    {
-      "path": "dist/gen2-dist/step-share.js",
-      "bytes": 8250,
-      "sha256": "863ed60479dc461bad632b4cf319bc5fc6f7fbd21143faefefb7dbc7a05b630c"
-    },
-    {
-      "path": "dist/gen2-dist/tie-working-view.js",
-      "bytes": 7094,
-      "sha256": "99188529b3ade34b5f80f4ee0302d0ec5c8ce1c75847f7a054754848f3335c1b"
-    },
-    {
-      "path": "dist/gen2-dist/vent-configuration.js",
-      "bytes": 938,
-      "sha256": "a79135ba449d3cdc53ffef0aa00a6625caf1e6f9d3e491f5c6817bde7e585acd"
-    },
-    {
-      "path": "dist/gen2-dist/viewer-loader.js",
-      "bytes": 595,
-      "sha256": "1581a1a2b5928afa2b71fd3b52409d2283cebb88c8be0efdd318d165e544f48f"
-    },
-    {
-      "path": "dist/gen2-dist/viewer.js",
-      "bytes": 78481,
-      "sha256": "e963e88c5827891b6373e354eed09b9ccbec72446e900c4f3a2f5cb6acba94b8"
-    },
-    {
-      "path": "dist/gen2-dist/work-detail.js",
-      "bytes": 4604,
-      "sha256": "18d57b9942d52e06a4a6469fc5adee0d497407cc1f757c9787504fca79e11e3a"
-    },
-    {
-      "path": "dist/gen2-dist/x-pulley-setup.js",
-      "bytes": 8615,
-      "sha256": "74132ec34476234b6a60fb972834e7109b07943fb2693705cedb3b117dcabe69"
-    },
-    {
-      "path": "dist/gen2-dist/xbuddy-complete-owner.js",
-      "bytes": 58732,
-      "sha256": "c80d7a2533c715dc032b54abdec6c2360d0d6e36da352c4b39b5adfaeb91e0eb"
-    },
-    {
-      "path": "dist/gen2-dist/xbuddy-y-entry03.js",
-      "bytes": 14430,
-      "sha256": "d09b97e53508a29d48e3a1b6ffad2f39d3b8e4cf99a154df49b69b372d3eca4a"
-    },
-    {
-      "path": "dist/gen2-drive-programs.js",
-      "bytes": 3469,
-      "sha256": "f9c832fea9bef63675e8e5eb300e10850e054ede6137491239d617729f793835"
-    },
-    {
-      "path": "dist/gen2-installed-core.json",
-      "bytes": 9918,
-      "sha256": "600a0fac5b84207e5ecca2169be1eabc74ee59ab1295f160219b2c4d291245e7"
-    },
-    {
-      "path": "dist/gen2-installed-frames.js",
-      "bytes": 17720,
-      "sha256": "ef82ef7ec6aefcf7f3780beef2eb21987ad6a7555a809ad7ed222bf56fc884a0"
-    },
-    {
-      "path": "dist/gen2-model-credits.json",
-      "bytes": 16048,
-      "sha256": "035a63061a90a9b602e9b5df6874ef4dd85c0d53834b699e676f6f529807b3cb"
-    },
-    {
-      "path": "dist/gen2-offset-tool-data.js",
-      "bytes": 547,
-      "sha256": "cd37f6a50a7d3197c6001b9b3a3ced3562f9fe920509e8580c4dfa1032a18857"
-    },
-    {
-      "path": "dist/gen2-preparation-ptfe-joint.js",
-      "bytes": 194,
-      "sha256": "49ea83d4ebff1280e9651e0a7038e865a32cd7cce3845a157f031b48e5d7b570"
-    },
-    {
-      "path": "dist/gen2-preparation-ptfe-material.js",
-      "bytes": 5219,
-      "sha256": "f87feb77cebd1236835ceb6216b175a20846de99ea526017b559b9c7af9a89de"
-    },
-    {
-      "path": "dist/gen2-prior-stock.js",
-      "bytes": 472,
-      "sha256": "dafe2516b6ea9bf637ae84308793530ebda3bcef70162e9b7cbf43487ddd61bc"
-    },
-    {
-      "path": "dist/gen2-upgrade-a01-guide.js",
-      "bytes": 10196,
-      "sha256": "d0ee131b4d39416a25ba110416ab4ec4a44d99912fcf8e3981551a7ff2b7be33"
-    },
-    {
-      "path": "dist/gen2-upgrade-a01-port-motion.js",
-      "bytes": 3205,
-      "sha256": "04a8c5d90fe697642047efc789a13971391f31898befae81b942488e3b2d9fbb"
-    },
-    {
-      "path": "dist/gen2.html",
-      "bytes": 257471,
-      "sha256": "81e7c8864e9ad9948f812a62860379afb38a69c1c170215395fb9c287b1ea66a"
-    },
-    {
       "path": "dist/global-local-bank.js",
       "bytes": 17571,
       "sha256": "0f4269b691bed16a781150dad7e0db1ef7bf15f4a167b34d38feb8d0a209d282",
@@ -6464,8 +6479,8 @@
     },
     {
       "path": "dist/index.html",
-      "bytes": 70583,
-      "sha256": "0b7ab794034e31672120c0352ad51db1c4759a549bb6d596afda0f9fc2ec5a8e"
+      "bytes": 70903,
+      "sha256": "b05a093d04fcc17539304fb51c3a04fb6815b2eecfe55074b8a1f08ca2f5d3bf"
     },
     {
       "path": "dist/initial-setup-data.js",
@@ -6588,21 +6603,9 @@
       "noticeScope": "license-notice-original-unchanged"
     },
     {
-      "path": "dist/licenses/fflate-LICENSE.txt",
-      "bytes": 1069,
-      "sha256": "0a1df3a083d0c010560aa342e87959c8c1070e6fd54545741f083f22d0c8b551",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
       "path": "dist/licenses/GPL-2.0.txt",
       "bytes": 17984,
       "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
-      "noticeScope": "license-notice-original-unchanged"
-    },
-    {
-      "path": "dist/licenses/Inter-OFL.txt",
-      "bytes": 4377,
-      "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57",
       "noticeScope": "license-notice-original-unchanged"
     },
     {
@@ -6612,9 +6615,10 @@
       "noticeScope": "license-notice-original-unchanged"
     },
     {
-      "path": "dist/licenses/maintenance-reference-MIT.txt",
-      "bytes": 1307,
-      "sha256": "2a8c52781a6d48fabb44e2f0b09b857660bfc4c001afdf30d88a7493492c73b4"
+      "path": "dist/licenses/Inter-OFL.txt",
+      "bytes": 4377,
+      "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57",
+      "noticeScope": "license-notice-original-unchanged"
     },
     {
       "path": "dist/licenses/MESHOPT-LICENSE.txt",
@@ -6635,9 +6639,20 @@
       "noticeScope": "license-notice-original-unchanged"
     },
     {
+      "path": "dist/licenses/fflate-LICENSE.txt",
+      "bytes": 1069,
+      "sha256": "0a1df3a083d0c010560aa342e87959c8c1070e6fd54545741f083f22d0c8b551",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "dist/licenses/maintenance-reference-MIT.txt",
+      "bytes": 1307,
+      "sha256": "2a8c52781a6d48fabb44e2f0b09b857660bfc4c001afdf30d88a7493492c73b4"
+    },
+    {
       "path": "dist/linear-rail-data.js",
       "bytes": 1629,
-      "sha256": "2bdb4d3010e09c43e7a9eaa5680a99964057bf34b34d8f89642a622b3473f509",
+      "sha256": "13b5953f24149ebb9b6d1446d3ba9c4b85a55f8bd68269614feb71fd96d4730d",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -6889,6 +6904,36 @@
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
+      "path": "dist/main-loom-assembly.js",
+      "bytes": 2963,
+      "sha256": "8518f6a11dfec6552fe7f386e97a5aa2ed8f8aff85b02618082ab27014088d4b",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "dist/main-loom-channel.js",
+      "bytes": 4257,
+      "sha256": "67ebd2beb4903d3eb87ac512ac176b1edc478589c246df8fed7a63841e68905f",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "dist/main-loom-cut-view.js",
+      "bytes": 9595,
+      "sha256": "73c7b7e3d42df8c44a35c1fcbb45642817d3b9e0268ca4b0c4b8b8896cbc105a",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "dist/main-loom-native.js",
+      "bytes": 9979,
+      "sha256": "40ae48ffe43ecc5e337e7a89242c8a9d9ae82a27c4c91eff5a50b965632cb9ea",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "dist/main-loom-plan.js",
+      "bytes": 3205,
+      "sha256": "f9fd450526c076993b751f56c33c913d963d3e861767a171c2b8abf49266e9eb",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
       "path": "dist/main-loom/driver-air.js",
       "bytes": 4133,
       "sha256": "b6f09182b7520a7f79ded00740e3a4def1360cf14bdeb5e07b5f2b15d9321f3b",
@@ -6946,36 +6991,6 @@
       "path": "dist/main-loom/zip.js",
       "bytes": 2017,
       "sha256": "65ecf3e2c5b1f50c167e1c6f89eaf2bc6845a203b55ecd3687711e395d16a871",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "dist/main-loom-assembly.js",
-      "bytes": 2963,
-      "sha256": "8518f6a11dfec6552fe7f386e97a5aa2ed8f8aff85b02618082ab27014088d4b",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "dist/main-loom-channel.js",
-      "bytes": 4257,
-      "sha256": "67ebd2beb4903d3eb87ac512ac176b1edc478589c246df8fed7a63841e68905f",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "dist/main-loom-cut-view.js",
-      "bytes": 9595,
-      "sha256": "73c7b7e3d42df8c44a35c1fcbb45642817d3b9e0268ca4b0c4b8b8896cbc105a",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "dist/main-loom-native.js",
-      "bytes": 9979,
-      "sha256": "40ae48ffe43ecc5e337e7a89242c8a9d9ae82a27c4c91eff5a50b965632cb9ea",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "dist/main-loom-plan.js",
-      "bytes": 3205,
-      "sha256": "f9fd450526c076993b751f56c33c913d963d3e861767a171c2b8abf49266e9eb",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -7104,8 +7119,8 @@
     },
     {
       "path": "dist/maintenance.html",
-      "bytes": 67281,
-      "sha256": "0eab34f9f71ff50579523bb39c98661156c94903a91a17b3c305175d52a58959"
+      "bytes": 67511,
+      "sha256": "3302d92e9d5ff1ef543168f90ad2659115327a4f9b2d105b8db8b571b6ff8162"
     },
     {
       "path": "dist/maintenance.js",
@@ -7283,6 +7298,100 @@
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
+      "path": "dist/original-bed-mount-bearing.js",
+      "bytes": 3699,
+      "sha256": "e453fed9b4ad9f491138402457898ea9d259bd05065fad27419e341082e405e4"
+    },
+    {
+      "path": "dist/original-bed-mount-data.js",
+      "bytes": 11211,
+      "sha256": "e79fb6158cf5672f6bb0b703a8f411c2a76ce7d46e4a3efb74b8030eb678c1b6"
+    },
+    {
+      "path": "dist/original-bed-mount-model.js",
+      "bytes": 4513,
+      "sha256": "e51fadd6623dcc52620e69fee4e0e301055c3ebe1d67444c546c2c4f9d23c45f"
+    },
+    {
+      "path": "dist/original-bed-mount-opening.js",
+      "bytes": 8761,
+      "sha256": "a45b92219e0c1d97b49713195ca95878747ffef627ad24d842569454b45e47bb"
+    },
+    {
+      "path": "dist/original-bed-mount-plan.js",
+      "bytes": 5315,
+      "sha256": "09bf51149a5ee92f3b46f5092e2fc3db554afe20542e7345807316ea29ad884d"
+    },
+    {
+      "path": "dist/original-bed-transfer.js",
+      "bytes": 3494,
+      "sha256": "64fcfe6bf44fb908f1c49a2ea0dc2f419b15ffd99a44026eda9b361f8a0ee51e"
+    },
+    {
+      "path": "dist/original-heatbed-loose-rgb.js",
+      "bytes": 1807,
+      "sha256": "30830e237d0c3022e6da023f3acd56c2fab68bb4516c27dbf280a2b70cf392e2"
+    },
+    {
+      "path": "dist/original-heatbed-plan.js",
+      "bytes": 6876,
+      "sha256": "ab38a4cc169e315815b24a45d1f737def24da69d8456b258c1cb238f527a6170"
+    },
+    {
+      "path": "dist/original-progress.js",
+      "bytes": 1087,
+      "sha256": "908168cce6611e09d84e94cc8ac9494d3fa370d47b5045933de66752f8cf62b2"
+    },
+    {
+      "path": "dist/original-rod-holder-data.js",
+      "bytes": 11368,
+      "sha256": "c29a23463741e69a79db476198d532c042022381c4126d2170afe1dbfbfd598a",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "dist/original-rod-holder-plan.js",
+      "bytes": 11754,
+      "sha256": "2bb2ab8e712f24218eee2241ae69c4e6c8f31554cab737960ed96e3cfca2ae57",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "dist/original-rod-holder-scene.js",
+      "bytes": 715,
+      "sha256": "f4e3e45a1f370e9d4f85d09ce141a0f9bbb26e451d209cca42d3c214154e0621",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "dist/original-rod-holder-source.js",
+      "bytes": 15733,
+      "sha256": "09a55180cd70a1e599eb0bcabca9959ab35ce8de241be3ce249907bc2975a277",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "dist/original-tensioner-model.js",
+      "bytes": 5781,
+      "sha256": "e1de7abb5ea4cc5c42b04a9d3aaa1e9ded5a491d5f61ea76543e7ac36b5f8b19"
+    },
+    {
+      "path": "dist/original-tensioner-plan.js",
+      "bytes": 7944,
+      "sha256": "42d8239f2dce6d82ba11477c4be44bad9ea638b81bc5500b53e2161bce4d6af0"
+    },
+    {
+      "path": "dist/original-tensioner-source.js",
+      "bytes": 22400,
+      "sha256": "8d898287f1358f3bfc9276dc2530d99df696febb106314be4be82113a0c7d58e"
+    },
+    {
+      "path": "dist/original-tensioner-state.js",
+      "bytes": 1649,
+      "sha256": "9b36cc01e7bd41d1fea1fab1ec1f10a0e4628d7facc0ca11a81382b8df15966e"
+    },
+    {
+      "path": "dist/original.html",
+      "bytes": 70844,
+      "sha256": "9e3752e763161177d9b3aed8755360eed0fd75c84f743b537fb15bd9e09b7c66"
+    },
+    {
       "path": "dist/original/alignment.js",
       "bytes": 40492,
       "sha256": "e7ac65205e89e7e0db25e75f816bb5ef2151e31e890fdfd84d9ae05c3f605560"
@@ -7346,100 +7455,6 @@
       "path": "dist/original/source-original2251.json",
       "bytes": 943416,
       "sha256": "a3dd4b020e05d7807dcaaf3df6da7a7bff009e4853949d2113e8c7dec295e250"
-    },
-    {
-      "path": "dist/original-bed-mount-bearing.js",
-      "bytes": 3699,
-      "sha256": "e453fed9b4ad9f491138402457898ea9d259bd05065fad27419e341082e405e4"
-    },
-    {
-      "path": "dist/original-bed-mount-data.js",
-      "bytes": 11211,
-      "sha256": "e79fb6158cf5672f6bb0b703a8f411c2a76ce7d46e4a3efb74b8030eb678c1b6"
-    },
-    {
-      "path": "dist/original-bed-mount-model.js",
-      "bytes": 4513,
-      "sha256": "e51fadd6623dcc52620e69fee4e0e301055c3ebe1d67444c546c2c4f9d23c45f"
-    },
-    {
-      "path": "dist/original-bed-mount-opening.js",
-      "bytes": 8761,
-      "sha256": "a45b92219e0c1d97b49713195ca95878747ffef627ad24d842569454b45e47bb"
-    },
-    {
-      "path": "dist/original-bed-mount-plan.js",
-      "bytes": 5315,
-      "sha256": "09bf51149a5ee92f3b46f5092e2fc3db554afe20542e7345807316ea29ad884d"
-    },
-    {
-      "path": "dist/original-bed-transfer.js",
-      "bytes": 3494,
-      "sha256": "64fcfe6bf44fb908f1c49a2ea0dc2f419b15ffd99a44026eda9b361f8a0ee51e"
-    },
-    {
-      "path": "dist/original-heatbed-loose-rgb.js",
-      "bytes": 1807,
-      "sha256": "30830e237d0c3022e6da023f3acd56c2fab68bb4516c27dbf280a2b70cf392e2"
-    },
-    {
-      "path": "dist/original-heatbed-plan.js",
-      "bytes": 6876,
-      "sha256": "ab38a4cc169e315815b24a45d1f737def24da69d8456b258c1cb238f527a6170"
-    },
-    {
-      "path": "dist/original-progress.js",
-      "bytes": 1087,
-      "sha256": "908168cce6611e09d84e94cc8ac9494d3fa370d47b5045933de66752f8cf62b2"
-    },
-    {
-      "path": "dist/original-rod-holder-data.js",
-      "bytes": 11368,
-      "sha256": "c29a23463741e69a79db476198d532c042022381c4126d2170afe1dbfbfd598a",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "dist/original-rod-holder-plan.js",
-      "bytes": 11507,
-      "sha256": "15d2c3c6f2ecac51a66216e15fb89a2157d6d19ae17724845b1d72b2d1ef327e",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "dist/original-rod-holder-scene.js",
-      "bytes": 715,
-      "sha256": "f4e3e45a1f370e9d4f85d09ce141a0f9bbb26e451d209cca42d3c214154e0621",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "dist/original-rod-holder-source.js",
-      "bytes": 15733,
-      "sha256": "09a55180cd70a1e599eb0bcabca9959ab35ce8de241be3ce249907bc2975a277",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "dist/original-tensioner-model.js",
-      "bytes": 5781,
-      "sha256": "e1de7abb5ea4cc5c42b04a9d3aaa1e9ded5a491d5f61ea76543e7ac36b5f8b19"
-    },
-    {
-      "path": "dist/original-tensioner-plan.js",
-      "bytes": 7944,
-      "sha256": "42d8239f2dce6d82ba11477c4be44bad9ea638b81bc5500b53e2161bce4d6af0"
-    },
-    {
-      "path": "dist/original-tensioner-source.js",
-      "bytes": 22400,
-      "sha256": "8d898287f1358f3bfc9276dc2530d99df696febb106314be4be82113a0c7d58e"
-    },
-    {
-      "path": "dist/original-tensioner-state.js",
-      "bytes": 1649,
-      "sha256": "9b36cc01e7bd41d1fea1fab1ec1f10a0e4628d7facc0ca11a81382b8df15966e"
-    },
-    {
-      "path": "dist/original.html",
-      "bytes": 70524,
-      "sha256": "d5e803e77ec2f221f7ac8d7e0ee597d98764a9cb2c537191bf9475f07d0e7a99"
     },
     {
       "path": "dist/outside-material-guide50.js",
@@ -8159,21 +8174,9 @@
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
-      "path": "dist/vendor/fflate.module.js",
-      "bytes": 90922,
-      "sha256": "b7ca4450b19559a1d50eb381adcee94b82449674be4cd17789d9beba7e6122a1",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
       "path": "dist/vendor/GLTFLoader.js",
       "bytes": 109781,
       "sha256": "4e7c3ad7d8fb4c388169e0692b0782e427fba5f54ff424436f6fe0ccefdbbeef",
-      "noticeScope": "upstream-software-notice-as-credited"
-    },
-    {
-      "path": "dist/vendor/meshopt_decoder.module.js",
-      "bytes": 24850,
-      "sha256": "01f48524f4bac6141eaba07e94cc36e7ee56f311796fa6117c159842941b0468",
       "noticeScope": "upstream-software-notice-as-credited"
     },
     {
@@ -8201,6 +8204,18 @@
       "noticeScope": "upstream-software-notice-as-credited"
     },
     {
+      "path": "dist/vendor/fflate.module.js",
+      "bytes": 90922,
+      "sha256": "b7ca4450b19559a1d50eb381adcee94b82449674be4cd17789d9beba7e6122a1",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "dist/vendor/meshopt_decoder.module.js",
+      "bytes": 24850,
+      "sha256": "01f48524f4bac6141eaba07e94cc36e7ee56f311796fa6117c159842941b0468",
+      "noticeScope": "upstream-software-notice-as-credited"
+    },
+    {
       "path": "dist/vendor/three.module.js",
       "bytes": 1274691,
       "sha256": "a97ec6852978949b7941c070b81292b842473a37549222353fa0a70c18d7285a",
@@ -8225,8 +8240,8 @@
     },
     {
       "path": "dist/viewer.js",
-      "bytes": 74631,
-      "sha256": "f50ce0eb314054387e62c37a6f186df5684ca2752d2c8ec607ca6f932e52acfb"
+      "bytes": 76012,
+      "sha256": "5ed1b5bd697b018b358c7107f82b1d505560fdf10493f2b5eb1751e8e3e02fc4"
     },
     {
       "path": "dist/whole-earth-service.js",
@@ -8490,6 +8505,11 @@
       "sha256": "b24ca966d5a16ded290883c95bbf42905d3586d637c5803b6bfd4a1161de47d4"
     },
     {
+      "path": "dist/y-carriage-stock.js",
+      "bytes": 10399,
+      "sha256": "f2784668ee5e66ebb6666a0e785d6afb57cdce991b155392d633d3cd05962d39"
+    },
+    {
       "path": "dist/z-aperture-workview.js",
       "bytes": 5454,
       "sha256": "fe8673c820969bdb77fb56f05481e842a84a902b3ebdaca3354d3cedf953bb3a",
@@ -8571,20 +8591,10 @@
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
-      "path": "LICENSES.md",
-      "bytes": 10257,
-      "sha256": "8771fe58ec81556acc159b0d458f3db0f9dbd4e7ba4173ddf781a917458aef56"
-    },
-    {
       "path": "package.json",
       "bytes": 309,
       "sha256": "4659694472763d513c4444f7a302f42cfd45996742bf8d49d18041fce5fbb297",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "README.md",
-      "bytes": 2048,
-      "sha256": "e2662c0973ff7f8845f5e7889998a5b4c9f65ba67b211e62803069797dcd2f11"
     },
     {
       "path": "scripts/assembly-end-pose.mjs",
@@ -9845,15 +9855,9 @@
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
-      "path": "source/asset-load-recovery/build.mjs",
-      "bytes": 323,
-      "sha256": "7a2f8ba31b584bc6c7ca63ff3a3c5b2abbca33623803ea91976469e7fa16cd49",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "source/asset-load-recovery/check-request.mjs",
-      "bytes": 5190,
-      "sha256": "882abdc347ec75a9393be4adfe7a875ca0a23a55a336e8feabef801e03bb5263",
+      "path": "source/SOURCES.md",
+      "bytes": 6747,
+      "sha256": "0c1cb3fe6d54abefa1e7c216b099e878d0ce4ad34a7d6a755e6bb4c715f68ab2",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -9878,6 +9882,18 @@
       "path": "source/asset-load-recovery/README.md",
       "bytes": 1258,
       "sha256": "b1185e9541c0ba7f6b6bc176cb3dbc576516a8952538ec747fa3a4dc7e49cd22",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/asset-load-recovery/build.mjs",
+      "bytes": 323,
+      "sha256": "7a2f8ba31b584bc6c7ca63ff3a3c5b2abbca33623803ea91976469e7fa16cd49",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/asset-load-recovery/check-request.mjs",
+      "bytes": 5190,
+      "sha256": "882abdc347ec75a9393be4adfe7a875ca0a23a55a336e8feabef801e03bb5263",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -9929,15 +9945,27 @@
       "sha256": "48419ac600aa99cc2aad02903a767df377896b1f7a34178a3fbd62d3eca54ee8"
     },
     {
+      "path": "source/bed-frames/README.md",
+      "bytes": 616,
+      "sha256": "9cae3a14503e9b37766936249dd1c56b0e2a1a9b67e9d0de0fe72a248b85407b",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
       "path": "source/bed-frames/generate.mjs",
       "bytes": 2494,
       "sha256": "7f80972507b0e72510985ae20cf36d8b010558946cce644657199d8e713df8e5",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
-      "path": "source/bed-frames/README.md",
-      "bytes": 616,
-      "sha256": "9cae3a14503e9b37766936249dd1c56b0e2a1a9b67e9d0de0fe72a248b85407b",
+      "path": "source/box-lower-rgb/README.txt",
+      "bytes": 828,
+      "sha256": "6719eecf9e326ae102f0b17374c9b2fa8864a81d6a23e5b56b67644e9823b01a",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/box-lower-rgb/SOURCES.json",
+      "bytes": 41852,
+      "sha256": "007db2a63b03a0c5eb297c2bd395c91d5e733a83b658f33dfafab58241affa45",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -9959,33 +9987,9 @@
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
-      "path": "source/box-lower-rgb/README.txt",
-      "bytes": 828,
-      "sha256": "6719eecf9e326ae102f0b17374c9b2fa8864a81d6a23e5b56b67644e9823b01a",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "source/box-lower-rgb/SOURCES.json",
-      "bytes": 41852,
-      "sha256": "007db2a63b03a0c5eb297c2bd395c91d5e733a83b658f33dfafab58241affa45",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "source/cad-surface-bake/build.mjs",
-      "bytes": 5966,
-      "sha256": "60ab355e0153d38a35de769873e703b558a30dc8dc7448f53b895c85a42c89c8",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
       "path": "source/cad-surface-bake/MIT.txt",
       "bytes": 1094,
       "sha256": "13203daf7f51e07d603568741e2e01feb76f175f5ce82064d5c870fb7ffa78c7",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "source/cad-surface-bake/native-frame.mjs",
-      "bytes": 2513,
-      "sha256": "a8963d7587507da2b19d88d03fa83a46eec265c8deb7300c67abb0a0f499df7d",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -10001,6 +10005,18 @@
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
+      "path": "source/cad-surface-bake/build.mjs",
+      "bytes": 5966,
+      "sha256": "60ab355e0153d38a35de769873e703b558a30dc8dc7448f53b895c85a42c89c8",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/cad-surface-bake/native-frame.mjs",
+      "bytes": 2513,
+      "sha256": "a8963d7587507da2b19d88d03fa83a46eec265c8deb7300c67abb0a0f499df7d",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
       "path": "source/cad-surface-bake/reference-restore.mjs",
       "bytes": 3244,
       "sha256": "9b322589367c1941d1b6ebd86b18bdadd379af7f207ece613cb1a4522dfc9b44",
@@ -10013,16 +10029,22 @@
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
+      "path": "source/chamber-fan-anatomy/README.txt",
+      "bytes": 776,
+      "sha256": "80b5d8eb7753f5d4a2cede764ff95a92450617545d247620b9d7da72056769e6",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
       "path": "source/chamber-fan-anatomy/build.py",
       "bytes": 7442,
       "sha256": "ce7de309459026a2fb1e3d761d0d83be3520e7eeeafb4272ac463b3690a428e9",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
-      "path": "source/chamber-fan-anatomy/README.txt",
-      "bytes": 776,
-      "sha256": "80b5d8eb7753f5d4a2cede764ff95a92450617545d247620b9d7da72056769e6",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
+      "path": "source/chamber-service-reference/README.txt",
+      "bytes": 1222,
+      "sha256": "de4cff3bfed54751a223dc746d55a6161889b8edf77f1700c4775592a172b605",
+      "noticeScope": "Chamber thermistor component notices: original reference geometry CC BY-SA 4.0, original code MIT; existing native assets and official guide content retain their terms."
     },
     {
       "path": "source/chamber-service-reference/build-temp-header.py",
@@ -10037,9 +10059,9 @@
       "noticeScope": "Chamber thermistor component notices: original reference geometry CC BY-SA 4.0, original code MIT; existing native assets and official guide content retain their terms."
     },
     {
-      "path": "source/chamber-service-reference/README.txt",
-      "bytes": 1222,
-      "sha256": "de4cff3bfed54751a223dc746d55a6161889b8edf77f1700c4775592a172b605",
+      "path": "source/chamber-thermistor-replacement/README.txt",
+      "bytes": 1879,
+      "sha256": "0ef5bdbfa9e8f5e2f13022e7cbfd21c04557604dbca46369e88d87107e8e98ea",
       "noticeScope": "Chamber thermistor component notices: original reference geometry CC BY-SA 4.0, original code MIT; existing native assets and official guide content retain their terms."
     },
     {
@@ -10061,10 +10083,48 @@
       "noticeScope": "Chamber thermistor component notices: original reference geometry CC BY-SA 4.0, original code MIT; existing native assets and official guide content retain their terms."
     },
     {
-      "path": "source/chamber-thermistor-replacement/README.txt",
-      "bytes": 1879,
-      "sha256": "0ef5bdbfa9e8f5e2f13022e7cbfd21c04557604dbca46369e88d87107e8e98ea",
-      "noticeScope": "Chamber thermistor component notices: original reference geometry CC BY-SA 4.0, original code MIT; existing native assets and official guide content retain their terms."
+      "path": "source/connector-loaded-curved/CC-BY-SA-4.0.txt",
+      "bytes": 20138,
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    },
+    {
+      "path": "source/connector-loaded-curved/MIT.txt",
+      "bytes": 1115,
+      "sha256": "f116eea925b7651f8275d535f95b9806698dff2a39f3df54dfa6c594cdb67c81"
+    },
+    {
+      "path": "source/connector-loaded-curved/NOTICES.txt",
+      "bytes": 3751,
+      "sha256": "0fc904e3b93b8622eeefad1ac3908d0e1001776ddaa99204cfaed19e9db89874",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/connector-loaded-curved/PREFERRED-SOURCE.json",
+      "bytes": 4433,
+      "sha256": "6a2b502d683e4ecb85afc572a179bb487b5386adc5adfe67d48c86ab907e3fb6",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/connector-loaded-curved/README.ja.txt",
+      "bytes": 5489,
+      "sha256": "3906ca64eae78695b42b9f0b7fc3f069290f4ace0f717704b1a5210fabb094da"
+    },
+    {
+      "path": "source/connector-loaded-curved/README.txt",
+      "bytes": 5030,
+      "sha256": "0595b0014eac94d1da3e24cd98b793c186d135adfe9ff945dff83c79ac360997",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/connector-loaded-curved/ROUTING-REFERENCES.json",
+      "bytes": 1569,
+      "sha256": "1c067b8b163a5bdeade13ec3b0c4435ca6f29c84df40a19cfdad9f8cf2e66921"
+    },
+    {
+      "path": "source/connector-loaded-curved/Y-CONTACT-MESH.txt",
+      "bytes": 1589,
+      "sha256": "3c8122e32c672ecad284c673c1d09f28e500f34dda85707cd619652d56421665",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
       "path": "source/connector-loaded-curved/analytic-shell.py",
@@ -10091,11 +10151,6 @@
       "path": "source/connector-loaded-curved/build.py",
       "bytes": 5451,
       "sha256": "f3d555ee90201db49da2c2e35315ee1a2347796cbe211345717c578d2b601abb"
-    },
-    {
-      "path": "source/connector-loaded-curved/CC-BY-SA-4.0.txt",
-      "bytes": 20138,
-      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
     },
     {
       "path": "source/connector-loaded-curved/contact-constraint.py",
@@ -10128,42 +10183,9 @@
       "sha256": "0ae203f0cc68744e0cdabde7d469e7e25c8391362983e69e68fa21d9747113ef"
     },
     {
-      "path": "source/connector-loaded-curved/MIT.txt",
-      "bytes": 1115,
-      "sha256": "f116eea925b7651f8275d535f95b9806698dff2a39f3df54dfa6c594cdb67c81"
-    },
-    {
-      "path": "source/connector-loaded-curved/NOTICES.txt",
-      "bytes": 3751,
-      "sha256": "0fc904e3b93b8622eeefad1ac3908d0e1001776ddaa99204cfaed19e9db89874",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "source/connector-loaded-curved/PREFERRED-SOURCE.json",
-      "bytes": 4433,
-      "sha256": "6a2b502d683e4ecb85afc572a179bb487b5386adc5adfe67d48c86ab907e3fb6",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "source/connector-loaded-curved/README.ja.txt",
-      "bytes": 5489,
-      "sha256": "3906ca64eae78695b42b9f0b7fc3f069290f4ace0f717704b1a5210fabb094da"
-    },
-    {
-      "path": "source/connector-loaded-curved/README.txt",
-      "bytes": 5030,
-      "sha256": "0595b0014eac94d1da3e24cd98b793c186d135adfe9ff945dff83c79ac360997",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
       "path": "source/connector-loaded-curved/reference-profiles.py",
       "bytes": 4336,
       "sha256": "ff302d337ed0a2b42ba3c2bcb6e4e7e03fac118f0b8ed4fe5fe5b5f2ff9ab12f"
-    },
-    {
-      "path": "source/connector-loaded-curved/ROUTING-REFERENCES.json",
-      "bytes": 1569,
-      "sha256": "1c067b8b163a5bdeade13ec3b0c4435ca6f29c84df40a19cfdad9f8cf2e66921"
     },
     {
       "path": "source/connector-loaded-curved/runtime/loaded-contact-state.js",
@@ -10239,9 +10261,27 @@
       "sha256": "958a7bd619c7d4c3cc7682c14f5b2bd61c88c39681a8f6d2812cab0aab74179c"
     },
     {
-      "path": "source/connector-loaded-curved/Y-CONTACT-MESH.txt",
-      "bytes": 1589,
-      "sha256": "3c8122e32c672ecad284c673c1d09f28e500f34dda85707cd619652d56421665",
+      "path": "source/corexy-maintenance-owner/LICENSE-MIT.txt",
+      "bytes": 1307,
+      "sha256": "2a8c52781a6d48fabb44e2f0b09b857660bfc4c001afdf30d88a7493492c73b4",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/corexy-maintenance-owner/NOTICES.md",
+      "bytes": 449,
+      "sha256": "042f717439d6d5ed6ca13c906bae5e18e3a08396a0bf8870f091023d2fb54b05",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/corexy-maintenance-owner/README.md",
+      "bytes": 2001,
+      "sha256": "18cda242bbb6035e7f24bf1989aed11e897f83823705cfb0e59d2eaed719650c",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/corexy-maintenance-owner/SOURCES.json",
+      "bytes": 9751,
+      "sha256": "bd805058d1bd858aa1ff690f4e09a86c2bea9919b9d201875df32d2fe45c320e",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -10311,28 +10351,14 @@
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
-      "path": "source/corexy-maintenance-owner/LICENSE-MIT.txt",
-      "bytes": 1307,
-      "sha256": "2a8c52781a6d48fabb44e2f0b09b857660bfc4c001afdf30d88a7493492c73b4",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
+      "path": "source/door-switch/MIT.txt",
+      "bytes": 1115,
+      "sha256": "f116eea925b7651f8275d535f95b9806698dff2a39f3df54dfa6c594cdb67c81"
     },
     {
-      "path": "source/corexy-maintenance-owner/NOTICES.md",
-      "bytes": 449,
-      "sha256": "042f717439d6d5ed6ca13c906bae5e18e3a08396a0bf8870f091023d2fb54b05",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "source/corexy-maintenance-owner/README.md",
-      "bytes": 2001,
-      "sha256": "18cda242bbb6035e7f24bf1989aed11e897f83823705cfb0e59d2eaed719650c",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "source/corexy-maintenance-owner/SOURCES.json",
-      "bytes": 9751,
-      "sha256": "bd805058d1bd858aa1ff690f4e09a86c2bea9919b9d201875df32d2fe45c320e",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
+      "path": "source/door-switch/README.txt",
+      "bytes": 2249,
+      "sha256": "2cc812c0e7aeba1839a1bfb83fefaf3d9eb4a722112a6f9d74ee331a71f79336"
     },
     {
       "path": "source/door-switch/door-switch-source.js",
@@ -10355,14 +10381,19 @@
       "sha256": "73483f8c1df656a3261fc94ee2ea6fbfd1bee3f66e11b6065a9aab1b66406f84"
     },
     {
-      "path": "source/door-switch/MIT.txt",
-      "bytes": 1115,
-      "sha256": "f116eea925b7651f8275d535f95b9806698dff2a39f3df54dfa6c594cdb67c81"
+      "path": "source/edition-gen2/GPL-2.0.txt",
+      "bytes": 17984,
+      "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6"
     },
     {
-      "path": "source/door-switch/README.txt",
-      "bytes": 2249,
-      "sha256": "2cc812c0e7aeba1839a1bfb83fefaf3d9eb4a722112a6f9d74ee331a71f79336"
+      "path": "source/edition-gen2/NOTICES.txt",
+      "bytes": 330,
+      "sha256": "598f6384858d92c075d8abdf350f0cfc6ccd7dc2f4d9bf77ecabe1a96f056edc"
+    },
+    {
+      "path": "source/edition-gen2/README.txt",
+      "bytes": 952,
+      "sha256": "2f2d477385c3925c5ba13ad25fb5787603988f25413f38d3346167cb431e315f"
     },
     {
       "path": "source/edition-gen2/build_models.py",
@@ -10373,11 +10404,6 @@
       "path": "source/edition-gen2/build_nominal_hardware.py",
       "bytes": 9805,
       "sha256": "8efdf91c2e5d7725b6e5cd9e8bb380be3eb633409293d4d6546458380c2ee34d"
-    },
-    {
-      "path": "source/edition-gen2/GPL-2.0.txt",
-      "bytes": 17984,
-      "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6"
     },
     {
       "path": "source/edition-gen2/manifest-template.json",
@@ -10395,21 +10421,6 @@
       "sha256": "1a839bd465b9eedea7ed6d13ab370da6d86f7a7be29a50fb80a7347e7c8d9a91"
     },
     {
-      "path": "source/edition-gen2/NOTICES.txt",
-      "bytes": 330,
-      "sha256": "598f6384858d92c075d8abdf350f0cfc6ccd7dc2f4d9bf77ecabe1a96f056edc"
-    },
-    {
-      "path": "source/edition-gen2/official-gpl/c1+-filament-sensor-lever-r1.stl",
-      "bytes": 224884,
-      "sha256": "1675852f138a63dd9bce1164958d91bab56fee68b0691ac6c16d5a48192b8380"
-    },
-    {
-      "path": "source/edition-gen2/official-gpl/c1+-filament-sensor-switch-r1.stl",
-      "bytes": 132084,
-      "sha256": "c06d3ddfeec30580020b7c1f83d30c83a1dd638587400355f85f7e9c675ddcd4"
-    },
-    {
       "path": "source/edition-gen2/official-gpl/C1+_FILAMENT_SENSOR_BODY_R2.stl",
       "bytes": 1200084,
       "sha256": "514b72a7342a6d173287e4b93a3c79ba0f9b50a3c455dc96fcd30e7f1a4d0e93"
@@ -10418,16 +10429,6 @@
       "path": "source/edition-gen2/official-gpl/C1+_UPG_VENT_BLOCK_R1-A.stl",
       "bytes": 61484,
       "sha256": "b685c6b7307ad08accaf890e8350ce6028e0efacdc609b0c2e6956fc1910258e"
-    },
-    {
-      "path": "source/edition-gen2/official-gpl/c1_filament_sensor_cover_r1.stl",
-      "bytes": 99884,
-      "sha256": "a44dbe428bc31e7bbf19c66d29e30871f8ce924c0e88f69d3befa73adfc22071"
-    },
-    {
-      "path": "source/edition-gen2/official-gpl/c1_printhead_cover_right_lever_r1.stl",
-      "bytes": 153984,
-      "sha256": "fe6ae6dd70488d9db8dd5bff963fe24d6992cd36b30c107542d16975763a26a7"
     },
     {
       "path": "source/edition-gen2/official-gpl/Cable-clip-R1.stl",
@@ -10450,14 +10451,29 @@
       "sha256": "ae5767d76685cf4daa9b8f366a20c394d6aacc3f8194ceafed7732afcb175ed4"
     },
     {
+      "path": "source/edition-gen2/official-gpl/c1+-filament-sensor-lever-r1.stl",
+      "bytes": 224884,
+      "sha256": "1675852f138a63dd9bce1164958d91bab56fee68b0691ac6c16d5a48192b8380"
+    },
+    {
+      "path": "source/edition-gen2/official-gpl/c1+-filament-sensor-switch-r1.stl",
+      "bytes": 132084,
+      "sha256": "c06d3ddfeec30580020b7c1f83d30c83a1dd638587400355f85f7e9c675ddcd4"
+    },
+    {
+      "path": "source/edition-gen2/official-gpl/c1_filament_sensor_cover_r1.stl",
+      "bytes": 99884,
+      "sha256": "a44dbe428bc31e7bbf19c66d29e30871f8ce924c0e88f69d3befa73adfc22071"
+    },
+    {
+      "path": "source/edition-gen2/official-gpl/c1_printhead_cover_right_lever_r1.stl",
+      "bytes": 153984,
+      "sha256": "fe6ae6dd70488d9db8dd5bff963fe24d6992cd36b30c107542d16975763a26a7"
+    },
+    {
       "path": "source/edition-gen2/official-gpl/puck-universal-r1.stl",
       "bytes": 491684,
       "sha256": "0725d3c8228318a64cebd69942249bfd753339c80bf255fbb624db49cd96ad52"
-    },
-    {
-      "path": "source/edition-gen2/README.txt",
-      "bytes": 952,
-      "sha256": "2f2d477385c3925c5ba13ad25fb5787603988f25413f38d3346167cb431e315f"
     },
     {
       "path": "source/edition-gen2/source-index.json",
@@ -10468,6 +10484,48 @@
       "path": "source/edition-gen2/spacer-parameters.json",
       "bytes": 438,
       "sha256": "7e21860806f6d9d0c25eeda190af25e3912dbe21ce1f2124c008ad7b099788e2"
+    },
+    {
+      "path": "source/fe-functional-receptacles/LICENSE-CC-BY-SA-4.0.txt",
+      "bytes": 20138,
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/fe-functional-receptacles/LICENSE-MIT.txt",
+      "bytes": 1307,
+      "sha256": "2a8c52781a6d48fabb44e2f0b09b857660bfc4c001afdf30d88a7493492c73b4",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/fe-functional-receptacles/LICENSE-OCL-1.0.txt",
+      "bytes": 2346,
+      "sha256": "bba333e453c2bfe0d8b137a91170b9c7a8302effa463d9f99ee4c0fb3d8521d4",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/fe-functional-receptacles/NOTICE.md",
+      "bytes": 1327,
+      "sha256": "0d6b7f5c31faec8644ca4ac492d8d7be3eb7396b80a7ff061843e8d854dbd748",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/fe-functional-receptacles/PREFERRED-SOURCE.json",
+      "bytes": 4203,
+      "sha256": "f8b20a6823e57a79f589de03e410dde21297bc625ebabdfbed8a4ca11e63a201",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/fe-functional-receptacles/README.md",
+      "bytes": 2628,
+      "sha256": "ed817c9ebab25195b45e6c6a228190ce14f6afced2dbc3a0d710a63c96ef89d0",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/fe-functional-receptacles/REFERENCE-FACTS.json",
+      "bytes": 2548,
+      "sha256": "716936aedf89715e14781a9aca10dbce6a58340c9737093b8fb2c8b57d01954f",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
       "path": "source/fe-functional-receptacles/build.py",
@@ -10494,24 +10552,6 @@
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
-      "path": "source/fe-functional-receptacles/LICENSE-CC-BY-SA-4.0.txt",
-      "bytes": 20138,
-      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "source/fe-functional-receptacles/LICENSE-MIT.txt",
-      "bytes": 1307,
-      "sha256": "2a8c52781a6d48fabb44e2f0b09b857660bfc4c001afdf30d88a7493492c73b4",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "source/fe-functional-receptacles/LICENSE-OCL-1.0.txt",
-      "bytes": 2346,
-      "sha256": "bba333e453c2bfe0d8b137a91170b9c7a8302effa463d9f99ee4c0fb3d8521d4",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
       "path": "source/fe-functional-receptacles/models/dual.brep",
       "bytes": 70037,
       "sha256": "09462b6f167cd1d7cd6261dedaf9f216c3cb399b0d5aec807244ddf18f34553f",
@@ -10524,39 +10564,9 @@
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
-      "path": "source/fe-functional-receptacles/NOTICE.md",
-      "bytes": 1327,
-      "sha256": "0d6b7f5c31faec8644ca4ac492d8d7be3eb7396b80a7ff061843e8d854dbd748",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
       "path": "source/fe-functional-receptacles/parameters.json",
       "bytes": 3223,
       "sha256": "01be3d9f115809947bd561a998e752767af14cb2a0dadcaa509ddac5b14ba9f9",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "source/fe-functional-receptacles/PREFERRED-SOURCE.json",
-      "bytes": 4203,
-      "sha256": "f8b20a6823e57a79f589de03e410dde21297bc625ebabdfbed8a4ca11e63a201",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "source/fe-functional-receptacles/README.md",
-      "bytes": 2628,
-      "sha256": "ed817c9ebab25195b45e6c6a228190ce14f6afced2dbc3a0d710a63c96ef89d0",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "source/fe-functional-receptacles/REFERENCE-FACTS.json",
-      "bytes": 2548,
-      "sha256": "716936aedf89715e14781a9aca10dbce6a58340c9737093b8fb2c8b57d01954f",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "source/fe-guide-sourcecarry/build.mjs",
-      "bytes": 856,
-      "sha256": "58cf74adf8930dbc0fe812cc27330aff9e606f41c51ea14240fbc6b09a0b013f",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -10575,6 +10585,18 @@
       "path": "source/fe-guide-sourcecarry/README.md",
       "bytes": 1252,
       "sha256": "3b196906f09dc43f0d3c2e4139f24a58ce836a8e535c62acc0183084d9655e49",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/fe-guide-sourcecarry/SOURCES.json",
+      "bytes": 1590,
+      "sha256": "9b8fe833fc5ea172517f462f88e5d86fa6d6208425713e4713c48dcca0907b7c",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/fe-guide-sourcecarry/build.mjs",
+      "bytes": 856,
+      "sha256": "58cf74adf8930dbc0fe812cc27330aff9e606f41c51ea14240fbc6b09a0b013f",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -10632,9 +10654,45 @@
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
-      "path": "source/fe-guide-sourcecarry/SOURCES.json",
-      "bytes": 1590,
-      "sha256": "9b8fe833fc5ea172517f462f88e5d86fa6d6208425713e4713c48dcca0907b7c",
+      "path": "source/fe-harness-runtime/LICENSE-CC-BY-SA-4.0.txt",
+      "bytes": 20138,
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/fe-harness-runtime/LICENSE-MIT.txt",
+      "bytes": 1307,
+      "sha256": "2a8c52781a6d48fabb44e2f0b09b857660bfc4c001afdf30d88a7493492c73b4",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/fe-harness-runtime/LICENSE-OCL-1.0.txt",
+      "bytes": 2346,
+      "sha256": "bba333e453c2bfe0d8b137a91170b9c7a8302effa463d9f99ee4c0fb3d8521d4",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/fe-harness-runtime/NOTICE.md",
+      "bytes": 775,
+      "sha256": "f0dc7649eeda8134af32c2de3fe2e7fd4247576400cbd826afc4c2a42c0fed56",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/fe-harness-runtime/PREFERRED-SOURCE.json",
+      "bytes": 10209,
+      "sha256": "40016f0695791058bec61b99bf02f0622368d21f366087656c28274e2e7cd35e",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/fe-harness-runtime/README.md",
+      "bytes": 3091,
+      "sha256": "dd3be53cab2a91341784dd25020ec1e7b83666e72e64e148cdd8feb9352f9a1f",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/fe-harness-runtime/REFERENCE-FACTS.json",
+      "bytes": 9890,
+      "sha256": "4ac16ecfcbfe8ce86a38ab3c941472cf12715d88f9b6d6de2b8dc2148f7da3a8",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -10776,45 +10834,9 @@
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
-      "path": "source/fe-harness-runtime/LICENSE-CC-BY-SA-4.0.txt",
-      "bytes": 20138,
-      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "source/fe-harness-runtime/LICENSE-MIT.txt",
-      "bytes": 1307,
-      "sha256": "2a8c52781a6d48fabb44e2f0b09b857660bfc4c001afdf30d88a7493492c73b4",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "source/fe-harness-runtime/LICENSE-OCL-1.0.txt",
-      "bytes": 2346,
-      "sha256": "bba333e453c2bfe0d8b137a91170b9c7a8302effa463d9f99ee4c0fb3d8521d4",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "source/fe-harness-runtime/NOTICE.md",
-      "bytes": 775,
-      "sha256": "f0dc7649eeda8134af32c2de3fe2e7fd4247576400cbd826afc4c2a42c0fed56",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "source/fe-harness-runtime/PREFERRED-SOURCE.json",
-      "bytes": 10209,
-      "sha256": "40016f0695791058bec61b99bf02f0622368d21f366087656c28274e2e7cd35e",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "source/fe-harness-runtime/README.md",
-      "bytes": 3091,
-      "sha256": "dd3be53cab2a91341784dd25020ec1e7b83666e72e64e148cdd8feb9352f9a1f",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "source/fe-harness-runtime/REFERENCE-FACTS.json",
-      "bytes": 9890,
-      "sha256": "4ac16ecfcbfe8ce86a38ab3c941472cf12715d88f9b6d6de2b8dc2148f7da3a8",
+      "path": "source/fe-harness-runtime/ring4/MODEL.json",
+      "bytes": 4143,
+      "sha256": "c2bbb55d029ea4762fd1ea7c6e5db6b4075c88cc7655b7eaee40d71deb728183",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -10827,18 +10849,6 @@
       "path": "source/fe-harness-runtime/ring4/fe4-reference.brep",
       "bytes": 16144,
       "sha256": "afbd2dbe0fddd083b69a4194a1499b27e31d355073e7a7a82e74c4d50413c190",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "source/fe-harness-runtime/ring4/MODEL.json",
-      "bytes": 4143,
-      "sha256": "c2bbb55d029ea4762fd1ea7c6e5db6b4075c88cc7655b7eaee40d71deb728183",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "source/filament-maintenance/build.mjs",
-      "bytes": 1342,
-      "sha256": "ca1edad6a7789787b26cc403f8665533abf90c505dbc574685dac613b5997660",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -10857,6 +10867,18 @@
       "path": "source/filament-maintenance/README.md",
       "bytes": 746,
       "sha256": "b8dc0b6392c35463978f9b6f72b0de6faf52765a4cb18c1ef03b92050a27d0b2",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/filament-maintenance/SOURCES.json",
+      "bytes": 3051,
+      "sha256": "5367222271a4bfd028406936dd3948bda3aeb6b748c96c6b17f63bbc19e2fbd1",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/filament-maintenance/build.mjs",
+      "bytes": 1342,
+      "sha256": "ca1edad6a7789787b26cc403f8665533abf90c505dbc574685dac613b5997660",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -10914,30 +10936,9 @@
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
-      "path": "source/filament-maintenance/SOURCES.json",
-      "bytes": 3051,
-      "sha256": "5367222271a4bfd028406936dd3948bda3aeb6b748c96c6b17f63bbc19e2fbd1",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "source/gen2-installed/build_nominal_hardware.py",
-      "bytes": 10138,
-      "sha256": "c027f224715c8793cfef6e313287dd3404df8e04800b76a60a0d4a1655e42893"
-    },
-    {
       "path": "source/gen2-installed/GPL-2.0.txt",
       "bytes": 17984,
       "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6"
-    },
-    {
-      "path": "source/gen2-installed/mesh_io.py",
-      "bytes": 2763,
-      "sha256": "b01d25d68a4a496ac7a0f92458d51d56f5d07227839ae2a0adbacc9ec77d154d"
-    },
-    {
-      "path": "source/gen2-installed/nominal-hardware.json",
-      "bytes": 1582,
-      "sha256": "b4b68b062bb1dfe64bcc951967f52aa5f4123bbd128cf85a16b88b6f71e92748"
     },
     {
       "path": "source/gen2-installed/NOTICES.txt",
@@ -10950,14 +10951,19 @@
       "sha256": "35a6e6a1aeb0564ad3841fddaf0778551a37303d475acc0f8f75cebb78709657"
     },
     {
-      "path": "source/gen2-public-models/build_cover.py",
-      "bytes": 2648,
-      "sha256": "861b59cc5db717039e037de400d90f7fb60730b11d4a709fbfcd1e138e5bd72f"
+      "path": "source/gen2-installed/build_nominal_hardware.py",
+      "bytes": 10138,
+      "sha256": "c027f224715c8793cfef6e313287dd3404df8e04800b76a60a0d4a1655e42893"
     },
     {
-      "path": "source/gen2-public-models/build_pad.py",
-      "bytes": 3131,
-      "sha256": "fac209dd3ea10913e03f75183cf11ecaaa810f6fe55b615e10b7c613d5c590a6"
+      "path": "source/gen2-installed/mesh_io.py",
+      "bytes": 2763,
+      "sha256": "b01d25d68a4a496ac7a0f92458d51d56f5d07227839ae2a0adbacc9ec77d154d"
+    },
+    {
+      "path": "source/gen2-installed/nominal-hardware.json",
+      "bytes": 1582,
+      "sha256": "b4b68b062bb1dfe64bcc951967f52aa5f4123bbd128cf85a16b88b6f71e92748"
     },
     {
       "path": "source/gen2-public-models/GPL-2.0.txt",
@@ -10970,6 +10976,26 @@
       "sha256": "bd621a5fb344c71db8436707d9c0ea3ed865654204eee89168675537c4ddbdf2"
     },
     {
+      "path": "source/gen2-public-models/build_cover.py",
+      "bytes": 2648,
+      "sha256": "861b59cc5db717039e037de400d90f7fb60730b11d4a709fbfcd1e138e5bd72f"
+    },
+    {
+      "path": "source/gen2-public-models/build_pad.py",
+      "bytes": 3131,
+      "sha256": "fac209dd3ea10913e03f75183cf11ecaaa810f6fe55b615e10b7c613d5c590a6"
+    },
+    {
+      "path": "source/hotend-rebuild/README.txt",
+      "bytes": 465,
+      "sha256": "bb7ed073a52c45930bf29aed0a1c3314da2be20daf861d301f2944fde5591985"
+    },
+    {
+      "path": "source/hotend-rebuild/SOURCES.json",
+      "bytes": 1262,
+      "sha256": "2a86f7bd26a70e75c91f894541de514c3c2c1143ead7b212cb2c60c10d88a522"
+    },
+    {
       "path": "source/hotend-rebuild/generate.mjs",
       "bytes": 1161,
       "sha256": "f1a07fccb89f1b92cc658978effaed0f88dfe6e8302585aba1eac28517c9e7cd"
@@ -10980,25 +11006,9 @@
       "sha256": "a1db9a1ac4a87a940fbf1f19472e0d01960c54e100a3ef68d5a72d03bbec6049"
     },
     {
-      "path": "source/hotend-rebuild/README.txt",
-      "bytes": 465,
-      "sha256": "bb7ed073a52c45930bf29aed0a1c3314da2be20daf861d301f2944fde5591985"
-    },
-    {
       "path": "source/hotend-rebuild/source-facts.json",
       "bytes": 92074,
       "sha256": "b5baa1bf1ed468047cece2be80cd6838ea9d23668f5f59d55522a72d2e0a7b8e"
-    },
-    {
-      "path": "source/hotend-rebuild/SOURCES.json",
-      "bytes": 1262,
-      "sha256": "2a86f7bd26a70e75c91f894541de514c3c2c1143ead7b212cb2c60c10d88a522"
-    },
-    {
-      "path": "source/initial-setup-guide-photos/build.mjs",
-      "bytes": 1342,
-      "sha256": "ca1edad6a7789787b26cc403f8665533abf90c505dbc574685dac613b5997660",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
       "path": "source/initial-setup-guide-photos/LICENSE-MIT.txt",
@@ -11019,6 +11029,18 @@
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
+      "path": "source/initial-setup-guide-photos/SOURCES.json",
+      "bytes": 1113,
+      "sha256": "115c37e1991617db78e8748a5c88a6d5b83a60ce4e3086da2837cf8e87cc30cc",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/initial-setup-guide-photos/build.mjs",
+      "bytes": 1342,
+      "sha256": "ca1edad6a7789787b26cc403f8665533abf90c505dbc574685dac613b5997660",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
       "path": "source/initial-setup-guide-photos/runtime/maintenance-reference.js",
       "bytes": 2272,
       "sha256": "f03bb9a01f11f8dd753a3e1cb953db14599812d8e0e02963c05c2aeb18e054e5",
@@ -11028,36 +11050,6 @@
       "path": "source/initial-setup-guide-photos/runtime/maintenance.js",
       "bytes": 43161,
       "sha256": "7e84a8336e645fe8f3a78127834ebc528d2c2563c20fbcef89bdcf6faedd6906",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "source/initial-setup-guide-photos/SOURCES.json",
-      "bytes": 1113,
-      "sha256": "115c37e1991617db78e8748a5c88a6d5b83a60ce4e3086da2837cf8e87cc30cc",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "source/initial-setup-preparation/build.mjs",
-      "bytes": 331,
-      "sha256": "4914802af8d11c77270fc589d47c409df3bc76acee76b24e8a86283d84d1d727",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "source/initial-setup-preparation/fields.json",
-      "bytes": 1443,
-      "sha256": "23d2b1954652383e837469e77afd7f4f9cb641a679bfe703ff9dd4b89d15348c",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "source/initial-setup-preparation/initial-setup-preparation-hardware.js",
-      "bytes": 2174,
-      "sha256": "46803b0d78878cc2f97dc92d744a01f7066ac485dd1acb4ebeeed601c59b877d",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "source/initial-setup-preparation/initial-setup-preparation-plan.js",
-      "bytes": 4904,
-      "sha256": "4d274e9e542afea767cd48de309b76b48675e8a7716a069c5c7c128f1109e924",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -11085,33 +11077,39 @@
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
+      "path": "source/initial-setup-preparation/build.mjs",
+      "bytes": 331,
+      "sha256": "4914802af8d11c77270fc589d47c409df3bc76acee76b24e8a86283d84d1d727",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/initial-setup-preparation/fields.json",
+      "bytes": 1443,
+      "sha256": "23d2b1954652383e837469e77afd7f4f9cb641a679bfe703ff9dd4b89d15348c",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/initial-setup-preparation/initial-setup-preparation-hardware.js",
+      "bytes": 2174,
+      "sha256": "46803b0d78878cc2f97dc92d744a01f7066ac485dd1acb4ebeeed601c59b877d",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/initial-setup-preparation/initial-setup-preparation-plan.js",
+      "bytes": 4904,
+      "sha256": "4d274e9e542afea767cd48de309b76b48675e8a7716a069c5c7c128f1109e924",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
       "path": "source/initial-setup-preparation/upgrade-placements.json",
       "bytes": 2108,
       "sha256": "1338b2a0e0ff210dff4cd58a29ace8bcabedfca2a87a5585b42a272d3857c320",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
-      "path": "source/lcd-maintenance-route/build.mjs",
-      "bytes": 3259,
-      "sha256": "140b0789c56bbee94a11e9d39c24c3a3d20d5886aa1fee55d92d94926f26934e",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
       "path": "source/lcd-maintenance-route/CC-BY-SA-4.0.txt",
       "bytes": 20138,
       "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "source/lcd-maintenance-route/host-fields.json",
-      "bytes": 5371085,
-      "sha256": "ad9c6f758594e438f336e4bde76439c1a3544bb5c9d163e55b8d42857d0ca199",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "source/lcd-maintenance-route/import-aliases.json",
-      "bytes": 2864,
-      "sha256": "92dc0c6209812c8c880cfd625b29c347eaa0c4ba536be590628d122ad12b835a",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -11133,15 +11131,39 @@
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
+      "path": "source/lcd-maintenance-route/README.txt",
+      "bytes": 3052,
+      "sha256": "af1a004d5784010fae3ad6c39ba6f3ca2a6437244d49d505be684fa1e38088cf",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/lcd-maintenance-route/build.mjs",
+      "bytes": 3259,
+      "sha256": "140b0789c56bbee94a11e9d39c24c3a3d20d5886aa1fee55d92d94926f26934e",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/lcd-maintenance-route/host-fields.json",
+      "bytes": 5371085,
+      "sha256": "ad9c6f758594e438f336e4bde76439c1a3544bb5c9d163e55b8d42857d0ca199",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/lcd-maintenance-route/import-aliases.json",
+      "bytes": 2864,
+      "sha256": "92dc0c6209812c8c880cfd625b29c347eaa0c4ba536be590628d122ad12b835a",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
       "path": "source/lcd-maintenance-route/outside-outlet51.d.ts",
       "bytes": 880,
       "sha256": "064ae839aa7bb9968b98789c6601a22a870194dcfd5eabf2dc96c85cc3320288",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
-      "path": "source/lcd-maintenance-route/README.txt",
-      "bytes": 3052,
-      "sha256": "af1a004d5784010fae3ad6c39ba6f3ca2a6437244d49d505be684fa1e38088cf",
+      "path": "source/lcd-maintenance-route/runtime-manifest.json",
+      "bytes": 27014,
+      "sha256": "315f32614c7b12115e01e88c043b41b1f341cbd93ce1183d594f04b3c9c7c997",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -11325,17 +11347,6 @@
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
-      "path": "source/lcd-maintenance-route/runtime-manifest.json",
-      "bytes": 27014,
-      "sha256": "315f32614c7b12115e01e88c043b41b1f341cbd93ce1183d594f04b3c9c7c997",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "source/linear-bearing-exterior/build-assets.py",
-      "bytes": 4485,
-      "sha256": "5d877dc73f193113649e1322503a3703350a3ef52b7c9f67e7ff3a41b8ad21aa"
-    },
-    {
       "path": "source/linear-bearing-exterior/LM8uu.fcstd",
       "bytes": 23244,
       "sha256": "837fbf61300c3bedb27f57c3eacba3a57450ddc30d948991090521a1fcaacff3"
@@ -11366,10 +11377,9 @@
       "sha256": "fc294359d7384faa605b5d89b8cbba7d50b48a8dbc75e7738470989a1273b92d"
     },
     {
-      "path": "source/linear-rail-safety/build-pin.py",
-      "bytes": 3460,
-      "sha256": "97974955701ed8e489f0d026416939a7296d8f49ebec98dc29fcefbd5027521f",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
+      "path": "source/linear-bearing-exterior/build-assets.py",
+      "bytes": 4485,
+      "sha256": "5d877dc73f193113649e1322503a3703350a3ef52b7c9f67e7ff3a41b8ad21aa"
     },
     {
       "path": "source/linear-rail-safety/LICENSE.txt",
@@ -11381,6 +11391,12 @@
       "path": "source/linear-rail-safety/README.md",
       "bytes": 983,
       "sha256": "1833cc4a92e46bf62e27eeec98ebaa14667846b788612d8af19b282e40c9379a",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/linear-rail-safety/build-pin.py",
+      "bytes": 3460,
+      "sha256": "97974955701ed8e489f0d026416939a7296d8f49ebec98dc29fcefbd5027521f",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -11402,6 +11418,11 @@
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
+      "path": "source/maintenance-reference/README.txt",
+      "bytes": 925,
+      "sha256": "ff29386d9be1c52d5af6345cd01ebc1be060950f36a1bad2ad47512d1b33cad2"
+    },
+    {
       "path": "source/maintenance-reference/generate.mjs",
       "bytes": 779,
       "sha256": "63e071c9833682614aa1a2993c204ba033f0710e3f81a39b16354812373a4005"
@@ -11412,34 +11433,14 @@
       "sha256": "69dead8b98d47c6203972a10a05e5f3306e35a5aeb41a703c659e847d88790a4"
     },
     {
-      "path": "source/maintenance-reference/README.txt",
-      "bytes": 925,
-      "sha256": "ff29386d9be1c52d5af6345cd01ebc1be060950f36a1bad2ad47512d1b33cad2"
-    },
-    {
       "path": "source/maintenance-reference/resolver-template.js",
       "bytes": 1489,
       "sha256": "48a475f7370f3dcb99ab18c9e70592abfee4259dae7d2ae041ddbb2a038a180b"
     },
     {
-      "path": "source/native-ground-lead/build.mjs",
-      "bytes": 465,
-      "sha256": "489cbdba20b9ca54795f3a195e0175f26c3be056e9deefb9663e958444fd4206"
-    },
-    {
       "path": "source/native-ground-lead/CC-BY-SA-4.0.txt",
       "bytes": 20137,
       "sha256": "23ee78c8bae49cf08ea2f0c84945c66b987ebe4520881fb51b3dad4fb43d07c2"
-    },
-    {
-      "path": "source/native-ground-lead/fe-ground-frame.js",
-      "bytes": 3398,
-      "sha256": "89ac94ade103b3c68e72fe7d10a28c8b74672d2da4a50afce46c540628729418"
-    },
-    {
-      "path": "source/native-ground-lead/fe-ground-lead.js",
-      "bytes": 8833,
-      "sha256": "24e8e4f9d4aaa5dbe2c93651cc655fc6304bf9ba2373d3fffaa51a0381b9ec01"
     },
     {
       "path": "source/native-ground-lead/MIT.txt",
@@ -11467,16 +11468,19 @@
       "sha256": "0080e1e1f75cd5e13e147e87d2b6e7a3dceab0bc610b0c76f37f25837421a83b"
     },
     {
-      "path": "source/old-holder-removal/build.mjs",
-      "bytes": 2079,
-      "sha256": "804f16b9ca4ba8346ef270db9a6cb78a84f4b5b2a6ee520197b35529aaa92b11",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
+      "path": "source/native-ground-lead/build.mjs",
+      "bytes": 465,
+      "sha256": "489cbdba20b9ca54795f3a195e0175f26c3be056e9deefb9663e958444fd4206"
     },
     {
-      "path": "source/old-holder-removal/host-fields.json",
-      "bytes": 4649,
-      "sha256": "75f34e256ba5296e373d8cb1d79ba8cd8f1d0e9cb3280c8b0887af2360546903",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
+      "path": "source/native-ground-lead/fe-ground-frame.js",
+      "bytes": 3398,
+      "sha256": "89ac94ade103b3c68e72fe7d10a28c8b74672d2da4a50afce46c540628729418"
+    },
+    {
+      "path": "source/native-ground-lead/fe-ground-lead.js",
+      "bytes": 8833,
+      "sha256": "24e8e4f9d4aaa5dbe2c93651cc655fc6304bf9ba2373d3fffaa51a0381b9ec01"
     },
     {
       "path": "source/old-holder-removal/LICENSE-MIT.txt",
@@ -11494,6 +11498,24 @@
       "path": "source/old-holder-removal/README.md",
       "bytes": 1591,
       "sha256": "33d6356eca255ae12e95055607dfb489bd8fe93383cd08982a3a2844281c1ba6",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/old-holder-removal/SOURCES.json",
+      "bytes": 2851,
+      "sha256": "dbcdfe541a985779160153fd6adb9ec018bf0b7621aa36951765d18c312523b7",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/old-holder-removal/build.mjs",
+      "bytes": 2079,
+      "sha256": "804f16b9ca4ba8346ef270db9a6cb78a84f4b5b2a6ee520197b35529aaa92b11",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/old-holder-removal/host-fields.json",
+      "bytes": 4649,
+      "sha256": "75f34e256ba5296e373d8cb1d79ba8cd8f1d0e9cb3280c8b0887af2360546903",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -11524,12 +11546,6 @@
       "path": "source/old-holder-removal/runtime/original/register.js",
       "bytes": 12833,
       "sha256": "43883efe367986f82569ea99bf793ce969cbd11c0853b0a9c5dc1d08a767b930",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "source/old-holder-removal/SOURCES.json",
-      "bytes": 2851,
-      "sha256": "dbcdfe541a985779160153fd6adb9ec018bf0b7621aa36951765d18c312523b7",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -11584,11 +11600,6 @@
       "sha256": "e06f1cacb72f5141079e8340d01075ec5a09e64cef03fecf2f391accaea64842"
     },
     {
-      "path": "source/original-bed-mount-assembly/runtime/dist/original/register.js",
-      "bytes": 12245,
-      "sha256": "5745eef33d1068697d55b0b68ee8297f4f8ee08043a1fb1f69b9a175c1e03551"
-    },
-    {
       "path": "source/original-bed-mount-assembly/runtime/dist/original-bed-transfer.js",
       "bytes": 3494,
       "sha256": "64fcfe6bf44fb908f1c49a2ea0dc2f419b15ffd99a44026eda9b361f8a0ee51e"
@@ -11604,10 +11615,9 @@
       "sha256": "ab38a4cc169e315815b24a45d1f737def24da69d8456b258c1cb238f527a6170"
     },
     {
-      "path": "source/original-rod-holders/build.mjs",
-      "bytes": 439,
-      "sha256": "84fa15192cde4f67122efac9878ddf88bd2f5cde45e522ccdcb3f78aaa95afaf",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
+      "path": "source/original-bed-mount-assembly/runtime/dist/original/register.js",
+      "bytes": 12245,
+      "sha256": "5745eef33d1068697d55b0b68ee8297f4f8ee08043a1fb1f69b9a175c1e03551"
     },
     {
       "path": "source/original-rod-holders/CC-BY-SA-4.0.txt",
@@ -11628,6 +11638,24 @@
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
+      "path": "source/original-rod-holders/README.txt",
+      "bytes": 3312,
+      "sha256": "f08aa72cdfc5d2924dbc386eaaeb9c54a4f5badbf965c69045875f4601a32b61",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/original-rod-holders/SOURCES.json",
+      "bytes": 2503,
+      "sha256": "57918976a19e1c80a7c66bbe9c5a609b9f08d43131c10f9ce5d6d9bdef777ead",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/original-rod-holders/build.mjs",
+      "bytes": 439,
+      "sha256": "84fa15192cde4f67122efac9878ddf88bd2f5cde45e522ccdcb3f78aaa95afaf",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
       "path": "source/original-rod-holders/original-rod-holder-data.js",
       "bytes": 11368,
       "sha256": "c29a23463741e69a79db476198d532c042022381c4126d2170afe1dbfbfd598a",
@@ -11635,8 +11663,8 @@
     },
     {
       "path": "source/original-rod-holders/original-rod-holder-plan.js",
-      "bytes": 11507,
-      "sha256": "15d2c3c6f2ecac51a66216e15fb89a2157d6d19ae17724845b1d72b2d1ef327e",
+      "bytes": 11754,
+      "sha256": "2bb2ab8e712f24218eee2241ae69c4e6c8f31554cab737960ed96e3cfca2ae57",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -11649,18 +11677,6 @@
       "path": "source/original-rod-holders/original-rod-holder-source.js",
       "bytes": 15733,
       "sha256": "09a55180cd70a1e599eb0bcabca9959ab35ce8de241be3ce249907bc2975a277",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "source/original-rod-holders/README.txt",
-      "bytes": 3312,
-      "sha256": "f08aa72cdfc5d2924dbc386eaaeb9c54a4f5badbf965c69045875f4601a32b61",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "source/original-rod-holders/SOURCES.json",
-      "bytes": 2351,
-      "sha256": "cdf21ce7beb7c0e0e156beaad4513a0dd9001f771b124b47fdadc01c925d4613",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -11684,18 +11700,6 @@
       "sha256": "cdad3f358b5d22e077ce8f1629cfc0c7009a7a7ff7580cc0e7a526782d7b81b4"
     },
     {
-      "path": "source/puck-mount-programme/build.mjs",
-      "bytes": 2079,
-      "sha256": "804f16b9ca4ba8346ef270db9a6cb78a84f4b5b2a6ee520197b35529aaa92b11",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "source/puck-mount-programme/host-fields.json",
-      "bytes": 12270,
-      "sha256": "a10a94ed30098cc4f3c10a258b8084f85b12ccdcaad9b6f33a282c16cbd4d7a0",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
       "path": "source/puck-mount-programme/LICENSE-MIT.txt",
       "bytes": 1307,
       "sha256": "2a8c52781a6d48fabb44e2f0b09b857660bfc4c001afdf30d88a7493492c73b4",
@@ -11711,6 +11715,24 @@
       "path": "source/puck-mount-programme/README.md",
       "bytes": 2404,
       "sha256": "96de70b81f9e5db51852f8bbba28c6f2e01f2e84952de3b1da7d7cf9b001a706",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/puck-mount-programme/SOURCES.json",
+      "bytes": 5072,
+      "sha256": "9841a561d98e72cf3173d70a9518bb3feba027f379536bbad82bc7c523c04360",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/puck-mount-programme/build.mjs",
+      "bytes": 2079,
+      "sha256": "804f16b9ca4ba8346ef270db9a6cb78a84f4b5b2a6ee520197b35529aaa92b11",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/puck-mount-programme/host-fields.json",
+      "bytes": 12270,
+      "sha256": "a10a94ed30098cc4f3c10a258b8084f85b12ccdcaad9b6f33a282c16cbd4d7a0",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -11780,21 +11802,9 @@
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
-      "path": "source/puck-mount-programme/SOURCES.json",
-      "bytes": 5072,
-      "sha256": "9841a561d98e72cf3173d70a9518bb3feba027f379536bbad82bc7c523c04360",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
       "path": "source/puck-mount-programme/translations.json",
       "bytes": 2496,
       "sha256": "c0accd3767c3255aad623d162639eb4d30d02d191d15b11023079ef77530d867",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "source/routine-maintenance/build.mjs",
-      "bytes": 331,
-      "sha256": "4914802af8d11c77270fc589d47c409df3bc76acee76b24e8a86283d84d1d727",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -11828,6 +11838,12 @@
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
+      "path": "source/routine-maintenance/build.mjs",
+      "bytes": 331,
+      "sha256": "4914802af8d11c77270fc589d47c409df3bc76acee76b24e8a86283d84d1d727",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
       "path": "source/routine-maintenance/runtime/routine-maintenance-data.js",
       "bytes": 962,
       "sha256": "74f2807066057837416296fdc03ab311c25d03e71266f10421e94dabe276fa86",
@@ -11846,18 +11862,6 @@
       "noticeScope": "Original code: MIT; original analytic geometry and design parameters: CC-BY-SA-4.0; see source/sensor-retention/NOTICES.txt. Other component terms remain separate."
     },
     {
-      "path": "source/sensor-retention/generate-reference.mjs",
-      "bytes": 2435,
-      "sha256": "3a301966bfeaffeb9beffaac19ebd156098cd7a27a0e967737c6f023721afd0e",
-      "noticeScope": "Original code: MIT; original analytic geometry and design parameters: CC-BY-SA-4.0; see source/sensor-retention/NOTICES.txt. Other component terms remain separate."
-    },
-    {
-      "path": "source/sensor-retention/loader.mjs",
-      "bytes": 461,
-      "sha256": "f5f54bc3f38f9ccca6b632fcc8de94e53157119b649e7f3ad44c4774add3f0ea",
-      "noticeScope": "Original code: MIT; original analytic geometry and design parameters: CC-BY-SA-4.0; see source/sensor-retention/NOTICES.txt. Other component terms remain separate."
-    },
-    {
       "path": "source/sensor-retention/MIT.txt",
       "bytes": 1307,
       "sha256": "2a8c52781a6d48fabb44e2f0b09b857660bfc4c001afdf30d88a7493492c73b4",
@@ -11870,39 +11874,33 @@
       "noticeScope": "Original code: MIT; original analytic geometry and design parameters: CC-BY-SA-4.0; see source/sensor-retention/NOTICES.txt. Other component terms remain separate."
     },
     {
-      "path": "source/sensor-retention/parameters.json",
-      "bytes": 575,
-      "sha256": "2dd6251e13817639b5c8046bf0ed757fe83b458053031427bb5efa2ee7e9c026",
-      "noticeScope": "Original code: MIT; original analytic geometry and design parameters: CC-BY-SA-4.0; see source/sensor-retention/NOTICES.txt. Other component terms remain separate."
-    },
-    {
       "path": "source/sensor-retention/README.txt",
       "bytes": 2228,
       "sha256": "261aa9b7e60dd1b8155f37c9ed4d7d29984b5456d59fc513af28652c2239be48",
       "noticeScope": "Original code: MIT; original analytic geometry and design parameters: CC-BY-SA-4.0; see source/sensor-retention/NOTICES.txt. Other component terms remain separate."
     },
     {
-      "path": "source/shared-spool-localization/build.mjs",
-      "bytes": 2276,
-      "sha256": "62103f75e180510f5b1a69ba6cd99d7b1544e2f7ddbe95857ac75571b6de6cd4",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
+      "path": "source/sensor-retention/generate-reference.mjs",
+      "bytes": 2435,
+      "sha256": "3a301966bfeaffeb9beffaac19ebd156098cd7a27a0e967737c6f023721afd0e",
+      "noticeScope": "Original code: MIT; original analytic geometry and design parameters: CC-BY-SA-4.0; see source/sensor-retention/NOTICES.txt. Other component terms remain separate."
     },
     {
-      "path": "source/shared-spool-localization/host-fields.json",
-      "bytes": 9467,
-      "sha256": "8cab3472d784727a81e138fce2cd72b65a8b60c46c9972c3341b59101c5f549c",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
+      "path": "source/sensor-retention/loader.mjs",
+      "bytes": 461,
+      "sha256": "f5f54bc3f38f9ccca6b632fcc8de94e53157119b649e7f3ad44c4774add3f0ea",
+      "noticeScope": "Original code: MIT; original analytic geometry and design parameters: CC-BY-SA-4.0; see source/sensor-retention/NOTICES.txt. Other component terms remain separate."
+    },
+    {
+      "path": "source/sensor-retention/parameters.json",
+      "bytes": 575,
+      "sha256": "2dd6251e13817639b5c8046bf0ed757fe83b458053031427bb5efa2ee7e9c026",
+      "noticeScope": "Original code: MIT; original analytic geometry and design parameters: CC-BY-SA-4.0; see source/sensor-retention/NOTICES.txt. Other component terms remain separate."
     },
     {
       "path": "source/shared-spool-localization/LICENSE-MIT.txt",
       "bytes": 1307,
       "sha256": "2a8c52781a6d48fabb44e2f0b09b857660bfc4c001afdf30d88a7493492c73b4",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "source/shared-spool-localization/locales/messages.json",
-      "bytes": 1004660,
-      "sha256": "0fdb27415c8e9147b3f3606bda245dfb70191b1cbf6e9c07622b3fcfd69cdfb8",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -11918,15 +11916,33 @@
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
-      "path": "source/shared-spool-localization/runtime/i18n.js",
-      "bytes": 7916,
-      "sha256": "8a10a36b30811da3769e897ff7b150ee84d4f0a208b54bab2bebcdd6693831b2",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
       "path": "source/shared-spool-localization/SOURCES.json",
       "bytes": 1791,
       "sha256": "d65fff6f5a6f5f96605f5ce2ca40c40257998e0417b6294a1e0a339d37d56875",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/shared-spool-localization/build.mjs",
+      "bytes": 2276,
+      "sha256": "62103f75e180510f5b1a69ba6cd99d7b1544e2f7ddbe95857ac75571b6de6cd4",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/shared-spool-localization/host-fields.json",
+      "bytes": 9467,
+      "sha256": "8cab3472d784727a81e138fce2cd72b65a8b60c46c9972c3341b59101c5f549c",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/shared-spool-localization/locales/messages.json",
+      "bytes": 1004660,
+      "sha256": "0fdb27415c8e9147b3f3606bda245dfb70191b1cbf6e9c07622b3fcfd69cdfb8",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/shared-spool-localization/runtime/i18n.js",
+      "bytes": 7916,
+      "sha256": "8a10a36b30811da3769e897ff7b150ee84d4f0a208b54bab2bebcdd6693831b2",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -11941,44 +11957,9 @@
       "sha256": "23ee78c8bae49cf08ea2f0c84945c66b987ebe4520881fb51b3dad4fb43d07c2"
     },
     {
-      "path": "source/side-ir-service/generate.mjs",
-      "bytes": 916,
-      "sha256": "df407ec614adb8763526af301b84e7f4de33a45c4de18486e8c8a2ebcb706bbe"
-    },
-    {
-      "path": "source/side-ir-service/geometry/format.json",
-      "bytes": 246,
-      "sha256": "d830a8b163d220a85db4f62faab1fe4b5db510e685d7a399bd96a2a99ccbfa07"
-    },
-    {
-      "path": "source/side-ir-service/geometry/generate.py",
-      "bytes": 1182,
-      "sha256": "b60350736d1c73f8fe86c1091d1507c65731802bc3b7c4814059b5373231a399"
-    },
-    {
-      "path": "source/side-ir-service/geometry/M2x8-source.stl",
-      "bytes": 1641684,
-      "sha256": "ee8c256260e804e24ca1390291d3119e45975c9e4d4deeb9775290ad2d1ef754"
-    },
-    {
-      "path": "source/side-ir-service/geometry/parameters.json",
-      "bytes": 2240,
-      "sha256": "56e812686cc40d56087452a75b561fc827c1fc2debbd12f7be2228aeee2b0ce6"
-    },
-    {
-      "path": "source/side-ir-service/geometry/SOURCE.json",
-      "bytes": 2023,
-      "sha256": "88a394f3d23bd7c6b13d7b7ae630992ce21a5f1771f680becc6e3da55fe10cb9"
-    },
-    {
       "path": "source/side-ir-service/MIT.txt",
       "bytes": 1307,
       "sha256": "2a8c52781a6d48fabb44e2f0b09b857660bfc4c001afdf30d88a7493492c73b4"
-    },
-    {
-      "path": "source/side-ir-service/module-templates.json",
-      "bytes": 2291,
-      "sha256": "4540e6847c500ac5e8576618a449aa267868fc42a4046d90c1f64d337f20cde5"
     },
     {
       "path": "source/side-ir-service/NOTICES.txt",
@@ -11991,6 +11972,41 @@
       "sha256": "6e71adb565eb8d28de26bf91b71ceedd6892ee32038e8791746a0d4b8fae9fe2"
     },
     {
+      "path": "source/side-ir-service/generate.mjs",
+      "bytes": 916,
+      "sha256": "df407ec614adb8763526af301b84e7f4de33a45c4de18486e8c8a2ebcb706bbe"
+    },
+    {
+      "path": "source/side-ir-service/geometry/M2x8-source.stl",
+      "bytes": 1641684,
+      "sha256": "ee8c256260e804e24ca1390291d3119e45975c9e4d4deeb9775290ad2d1ef754"
+    },
+    {
+      "path": "source/side-ir-service/geometry/SOURCE.json",
+      "bytes": 2023,
+      "sha256": "88a394f3d23bd7c6b13d7b7ae630992ce21a5f1771f680becc6e3da55fe10cb9"
+    },
+    {
+      "path": "source/side-ir-service/geometry/format.json",
+      "bytes": 246,
+      "sha256": "d830a8b163d220a85db4f62faab1fe4b5db510e685d7a399bd96a2a99ccbfa07"
+    },
+    {
+      "path": "source/side-ir-service/geometry/generate.py",
+      "bytes": 1182,
+      "sha256": "b60350736d1c73f8fe86c1091d1507c65731802bc3b7c4814059b5373231a399"
+    },
+    {
+      "path": "source/side-ir-service/geometry/parameters.json",
+      "bytes": 2240,
+      "sha256": "56e812686cc40d56087452a75b561fc827c1fc2debbd12f7be2228aeee2b0ce6"
+    },
+    {
+      "path": "source/side-ir-service/module-templates.json",
+      "bytes": 2291,
+      "sha256": "4540e6847c500ac5e8576618a449aa267868fc42a4046d90c1f64d337f20cde5"
+    },
+    {
       "path": "source/side-ir-service/variant-content.json",
       "bytes": 349712,
       "sha256": "96f0f07d0112a2c3cb510cd3a3ed71bb636404bf8f4c9d6646f54f0f6057e55e"
@@ -11999,18 +12015,6 @@
       "path": "source/side-ir-service/wire-routes.json",
       "bytes": 161926,
       "sha256": "28c2a67d8c37ed8bfd3db57c0ebee8a8b6439c11daa748236b1100abdc8fafa3"
-    },
-    {
-      "path": "source/SOURCES.md",
-      "bytes": 6747,
-      "sha256": "0c1cb3fe6d54abefa1e7c216b099e878d0ce4ad34a7d6a755e6bb4c715f68ab2",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "source/spool-assembly/build.mjs",
-      "bytes": 323,
-      "sha256": "7a2f8ba31b584bc6c7ca63ff3a3c5b2abbca33623803ea91976469e7fa16cd49",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
       "path": "source/spool-assembly/FIELDS.json",
@@ -12037,6 +12041,12 @@
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
+      "path": "source/spool-assembly/build.mjs",
+      "bytes": 323,
+      "sha256": "7a2f8ba31b584bc6c7ca63ff3a3c5b2abbca33623803ea91976469e7fa16cd49",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
       "path": "source/spool-assembly/runtime/assembly-plan-runtime.js",
       "bytes": 1297,
       "sha256": "ef32050b348c3032016cec61419c0abe7d61af652372b7f2f6bedaea7e626aab",
@@ -12046,12 +12056,6 @@
       "path": "source/spool-assembly/runtime/spool-holder-plan.js",
       "bytes": 2064,
       "sha256": "db2a8a5f882da505a6e4037e523e0c07c6d1fcdd53343d226fcff0cee5a727b6",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "source/stl-input-lifecycle/build.mjs",
-      "bytes": 323,
-      "sha256": "7a2f8ba31b584bc6c7ca63ff3a3c5b2abbca33623803ea91976469e7fa16cd49",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -12079,6 +12083,12 @@
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
+      "path": "source/stl-input-lifecycle/build.mjs",
+      "bytes": 323,
+      "sha256": "7a2f8ba31b584bc6c7ca63ff3a3c5b2abbca33623803ea91976469e7fa16cd49",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
       "path": "source/tensioner-frame-installation/MIT.txt",
       "bytes": 1307,
       "sha256": "2a8c52781a6d48fabb44e2f0b09b857660bfc4c001afdf30d88a7493492c73b4"
@@ -12099,6 +12109,12 @@
       "sha256": "bc43cea63af78e9a08fd700b69cdbb2931e76630d6a1ada0abe52b9c74d5301f"
     },
     {
+      "path": "source/thermistor-replacement/README.txt",
+      "bytes": 1489,
+      "sha256": "69a78e9ab3502d31311078316741a97204fea48d09a61c4872390d1fb46ff2ed",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
       "path": "source/thermistor-replacement/generate.mjs",
       "bytes": 1339,
       "sha256": "fd4765624e9e47a25ed845896acb1064e0238b3a37fc267464beb2210b4dbddf",
@@ -12108,12 +12124,6 @@
       "path": "source/thermistor-replacement/procedure.json",
       "bytes": 49898,
       "sha256": "fbd978e65b873dc17484d563dc65ce1d16b6e614ea31354cd57b4801e7d0470d",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "source/thermistor-replacement/README.txt",
-      "bytes": 1489,
-      "sha256": "69a78e9ab3502d31311078316741a97204fea48d09a61c4872390d1fb46ff2ed",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -12127,6 +12137,24 @@
       "bytes": 772,
       "sha256": "cf3c817909c5439d26ad03b7c6467bb0651e0de0e1bb636c15179caf0cf473cf",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/vendor/prusa-firmware-buddy/LICENSE.md",
+      "bytes": 55160,
+      "sha256": "4015a28eb20da9b9ee21695dc543a35cd1cb490f08ccf510682211286686a6cd",
+      "noticeScope": "firmware-original-per-file-and-upstream-notices"
+    },
+    {
+      "path": "source/vendor/prusa-firmware-buddy/README.md",
+      "bytes": 1320,
+      "sha256": "dde6f185b2816bc427862dc81c732903925e9403c6d12cfda4452f72f54d5632",
+      "noticeScope": "firmware-original-per-file-and-upstream-notices"
+    },
+    {
+      "path": "source/vendor/prusa-firmware-buddy/coldpull-qr.json",
+      "bytes": 1374,
+      "sha256": "bfebe2ce0b807afb9f1abb0f00711e8990f330d4675311fe5d49471087954cc8",
+      "noticeScope": "firmware-original-per-file-and-upstream-notices"
     },
     {
       "path": "source/vendor/prusa-firmware-buddy/coldpull/v6.5.7/include__common__cold_pull.hpp",
@@ -12423,30 +12451,6 @@
       "noticeScope": "firmware-original-per-file-and-upstream-notices"
     },
     {
-      "path": "source/vendor/prusa-firmware-buddy/coldpull-qr.json",
-      "bytes": 1374,
-      "sha256": "bfebe2ce0b807afb9f1abb0f00711e8990f330d4675311fe5d49471087954cc8",
-      "noticeScope": "firmware-original-per-file-and-upstream-notices"
-    },
-    {
-      "path": "source/vendor/prusa-firmware-buddy/initial-setup/6.5.7/include__guiconfig__guiconfig.h",
-      "bytes": 1068,
-      "sha256": "cb8dd46abe598e4615b5b61d8d64001af961cd0e99144b24e4785953c5473acb",
-      "noticeScope": "firmware-original-per-file-and-upstream-notices"
-    },
-    {
-      "path": "source/vendor/prusa-firmware-buddy/initial-setup/6.5.7/include__guiconfig__GuiDefaults.hpp",
-      "bytes": 14922,
-      "sha256": "78a7663a6b70825d4f1daf674df9a1d1cf5bb75b5d2d301127b337fa68ec913f",
-      "noticeScope": "firmware-original-per-file-and-upstream-notices"
-    },
-    {
-      "path": "source/vendor/prusa-firmware-buddy/initial-setup/6.5.7/include__guiconfig__wizard_config.hpp",
-      "bytes": 2092,
-      "sha256": "7952409371266d9658baedb8a5ea1be92cdcec50e9bbdfc3117bb416a62be6b7",
-      "noticeScope": "firmware-original-per-file-and-upstream-notices"
-    },
-    {
       "path": "source/vendor/prusa-firmware-buddy/initial-setup/6.5.7/Prusa-Firmware-Buddy_cs.po",
       "bytes": 240078,
       "sha256": "0d2dd45a950361f603c1ea24353d4e2bee95a757e02320441085f38099601dc8",
@@ -12462,6 +12466,24 @@
       "path": "source/vendor/prusa-firmware-buddy/initial-setup/6.5.7/Prusa-Firmware-Buddy_ja.po",
       "bytes": 282457,
       "sha256": "50a4a8d1f6f873facdc6b43026b9c5ec6479124c658053e9b5908f6d7538e828",
+      "noticeScope": "firmware-original-per-file-and-upstream-notices"
+    },
+    {
+      "path": "source/vendor/prusa-firmware-buddy/initial-setup/6.5.7/include__guiconfig__GuiDefaults.hpp",
+      "bytes": 14922,
+      "sha256": "78a7663a6b70825d4f1daf674df9a1d1cf5bb75b5d2d301127b337fa68ec913f",
+      "noticeScope": "firmware-original-per-file-and-upstream-notices"
+    },
+    {
+      "path": "source/vendor/prusa-firmware-buddy/initial-setup/6.5.7/include__guiconfig__guiconfig.h",
+      "bytes": 1068,
+      "sha256": "cb8dd46abe598e4615b5b61d8d64001af961cd0e99144b24e4785953c5473acb",
+      "noticeScope": "firmware-original-per-file-and-upstream-notices"
+    },
+    {
+      "path": "source/vendor/prusa-firmware-buddy/initial-setup/6.5.7/include__guiconfig__wizard_config.hpp",
+      "bytes": 2092,
+      "sha256": "7952409371266d9658baedb8a5ea1be92cdcec50e9bbdfc3117bb416a62be6b7",
       "noticeScope": "firmware-original-per-file-and-upstream-notices"
     },
     {
@@ -12552,6 +12574,18 @@
       "path": "source/vendor/prusa-firmware-buddy/initial-setup/6.5.7/src__feature__door_sensor_calibration__screen_door_sensor_calibration.hpp",
       "bytes": 526,
       "sha256": "10d218cde6e6a039d1a55093802597d8991822a86719a054f170bf3dc548bfe6",
+      "noticeScope": "firmware-original-per-file-and-upstream-notices"
+    },
+    {
+      "path": "source/vendor/prusa-firmware-buddy/initial-setup/6.5.7/src__gui__ScreenSelftest.cpp",
+      "bytes": 4297,
+      "sha256": "6c4f8283563a1c9e870a63dfec3dc088d250beff04249e6b3c656108378d9c2a",
+      "noticeScope": "firmware-original-per-file-and-upstream-notices"
+    },
+    {
+      "path": "source/vendor/prusa-firmware-buddy/initial-setup/6.5.7/src__gui__ScreenSelftest.hpp",
+      "bytes": 2007,
+      "sha256": "d83a9e8acb9260a4adaa9215831185b1f27002e893895449b2a9790e5bd7c14b",
       "noticeScope": "firmware-original-per-file-and-upstream-notices"
     },
     {
@@ -12705,18 +12739,6 @@
       "noticeScope": "firmware-original-per-file-and-upstream-notices"
     },
     {
-      "path": "source/vendor/prusa-firmware-buddy/initial-setup/6.5.7/src__gui__ScreenSelftest.cpp",
-      "bytes": 4297,
-      "sha256": "6c4f8283563a1c9e870a63dfec3dc088d250beff04249e6b3c656108378d9c2a",
-      "noticeScope": "firmware-original-per-file-and-upstream-notices"
-    },
-    {
-      "path": "source/vendor/prusa-firmware-buddy/initial-setup/6.5.7/src__gui__ScreenSelftest.hpp",
-      "bytes": 2007,
-      "sha256": "d83a9e8acb9260a4adaa9215831185b1f27002e893895449b2a9790e5bd7c14b",
-      "noticeScope": "firmware-original-per-file-and-upstream-notices"
-    },
-    {
       "path": "source/vendor/prusa-firmware-buddy/initial-setup/6.5.7/src__gui__selftest_frame.cpp",
       "bytes": 2565,
       "sha256": "6f9a303bf857ea0c445d690994d94db836cdbc68df430e2b97fc4f2e96da4cd3",
@@ -12801,24 +12823,6 @@
       "noticeScope": "firmware-original-per-file-and-upstream-notices"
     },
     {
-      "path": "source/vendor/prusa-firmware-buddy/initial-setup/8.0.0/include__guiconfig__guiconfig.h",
-      "bytes": 1068,
-      "sha256": "cb8dd46abe598e4615b5b61d8d64001af961cd0e99144b24e4785953c5473acb",
-      "noticeScope": "firmware-original-per-file-and-upstream-notices"
-    },
-    {
-      "path": "source/vendor/prusa-firmware-buddy/initial-setup/8.0.0/include__guiconfig__GuiDefaults.hpp",
-      "bytes": 14922,
-      "sha256": "78a7663a6b70825d4f1daf674df9a1d1cf5bb75b5d2d301127b337fa68ec913f",
-      "noticeScope": "firmware-original-per-file-and-upstream-notices"
-    },
-    {
-      "path": "source/vendor/prusa-firmware-buddy/initial-setup/8.0.0/include__guiconfig__wizard_config.hpp",
-      "bytes": 2092,
-      "sha256": "7952409371266d9658baedb8a5ea1be92cdcec50e9bbdfc3117bb416a62be6b7",
-      "noticeScope": "firmware-original-per-file-and-upstream-notices"
-    },
-    {
       "path": "source/vendor/prusa-firmware-buddy/initial-setup/8.0.0/Prusa-Firmware-Buddy_cs.po",
       "bytes": 284783,
       "sha256": "76b4c9bc5e5ef38accc5e3d83242f6d7a23f1994381e8eab8378f327b2475a57",
@@ -12834,6 +12838,24 @@
       "path": "source/vendor/prusa-firmware-buddy/initial-setup/8.0.0/Prusa-Firmware-Buddy_ja.po",
       "bytes": 337831,
       "sha256": "0129119ae29af56aadb94fbdc8ccb44ac37863ac2c3b85b20568139894469508",
+      "noticeScope": "firmware-original-per-file-and-upstream-notices"
+    },
+    {
+      "path": "source/vendor/prusa-firmware-buddy/initial-setup/8.0.0/include__guiconfig__GuiDefaults.hpp",
+      "bytes": 14922,
+      "sha256": "78a7663a6b70825d4f1daf674df9a1d1cf5bb75b5d2d301127b337fa68ec913f",
+      "noticeScope": "firmware-original-per-file-and-upstream-notices"
+    },
+    {
+      "path": "source/vendor/prusa-firmware-buddy/initial-setup/8.0.0/include__guiconfig__guiconfig.h",
+      "bytes": 1068,
+      "sha256": "cb8dd46abe598e4615b5b61d8d64001af961cd0e99144b24e4785953c5473acb",
+      "noticeScope": "firmware-original-per-file-and-upstream-notices"
+    },
+    {
+      "path": "source/vendor/prusa-firmware-buddy/initial-setup/8.0.0/include__guiconfig__wizard_config.hpp",
+      "bytes": 2092,
+      "sha256": "7952409371266d9658baedb8a5ea1be92cdcec50e9bbdfc3117bb416a62be6b7",
       "noticeScope": "firmware-original-per-file-and-upstream-notices"
     },
     {
@@ -12924,6 +12946,18 @@
       "path": "source/vendor/prusa-firmware-buddy/initial-setup/8.0.0/src__feature__door_sensor_calibration__screen_door_sensor_calibration.hpp",
       "bytes": 526,
       "sha256": "10d218cde6e6a039d1a55093802597d8991822a86719a054f170bf3dc548bfe6",
+      "noticeScope": "firmware-original-per-file-and-upstream-notices"
+    },
+    {
+      "path": "source/vendor/prusa-firmware-buddy/initial-setup/8.0.0/src__gui__ScreenSelftest.cpp",
+      "bytes": 4297,
+      "sha256": "6c4f8283563a1c9e870a63dfec3dc088d250beff04249e6b3c656108378d9c2a",
+      "noticeScope": "firmware-original-per-file-and-upstream-notices"
+    },
+    {
+      "path": "source/vendor/prusa-firmware-buddy/initial-setup/8.0.0/src__gui__ScreenSelftest.hpp",
+      "bytes": 1957,
+      "sha256": "e70f9e35816667ba50a18e01dabe18036ef5c0a6654c11461f8243462eadaa7e",
       "noticeScope": "firmware-original-per-file-and-upstream-notices"
     },
     {
@@ -13056,18 +13090,6 @@
       "path": "source/vendor/prusa-firmware-buddy/initial-setup/8.0.0/src__gui__screen__selftest__screen_selftest_fsensors.hpp",
       "bytes": 536,
       "sha256": "4cb9a2b5fcb6a06b62d2736e1b8820b5128a0a59897fc40998332e599f648385",
-      "noticeScope": "firmware-original-per-file-and-upstream-notices"
-    },
-    {
-      "path": "source/vendor/prusa-firmware-buddy/initial-setup/8.0.0/src__gui__ScreenSelftest.cpp",
-      "bytes": 4297,
-      "sha256": "6c4f8283563a1c9e870a63dfec3dc088d250beff04249e6b3c656108378d9c2a",
-      "noticeScope": "firmware-original-per-file-and-upstream-notices"
-    },
-    {
-      "path": "source/vendor/prusa-firmware-buddy/initial-setup/8.0.0/src__gui__ScreenSelftest.hpp",
-      "bytes": 1957,
-      "sha256": "e70f9e35816667ba50a18e01dabe18036ef5c0a6654c11461f8243462eadaa7e",
       "noticeScope": "firmware-original-per-file-and-upstream-notices"
     },
     {
@@ -13209,6 +13231,12 @@
       "noticeScope": "firmware-original-per-file-and-upstream-notices"
     },
     {
+      "path": "source/vendor/prusa-firmware-buddy/initial-setup/README.md",
+      "bytes": 1365,
+      "sha256": "3914f64f00efd8ea469f1fe61cc6a389c782607ebacec260d641bd1e67caa632",
+      "noticeScope": "firmware-original-per-file-and-upstream-notices"
+    },
+    {
       "path": "source/vendor/prusa-firmware-buddy/initial-setup/firmware-initial-setup-spec.mjs",
       "bytes": 5536,
       "sha256": "d842b4a9854953e6ab3cb3eecbfcdcd7ccb9f4c412eaa086f624203c96e896f4",
@@ -13227,12 +13255,6 @@
       "noticeScope": "firmware-original-per-file-and-upstream-notices"
     },
     {
-      "path": "source/vendor/prusa-firmware-buddy/initial-setup/README.md",
-      "bytes": 1365,
-      "sha256": "3914f64f00efd8ea469f1fe61cc6a389c782607ebacec260d641bd1e67caa632",
-      "noticeScope": "firmware-original-per-file-and-upstream-notices"
-    },
-    {
       "path": "source/vendor/prusa-firmware-buddy/initial-setup/source-index.json",
       "bytes": 2142,
       "sha256": "97f9d589edf79ce3695b9955ef93e9085118b15923ff9cc95c2ec01552f98b7e",
@@ -13242,18 +13264,6 @@
       "path": "source/vendor/prusa-firmware-buddy/inputs.json",
       "bytes": 60626,
       "sha256": "6890b387a26e590fa94ab1cb309d599b0972dde0cbd0b64e4d6320c89ca29428",
-      "noticeScope": "firmware-original-per-file-and-upstream-notices"
-    },
-    {
-      "path": "source/vendor/prusa-firmware-buddy/LICENSE.md",
-      "bytes": 55160,
-      "sha256": "4015a28eb20da9b9ee21695dc543a35cd1cb490f08ccf510682211286686a6cd",
-      "noticeScope": "firmware-original-per-file-and-upstream-notices"
-    },
-    {
-      "path": "source/vendor/prusa-firmware-buddy/maintenance-native/6.5.7/include__guiconfig__wizard_config.hpp",
-      "bytes": 2092,
-      "sha256": "7952409371266d9658baedb8a5ea1be92cdcec50e9bbdfc3117bb416a62be6b7",
       "noticeScope": "firmware-original-per-file-and-upstream-notices"
     },
     {
@@ -13278,6 +13288,12 @@
       "path": "source/vendor/prusa-firmware-buddy/maintenance-native/6.5.7/Prusa-Firmware-Buddy_ja.po",
       "bytes": 282457,
       "sha256": "50a4a8d1f6f873facdc6b43026b9c5ec6479124c658053e9b5908f6d7538e828",
+      "noticeScope": "firmware-original-per-file-and-upstream-notices"
+    },
+    {
+      "path": "source/vendor/prusa-firmware-buddy/maintenance-native/6.5.7/include__guiconfig__wizard_config.hpp",
+      "bytes": 2092,
+      "sha256": "7952409371266d9658baedb8a5ea1be92cdcec50e9bbdfc3117bb416a62be6b7",
       "noticeScope": "firmware-original-per-file-and-upstream-notices"
     },
     {
@@ -13308,6 +13324,42 @@
       "path": "source/vendor/prusa-firmware-buddy/maintenance-native/6.5.7/src__common__fsm_preheat_type.hpp",
       "bytes": 1290,
       "sha256": "756f12d327b698a444efb9968ecce4f4287eedd297234cb1391ce44ba1b4770a",
+      "noticeScope": "firmware-original-per-file-and-upstream-notices"
+    },
+    {
+      "path": "source/vendor/prusa-firmware-buddy/maintenance-native/6.5.7/src__gui__MItem_filament.cpp",
+      "bytes": 4941,
+      "sha256": "03e24c97c3a624cadb0348e4892162831f1d8855b15bf39d55c52bc7c7225ca2",
+      "noticeScope": "firmware-original-per-file-and-upstream-notices"
+    },
+    {
+      "path": "source/vendor/prusa-firmware-buddy/maintenance-native/6.5.7/src__gui__MItem_filament.hpp",
+      "bytes": 1499,
+      "sha256": "81a447533e07b21f6e45eb9476b81d03742c918095d86c7ecb9cb10d323c48b2",
+      "noticeScope": "firmware-original-per-file-and-upstream-notices"
+    },
+    {
+      "path": "source/vendor/prusa-firmware-buddy/maintenance-native/6.5.7/src__gui__MItem_menus.cpp",
+      "bytes": 7182,
+      "sha256": "b53b93a2c1ce1bff4480f8ff7f700095fcdf7745e766d6279ddac7d6c13d2f80",
+      "noticeScope": "firmware-original-per-file-and-upstream-notices"
+    },
+    {
+      "path": "source/vendor/prusa-firmware-buddy/maintenance-native/6.5.7/src__gui__MItem_menus.hpp",
+      "bytes": 6862,
+      "sha256": "78a65b8a148cb6433ea55f1d737ad94f22638970afdd05ffb92c143f7ef337fd",
+      "noticeScope": "firmware-original-per-file-and-upstream-notices"
+    },
+    {
+      "path": "source/vendor/prusa-firmware-buddy/maintenance-native/6.5.7/src__gui__MItem_tools.cpp",
+      "bytes": 34950,
+      "sha256": "d7a6797f48ea65c212c7a8da1d5ee0667254918c9848419bd034e92d3a430c2b",
+      "noticeScope": "firmware-original-per-file-and-upstream-notices"
+    },
+    {
+      "path": "source/vendor/prusa-firmware-buddy/maintenance-native/6.5.7/src__gui__MItem_tools.hpp",
+      "bytes": 16261,
+      "sha256": "b66dcc0fa3299fdfe9e2de76f9b43d4055b23dbcc3fdf19586fd4e38eb930035",
       "noticeScope": "firmware-original-per-file-and-upstream-notices"
     },
     {
@@ -13356,42 +13408,6 @@
       "path": "source/vendor/prusa-firmware-buddy/maintenance-native/6.5.7/src__gui__footer__footer_item_fsensor.hpp",
       "bytes": 1107,
       "sha256": "6109a3ce6b1dd9ddb879b2cfb02a16e18ebaa7fdb255fd22ce6692b4e94b7026",
-      "noticeScope": "firmware-original-per-file-and-upstream-notices"
-    },
-    {
-      "path": "source/vendor/prusa-firmware-buddy/maintenance-native/6.5.7/src__gui__MItem_filament.cpp",
-      "bytes": 4941,
-      "sha256": "03e24c97c3a624cadb0348e4892162831f1d8855b15bf39d55c52bc7c7225ca2",
-      "noticeScope": "firmware-original-per-file-and-upstream-notices"
-    },
-    {
-      "path": "source/vendor/prusa-firmware-buddy/maintenance-native/6.5.7/src__gui__MItem_filament.hpp",
-      "bytes": 1499,
-      "sha256": "81a447533e07b21f6e45eb9476b81d03742c918095d86c7ecb9cb10d323c48b2",
-      "noticeScope": "firmware-original-per-file-and-upstream-notices"
-    },
-    {
-      "path": "source/vendor/prusa-firmware-buddy/maintenance-native/6.5.7/src__gui__MItem_menus.cpp",
-      "bytes": 7182,
-      "sha256": "b53b93a2c1ce1bff4480f8ff7f700095fcdf7745e766d6279ddac7d6c13d2f80",
-      "noticeScope": "firmware-original-per-file-and-upstream-notices"
-    },
-    {
-      "path": "source/vendor/prusa-firmware-buddy/maintenance-native/6.5.7/src__gui__MItem_menus.hpp",
-      "bytes": 6862,
-      "sha256": "78a65b8a148cb6433ea55f1d737ad94f22638970afdd05ffb92c143f7ef337fd",
-      "noticeScope": "firmware-original-per-file-and-upstream-notices"
-    },
-    {
-      "path": "source/vendor/prusa-firmware-buddy/maintenance-native/6.5.7/src__gui__MItem_tools.cpp",
-      "bytes": 34950,
-      "sha256": "d7a6797f48ea65c212c7a8da1d5ee0667254918c9848419bd034e92d3a430c2b",
-      "noticeScope": "firmware-original-per-file-and-upstream-notices"
-    },
-    {
-      "path": "source/vendor/prusa-firmware-buddy/maintenance-native/6.5.7/src__gui__MItem_tools.hpp",
-      "bytes": 16261,
-      "sha256": "b66dcc0fa3299fdfe9e2de76f9b43d4055b23dbcc3fdf19586fd4e38eb930035",
       "noticeScope": "firmware-original-per-file-and-upstream-notices"
     },
     {
@@ -13509,12 +13525,6 @@
       "noticeScope": "firmware-original-per-file-and-upstream-notices"
     },
     {
-      "path": "source/vendor/prusa-firmware-buddy/maintenance-native/8.0.0/include__guiconfig__wizard_config.hpp",
-      "bytes": 2092,
-      "sha256": "7952409371266d9658baedb8a5ea1be92cdcec50e9bbdfc3117bb416a62be6b7",
-      "noticeScope": "firmware-original-per-file-and-upstream-notices"
-    },
-    {
       "path": "source/vendor/prusa-firmware-buddy/maintenance-native/8.0.0/ProjectOptions.cmake",
       "bytes": 36010,
       "sha256": "8e9d1a3c7127aa689587aa3e5e2cb807052912d2e9647df7ea9b506529f1c338",
@@ -13536,6 +13546,12 @@
       "path": "source/vendor/prusa-firmware-buddy/maintenance-native/8.0.0/Prusa-Firmware-Buddy_ja.po",
       "bytes": 337831,
       "sha256": "0129119ae29af56aadb94fbdc8ccb44ac37863ac2c3b85b20568139894469508",
+      "noticeScope": "firmware-original-per-file-and-upstream-notices"
+    },
+    {
+      "path": "source/vendor/prusa-firmware-buddy/maintenance-native/8.0.0/include__guiconfig__wizard_config.hpp",
+      "bytes": 2092,
+      "sha256": "7952409371266d9658baedb8a5ea1be92cdcec50e9bbdfc3117bb416a62be6b7",
       "noticeScope": "firmware-original-per-file-and-upstream-notices"
     },
     {
@@ -13587,42 +13603,6 @@
       "noticeScope": "firmware-original-per-file-and-upstream-notices"
     },
     {
-      "path": "source/vendor/prusa-firmware-buddy/maintenance-native/8.0.0/src__gui__dialogs__i_radio_button.cpp",
-      "bytes": 13789,
-      "sha256": "9efb4fb2aa58a4844d10f834cf169d5ed11e92d3656bbce440ee960cdf11c0b1",
-      "noticeScope": "firmware-original-per-file-and-upstream-notices"
-    },
-    {
-      "path": "source/vendor/prusa-firmware-buddy/maintenance-native/8.0.0/src__gui__dialogs__i_radio_button.hpp",
-      "bytes": 5376,
-      "sha256": "1c6549a4b48da1339cc95bb948f9904e40f4a48f9f6cdea0f87d7e826da6bb73",
-      "noticeScope": "firmware-original-per-file-and-upstream-notices"
-    },
-    {
-      "path": "source/vendor/prusa-firmware-buddy/maintenance-native/8.0.0/src__gui__dialogs__radio_button.hpp",
-      "bytes": 106,
-      "sha256": "5bd02760e23574073c9ebb1cd4579bd22e13197421ec622f5144020e38619e62",
-      "noticeScope": "firmware-original-per-file-and-upstream-notices"
-    },
-    {
-      "path": "source/vendor/prusa-firmware-buddy/maintenance-native/8.0.0/src__gui__dialogs__radio_button_fsm.hpp",
-      "bytes": 138,
-      "sha256": "f77546cceb6911c32521d152dfcceff320488898dfb6d3215701b213fe868163",
-      "noticeScope": "firmware-original-per-file-and-upstream-notices"
-    },
-    {
-      "path": "source/vendor/prusa-firmware-buddy/maintenance-native/8.0.0/src__gui__footer__footer_item_fsensor.cpp",
-      "bytes": 2276,
-      "sha256": "fbf21ed76b43636245165146a8176e12a2a28dc96582fbc694211df085c36818",
-      "noticeScope": "firmware-original-per-file-and-upstream-notices"
-    },
-    {
-      "path": "source/vendor/prusa-firmware-buddy/maintenance-native/8.0.0/src__gui__footer__footer_item_fsensor.hpp",
-      "bytes": 1107,
-      "sha256": "6109a3ce6b1dd9ddb879b2cfb02a16e18ebaa7fdb255fd22ce6692b4e94b7026",
-      "noticeScope": "firmware-original-per-file-and-upstream-notices"
-    },
-    {
       "path": "source/vendor/prusa-firmware-buddy/maintenance-native/8.0.0/src__gui__MItem_filament.cpp",
       "bytes": 6291,
       "sha256": "309b8678af7853c51dc00883bef09bded1c4779e48a96d9ba4e430dfad5c71b6",
@@ -13656,6 +13636,42 @@
       "path": "source/vendor/prusa-firmware-buddy/maintenance-native/8.0.0/src__gui__MItem_tools.hpp",
       "bytes": 16698,
       "sha256": "5de702825d87630068db19a81ef31b6feb0fd6564c9f68cade84348e43c39a08",
+      "noticeScope": "firmware-original-per-file-and-upstream-notices"
+    },
+    {
+      "path": "source/vendor/prusa-firmware-buddy/maintenance-native/8.0.0/src__gui__dialogs__i_radio_button.cpp",
+      "bytes": 13789,
+      "sha256": "9efb4fb2aa58a4844d10f834cf169d5ed11e92d3656bbce440ee960cdf11c0b1",
+      "noticeScope": "firmware-original-per-file-and-upstream-notices"
+    },
+    {
+      "path": "source/vendor/prusa-firmware-buddy/maintenance-native/8.0.0/src__gui__dialogs__i_radio_button.hpp",
+      "bytes": 5376,
+      "sha256": "1c6549a4b48da1339cc95bb948f9904e40f4a48f9f6cdea0f87d7e826da6bb73",
+      "noticeScope": "firmware-original-per-file-and-upstream-notices"
+    },
+    {
+      "path": "source/vendor/prusa-firmware-buddy/maintenance-native/8.0.0/src__gui__dialogs__radio_button.hpp",
+      "bytes": 106,
+      "sha256": "5bd02760e23574073c9ebb1cd4579bd22e13197421ec622f5144020e38619e62",
+      "noticeScope": "firmware-original-per-file-and-upstream-notices"
+    },
+    {
+      "path": "source/vendor/prusa-firmware-buddy/maintenance-native/8.0.0/src__gui__dialogs__radio_button_fsm.hpp",
+      "bytes": 138,
+      "sha256": "f77546cceb6911c32521d152dfcceff320488898dfb6d3215701b213fe868163",
+      "noticeScope": "firmware-original-per-file-and-upstream-notices"
+    },
+    {
+      "path": "source/vendor/prusa-firmware-buddy/maintenance-native/8.0.0/src__gui__footer__footer_item_fsensor.cpp",
+      "bytes": 2276,
+      "sha256": "fbf21ed76b43636245165146a8176e12a2a28dc96582fbc694211df085c36818",
+      "noticeScope": "firmware-original-per-file-and-upstream-notices"
+    },
+    {
+      "path": "source/vendor/prusa-firmware-buddy/maintenance-native/8.0.0/src__gui__footer__footer_item_fsensor.hpp",
+      "bytes": 1107,
+      "sha256": "6109a3ce6b1dd9ddb879b2cfb02a16e18ebaa7fdb255fd22ce6692b4e94b7026",
       "noticeScope": "firmware-original-per-file-and-upstream-notices"
     },
     {
@@ -13797,33 +13813,21 @@
       "noticeScope": "firmware-original-per-file-and-upstream-notices"
     },
     {
-      "path": "source/vendor/prusa-firmware-buddy/maintenance-native/inputs.json",
-      "bytes": 34705,
-      "sha256": "8262399aa8d36c5384a48f7280c5e8c3a28b9dbe8cf42db61cd273ae30f22147",
-      "noticeScope": "firmware-original-per-file-and-upstream-notices"
-    },
-    {
       "path": "source/vendor/prusa-firmware-buddy/maintenance-native/README.md",
       "bytes": 1335,
       "sha256": "1a6c681dbeee4d078189d2bf1ed8082b1e478d750518d0124c72b72adc2925d2",
       "noticeScope": "firmware-original-per-file-and-upstream-notices"
     },
     {
+      "path": "source/vendor/prusa-firmware-buddy/maintenance-native/inputs.json",
+      "bytes": 34705,
+      "sha256": "8262399aa8d36c5384a48f7280c5e8c3a28b9dbe8cf42db61cd273ae30f22147",
+      "noticeScope": "firmware-original-per-file-and-upstream-notices"
+    },
+    {
       "path": "source/vendor/prusa-firmware-buddy/maintenance-native/source-index.json",
       "bytes": 1830,
       "sha256": "3b50b0b86b9384448e8f4db5dd721fa0800cae40398ffe203333a2db9d9b0c93",
-      "noticeScope": "firmware-original-per-file-and-upstream-notices"
-    },
-    {
-      "path": "source/vendor/prusa-firmware-buddy/navigation/v6.5.7/menu_vars.cpp",
-      "bytes": 969,
-      "sha256": "8bbc1fa0a74902cefe4ad95283d1ad0632857b63a9ab988306cb2b2e7d1f64ed",
-      "noticeScope": "firmware-original-per-file-and-upstream-notices"
-    },
-    {
-      "path": "source/vendor/prusa-firmware-buddy/navigation/v6.5.7/menu_vars.h",
-      "bytes": 1137,
-      "sha256": "7db2812f701c92272b94947f0222ddcbda410b4cb6e250de677219ae4ffcdbc1",
       "noticeScope": "firmware-original-per-file-and-upstream-notices"
     },
     {
@@ -13908,6 +13912,18 @@
       "path": "source/vendor/prusa-firmware-buddy/navigation/v6.5.7/Prusa-Firmware-Buddy_ja.po",
       "bytes": 282457,
       "sha256": "50a4a8d1f6f873facdc6b43026b9c5ec6479124c658053e9b5908f6d7538e828",
+      "noticeScope": "firmware-original-per-file-and-upstream-notices"
+    },
+    {
+      "path": "source/vendor/prusa-firmware-buddy/navigation/v6.5.7/menu_vars.cpp",
+      "bytes": 969,
+      "sha256": "8bbc1fa0a74902cefe4ad95283d1ad0632857b63a9ab988306cb2b2e7d1f64ed",
+      "noticeScope": "firmware-original-per-file-and-upstream-notices"
+    },
+    {
+      "path": "source/vendor/prusa-firmware-buddy/navigation/v6.5.7/menu_vars.h",
+      "bytes": 1137,
+      "sha256": "7db2812f701c92272b94947f0222ddcbda410b4cb6e250de677219ae4ffcdbc1",
       "noticeScope": "firmware-original-per-file-and-upstream-notices"
     },
     {
@@ -14019,12 +14035,6 @@
       "noticeScope": "firmware-original-per-file-and-upstream-notices"
     },
     {
-      "path": "source/vendor/prusa-firmware-buddy/navigation/v8.0.0/menu_vars.h",
-      "bytes": 1003,
-      "sha256": "bde9e46c3b84b28e2f5723c5bc1d7e54a120a45d56314bdee515b5409c99f4e8",
-      "noticeScope": "firmware-original-per-file-and-upstream-notices"
-    },
-    {
       "path": "source/vendor/prusa-firmware-buddy/navigation/v8.0.0/MItem_filament.cpp",
       "bytes": 6291,
       "sha256": "309b8678af7853c51dc00883bef09bded1c4779e48a96d9ba4e430dfad5c71b6",
@@ -14088,6 +14098,12 @@
       "path": "source/vendor/prusa-firmware-buddy/navigation/v8.0.0/Prusa-Firmware-Buddy_ja.po",
       "bytes": 337831,
       "sha256": "0129119ae29af56aadb94fbdc8ccb44ac37863ac2c3b85b20568139894469508",
+      "noticeScope": "firmware-original-per-file-and-upstream-notices"
+    },
+    {
+      "path": "source/vendor/prusa-firmware-buddy/navigation/v8.0.0/menu_vars.h",
+      "bytes": 1003,
+      "sha256": "bde9e46c3b84b28e2f5723c5bc1d7e54a120a45d56314bdee515b5409c99f4e8",
       "noticeScope": "firmware-original-per-file-and-upstream-notices"
     },
     {
@@ -14253,6 +14269,12 @@
       "noticeScope": "firmware-original-per-file-and-upstream-notices"
     },
     {
+      "path": "source/vendor/prusa-firmware-buddy/operations/v6.5.7/src__gui__MItem_filament.cpp",
+      "bytes": 4941,
+      "sha256": "03e24c97c3a624cadb0348e4892162831f1d8855b15bf39d55c52bc7c7225ca2",
+      "noticeScope": "firmware-original-per-file-and-upstream-notices"
+    },
+    {
       "path": "source/vendor/prusa-firmware-buddy/operations/v6.5.7/src__gui__dialogs__DialogLoadUnload.cpp",
       "bytes": 25373,
       "sha256": "8fcc1b92937b556128b4d1288428b70f11d09ccedae0a8e5fb0dad4eac8d1018",
@@ -14298,12 +14320,6 @@
       "path": "source/vendor/prusa-firmware-buddy/operations/v6.5.7/src__gui__footer__footer_item_fsensor.hpp",
       "bytes": 1107,
       "sha256": "6109a3ce6b1dd9ddb879b2cfb02a16e18ebaa7fdb255fd22ce6692b4e94b7026",
-      "noticeScope": "firmware-original-per-file-and-upstream-notices"
-    },
-    {
-      "path": "source/vendor/prusa-firmware-buddy/operations/v6.5.7/src__gui__MItem_filament.cpp",
-      "bytes": 4941,
-      "sha256": "03e24c97c3a624cadb0348e4892162831f1d8855b15bf39d55c52bc7c7225ca2",
       "noticeScope": "firmware-original-per-file-and-upstream-notices"
     },
     {
@@ -14421,6 +14437,12 @@
       "noticeScope": "firmware-original-per-file-and-upstream-notices"
     },
     {
+      "path": "source/vendor/prusa-firmware-buddy/operations/v8.0.0/src__gui__MItem_filament.cpp",
+      "bytes": 6291,
+      "sha256": "309b8678af7853c51dc00883bef09bded1c4779e48a96d9ba4e430dfad5c71b6",
+      "noticeScope": "firmware-original-per-file-and-upstream-notices"
+    },
+    {
       "path": "source/vendor/prusa-firmware-buddy/operations/v8.0.0/src__gui__dialogs__i_radio_button.cpp",
       "bytes": 13789,
       "sha256": "9efb4fb2aa58a4844d10f834cf169d5ed11e92d3656bbce440ee960cdf11c0b1",
@@ -14454,12 +14476,6 @@
       "path": "source/vendor/prusa-firmware-buddy/operations/v8.0.0/src__gui__footer__footer_item_fsensor.hpp",
       "bytes": 1107,
       "sha256": "6109a3ce6b1dd9ddb879b2cfb02a16e18ebaa7fdb255fd22ce6692b4e94b7026",
-      "noticeScope": "firmware-original-per-file-and-upstream-notices"
-    },
-    {
-      "path": "source/vendor/prusa-firmware-buddy/operations/v8.0.0/src__gui__MItem_filament.cpp",
-      "bytes": 6291,
-      "sha256": "309b8678af7853c51dc00883bef09bded1c4779e48a96d9ba4e430dfad5c71b6",
       "noticeScope": "firmware-original-per-file-and-upstream-notices"
     },
     {
@@ -14529,27 +14545,21 @@
       "noticeScope": "firmware-original-per-file-and-upstream-notices"
     },
     {
-      "path": "source/vendor/prusa-firmware-buddy/README.md",
-      "bytes": 1320,
-      "sha256": "dde6f185b2816bc427862dc81c732903925e9403c6d12cfda4452f72f54d5632",
-      "noticeScope": "firmware-original-per-file-and-upstream-notices"
-    },
-    {
       "path": "source/vendor/prusa-printhead-covers/GPL-2.0.txt",
       "bytes": 17984,
       "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
-      "path": "source/vendor/prusa-printhead-covers/inputs.json",
-      "bytes": 1736,
-      "sha256": "0efb03ad241593cb763786585cb50ce94d9a5422807a8c37aec2a186c18e2a75",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
       "path": "source/vendor/prusa-printhead-covers/README.md",
       "bytes": 2046,
       "sha256": "bb493e91882fca8b5500dcdb53447c15fba9c16919fc9f27d5ad31fe788f1d4d",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/vendor/prusa-printhead-covers/inputs.json",
+      "bytes": 1736,
+      "sha256": "0efb03ad241593cb763786585cb50ce94d9a5422807a8c37aec2a186c18e2a75",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -14568,11 +14578,6 @@
       "sha256": "f268da9de1520b1a4a0c6173598f16ca9cdb95009231c42148064372dddb37e6"
     },
     {
-      "path": "source/xbuddy-replacement/photos.json",
-      "bytes": 91575,
-      "sha256": "4f9ee9ae21301e70843debf8489d77ff306a56e51e989ae1b6de44fe153bee8e"
-    },
-    {
       "path": "source/xbuddy-replacement/README.ja.txt",
       "bytes": 2803,
       "sha256": "99763028a167929a83d09f0cc2261e3101d728cf11eba102329956bdd03086ec"
@@ -14581,6 +14586,11 @@
       "path": "source/xbuddy-replacement/README.txt",
       "bytes": 2065,
       "sha256": "4b8329bb54cc9d2b9d9f735bf40ef03190e05a27eb193d0f27b0db2f4536685e"
+    },
+    {
+      "path": "source/xbuddy-replacement/photos.json",
+      "bytes": 91575,
+      "sha256": "4f9ee9ae21301e70843debf8489d77ff306a56e51e989ae1b6de44fe153bee8e"
     },
     {
       "path": "source/xbuddy-replacement/recipe.json",
@@ -14593,29 +14603,9 @@
       "sha256": "5c53808b9b482aea92cd34420939ded073f7c2c342073299398266e5c418d67b"
     },
     {
-      "path": "source/xbuddy-replacement/vt4/build.py",
-      "bytes": 741,
-      "sha256": "224a92b109d789f22526b9d450b24f6c5becee510a5533818f4a31566e5c8597"
-    },
-    {
-      "path": "source/xbuddy-replacement/vt4/build_headers.py",
-      "bytes": 14172,
-      "sha256": "0db6f0b969f18f73e440e0ac23772b12be77eba87ea1b7b417337372f4862bf7"
-    },
-    {
       "path": "source/xbuddy-replacement/vt4/CC-BY-SA-4.0.txt",
       "bytes": 20138,
       "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
-    },
-    {
-      "path": "source/xbuddy-replacement/vt4/factual-references.json",
-      "bytes": 1465,
-      "sha256": "696980f63e51bab2fdd37c5a954b629890c89793fa9deb725d4fa0cc2a5c40e9"
-    },
-    {
-      "path": "source/xbuddy-replacement/vt4/header-parameters.json",
-      "bytes": 5338,
-      "sha256": "83c06e5ecd39d812519ffa6e83954bd582d53a13582b6da988d014ca2aebe74e"
     },
     {
       "path": "source/xbuddy-replacement/vt4/MIT.txt",
@@ -14628,6 +14618,26 @@
       "sha256": "7713da82e0fa3476476bb028160e5062fe9218b5b38ee0c2973f5dd310308c4b"
     },
     {
+      "path": "source/xbuddy-replacement/vt4/build.py",
+      "bytes": 741,
+      "sha256": "224a92b109d789f22526b9d450b24f6c5becee510a5533818f4a31566e5c8597"
+    },
+    {
+      "path": "source/xbuddy-replacement/vt4/build_headers.py",
+      "bytes": 14172,
+      "sha256": "0db6f0b969f18f73e440e0ac23772b12be77eba87ea1b7b417337372f4862bf7"
+    },
+    {
+      "path": "source/xbuddy-replacement/vt4/factual-references.json",
+      "bytes": 1465,
+      "sha256": "696980f63e51bab2fdd37c5a954b629890c89793fa9deb725d4fa0cc2a5c40e9"
+    },
+    {
+      "path": "source/xbuddy-replacement/vt4/header-parameters.json",
+      "bytes": 5338,
+      "sha256": "83c06e5ecd39d812519ffa6e83954bd582d53a13582b6da988d014ca2aebe74e"
+    },
+    {
       "path": "source/xbuddy-replacement/vt4/runtime-metadata.json",
       "bytes": 618,
       "sha256": "5bdf3c427c7db5d771651c975bcd5dff30dfe6f448eace4e6e292859fb309031"
@@ -14638,16 +14648,9 @@
       "sha256": "9dfe25481c3971166141a38282e8e0defe29cb40f5449b91440880971e84491e"
     },
     {
-      "path": "source/z-motor-choice/build.mjs",
-      "bytes": 431,
-      "sha256": "0a16aef14024c00d15ca90601e45d63ba73e54a39bc7eac64bff38ff91f0c850",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
-    },
-    {
-      "path": "source/z-motor-choice/fields.json",
-      "bytes": 245,
-      "sha256": "dea270e2cfe79317170ce87beff25127612e38dfaaea4bff7889c20ed5f89a33",
-      "noticeScope": "per-file-notices-no-repository-wide-grant"
+      "path": "source/y-carriage-stock/README.md",
+      "bytes": 1933,
+      "sha256": "5a89675d269bb515309a9ff28a0eeaca0b53b085f58e86ce84ea0d9840010ab1"
     },
     {
       "path": "source/z-motor-choice/LICENSE-MIT.txt",
@@ -14671,6 +14674,18 @@
       "path": "source/z-motor-choice/SOURCES.json",
       "bytes": 1892,
       "sha256": "46dd53eccb72c1daa8d3f9e5ec2f423db323756f2ef47258009211efba698d63",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/z-motor-choice/build.mjs",
+      "bytes": 431,
+      "sha256": "0a16aef14024c00d15ca90601e45d63ba73e54a39bc7eac64bff38ff91f0c850",
+      "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "source/z-motor-choice/fields.json",
+      "bytes": 245,
+      "sha256": "dea270e2cfe79317170ce87beff25127612e38dfaaea4bff7889c20ed5f89a33",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {

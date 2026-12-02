@@ -3,6 +3,7 @@ import {retireXBuddyCompleteOwner,followXBuddyCompleteOwner} from './xbuddy-comp
 import {followMotorYLead} from './motor-y-lead.js';
 import {retireZMotorShafts} from './z-motor-shafts.js';
 import {retirePairedPowerOwner,preparePairedPowerFlex} from './paired-power-owner.js';
+import {installYCarriageStock, syncBearingMaterials, addBearingGhost, tiltLooseRodFeed, withPlusYHolders, posePlusRodFeed} from './y-carriage-stock.js';
 import {installChamberFanAnatomy,retireChamberFanAnatomy,syncChamberFanAnatomy} from './chamber-fan-anatomy.js?v=20261114-148';
 import {retireCrossflowTie13}from './r13-tie-service.js';
 import {installBedFamily15} from './r15-bed-family.js';
@@ -139,7 +140,7 @@ export class PrinterViewer{
   const originalBedMountRetired=retireOriginalBedMountOpening(this);
   closeTensionerService(this);
   retireCrossflowTie13(this);
-  if(this.disposed)return;this.sharedFE?.retire();retireZMotorShafts(this);retireXBuddyCompleteOwner(this);retirePairedPowerOwner(this);retireChamberFanAnatomy(this);retireMainService615(this);retireMainLoomNative615(this);clearAssemblyTeachingCamera(this);this.disposed=true;this.loadController?.abort();this.loadController=undefined;this.loaded=false;retirePgMechanism(this);this.sidePtfeCompletion?.retire();this.playing=false;this.autoplayPending=false;this.cameraTween=null;
+  if(this.disposed)return;this.yCarriageStock?.restoreBundle();this.yCarriageStock=undefined;this.sharedFE?.retire();retireZMotorShafts(this);retireXBuddyCompleteOwner(this);retirePairedPowerOwner(this);retireChamberFanAnatomy(this);retireMainService615(this);retireMainLoomNative615(this);clearAssemblyTeachingCamera(this);this.disposed=true;this.loadController?.abort();this.loadController=undefined;this.loaded=false;retirePgMechanism(this);this.sidePtfeCompletion?.retire();this.playing=false;this.autoplayPending=false;this.cameraTween=null;
   if(this.raf!==undefined)cancelAnimationFrame(this.raf);this.raf=undefined;
   this.resizeObserver?.disconnect();this.controls?.dispose();this.workDetail?.dispose();
   for(const [type,handler]of [['pointerdown',this.pointerDownHandler],['pointerup',this.pointerUpHandler],['pointercancel',this.pointerCancelHandler]])if(handler)this.renderer?.domElement.removeEventListener(type,handler);
@@ -305,6 +306,8 @@ export class PrinterViewer{
   installMainLoomNative615(this);
   loadingUI.items('cables',8,8);
   loadingUI.items('finishing',0,5);if(!await loadingUI.paint())return;this.partMarkings=await installPartMarkings(this.meshes);loadingUI.items('finishing',1,5);
+  // Register the native right rear screw on its measured beam bore before saving its rest pose.
+  this.meshes.find(mesh=>mesh.userData.cadIndex===520).position.x+=.00025;
   for(const mesh of this.meshes){mesh.userData.restPosition=mesh.position.clone();mesh.userData.restQuaternion=mesh.quaternion.clone();}
   this.hotendHook=createHotendHook(this);
   this.director=new AssemblyDirector(this.meshes,this.sharedFE?.planFor);
@@ -314,7 +317,9 @@ export class PrinterViewer{
   installBedFamily15(this);installHeatbedAssembly(this);
   loadingUI.items('finishing',4,5);
   this.printer.updateMatrixWorld(true);const bbox=new THREE.Box3().setFromObject(this.printer);const center=bbox.getCenter(new THREE.Vector3());this.printer.position.set(-center.x,-bbox.min.y,-center.z);this.printerOrigin=this.printer.position.clone();this.height=bbox.max.y-bbox.min.y;
-  this.defaultBounds=bbox.clone().translate(this.printer.position);this.defaultTarget=this.defaultBounds.getCenter(new THREE.Vector3());this.setView('perspective',true,true);this.setupHotspots();loadingUI.items('finishing',5,5);loadingUI.items('motions',0,2);if(!await loadingUI.paint())return;await installCorexy577(this);loadingUI.items('motions',1,2);installCorexyWorkingView(this);this.loaded=true;installRearMainForFlows(this);loadingUI.items('motions',2,2);loadingUI.remove();this.loadingUI=undefined;this.loadingElement=undefined;this.onReady?.(true);if(this.state)this.setState(this.state);this.dirty=true;
+  this.defaultBounds=bbox.clone().translate(this.printer.position);this.defaultTarget=this.defaultBounds.getCenter(new THREE.Vector3());this.setView('perspective',true,true);this.setupHotspots();loadingUI.items('finishing',5,5);loadingUI.items('motions',0,2);if(!await loadingUI.paint())return;const sourceBundle=this.fasteners.entities.get('xyWires').geometry;await installCorexy577(this);if(this.disposed)return;
+  if(sourceBundle!==this.fasteners.entities.get('xyWires').geometry)sourceBundle.dispose();
+  this.yCarriageStock=installYCarriageStock(this);loadingUI.items('motions',1,2);installCorexyWorkingView(this);this.loaded=true;installRearMainForFlows(this);loadingUI.items('motions',2,2);loadingUI.remove();this.loadingUI=undefined;this.loadingElement=undefined;this.onReady?.(true);if(this.state)this.setState(this.state);this.dirty=true;
  }
  group(key){if(!this.groups[key]){const g=new THREE.Group();g.name=key;g.userData.base=new THREE.Vector3();g.userData.target=new THREE.Vector3();this.groups[key]=g;this.printer.add(g);}return this.groups[key];}
  configureControls(){this.controls.target.set(0,260,0);this.controls.enableDamping=true;this.controls.dampingFactor=.09;this.controls.minDistance=140;this.controls.maxDistance=4000;this.controls.maxPolarAngle=Math.PI*.48;this.controls.addEventListener('change',()=>{this.dirty=true;});this.controls.addEventListener('start',()=>this.holdCamera());}
@@ -333,7 +338,8 @@ export class PrinterViewer{
   this.sceneSignature=signature;this.controls.minDistance=140;this.playing=false;this.selected=null;this.explode=0;this.doorOpen=false;this.doorAngle=0;this.manualCamera=false;
   this.ventHardware?.apply(ventConfiguration(state,FLOWS[state.flow].steps[state.index]));
   this.sensorHardware?.apply(state.edition==='original2251'?'original':state.flow==='upgrade'||state.comparison==='before'?'upgrade':'kit');
-  this.operationScene=this.director.scene(state);const scene=this.operationScene;
+  const sourceStep=FLOWS[state.flow].steps[state.index];
+  this.operationScene=withPlusYHolders(this,this.director.scene(state),state,sourceStep,FLOWS.build.manualID===2251);const scene=this.operationScene;
   this.solidNodes=new Set(this.director.resolve(scene.plan.solidRefs||[]));
   this.fasteners.restore(scene.flexStates);
   this.printer.rotation.set(-Math.PI/2,0,0);
@@ -395,7 +401,8 @@ export class PrinterViewer{
     path=[new THREE.Vector3(),new THREE.Vector3()];
    }else{box=localBox(actor.nodes);path=actor.waypoints?actor.waypoints.map(p=>vec(p).multiplyScalar(.001)):approachPath(box,contextBox,actor.axis,actor.distance,actor.seat);}
    const label=scene.plan.actors[actor.sourceIndex]?.label??actor.label;
-   this.sceneActors.push({...actor,label,box,focusBox,path,contextBox:contextBox.clone()});
+   const looseRodFeed=actor.looseRodFeed&&{supportIndex:actor.looseRodFeed.supportIndex,nodes:this.director.resolve(actor.looseRodFeed.refs)};
+   this.sceneActors.push({...actor,looseRodFeed,label,box,focusBox,path,contextBox:contextBox.clone()});
    if(!actor.remove)contextBox.union(box);
   }
   // A detached workpiece is placed on the desk as one rigid assembly.
@@ -437,6 +444,8 @@ export class PrinterViewer{
   }
   this.sceneActors.forEach((actor,i)=>{
    const guide=new THREE.Group();this.arrowLayer.add(guide);this.guideGroups.push(guide);
+   // Each compound feed changes direction. Its moving physical stock supplies the highlight.
+   if(this.operationScene.rodPlayback)return;
    if(actor.attentionBounds){const region=operationRegion(this.director.resolve(actor.attentionRefs),actor.attentionBounds);if(region){if(actor.inspection)region.material.opacity=.18;guide.add(region);}}
    if(actor.flex){
     if(buildZMotorWorkingGuide(this,actor,i,guide))return;
@@ -474,7 +483,7 @@ export class PrinterViewer{
    for(const point of ringPoints){
     const ring=new THREE.Mesh(new THREE.TorusGeometry(actor.guideRadius??Math.min(radius,Math.max(4,travel*.45)),actor.guideTube??(actor.anchors ? .55 : 1.1),6,32),new THREE.MeshBasicMaterial({color:0xfd5000,transparent:true,depthTest:false,depthWrite:false}));ring.position.copy(point);ring.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),dir.lengthSq()?dir:new THREE.Vector3(0,1,0));ring.renderOrder=21;ring.userData.ownedGeometry=true;guide.add(ring);
    }
-   if(actor.guideGhost!==false&&!actor.remove&&!actor.spin&&!actor.handling)for(const mesh of actor.nodes){const ghost=new THREE.Mesh(mesh.geometry,new THREE.MeshBasicMaterial({color:0xfd5000,transparent:true,opacity:.12,depthWrite:false,depthTest:false}));ghost.matrixAutoUpdate=false;const endPose=rigidMotion(actor,1),transform=new THREE.Matrix4().makeTranslation(...endPose.pivot.clone().add(endPose.offset).toArray()).multiply(new THREE.Matrix4().makeRotationFromQuaternion(endPose.rotation)).multiply(new THREE.Matrix4().makeTranslation(...endPose.pivot.clone().negate().toArray()));ghost.matrix.copy(this.printer.matrixWorld).multiply(transform).multiply(this.printer.matrixWorld.clone().invert()).multiply(mesh.matrixWorld);ghost.userData.targetGhost=true;ghost.renderOrder=8;guide.add(ghost);}
+   if(actor.guideGhost!==false&&!actor.remove&&!actor.spin&&!actor.handling)for(const mesh of actor.nodes){const ghost=new THREE.Mesh(mesh.geometry,new THREE.MeshBasicMaterial({color:0xfd5000,transparent:true,opacity:.12,depthWrite:false,depthTest:false}));ghost.matrixAutoUpdate=false;const endPose=rigidMotion(actor,1),transform=new THREE.Matrix4().makeTranslation(...endPose.pivot.clone().add(endPose.offset).toArray()).multiply(new THREE.Matrix4().makeRotationFromQuaternion(endPose.rotation)).multiply(new THREE.Matrix4().makeTranslation(...endPose.pivot.clone().negate().toArray()));ghost.matrix.copy(this.printer.matrixWorld).multiply(transform).multiply(this.printer.matrixWorld.clone().invert()).multiply(mesh.matrixWorld);ghost.userData.targetGhost=true;ghost.renderOrder=8;addBearingGhost(this,mesh,ghost);guide.add(ghost);}
    const el=document.createElement('div');el.className='operation-callout';el.textContent=`${sourceIndex(actor,i)+1}  ${actor.label}`;document.getElementById('hotspots').append(el);this.guideLabels.push({el,point:end,index:i});
   });
   if(this.operationScene?.plan.motorService){registerMotorGuideFrame(this);syncZMotorWorkingView(this);for(const [i,guide]of this.guideGroups.entries())guide.visible=Boolean(i===this.activeOperation&&this.labels&&this.operationProgress<1);}
@@ -497,6 +506,8 @@ export class PrinterViewer{
    }
    if(this.guideGroups?.[i]){this.guideGroups[i].visible=Boolean(i===current.index&&this.labels&&(this.operationProgress<1||actor.inspection||actor.keepGuide));for(const child of this.guideGroups[i].children)if(child.userData.targetGhost)child.visible=t<.98;}
   });
+  if(this.operationScene.plan.looseRodFeeds)tiltLooseRodFeed(this.sceneActors,current);
+  if(this.operationScene.rodPlayback)posePlusRodFeed(this.operationScene,current);
   preparePairedPowerFlex(this,flexUpdates);for(const [id,q]of flexUpdates){const e=this.fasteners.entities.get(id);e.update(q.from,q.to,q.t);e.mesh.visible=q.visible;e.mesh.userData.active=q.active;}
   followMainLoom(this);
   this.hotendHook?.apply();
@@ -505,7 +516,7 @@ export class PrinterViewer{
   followSidePtfeCompletion(this);followSideIRService(this);followMountedSensorLead(this);followPgMechanism(this);followTensionerService(this);this.rearMainFlowRouting?.follow();followXBuddyCompleteOwner(this);this.motorService?.follow();syncMotorGuideFrame(this);syncZMotorWorkingView(this,current.index);
   const settled=!!(this.operationProgress===1&&this.operationScene?.plan.settledFocus);
   if(this.playing&&(this.sceneActors[current.index]?.flex||this.sceneActors[current.index]?.focusMotion)&&(this.lastOperationFocus!==current.index||settled!==this.lastFocusSettled))this.focusOperation(current.index);
-  followOriginalBedMountOpening(this);this.activeOperation=current.index;followMotorYLead(this);followAssemblyTeachingCamera(this);followTieWorkingView(this);followMainPlugWorkingView(this);followMainLoomCutView(this);const phase=current.index+':'+(this.operationProgress===1);if(this.materialPhase!==phase){this.materialPhase=phase;this.applyMaterials();}this.updateOperationUI();this.dirty=true;
+  followOriginalBedMountOpening(this);this.activeOperation=current.index;followMotorYLead(this);followAssemblyTeachingCamera(this);followTieWorkingView(this);followMainPlugWorkingView(this);followMainLoomCutView(this);const phase=current.index+':'+(this.operationProgress===1)+':'+(this.operationScene.rodPlayback?.phase??'');if(this.materialPhase!==phase){this.materialPhase=phase;this.applyMaterials();}this.updateOperationUI();this.dirty=true;
  }
  localize(){
   localizePartMetadata();
@@ -539,7 +550,7 @@ export class PrinterViewer{
  }else{b.expandByScalar(actor.focusPadding??plan?.operationPadding??(actor.flex?18:35));this.controls.minDistance=actor.focusMinDistance??140;}
  const guided=actor.camera||plan?.operationCamera;const direction=connectorDirection||(!settled&&actor.cameraDirectionCAD?vec(actor.cameraDirectionCAD).transformDirection(this.printer.matrixWorld):rearWorkingDirection(guided?viewDirection(guided).normalize():plan?.pose==='printer-back'?vec([plan.step===45?-1000:1000,80,-1200]).normalize():view?viewDirection(view).normalize():this.camera.position.clone().sub(this.controls.target).normalize(),plan));this.moveCamera(frameBox(b,direction,this.camera.fov,this.camera.aspect,1.2,single&&!settled?actor.connectorMinDistance??28:actor.focusMinDistance??140),instant);}
  seek(progress){this.playing=false;this.autoplayPending=false;this.setProgress(progress);const settled=!!(this.operationProgress===1&&this.operationScene?.plan.settledFocus);if((this.sceneActors?.[this.activeOperation]?.flex||this.sceneActors?.[this.activeOperation]?.focusMotion)&&(this.lastOperationFocus!==this.activeOperation||settled!==this.lastFocusSettled))this.focusOperation(this.activeOperation);this.updateOperationUI(true);}
- applyMaterials(){if(!this.director)return;const operationCutaway=new Set(this.director.resolve(this.sceneActors?.[this.activeOperation]?.transparentRefs||[]));for(const mesh of this.meshes){const key=mesh.userData.part;const g=this.groups[key];const mats=Array.isArray(mesh.material)?mesh.material:[mesh.material];for(const m of mats){if(m.emissive){m.emissive.set(!mesh.userData.preserveColours&&(mesh.userData.active||g.userData.highlight)?'#fd5000':'#000000');m.emissiveIntensity=this.inspectionNodes?.has(mesh)?.55:this.selected===key ? .35 : .12;}const ext=['sideLeft','sideRight','back','top','door','windowLeft','windowRight'].includes(key);if(m.userData.originalColor){m.color.copy(m.userData.originalColor);if(mesh.userData.active&&!mesh.userData.preserveColours)m.color.lerp(highlightColor,this.inspectionNodes?.has(mesh)?.72:.28);}const base=m.userData.originalOpacity??1,inspectionCut=this.inspectionNodes?.size&&!this.inspectionNodes.has(mesh),cutaway=this.operationScene?.plan.contextOpacity,head=mesh.userData.cadPath?.includes(788)||['mainPlate','pgAssembly','pgRing','idlerBearing1','idlerBearing2','idlerPin1','idlerPin2','loveBoard','loveMainPlug','hotend','hotendLeads'].includes(key);const inspectCut=this.operationScene?.plan.transparentRefs?.some(id=>mesh.userData.cadPath?.includes(id))||this.operationScene?.plan.inspectBoard&&!['loveBoard','loveMainPlug','hotend','hotendLeads'].includes(key);m.opacity=operationCutaway.has(mesh)?Math.min(base,.08):this.solidNodes?.has(mesh)||this.inspectionNodes?.has(mesh)?base:inspectionCut?Math.min(base,.045):inspectCut&&!this.operationScene.full?.08:cutaway&&!this.operationScene.full&&!head?Math.min(base,cutaway):this.ghost&&ext?Math.min(base,.055):base;m.transparent=m.opacity<1;m.depthWrite=m.opacity>=.3;}}syncChamberFanAnatomy(this);syncPartMarkings(this.partMarkings,this.state);this.dirty=true;}
+ applyMaterials(){if(!this.director)return;const operationCutaway=new Set(this.director.resolve(this.sceneActors?.[this.activeOperation]?.transparentRefs||[]));for(const mesh of this.meshes){const key=mesh.userData.part;const g=this.groups[key];const mats=Array.isArray(mesh.material)?mesh.material:[mesh.material];for(const m of mats){if(m.emissive){m.emissive.set(!mesh.userData.preserveColours&&(mesh.userData.active||g.userData.highlight)?'#fd5000':'#000000');m.emissiveIntensity=this.inspectionNodes?.has(mesh)?.55:this.selected===key ? .35 : .12;}const ext=['sideLeft','sideRight','back','top','door','windowLeft','windowRight'].includes(key);if(m.userData.originalColor){m.color.copy(m.userData.originalColor);if(mesh.userData.active&&!mesh.userData.preserveColours)m.color.lerp(highlightColor,this.inspectionNodes?.has(mesh)?.72:.28);}const base=m.userData.originalOpacity??1,inspectionCut=this.inspectionNodes?.size&&!this.inspectionNodes.has(mesh),cutaway=this.operationScene?.plan.contextOpacity,head=mesh.userData.cadPath?.includes(788)||['mainPlate','pgAssembly','pgRing','idlerBearing1','idlerBearing2','idlerPin1','idlerPin2','loveBoard','loveMainPlug','hotend','hotendLeads'].includes(key);const inspectCut=this.operationScene?.plan.transparentRefs?.some(id=>mesh.userData.cadPath?.includes(id))||this.operationScene?.plan.inspectBoard&&!['loveBoard','loveMainPlug','hotend','hotendLeads'].includes(key);m.opacity=operationCutaway.has(mesh)?Math.min(base,.08):this.solidNodes?.has(mesh)||this.inspectionNodes?.has(mesh)?base:inspectionCut?Math.min(base,.045):inspectCut&&!this.operationScene.full?.08:cutaway&&!this.operationScene.full&&!head?Math.min(base,cutaway):this.ghost&&ext?Math.min(base,.055):base;m.transparent=m.opacity<1;m.depthWrite=m.opacity>=.3;}}syncBearingMaterials(this,highlightColor);syncChamberFanAnatomy(this);syncPartMarkings(this.partMarkings,this.state);this.dirty=true;}
  setGhost(value){this.ghost=value;this.applyMaterials();}
  setLabels(value){this.labels=value;document.getElementById('hotspots').hidden=!value;this.setProgress(this.operationProgress);this.dirty=true;}
  setDoor(value){this.doorOpen=value;this.dirty=true;}
@@ -565,7 +576,7 @@ export class PrinterViewer{
   this.moveCamera(frameBox(box,direction,this.camera.fov,this.camera.aspect));this.select(key,specific);return true;
  }
  select(key,specific){this.selected=key;for(const [k,g]of Object.entries(this.groups))g.userData.highlight=k===key;this.applyMaterials();this.onSelect?.(key,specific);}
- pick(e){const rect=this.renderer.domElement.getBoundingClientRect();this.pointer.set((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);this.raycaster.setFromCamera(this.pointer,this.camera);const hits=this.raycaster.intersectObjects([...this.meshes,...(this.chamberFanAnatomy?.pickTargets||[])],false).filter(h=>visibleInScene(h.object));const hit=hits.find(h=>!h.object.userData.glass)||hits[0];if(hit){const owner=this.chamberFanAnatomy?.selectionOwners.get(hit.object)||hit.object;this.select(owner.userData.part,owner);}}
+ pick(e){const rect=this.renderer.domElement.getBoundingClientRect();this.pointer.set((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);this.raycaster.setFromCamera(this.pointer,this.camera);const hits=this.raycaster.intersectObjects([...this.meshes,...(this.yCarriageStock?.bearings||[]),...(this.chamberFanAnatomy?.pickTargets||[])],false).filter(h=>visibleInScene(h.object));const hit=hits.find(h=>!h.object.userData.glass)||hits[0];if(hit){const owner=this.chamberFanAnatomy?.selectionOwners.get(hit.object)||hit.object;this.select(owner.userData.part,owner);}}
  async playStep(restart=true){
   if(!this.loaded||!this.sceneActors?.length)return false;
   this.autoplayPending=false;
