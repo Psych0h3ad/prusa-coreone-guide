@@ -1494,10 +1494,20 @@
     "Levý lineární držák a držák ložiska používají díly společné revize z oficiálního CAD modelu CORE One L od Prusa Research, zarovnané s otvory pro šrouby, tyčí a kolejnicí CORE One. Jde o zobrazovací sítě, nikoli výrobní nebo kontrolní data.",
     "Linker Linearhalter und Lagerhalter verwenden Teile der gemeinsamen Revision aus dem offiziellen CORE One L CAD von Prusa Research, ausgerichtet an Schraubenlöchern, Stange und Schiene des CORE One. Die Netze dienen der Darstellung, nicht der Fertigung oder Prüfung."
   ],
-  "出典・ライセンス — Assembly Lab": [
-    "Sources and licenses — Assembly Lab",
-    "Zdroje a licence — Assembly Lab",
-    "Quellen und Lizenzen — Assembly Lab"
+  "出典・ライセンス — Prusa組み立てガイド": [
+    "Sources and licenses — Prusa Assembly Guide",
+    "Zdroje a licence — Návod k sestavení tiskáren Prusa",
+    "Quellen und Lizenzen — Montageanleitung für Prusa-Drucker"
+  ],
+  "Prusa組み立てガイド": [
+    "Prusa Assembly Guide",
+    "Návod k sestavení tiskáren Prusa",
+    "Montageanleitung für Prusa-Drucker"
+  ],
+  "Prusa組み立てガイド — {model}": [
+    "Prusa Assembly Guide — {model}",
+    "Návod k sestavení tiskáren Prusa — {model}",
+    "Montageanleitung für Prusa-Drucker — {model}"
   ],
   "ホットエンドの配線フックは、線を通す間だけ開く様子を示しています。変形量と配線の曲がりは説明用で、材質の強度や必要な力を再現したものではありません。": [
     "The hotend cable hook opens while the wires pass through. Its deflection and cable bends are illustrative; they do not simulate material strength or the force required.",

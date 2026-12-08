@@ -159,7 +159,7 @@ function render(){
  localizeGuideLinks(currentLanguage());
  taskFinder.refresh();
  const a=task(),r=record();if(!eligible().includes(r.index))r.index=eligible()[0];const s=a.steps[r.index];
- document.title=`${text(a.title)} — Prusa CORE One+`;
+ document.title=`${text(a.title)} — CORE One+ · ${t('Prusa組み立てガイド')}`;
  document.querySelectorAll('[data-ui]').forEach(el=>el.textContent=u(el.dataset.ui));
  for(const item of document.querySelectorAll('.service-header [data-ui=initialSetup],.service-header [data-ui=maintenance]')){if((item.dataset.ui==='initialSetup')===(a.id==='initial-setup'))item.setAttribute('aria-current','page');else item.removeAttribute('aria-current');}
  $('#service-language').value=currentLanguage();$('#service-language').setAttribute('aria-label',u('language'));

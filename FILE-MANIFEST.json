@@ -38,8 +38,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 2347,
-      "sha256": "212e7fc3f4239d4e619dcaebf93db834bf5ba3cbcc3e8c41e36ac6d896e86e19"
+      "bytes": 2355,
+      "sha256": "f1a40f19340a574addf8af326bf90fd43651d36edd473bc878baa139f1f1ec54"
     },
     {
       "path": "dist/app.js",
@@ -4813,8 +4813,8 @@
     },
     {
       "path": "dist/credits.html",
-      "bytes": 104117,
-      "sha256": "6fdc2dec140b451ae346491bbdc79fff7f2faf3a19fa827650f256cf91fd7352"
+      "bytes": 104291,
+      "sha256": "f38d929726afd543b894ec5d7bb15c7e0b04e56483499601a25d13fdeef7d87c"
     },
     {
       "path": "dist/credits.js",
@@ -5406,8 +5406,8 @@
     },
     {
       "path": "dist/gen2-dist/i18n.js",
-      "bytes": 9921,
-      "sha256": "3dcf8b61719d6739108f5e2e74e850fe3c8f445f69b0dd6e100eafefd9048e35"
+      "bytes": 9912,
+      "sha256": "5b8b936a930ff32e3610bc0a84b385eb7f94cdb5ba2ed230336c2309da311e47"
     },
     {
       "path": "dist/gen2-dist/linear-rail-data.js",
@@ -5636,8 +5636,8 @@
     },
     {
       "path": "dist/gen2.html",
-      "bytes": 267566,
-      "sha256": "d2d371a600425b3806890ffe7943e4b02548c80b9abf6d15c39d3c4acb418b8f"
+      "bytes": 267562,
+      "sha256": "c711243912801f0982b854f0326fcb04b9d897afab3ac03e887a7239f6f25e4d"
     },
     {
       "path": "dist/gen2/base-programs.js",
@@ -6317,14 +6317,14 @@
     {
       "path": "dist/guide-directory.css",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
-      "bytes": 5315,
-      "sha256": "d626f29d754ae1bc4708575c06e990ab51a5ab9411d7507bfb4f9031bdc3d0d8"
+      "bytes": 5426,
+      "sha256": "e93df78a440c36adeabbbc2456f827c5299a87e19a636b0b2f51b98d9947be32"
     },
     {
       "path": "dist/guide-directory.js",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
-      "bytes": 6990,
-      "sha256": "238508fa38524d4c4c08cb8674aa5090e2d54d8c0fdfbce2001bd9c51b12e3f9"
+      "bytes": 6992,
+      "sha256": "b40b01a238af1ea33604af842503dfe6bda4068390411c9f81b7961817db6931"
     },
     {
       "path": "dist/guide-startup.js",
@@ -6334,8 +6334,8 @@
     {
       "path": "dist/guides.html",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
-      "bytes": 3940,
-      "sha256": "47d8c534909bd092a0fd34a7ed02012220654385acb8a33d7826cd9bf8a7bf39"
+      "bytes": 3902,
+      "sha256": "b35171ee4519c27cb2e9bd0e77820a9d071a6fb5bb9293d226381b872e58a415"
     },
     {
       "path": "dist/hall-sensor-layout.js",
@@ -6552,8 +6552,8 @@
     },
     {
       "path": "dist/i18n.js",
-      "bytes": 9578,
-      "sha256": "b546640170e2da72530ef89a3f530327a0d4e7675d572ec1f2c905efe0fcfacb"
+      "bytes": 9586,
+      "sha256": "a6836bf0a0bfe38418d6353e4a307c814bfa7152243d960ce156b0d72bae0e10"
     },
     {
       "path": "dist/icons.js",
@@ -6575,8 +6575,8 @@
     },
     {
       "path": "dist/index.html",
-      "bytes": 72008,
-      "sha256": "18c3a81fd98d8029934cd00e77cc6c42dae6808bc09304de28227b0a85129017"
+      "bytes": 72024,
+      "sha256": "5108bf11b13138c2d1cbc2006678c8d5570dfca4087a14c06256c972968b0e47"
     },
     {
       "path": "dist/initial-setup-data.js",
@@ -6868,8 +6868,8 @@
     },
     {
       "path": "dist/locales/messages.json",
-      "bytes": 1005010,
-      "sha256": "1948f1bd2f4121dba99c8209e52a15b1524acd59b7990b04025cc66942ba5ec9"
+      "bytes": 1005430,
+      "sha256": "0fb9e57451f7bc8d3551adc25d9c7f2cc68dbccc725dbe087cfb4acf827ea4d8"
     },
     {
       "path": "dist/locales/original2251-authored-cs.json",
@@ -7221,13 +7221,13 @@
     },
     {
       "path": "dist/maintenance.html",
-      "bytes": 65696,
-      "sha256": "0bbcf51181ae7e96a1faef04b22b18b2f8c36b36bac2f793aef4997cd2106d38"
+      "bytes": 65716,
+      "sha256": "750a7d58d4c1980423cc0cc77069d19ae853c86ba54a39f7586c2a43f780957a"
     },
     {
       "path": "dist/maintenance.js",
-      "bytes": 44797,
-      "sha256": "bf6cc52ddf409c51b51b882a18d918665e335b7e25ccf8b5dcd3c3c67b1a81c5",
+      "bytes": 44829,
+      "sha256": "ec072d046c65ed74c81bd28ea7fef807ba2b1b01264bb5b9e5a9590184b692db",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -7514,8 +7514,8 @@
     },
     {
       "path": "dist/original.html",
-      "bytes": 71512,
-      "sha256": "14269426acfbb1a9dfe3aae19e23b77b77a8a14397274e0f7e17f457ab6e464b"
+      "bytes": 71528,
+      "sha256": "ae82844eac2ae3bbcc793300c2f3e3f0aef4c7c7ab3c3ad0deb745b62db3c69f"
     },
     {
       "path": "dist/original/alignment.js",
@@ -11247,7 +11247,7 @@
       "path": "source/guide-directory/PREFERRED-SOURCE.json",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
       "bytes": 839,
-      "sha256": "07b7f23be0ec3ba86d62b923d7b0fb629255b2ed9a7c83da1f312d3ee3f66b9c"
+      "sha256": "b0f1d74aa86669b4b58e7beb6b85d535b53d8fc453c16242e5481156552041d9"
     },
     {
       "path": "source/guide-directory/README.md",
@@ -11264,20 +11264,20 @@
     {
       "path": "source/guide-directory/runtime/guide-directory.css",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
-      "bytes": 5315,
-      "sha256": "d626f29d754ae1bc4708575c06e990ab51a5ab9411d7507bfb4f9031bdc3d0d8"
+      "bytes": 5426,
+      "sha256": "e93df78a440c36adeabbbc2456f827c5299a87e19a636b0b2f51b98d9947be32"
     },
     {
       "path": "source/guide-directory/runtime/guide-directory.js",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
-      "bytes": 6990,
-      "sha256": "238508fa38524d4c4c08cb8674aa5090e2d54d8c0fdfbce2001bd9c51b12e3f9"
+      "bytes": 6992,
+      "sha256": "b40b01a238af1ea33604af842503dfe6bda4068390411c9f81b7961817db6931"
     },
     {
       "path": "source/guide-directory/runtime/guides.html",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
-      "bytes": 3940,
-      "sha256": "47d8c534909bd092a0fd34a7ed02012220654385acb8a33d7826cd9bf8a7bf39"
+      "bytes": 3902,
+      "sha256": "b35171ee4519c27cb2e9bd0e77820a9d071a6fb5bb9293d226381b872e58a415"
     },
     {
       "path": "source/hotend-rebuild/README.txt",
@@ -14866,7 +14866,7 @@
       "noticeScope": "SPDX:MIT",
       "path": "source/workbench-navigation/PREFERRED-SOURCE.json",
       "bytes": 4306,
-      "sha256": "5104662589e59c740dd6c36de7eac909880c179929bd5def37234258296754b4"
+      "sha256": "02bf37342e99b811bf623894742b1c98f3af3d36d271da30d8722594d4541ebd"
     },
     {
       "noticeScope": "SPDX:MIT",

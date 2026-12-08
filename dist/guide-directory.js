@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 const translations = {
   en: {
-    skip: 'Skip to guides', language: 'Language', title: 'CORE One guides',
+    skip: 'Skip to guides', language: 'Language', title: 'Prusa Assembly Guide',
     choose: 'For kit assembly, choose the model printed on the box.',
     resume: 'Continue where you left off', assembly: 'Kit assembly', upgrade: 'Upgrades',
     sequence: 'To upgrade an original CORE One to Gen 2, first upgrade it to CORE One+.',
@@ -10,7 +10,7 @@ const translations = {
     feedback: 'Work in progress. Send us your feedback on X.', credits: 'Sources and licenses'
   },
   cs: {
-    skip: 'Přejít na příručky', language: 'Jazyk', title: 'Příručky pro CORE One',
+    skip: 'Přejít na příručky', language: 'Jazyk', title: 'Návod k sestavení tiskáren Prusa',
     choose: 'Při sestavování stavebnice vyberte model uvedený na krabici.',
     resume: 'Pokračovat v práci', assembly: 'Sestavení stavebnice', upgrade: 'Upgrady',
     sequence: 'Pokud chcete původní CORE One upgradovat na Gen 2, nejprve proveďte upgrade na CORE One+.',
@@ -19,7 +19,7 @@ const translations = {
     feedback: 'Na příručkách pracujeme. Připomínky nám napište na X.', credits: 'Zdroje a licence'
   },
   de: {
-    skip: 'Zu den Anleitungen', language: 'Sprache', title: 'Anleitungen für den CORE One',
+    skip: 'Zu den Anleitungen', language: 'Sprache', title: 'Montageanleitung für Prusa-Drucker',
     choose: 'Wähle für den Zusammenbau das Modell, das auf dem Karton steht.',
     resume: 'Hier weitermachen', assembly: 'Bausatz zusammenbauen', upgrade: 'Upgrades',
     sequence: 'Für den Umbau eines ursprünglichen CORE One auf Gen 2 ist zuerst das Upgrade auf CORE One+ erforderlich.',
@@ -112,7 +112,7 @@ function render() {
   const language = [query, stored(languageKey)].find(value => Object.hasOwn(translations, value)) ?? 'ja';
   const words = translations[language];
   document.documentElement.lang = language;
-  document.title = words.title + ' | Assembly Lab';
+  document.title = words.title;
   languageSelect.value = language;
   languageSelect.closest('label').hidden = false;
   for (const element of elements) element.textContent = words[element.dataset.copy];

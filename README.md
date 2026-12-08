@@ -1,4 +1,4 @@
-# CORE One ガイドのソース
+# Prusa組み立てガイドのソース
 
 公開プレビュー。 [ガイド一覧（同じブラウザーで続きから再開）](https://psych0h3ad.github.io/prusa-coreone-guide/)
 

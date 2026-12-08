@@ -92,7 +92,7 @@ export async function setLanguage(next,{persist=true}={}){
   let catalog,manual;
   const load=async (path,integrity)=>{const r=await fetch(path,integrity?{integrity}:undefined);if(!r.ok)throw Error('Language unavailable');return r.json();};
   try{[catalog,manual]=await Promise.all([
-   Object.keys(messages).length?messages:load('./locales/messages.json?v=gen2-root214-a53f7a2074a5ffa3'),
+   Object.keys(messages).length?messages:load('./locales/messages.json?v=guide-0fb9e57451f7bc'),
    !Object.keys(original.flows).length?{}:manuals.get(manualKey)||load(manualAdapter?.url??`./locales/manual-${next}.json?v=20261111-94`,manualAdapter?.integrity)
   ]);}catch(error){if(token!==request)return false;throw error;}
   if(token!==request)return false;

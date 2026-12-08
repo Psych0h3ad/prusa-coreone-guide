@@ -3,17 +3,17 @@
     {
       "source": "source/guide-directory/runtime/guide-directory.css",
       "distribution": "dist/guide-directory.css",
-      "sha256": "d626f29d754ae1bc4708575c06e990ab51a5ab9411d7507bfb4f9031bdc3d0d8"
+      "sha256": "e93df78a440c36adeabbbc2456f827c5299a87e19a636b0b2f51b98d9947be32"
     },
     {
       "source": "source/guide-directory/runtime/guide-directory.js",
       "distribution": "dist/guide-directory.js",
-      "sha256": "238508fa38524d4c4c08cb8674aa5090e2d54d8c0fdfbce2001bd9c51b12e3f9"
+      "sha256": "b40b01a238af1ea33604af842503dfe6bda4068390411c9f81b7961817db6931"
     },
     {
       "source": "source/guide-directory/runtime/guides.html",
       "distribution": "dist/guides.html",
-      "sha256": "47d8c534909bd092a0fd34a7ed02012220654385acb8a33d7826cd9bf8a7bf39"
+      "sha256": "b35171ee4519c27cb2e9bd0e77820a9d071a6fb5bb9293d226381b872e58a415"
     }
   ],
   "root": {
