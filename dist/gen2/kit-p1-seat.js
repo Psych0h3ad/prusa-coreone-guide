@@ -246,6 +246,13 @@ function dressedStroke(options,frame,bank){
    const f=Math.max(0,1-((s-station)/width)**2);
    const clearance=(1-ease(options.t))*f*f*f*(options.wire?.82:.50);
    out.x-=.55*clearance;out.z-=.84*clearance;
+   // The lower J12 branch passes H1 at 71.5 mm and H0 at 82.8 mm.
+   // These handles act only during withdrawal, along the measured jacket normals.
+   const offset=(s-(options.wire?71.5:82.8))/(options.wire?3.1:4.6);
+   const lift=(1-ease(options.t))*Math.max(0,1-offset*offset)**3;
+   out.x+=lift*(options.wire?.02:.94);
+   out.y+=lift*(options.wire?.24:.32);
+   out.z+=lift*(options.wire?.04:.21);
    return out;
  };
  const points=[],stations=[];
@@ -309,4 +316,3 @@ export function writeHeaterSeatSweep(record,t,drawKey) {
     }
   }
 }
-

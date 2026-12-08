@@ -2,7 +2,7 @@
 // Source-side continuation for the same full three-conductor fan lead. Its
 // existing 96-ring spans, contacts, plug and latch remain in their native writer.
 import * as T from 'three';
-import {FreeMaterialBank} from '../xbuddy-complete-material.js';
+import {fanPlacement} from './fan-placement.js';
 import {canWriteLoadedCurvedPort} from '../loaded-curved-port.js';
 
 const id='serviceHotendFanLead';
@@ -74,7 +74,8 @@ export function createKitFanExit(viewer,rows,section) {
   const mesh=new T.Mesh(g,e.mesh.material);
   mesh.name='Hotend fan lead · source-side stock';
   mesh.visible=false;mesh.userData={geometryRole:'fanLeadSourceRun',flexId:id};
-  let active=true, prior=null, lastLift=null, lastFrame=null;
+  const passage=fanPlacement(e);
+  let active=true, prior=null, lastLift=null, lastFrame=null, lastClock=null;
   // Cache the native flat caps; only their location changes. The distal
   // end of the added run uses the existing uncapped wire rings verbatim.
   const caps=layout.layouts.flatMap(l=>[[l.jacketCaps,2*ring],[l.coreCaps,ring+1]]);
@@ -94,22 +95,20 @@ export function createKitFanExit(viewer,rows,section) {
     if(prior===e.loadedCurved && canWriteLoadedCurvedPort(e)) {
       transferCaps(false);native.computeBoundingBox();native.computeBoundingSphere();
     }
-    mesh.removeFromParent();mesh.visible=false;delete e.gen2KitFanExit;prior=null;lastFrame=null;
+    passage.restore();lastClock=null;mesh.removeFromParent();mesh.visible=false;delete e.gen2KitFanExit;prior=null;lastFrame=null;
   }
-  function write(receipt,M) {
-    const r=e.loadedCurved;
-    if(r!==prior) transferCaps(true);
+  function write(receipt,M,step,t) {
+    if(e.loadedCurved!==prior) transferCaps(true);
     const point=p=>p.clone().multiplyScalar(.001).applyMatrix4(M).multiplyScalar(1000);
-    const axis=V(1).transformDirection(M);
+    const mouths=ports.map(p=>point(p.clone().add(V().fromArray(receipt.endShiftLocalMM))));
+    const r=passage.place(mouths,t,step);
     const pos=g.attributes.position,nrm=g.attributes.normal,np=native.attributes.position,nn=native.attributes.normal;
     const report=[];
     for(const [w,def] of leads.entries()){
       const port=ports[def.port], third=def.port===2, l=layout.layouts[w], span=spans[w];
       const shift=V().fromArray(receipt.endShiftLocalMM);
       const start=point(port.clone().add(shift));
-      const end=r.curves[w].getPointAt(0),endT=r.curves[w].getTangentAt(0);
-      const bow=T.MathUtils.degToRad(def.bowDegrees);
-      const bank=new FreeMaterialBank({start,startT:axis,end,endT,stock:def.stock,direction:[Math.sin(bow),-Math.cos(bow),0],handleMM:26});
+      const end=r.curves[w].getPointAt(0),bank=r.photoPassage[w].prefix;
       const trunk=third?port.x-x0:0;
       const centres=[],tangents=[];
       if(third) for(let i=0;i<trunkSteps;i++){
@@ -172,9 +171,10 @@ export function createKitFanExit(viewer,rows,section) {
       if(viewer.fasteners.entities.get(id)!==e||!canWriteLoadedCurvedPort(e)) throw Error('J6 source owner changed');
       sleeve.mesh.updateWorldMatrix(true,false);e.mesh.updateWorldMatrix(true,false);
       const M=e.mesh.matrixWorld.clone().invert().multiply(sleeve.mesh.matrixWorld);
-      if(prior!==e.loadedCurved||receipt.amount!==lastLift||!M.equals(lastFrame)) write(receipt,M);
+      const stage=step?.officialId===1130545?49:step?.officialId===1130623?50:51;
+      const t=stage<51?viewer.operationProgress:1,clock=stage+t;
+      if(prior!==e.loadedCurved||receipt.amount!==lastLift||!M.equals(lastFrame)||clock!==lastClock){write(receipt,M,stage,t);lastClock=clock;}
     },
     retire() {if(active){clear();mesh.removeFromParent();g.dispose();active=false;}}
   };
 }
-

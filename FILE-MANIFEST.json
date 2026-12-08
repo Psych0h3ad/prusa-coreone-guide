@@ -5636,8 +5636,8 @@
     },
     {
       "path": "dist/gen2.html",
-      "bytes": 268403,
-      "sha256": "5d434968715be2e237e3f62dc8680dce2f1bef2705fb0756d0f58df8a364404a"
+      "bytes": 268917,
+      "sha256": "45b1a5b5c7629fca1dd03f89b5f6cd217ff475bde75855c024448b4656f61238"
     },
     {
       "path": "dist/gen2/base-programs.js",
@@ -5764,8 +5764,8 @@
     },
     {
       "path": "dist/gen2/kit-fan-exit.js",
-      "bytes": 8959,
-      "sha256": "538a4fded4963716c2e62a0cf50636754629d145f7fa0ef31b6bd362ea3dfba6"
+      "bytes": 9102,
+      "sha256": "0daaec7185d22166b96d3ea26bbda4ce8583d4dac5ff6c0d4e6ad8b49d2a50aa"
     },
     {
       "path": "dist/gen2/kit-head-duct.js",
@@ -14866,7 +14866,7 @@
       "noticeScope": "SPDX:MIT",
       "path": "source/workbench-navigation/PREFERRED-SOURCE.json",
       "bytes": 4306,
-      "sha256": "18e1f784ad317aed5e3ec8e803c6f10962ab385326072db99090efa1436db5df"
+      "sha256": "61073a77e52c7b03bdae725bd979c3e11bec68ad14f28c7818d11785ed1e5819"
     },
     {
       "noticeScope": "SPDX:MIT",
@@ -15104,23 +15104,53 @@
     },
     {
       "path": "dist/gen2/kit-j1-seat.js",
-      "bytes": 3417,
-      "sha256": "6992570069783b5dd0379cba1497d3f012dfe9ba52650a204a4af44b81b5eb4a"
+      "bytes": 3751,
+      "sha256": "6faa2dd1542d525119d5660e1b698ccaf3b79f7fc377a24ac6859dd5a4969a7b"
     },
     {
       "path": "dist/gen2/kit-p1-seat.js",
-      "bytes": 12027,
-      "sha256": "dab467a14a01474f20cb63be90f05ebab4682c2693a0de74855a9127dd920c19"
+      "bytes": 12428,
+      "sha256": "6b0903f6b5b70ddfc9b86c8b8323991c72d6117b1495592d80a573f47e617cd4"
     },
     {
       "path": "dist/gen2/kit-native-heater-clip-data.js",
-      "bytes": 15080,
-      "sha256": "7579a9433d93a0bead1e6ea6c0e198f0679b13cc4c2adbca3db0f1d7874904fa"
+      "bytes": 14918,
+      "sha256": "657faa5798f179c7cc373115066bd4facfe2c3640192c1e679d2e0ca1eb40beb"
     },
     {
       "path": "dist/gen2/kit-native-heater-clip.js",
       "bytes": 2323,
       "sha256": "81c5b139f9bbd608f14c4cabe83f925ecfa7f5a00aa7acf75fc2ec141b462c5f"
+    },
+    {
+      "path": "dist/gen2/fan-passage-data.js",
+      "bytes": 373418,
+      "sha256": "274a715d504db2794423efaaae2b590c457b3f0bef53c3ef7ade34b487773fe9"
+    },
+    {
+      "path": "dist/gen2/fan-passage.js",
+      "bytes": 6734,
+      "sha256": "d4df89e3bc0ea3f6ab3fb0c3bbc7b886b4ff799b486cdc945ca8e438ad234160"
+    },
+    {
+      "path": "dist/gen2/fan-placement.js",
+      "bytes": 3162,
+      "sha256": "0b12f0be7a39b084aa73094cf26dfad73bc8e06b22858715d66e763224c731a7"
+    },
+    {
+      "path": "dist/gen2/j6-approach-absolute.js",
+      "bytes": 127111,
+      "sha256": "c0b03c92281e2f90c319635ce7a4acb46664a1e61b3620413449f7621977d855"
+    },
+    {
+      "path": "dist/gen2/j6-placed-data.js",
+      "bytes": 41786,
+      "sha256": "936bf0bb92bac3ca67d89f4ef2323ce72dd26ac89890873cb8bebb3b6acfa08f"
+    },
+    {
+      "path": "dist/gen2/j6-placed.js",
+      "bytes": 1961,
+      "sha256": "bf668cab023e25541413c238e17d6ab0647f91d697317dcfc86747b245fea0fc"
     }
   ]
 }

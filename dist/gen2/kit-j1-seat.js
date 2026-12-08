@@ -31,11 +31,12 @@ export function createKitInsertionCurve({source,seatedFrame,stockMM,wire,t}) {
     return out.copy(pt).sub(chord.copy(A).lerp(B,u)).multiplyScalar(16*u*u*(1-u)*(1-u));
   }
   // Preserve the model's native arclength calibration as withdrawal returns to zero.
+  const nativeArc=new Float64Array(samples+1);
   let reference=0,prior=source.getPointAt(start/stockMM);
   for(let i=0;i<=samples;i++){
     const u=i/samples;
     const native=source.getPointAt((start+u*span)/stockMM);
-    reference+=native.distanceTo(prior);prior.copy(native);
+    reference+=native.distanceTo(prior);nativeArc[i]=reference;prior.copy(native);
     base(u,point).toArray(points,3*i);bow(u,point,outboard).toArray(bows,3*i);
   }
   function measure(scale) {
@@ -59,7 +60,10 @@ export function createKitInsertionCurve({source,seatedFrame,stockMM,wire,t}) {
   function sample(s,out) {
     if(s<=start)return source.getPointAt(s/stockMM,out);
     if(s>=end)return source.getPointAt(s/stockMM,out).add(withdrawal);
-    const target=(s-start)/span*arc[samples];
+    // Carry each fitted source station's native arclength through the stroke.
+    const station=(s-start)/span*samples,cell=Math.min(samples-1,Math.floor(station));
+    const nativeLength=nativeArc[cell]+(station-cell)*(nativeArc[cell+1]-nativeArc[cell]);
+    const target=nativeLength/reference*arc[samples];
     let lo=0,hi=samples;
     while(hi-lo>1){const m=(hi+lo)>>1;if(arc[m]<=target)lo=m;else hi=m;}
     const u=(lo+(target-arc[lo])/(arc[hi]-arc[lo]))/samples;
@@ -79,4 +83,3 @@ export function createKitInsertionCurve({source,seatedFrame,stockMM,wire,t}) {
   return {curve,frame};
 }
 export {createKitInsertionCurve as createJ1SeatCurve};
-
