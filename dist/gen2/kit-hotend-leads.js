@@ -5,7 +5,8 @@ import {FLOWS} from '../data.js';
 import {canWriteLoadedCurvedPort} from '../loaded-curved-port.js';
 import {socketSeatLeaf,socketSeatWithdrawal,writeSocketSeatLatch} from './kit-socket-seat.js';
 import {molexSocketFrame} from '../molex-frames.js';
-import {createKitInsertionCurve,kitInsertionFrame} from './kit-insertion-curve.js';
+import * as j1Seat from './kit-j1-seat.js';
+import * as p1Seat from './kit-p1-seat.js';
 import {updateWireBounds,writeLayeredGeometry} from '../loaded-layered-geometry.js';
 import {MaterialPolyline,CurvedTermination} from '../loaded-material-curve.js';
 import {loadedCurvedAssets} from '../loaded-curved-assets.js';
@@ -14,7 +15,7 @@ import {createKitMaterialLead} from './heater-material.js';
 const V=a=>new T.Vector3(...a);
 const route={"hotendHeater0":{"direction":[0,-1,-0.7],"handle":20,"entry":-2,"window":0,"retainedMM":4},"hotendHeater1":{"direction":[0,-1,0],"handle":15,"entry":2,"window":0,"retainedMM":4},"hotendThermistor0":{"direction":[0,-1,0.7],"handle":10,"entry":-2,"window":0,"retainedMM":6},"hotendThermistor1":{"direction":[0,-1,0.38],"handle":20,"entry":-2,"window":0,"retainedMM":8}};
 const parkAngles={"heater":3.141592653589793,"thermistor":1.5707963267948966};
-const stages=new Set([1130511,1130545,1130623]);
+const stages=new Set([1130511,1130545,1130623,1130653]);
 const ids=['hotendHeater0','hotendHeater1','hotendThermistor0','hotendThermistor1'];
 const targets={"heater":[-62,-96,312],"thermistor":[-62,-106,330]};
 
@@ -152,7 +153,14 @@ export function createKitHotendLeads(viewer,heaterOwners){
   return c.seatedLane;
  }
  function write(c){
-  const clock=installed?2:connecting?T.MathUtils.clamp(viewer.operationProgress*4-(c.r?0:2),0,2):0;
+  // Each detail starts with its plug aligned at the socket. The other plug
+  // stays where the preceding operation left it until its own detail opens.
+  const progress=viewer.operationProgress*2;
+  let clock=installed?2:0;
+  if(connecting){
+   if(c.r)clock=1+Math.min(progress,1);
+   else if(progress>=1)clock=Math.min(progress,2);
+  }
   // No write or solve is needed on an unchanged seated drawing. Validate the
   // complete source binding below before any write, including an invalidation.
   if(clock===2&&c.clock===2&&c.versions&&viewer.fasteners.entities.get(c.id)===c.e&&
@@ -171,15 +179,24 @@ export function createKitHotendLeads(viewer,heaterOwners){
    curve=end.curve;
    frame=c.sourceFrame;
   }else if(clock>0){
-   const phase=clock<1?'route':'seat',t=clock<1?clock:clock-1;
-   const result=createKitInsertionCurve({...framesFor(c),source:seated(c).curve,parked:c.cache.curve,stockMM:c.stock,phase,t,wire:c.wire,tailMM:tail,prefixMM:prefix});
-   curve=result.curve;
-   frame=result.frame;
-   const transform=frame.clone().multiply(c.sourceFrame.clone().invert());
-   const seating=phase==='seat',withdrawal=seating?socketSeatWithdrawal(frame,c.sourceFrame):0;
-   const leaf=c.r&&seating?socketSeatLeaf(frame,j1Inverse,c.r.slots,withdrawal):0;
-   draw(c,curve,transform,prefix,tail,leaf,!c.r&&seating?t*t*(3-2*t):0);
-   if(seating)writeSocketSeatLatch(c,frame,withdrawal);
+   const t=clock-1;
+   const options={...framesFor(c),source:seated(c).curve,stockMM:c.stock,phase:'seat',t,wire:c.wire,tailMM:tail,prefixMM:prefix};
+   const target=c.r?j1Seat:p1Seat;
+   const result=target.createKitInsertionCurve(options);
+   curve=result.curve;frame=result.frame;
+   const drawPose=(pose,key)=>{
+    const transform=pose.frame.clone().multiply(c.sourceFrame.clone().invert());
+    const withdrawal=socketSeatWithdrawal(pose.frame,c.sourceFrame);
+    const leaf=c.r?socketSeatLeaf(pose.frame,j1Inverse,c.r.slots,withdrawal):0;
+    draw(c,pose.curve,transform,prefix,tail,leaf,c.r?0:key*key*(3-2*key));
+    writeSocketSeatLatch(c,pose.frame,withdrawal);
+   };
+   if(c.r)drawPose(result,t);
+   else p1Seat.writeHeaterSeatSweep(c,t,key=>{
+    if(key===1){
+     for(const [name,a] of Object.entries(c.attributes))a.array.set(c.seatedLane.arrays[name]);
+    }else drawPose(key===t?result:p1Seat.createP1Seat({...options,t:key}),key);
+   });
   }else if(!first){
    for(const[k,a]of Object.entries(c.attributes))a.array.set(c.cache.arrays[k]);
    c.hits++;
@@ -219,12 +236,12 @@ export function createKitHotendLeads(viewer,heaterOwners){
    const options=framesFor(record);
    const points=[];
    for(let i=0;i<=32;i++){
-    const point=new T.Vector3().setFromMatrixPosition(kitInsertionFrame({...options,phase,t:i/32}));
+    const point=new T.Vector3().setFromMatrixPosition((kind==='thermistor'?j1Seat:p1Seat).kitInsertionFrame({...options,phase,t:i/32}));
     if(!points.length||point.distanceToSquared(points.at(-1))>1e-12)points.push(point);
    }
    return points.map(point=>point.toArray());
   },
-  sync(state){const flow=FLOWS[state.flow],step=flow?.steps[state.index],next=active&&state.flow==='build'&&flow.manualID===2454&&!state.explore&&state.comparison!=='before'&&stages.has(step?.officialId);const later=active&&state.flow==='build'&&flow.manualID===2454&&!state.explore&&state.comparison!=='before'&&state.index>=connectionIndex;
+  sync(state){const flow=FLOWS[state.flow],step=flow?.steps[state.index],next=active&&state.flow==='build'&&flow.manualID===2454&&!state.explore&&state.comparison!=='before'&&stages.has(step?.officialId);const later=active&&state.flow==='build'&&flow.manualID===2454&&!state.explore&&state.comparison!=='before'&&state.index>connectionIndex;
    if((enabled||installed)&&!next&&!later)for(const c of records)restore(c);
    if(enabled&&later)for(const c of records)if(c.r)restore(c);
    enabled=next;installed=later;connecting=next&&step.officialId===1130653;},

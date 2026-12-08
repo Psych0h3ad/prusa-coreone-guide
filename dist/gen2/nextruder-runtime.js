@@ -76,7 +76,10 @@ export function headActorFields(spec,nodes,director){
   const path=kit.guide(kind,phase);
   const end=path.at(-1);
   const bounds=new T.Box3().setFromPoints(path.map(V)).expandByScalar(kind==='heater'?9:7);
-  return {flexGuidePathsCAD:[{points:path,ownerId:spec.flex[0],targetIndex:path.length-1}],anchors:[end],
+  // At the start of the socket stroke the lead is already through the clip.
+  // The half-routed state keeps the retaining fingers at rest as the plug seats.
+  return {fromStates:Object.fromEntries(spec.flex.map(id=>[id,.5])),
+   flexGuidePathsCAD:[{points:path,ownerId:spec.flex[0],targetIndex:path.length-1}],anchors:[end],
    focusBounds:[...bounds.min.toArray(),...bounds.max.toArray()],focusFlexGuide:false,operationFocus:[],focusPadding:2};
  }
  if(spec.gen2NextruderUnplug){const api=owners.get(director);if(spec.flex?.includes('lbNtcLead')){if(!api?.active)throw Error('Active NTC source guide owner required');const ntc=api.materials.find(w=>w.e?.id==='lbNtcLead'),points=ntc.motionGuide(spec.fromStates.lbNtcLead,spec.to).map(p=>p.toArray());return{fromStates:spec.fromStates,flexGuidePathsCAD:[{points,ownerId:'lbNtcLead',targetIndex:0}],focusMotion:false,focusFlexGuide:true,focusRefs:[],operationFocus:[],focusPadding:9,focusMinDistance:48,guideRadius:1,guideTube:.1,guideArrowLength:3.5,cameraDirectionCAD:[-.8,-1,.35]};}if(spec.flex?.includes('hotendHeater0')){if(!api?.active)throw Error('Active heater source guide owner required');const points=createHeaterMotionGuide(api.viewer.fasteners.entities.get('hotendHeater0'),api.viewer.fasteners.entities.get('hotendHeater1'),spec.fromStates.hotendHeater0,spec.to).map(p=>p.toArray());return{fromStates:spec.fromStates,flexGuidePathsCAD:[{points,ownerId:'hotendHeater0',targetIndex:spec.to===1?64:0}]};}if(spec.flex?.includes('hotendThermistor0')){if(!api?.active)throw Error('Active thermistor source guide owner required');const points=createThermistorMotionGuide(api.viewer).map(p=>p.toArray());return{fromStates:spec.fromStates,flexGuidePathsCAD:[{points,ownerId:'hotendThermistor0',targetIndex:spec.to===1?points.length-1:0}]};}return{fromStates:spec.fromStates};}

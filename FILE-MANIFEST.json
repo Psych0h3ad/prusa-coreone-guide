@@ -5636,8 +5636,8 @@
     },
     {
       "path": "dist/gen2.html",
-      "bytes": 267965,
-      "sha256": "897b1fd7d5f9c9b9cc2cf62145f8072a08f59c6ff153e55aca29a00f37edcf6c"
+      "bytes": 268205,
+      "sha256": "cb44d6dbb68b47c5f7c9cf0a57214293a83a474f64c555a1d4c854ae7200042a"
     },
     {
       "path": "dist/gen2/base-programs.js",
@@ -5784,13 +5784,13 @@
     },
     {
       "path": "dist/gen2/kit-hotend-leads.js",
-      "bytes": 15589,
-      "sha256": "1328f9e2396f85f50e531697a6312ea496f00f9007ed6bb892d38b0a28f3aaf1"
+      "bytes": 16169,
+      "sha256": "2ccab224c823967d7cf3a05b221f7ffa0307f89394e2dc5883a6cee9a383ec64"
     },
     {
       "path": "dist/gen2/kit-hotend-program.js",
-      "bytes": 3898,
-      "sha256": "5b07804fdfb951d80dbcd347a8c06cb38cc6d0097bf4ed2377219c7277e438d4"
+      "bytes": 4439,
+      "sha256": "db0b2a9b76837910b7a102525efb53dd2edbb4213dac98d9943e00ac48a80e4a"
     },
     {
       "path": "dist/gen2/kit-insertion-curve.js",
@@ -5879,8 +5879,8 @@
     },
     {
       "path": "dist/gen2/nextruder-runtime.js",
-      "bytes": 20056,
-      "sha256": "dce1cb52d8857226a50c010e31f9d8f03e17fd9b7c60f70b21631e5b46c7639d"
+      "bytes": 20277,
+      "sha256": "fa04f4fa85740ad31fea64de6988e98fcbd6367ed547e4f732dd169f135bb4ae"
     },
     {
       "path": "dist/gen2/nextruder-state.js",
@@ -5904,8 +5904,8 @@
     },
     {
       "path": "dist/gen2/public-coverage.js",
-      "bytes": 4825,
-      "sha256": "7fe8543d718e95aebbbf4db632c18f09e5be2eb8c12538bc4050f39acc14849a"
+      "bytes": 5227,
+      "sha256": "29f7167430343e25c26654454cf558f7cde354c8c4e7664fb116e7dd39ebfc55"
     },
     {
       "path": "dist/gen2/public-display.js",
@@ -14866,7 +14866,7 @@
       "noticeScope": "SPDX:MIT",
       "path": "source/workbench-navigation/PREFERRED-SOURCE.json",
       "bytes": 4306,
-      "sha256": "3bf739e9dbf597cf7d632d7c2b2c9781f9fb16ee5edef4addcbbce4889c20e55"
+      "sha256": "e9dd94d262201c71fa520935535da5c28e22a0b534f7cb33450a7cde82c71244"
     },
     {
       "noticeScope": "SPDX:MIT",
@@ -15101,6 +15101,16 @@
       "bytes": 1616,
       "sha256": "ef8b5e199f724784c0f24dbad4d76d2c9a0ac2b0facf317e28461c6fc5010ede",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
+    },
+    {
+      "path": "dist/gen2/kit-j1-seat.js",
+      "bytes": 3417,
+      "sha256": "6992570069783b5dd0379cba1497d3f012dfe9ba52650a204a4af44b81b5eb4a"
+    },
+    {
+      "path": "dist/gen2/kit-p1-seat.js",
+      "bytes": 10309,
+      "sha256": "4b1f4448ce5e754074bb6d758c77d8e93cd969ccc5c88df867e578dfdb74fd5a"
     }
   ]
 }

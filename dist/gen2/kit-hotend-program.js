@@ -22,11 +22,23 @@ function hotendConnectionProgram(primary){
     ![1130667,1130675].every(id=>source.lineIDs.includes(id))){
   throw Error('Gen2 hotend connection instructions are missing');
  }
+ function plug(kind,label,line){
+  const thermistor=kind==='thermistor',id=thermistor?'hotendThermistor':'hotendHeater';
+  return {
+   flex:[id+'0',id+'1'],to:1,showBefore:true,label,kitConnection:{kind,phase:'seat'},
+   officialLine:line,gen2Source:{...source,lineIDs:[line]},focusFlexGuide:true,
+   focusMinDistance:46,guideRadius:1.8,guideTube:.14,guideArrowLength:3,
+   cameraDirectionCAD:thermistor?[-.6,-1,.3]:[-1,-.5,.35]
+  };
+ }
  return {
-  workspace:'printer',chapter:6,step:50,gen2PhysicalDispatch:'none',
+  workspace:'printer',chapter:6,step:50,gen2PhysicalDispatch:'none',gen2KitConnection:true,
   seed:[...contextRefs,'hotend','hotendHeater0','hotendHeater1','hotendThermistor0','hotendThermistor1',795,807],
   focus:['loveBoard',857,'hotend'],solidRefs:[857,'loveBoard'],camera:'service-fan-connect',contextOpacity:.12,
-  seatedFlex:{hotendThermistor0:1,hotendThermistor1:1,hotendHeater0:1,hotendHeater1:1},
-  viewBounds:[-31,-62,352,-5,-25,415],viewMinDistance:55,actors:[]
+  viewBounds:[-31,-62,352,-5,-25,415],viewMinDistance:55,
+  actors:[
+   plug('thermistor','温度センサーのプラグをJ1に差し込む',1130667),
+   plug('heater','ヒーターのプラグを黒いP1に差し込む',1130675)
+  ]
  };
 }
