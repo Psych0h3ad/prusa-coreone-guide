@@ -542,8 +542,8 @@ export class PrinterViewer{
   const play=document.getElementById('operation-play');if(play){play.disabled=!enabled;play.textContent=tr(this.playing?'一時停止':this.operationProgress>=1?'もう一度再生':'再生');play.setAttribute('aria-pressed',String(!!this.playing));}
   const slider=document.getElementById('operation-progress');if(slider){slider.disabled=!enabled;slider.value=String(Math.round((this.operationProgress||0)*1000));}
   for(const id of ['operation-start','operation-end']){const e=document.getElementById(id);if(e)e.disabled=!enabled;}
-  set('operation-position',enabled?`${sourceIndex(actor,this.activeOperation||0)+1} / ${this.operationScene?.plan.actors?.length||this.sceneActors.length}`:'写真で確認');
-  set('operation-title',enabled?actor.label:this.operationScene?.plan.note||'公式手順を確認してください。');
+  set('operation-position',enabled?`${sourceIndex(actor,this.activeOperation||0)+1} / ${this.operationScene?.plan.actors?.length||this.sceneActors.length}`:this.operationScene?.plan.seatedFlex?'3Dモデル':'写真で確認');
+  set('operation-title',enabled?actor.label:this.operationScene?.plan.seatedFlex?'LoveBoard':this.operationScene?.plan.note||'公式手順を確認してください。');
   const connector=document.getElementById('operation-connector'),connectorState=actor?.flex?.map(id=>this.fasteners.entities.get(id)?.mesh.userData.flexState).find(s=>s?.connectorPhase),notice=currentLanguage()==='ja'&&enabled?connectorNotice(actor,this.operationProgress>=1,connectorState):null;
   if(connector){connector.hidden=!notice;if(notice){const label=connector.querySelector('a'),body=connector.querySelector('span');label.textContent=notice.title;label.href=notice.url;label.title=`メーカーの資料：${notice.part}`;body.textContent=notice.body;}}
   set('stage-hint',this.operationScene?.full?'完成形':this.operationScene?.plan.handheld?'LoveBoard一式を手に持って配線する':this.operationScene?.plan.workspace==='printer'?(this.state?.flow==='upgrade'?'本体での作業':'本体への取り付け'):'作業台でサブアセンブリを組み立て');

@@ -224,7 +224,7 @@ export function createKitHotendLeads(viewer,heaterOwners){
    }
    return points.map(point=>point.toArray());
   },
-  sync(state){const flow=FLOWS[state.flow],step=flow?.steps[state.index],next=active&&state.flow==='build'&&flow.manualID===2454&&!state.explore&&state.comparison!=='before'&&stages.has(step?.officialId);const later=active&&state.flow==='build'&&flow.manualID===2454&&!state.explore&&state.comparison!=='before'&&state.index>connectionIndex;
+  sync(state){const flow=FLOWS[state.flow],step=flow?.steps[state.index],next=active&&state.flow==='build'&&flow.manualID===2454&&!state.explore&&state.comparison!=='before'&&stages.has(step?.officialId);const later=active&&state.flow==='build'&&flow.manualID===2454&&!state.explore&&state.comparison!=='before'&&state.index>=connectionIndex;
    if((enabled||installed)&&!next&&!later)for(const c of records)restore(c);
    if(enabled&&later)for(const c of records)if(c.r)restore(c);
    enabled=next;installed=later;connecting=next&&step.officialId===1130653;},

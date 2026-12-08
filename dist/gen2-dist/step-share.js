@@ -46,7 +46,6 @@ function commonParams(url,context){
  return url;
 }
 export function buildAssemblyStepURL(href,context){
- if(context.gen2&&Number(context.stepID)===1130653)context={...context,view:'guide',comparison:'after',explore:false,action:undefined,op:undefined,at:undefined};
  const flow=context.flow==='upgrade'?'upgrade':'build',route=context.gen2?'gen2.html':flow==='build'&&context.original?'original.html':'index.html';
  if(context.gen2&&!context.gen2Public&&new URL(href).hostname==='psych0h3ad.github.io')throw Error('Gen2 is not publicly available');
  const url=baseURL(href,route,{keepOrigin:!!context.gen2&&!context.gen2Public}),step=unsigned(context.stepID,Number.MAX_SAFE_INTEGER);if(!step)throw Error('Official source step ID required');
@@ -62,9 +61,6 @@ export function readAssemblyStepLink(href,flows,{defaultFlow='build'}={}){
  const invalidInput=repeated(p,['flow','step','variant','view','lang','compare','explore','action','op','at'])||p.has('flow')&&!Object.hasOwn(flows,explicit)||flows.build?.manualID===2251&&explicit==='upgrade';
  if(id&&!invalidInput){const matches=Object.entries(flows).filter(([f])=>!p.has('flow')||f===explicit).flatMap(([f,data])=>data.steps.map((s,i)=>s.officialId===id?{flow:f,index:i}:null).filter(Boolean));if(matches.length===1)({flow,index}=matches[0]);}
  const step=index>=0?flows[flow].steps[index]:undefined;
- if(step?.officialId===1130653&&flows[flow].manualID===2454){
-  return {requested:true,valid:true,invalid:false,flow,index,stepID:id,variant:step.variant??(variants.has(p.get('variant'))?p.get('variant'):undefined),view:'guide',comparison:'after',explore:false,action:null,op:null,at:null};
- }
  const variant=flows.build?.manualID===2251?'glued':step?.variant??(variants.has(p.get('variant'))?p.get('variant'):undefined);
  return{requested,valid:!!step,invalid:requested&&!step,flow,index,stepID:step?.officialId,variant,view:views.has(p.get('view'))?p.get('view'):undefined,comparison:p.get('compare')==='before'?'before':'after',explore:p.get('explore')==='1',action:p.get('action'),op:p.get('op'),at:p.get('at')};
 }

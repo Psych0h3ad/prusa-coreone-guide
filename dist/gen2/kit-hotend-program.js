@@ -25,8 +25,8 @@ function hotendConnectionProgram(primary){
  return {
   workspace:'printer',chapter:6,step:50,gen2PhysicalDispatch:'none',
   seed:[...contextRefs,'hotend','hotendHeater0','hotendHeater1','hotendThermistor0','hotendThermistor1',795,807],
-  focus:['loveBoard',857,'hotend'],solidRefs:[857,'loveBoard'],camera:'hotend-perspective',contextOpacity:.045,
-  completedFlex:{hotendThermistor0:1,hotendThermistor1:1,hotendHeater0:1,hotendHeater1:1},
-  readingOnly:true,actors:[]
+  focus:['loveBoard',857,'hotend'],solidRefs:[857,'loveBoard'],camera:'service-fan-connect',contextOpacity:.12,
+  seatedFlex:{hotendThermistor0:1,hotendThermistor1:1,hotendHeater0:1,hotendHeater1:1},
+  viewBounds:[-31,-62,352,-5,-25,415],viewMinDistance:55,actors:[]
  };
 }

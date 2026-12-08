@@ -48,7 +48,8 @@ export class AssemblyDirector {
    for(const key of plan.releaseRest||[])delete restPoses[key];
    for(const m of this.resolve(plan.seed))owner.set(m,plan.workspace);
    for(const m of ownedMeshes)if(plan.contextFrom?.includes(owner.get(m)))owner.set(m,plan.workspace);
-   const states={...flexStates};
+   // A seated reference starts with its installed wiring, including on direct entry.
+   const states={...flexStates,...plan.seatedFlex};
    const actors=plan.actors.map((spec,sourceIndex)=>{
     const nodes=originalBedMountCarry(this.meshes,(spec.flex?[...new Set([...this.meshes.filter(m=>spec.flex.includes(m.userData.flexId)),...this.resolve(spec.followRefs||[])])]:spec.scope?this.meshes.filter(m=>owner.get(m)===spec.scope):this.resolve(spec.refs)).filter(m=>assemblyVariantMatches(m,flow,variant)&&gen2CompileAvailable(m,flow)&&(!m.userData.workspaceOnly||m.userData.workspaceOnly===plan.workspace)),owner,(isGen2Kit(flow)&&!spec.originalBedMountOpening)||FLOWS[flow]?.manualID===2251);
     const fromStates=spec.flex?Object.fromEntries(spec.flex.map(id=>[id,flexStates[id]||0])):undefined;
@@ -56,7 +57,7 @@ export class AssemblyDirector {
     for(const m of nodes)owner.set(m,spec.destination||(spec.remove?'removed':plan.workspace));
     return {...spec,nodes,fromStates,sourceIndex,...gen2RivetCarryFields(spec,nodes),...sensorHandleActorFields(spec,nodes,this),...introActorFields(spec,nodes,this),...gen2CoverStockActorFields(spec,nodes,this),...headActorFields(spec,nodes,this)};
    }).filter(a=>a.nodes.length);
-   if(plan.completedFlex)Object.assign(flexStates,plan.completedFlex);
+   if(plan.seatedFlex)Object.assign(flexStates,plan.seatedFlex);
    const visible=ownedMeshes.filter(m=>(!m.userData.workspaceOnly||m.userData.workspaceOnly===plan.workspace)&&(owner.get(m)===plan.workspace||plan.contextOwners?.includes(owner.get(m))||actors.some(a=>a.nodes.includes(m))));
    return {plan,visible,actors,restPoses:{...restPoses},flexStates:states,finalFlexStates:{...flexStates}};
   });
