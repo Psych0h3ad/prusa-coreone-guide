@@ -227,7 +227,43 @@ export function createP1Seat(options) {
     const [start,xyz]=row;
     for(let i=0;i<xyz.length;i++)coeff[3*start+i]+=xyz[i]*weight*.001;
   }
-  return {frame,curve:strokeBank(options,frame,{coeff})};
+  return {frame,curve:dressedStroke(options,frame,{coeff})};
+}
+// Use the tested connector and upper dressing from the mounted insertion.
+function dressedStroke(options,frame,bank){
+ const {source,socketReference,stockMM}=options;
+ if(!socketReference)return strokeBank(options,frame,bank);
+ const moving=strokeBank({...options,source:socketReference},frame,bank);
+ const first=options.wire===0?61.5:63,last=89;
+ const actual=new Vector3(),reference=new Vector3(),base=new Vector3();
+ const N=160;
+ const guide=(x,out)=>{
+   const s=first+x*(last-first),u=s/stockMM;
+   moving.getPointAt(u,actual);socketReference.getPointAt(u,reference);
+   source.getPointAt(u,out).addScaledVector(actual.sub(reference),ease(x));
+   // Dress the lifting loop around the lower edge of the extruder motor.
+   const station=options.wire?74.3:71.6, width=options.wire?7:6;
+   const f=Math.max(0,1-((s-station)/width)**2);
+   const clearance=(1-ease(options.t))*f*f*f*(options.wire?.82:.50);
+   out.x-=.55*clearance;out.z-=.84*clearance;
+   return out;
+ };
+ const points=[],stations=[];
+ for(let j=0;j<=N;j++){points.push(guide(j/N,new Vector3()));stations.push((last-first)*j/N);}
+ const start=source.getTangentAt(first/stockMM),end=moving.getTangentAt(last/stockMM);
+ const join=fitSpan(guide,stations,points,start,end);
+ const sample=(u,out)=>{
+   const s=u*stockMM;
+   if(s<=first)return source.getPointAt(u,out);
+   if(s>=last)return moving.getPointAt(u,out);
+   return join.point((s-first)/(last-first),out);
+ };
+ const tangent=(u,out)=>{
+   if(u*stockMM<=first)return source.getTangentAt(u,out);
+   if(u*stockMM>=last)return moving.getTangentAt(u,out);
+   sample(u-1e-6,base);return sample(u+1e-6,out).sub(base).normalize();
+ };
+ return new InsertionCurve(stockMM,sample,tangent,stockMM);
 }
 export {createP1Seat as createKitInsertionCurve};
 

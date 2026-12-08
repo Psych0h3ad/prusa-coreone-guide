@@ -5636,8 +5636,8 @@
     },
     {
       "path": "dist/gen2.html",
-      "bytes": 268205,
-      "sha256": "cb44d6dbb68b47c5f7c9cf0a57214293a83a474f64c555a1d4c854ae7200042a"
+      "bytes": 268403,
+      "sha256": "5d434968715be2e237e3f62dc8680dce2f1bef2705fb0756d0f58df8a364404a"
     },
     {
       "path": "dist/gen2/base-programs.js",
@@ -5784,8 +5784,8 @@
     },
     {
       "path": "dist/gen2/kit-hotend-leads.js",
-      "bytes": 16169,
-      "sha256": "2ccab224c823967d7cf3a05b221f7ffa0307f89394e2dc5883a6cee9a383ec64"
+      "bytes": 16877,
+      "sha256": "d558c23264f9f540de62780f54845385061bc992e88598755d27dd57c958c35d"
     },
     {
       "path": "dist/gen2/kit-hotend-program.js",
@@ -5904,8 +5904,8 @@
     },
     {
       "path": "dist/gen2/public-coverage.js",
-      "bytes": 5227,
-      "sha256": "29f7167430343e25c26654454cf558f7cde354c8c4e7664fb116e7dd39ebfc55"
+      "bytes": 5284,
+      "sha256": "1f5516c85f3408b7b12eeeb71a86b4c68a4d491da64eb906009ffd79abdf5c4f"
     },
     {
       "path": "dist/gen2/public-display.js",
@@ -14866,7 +14866,7 @@
       "noticeScope": "SPDX:MIT",
       "path": "source/workbench-navigation/PREFERRED-SOURCE.json",
       "bytes": 4306,
-      "sha256": "e9dd94d262201c71fa520935535da5c28e22a0b534f7cb33450a7cde82c71244"
+      "sha256": "18e1f784ad317aed5e3ec8e803c6f10962ab385326072db99090efa1436db5df"
     },
     {
       "noticeScope": "SPDX:MIT",
@@ -15109,8 +15109,18 @@
     },
     {
       "path": "dist/gen2/kit-p1-seat.js",
-      "bytes": 10309,
-      "sha256": "4b1f4448ce5e754074bb6d758c77d8e93cd969ccc5c88df867e578dfdb74fd5a"
+      "bytes": 12027,
+      "sha256": "dab467a14a01474f20cb63be90f05ebab4682c2693a0de74855a9127dd920c19"
+    },
+    {
+      "path": "dist/gen2/kit-native-heater-clip-data.js",
+      "bytes": 15080,
+      "sha256": "7579a9433d93a0bead1e6ea6c0e198f0679b13cc4c2adbca3db0f1d7874904fa"
+    },
+    {
+      "path": "dist/gen2/kit-native-heater-clip.js",
+      "bytes": 2323,
+      "sha256": "81c5b139f9bbd608f14c4cabe83f925ecfa7f5a00aa7acf75fc2ec141b462c5f"
     }
   ]
 }

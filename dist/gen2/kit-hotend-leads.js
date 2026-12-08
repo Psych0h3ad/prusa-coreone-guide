@@ -1,3 +1,4 @@
+import {createRetainedLane} from './kit-native-heater-clip.js';
 // SPDX-License-Identifier: MIT
 import * as T from 'three';
 import {createSeatedHeaterLane} from './kit-native-heater.js';
@@ -118,15 +119,30 @@ export function createKitHotendLeads(viewer,heaterOwners){
   return {kind:c.r?'thermistor':'heater',parkFrame:c.M.clone().multiply(c.sourceFrame),seatedFrame:c.sourceFrame};
  }
  function installedCurve(c){
-  if(c.r)return c.source;
-  return c.fittedCurve??=createSeatedHeaterLane({id:c.id,source:c.source,stockMM:c.stock});
+  if(!c.fittedCurve){
+   const options={id:c.id,stockMM:c.stock,source:c.source};
+   const source=c.r?c.source:(c.socketReference=createSeatedHeaterLane(options));
+   c.fittedCurve=createRetainedLane({...options,source});
+  }
+  return c.fittedCurve;
  }
  // Lazily build the two installed lanes on the source-owned geometry. Rigid ends
  // and plug vertices keep their seated bytes. The prep owner keeps its parked input.
  function seated(c){
-  if(c.r)return {arrays:null,curve:c.source};
+
   if(c.seatedLane)return c.seatedLane;
   const curve=installedCurve(c);
+  if(c.r){
+   // Use the same tube frames on the last moving frame and on later steps.
+   // Keep both annular end caps in phase with their jacket and copper rings.
+   const arrays=Object.fromEntries(Object.entries(c.attributes).map(([name,a])=>[name,a.source.slice()]));
+   const leaf=socketSeatLeaf(c.sourceFrame,j1Inverse,c.r.slots,0);
+   draw(c,curve,new T.Matrix4(),route[c.id].retainedMM,5,leaf);
+   const end=c.layout.layouts[0].frame*3;
+   for(const name of ['position','normal'])
+    arrays[name].set(c.attributes[name].array.subarray(0,end));
+   return c.seatedLane={arrays,curve};
+  }
   const identity=new T.Matrix4();
   draw(c,curve,identity,32/256*c.stock,10/256*c.stock);
   for(const [k,a] of Object.entries(c.attributes)){
@@ -180,7 +196,7 @@ export function createKitHotendLeads(viewer,heaterOwners){
    frame=c.sourceFrame;
   }else if(clock>0){
    const t=clock-1;
-   const options={...framesFor(c),source:seated(c).curve,stockMM:c.stock,phase:'seat',t,wire:c.wire,tailMM:tail,prefixMM:prefix};
+   const options={...framesFor(c),source:seated(c).curve,socketReference:c.socketReference,stockMM:c.stock,phase:'seat',t,wire:c.wire,tailMM:tail,prefixMM:prefix};
    const target=c.r?j1Seat:p1Seat;
    const result=target.createKitInsertionCurve(options);
    curve=result.curve;frame=result.frame;
@@ -243,13 +259,13 @@ export function createKitHotendLeads(viewer,heaterOwners){
   },
   sync(state){const flow=FLOWS[state.flow],step=flow?.steps[state.index],next=active&&state.flow==='build'&&flow.manualID===2454&&!state.explore&&state.comparison!=='before'&&stages.has(step?.officialId);const later=active&&state.flow==='build'&&flow.manualID===2454&&!state.explore&&state.comparison!=='before'&&state.index>connectionIndex;
    if((enabled||installed)&&!next&&!later)for(const c of records)restore(c);
-   if(enabled&&later)for(const c of records)if(c.r)restore(c);
+
    enabled=next;installed=later;connecting=next&&step.officialId===1130653;},
   follow(){
    if(!active||(!enabled&&!installed))return;
    for(const c of records){
-    if(installed&&(c.r||!c.mesh.visible||c.mesh.userData.flexState?.amount!==1)){
-     if(!c.r&&c.written)restore(c);
+    if(installed&&(!c.mesh.visible||c.mesh.userData.flexState?.amount!==1)){
+     if(c.written)restore(c);
      continue;
     }
     write(c);
