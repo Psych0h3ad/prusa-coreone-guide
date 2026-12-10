@@ -108,7 +108,7 @@ export function clipStageLabel(viewer, actor) {
   return actor?.label || '';
 }
 
-const HIDE_SEL = '#hotspots,.work-detail,#selected-card,.stage-tools,.stage-utilities,.camera-presets,.view-presets';
+const HIDE_SEL = '#hotspots,.work-detail,#selected-card,.stage-tools,.stage-utilities,.camera-presets,.view-presets,#camera-presets,#compact-view-toggle';
 
 function shadeHex(hex, factor) {
   const c = new THREE.Color(hex);
@@ -182,14 +182,20 @@ export class ClipPassage {
     }
 
     const colors = resolveWireColors(viewer);
+    const coreMat = new THREE.MeshBasicMaterial({ color: 0xe6a87c });
+    this.disposables.push(coreMat);
     this.wires = TRACKS.map((tr, i) => {
       const geom = new THREE.CylinderGeometry(tr.radius, tr.radius, 2.5, 20);
       geom.rotateX(Math.PI / 2);
       const mat = new THREE.MeshStandardMaterial({ color: colors[i], roughness: 0.45, metalness: 0.1 });
       const mesh = new THREE.Mesh(geom, mat);
+      const coreGeom = new THREE.CircleGeometry(tr.radius * 0.28, 16);
+      const core = new THREE.Mesh(coreGeom, coreMat);
+      core.position.z = 1.26;
+      mesh.add(core);
       mesh.visible = false;
       scene.add(mesh);
-      this.disposables.push(geom, mat);
+      this.disposables.push(geom, mat, coreGeom);
       return mesh;
     });
 
@@ -227,7 +233,7 @@ export class ClipPassage {
 
   render(viewer) {
     if (!isClipEligible(viewer)) {
-      this.dispose();
+      if (this.scene || this.active) this.dispose();
       return false;
     }
     const clk = clipClock(viewer.operationProgress);

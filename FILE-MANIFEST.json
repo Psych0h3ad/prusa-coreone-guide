@@ -5637,7 +5637,7 @@
     {
       "path": "dist/gen2.html",
       "bytes": 269795,
-      "sha256": "79b67b047b6ee098d05ad5e0b5b12826043960c14bd3a1f5262549152aba74c2"
+      "sha256": "48716f620fb86cfae95ba13f3d36cda19dd5c826a1f4b7db810a1af551aa8729"
     },
     {
       "path": "dist/gen2/base-programs.js",
@@ -14866,7 +14866,7 @@
       "noticeScope": "SPDX:MIT",
       "path": "source/workbench-navigation/PREFERRED-SOURCE.json",
       "bytes": 4306,
-      "sha256": "9931f7c58382caf937147bedeb4fcc09dc991898e8f8533f19ceb07435c008c0"
+      "sha256": "d41816a9c7f030c0ec7c25662220ae3d4fd3e0aaad40317cf96fc637cb9d09c8"
     },
     {
       "noticeScope": "SPDX:MIT",
@@ -15154,8 +15154,8 @@
     },
     {
       "path": "dist/gen2/kit-clip-passage.js",
-      "bytes": 13477,
-      "sha256": "309d9f639806990c2abe4e5e08d11dfac405a51cd92a46bef04be5ebcf77ba8f"
+      "bytes": 13838,
+      "sha256": "3889c43ddd0de9005e97028c1504ce75040f171d9fa0bbe61d3a9c5b50f4fb6b"
     },
     {
       "path": "dist/sitemap.xml",
