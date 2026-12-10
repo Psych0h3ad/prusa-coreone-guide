@@ -37,8 +37,8 @@ function hotendConnectionProgram(primary){
   focus:['loveBoard',857,'hotend'],solidRefs:[857,'loveBoard'],camera:'service-fan-connect',contextOpacity:.12,
   viewBounds:[-31,-62,352,-5,-25,415],viewMinDistance:55,
   actors:[
-   plug('thermistor','温度センサーのプラグをJ1に差し込む',1130667),
-   plug('heater','ヒーターのプラグを黒いP1に差し込む',1130675)
+   plug('thermistor','温度センサーの配線をクリップに通してJ1に差し込む',1130667),
+   plug('heater','ヒーターの配線をクリップに通して黒いP1に差し込む',1130675)
   ]
  };
 }

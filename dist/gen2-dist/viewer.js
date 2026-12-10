@@ -36,6 +36,7 @@ import {followMountedSensorLead} from './sensor-retention-route.js';
 import {createPulleySetupHardware,followPulleySetup} from './pulley-setup.js?v=20261111-94';
 import {createBedstopHardware} from './bedstop-hardware.js?v=20261111-94';
 import {WorkDetail} from './work-detail.js?v=20261112-113';
+import {ClipPassage,clipStageLabel} from '../gen2/kit-clip-passage.js';
 import {t as tr,translateDOM,currentLanguage,localizePartMetadata} from './i18n.js?v=20261112-113';
 import {connectorNotice}from './loveboard-connectors.js?v=20261111-94';
 import {SOCKETS}from './loveboard-layout.js?v=20261111-94';
@@ -159,7 +160,7 @@ export class PrinterViewer{
   retireCrossflowTie13(this);
   if(this.disposed)return;syncKitRailStock(this,false);retirePulleyMotion(this);retireGen2UpgradeA01Guide(this);this.gen2WiperCarrierAccess?.retire();retireKitBedFinish(this);this.retireBedJig?.();this.kitWiper?.retire();this.gen2ChamberFanLeads?.retire();this.gen2CorePreparation?.retire();this.gen2Runtime?.retire();this.gen2CoreStock?.retire();retireZMotorShafts(this);retireXBuddyCompleteOwner(this);retirePairedPowerOwner(this);retireChamberFanAnatomy(this);retireMainService615(this);retireMainLoomNative615(this);clearAssemblyTeachingCamera(this);this.disposed=true;this.loadController?.abort();this.loadController=undefined;this.loaded=false;retirePgMechanism(this);this.sidePtfeCompletion?.retire();this.playing=false;this.autoplayPending=false;this.cameraTween=null;
   if(this.raf!==undefined)cancelAnimationFrame(this.raf);this.raf=undefined;
-  this.resizeObserver?.disconnect();this.controls?.dispose();this.workDetail?.dispose();
+  this.resizeObserver?.disconnect();this.controls?.dispose();this.workDetail?.dispose();this.clipPassage?.dispose();
   for(const [type,handler]of [['pointerdown',this.pointerDownHandler],['pointerup',this.pointerUpHandler],['pointercancel',this.pointerCancelHandler]])if(handler)this.renderer?.domElement.removeEventListener(type,handler);
   if(this.pointerModeChanged)this.pointerMode?.removeEventListener('change',this.pointerModeChanged);
   if(this.visibility)document.removeEventListener('visibilitychange',this.visibility);
@@ -543,7 +544,7 @@ export class PrinterViewer{
   const slider=document.getElementById('operation-progress');if(slider){slider.disabled=!enabled;slider.value=String(Math.round((this.operationProgress||0)*1000));}
   for(const id of ['operation-start','operation-end']){const e=document.getElementById(id);if(e)e.disabled=!enabled;}
   set('operation-position',enabled?`${sourceIndex(actor,this.activeOperation||0)+1} / ${this.operationScene?.plan.actors?.length||this.sceneActors.length}`:this.operationScene?.plan.seatedFlex?'3Dモデル':'写真で確認');
-  set('operation-title',enabled?actor.label:this.operationScene?.plan.seatedFlex?'LoveBoard':this.operationScene?.plan.note||'公式手順を確認してください。');
+  set('operation-title',enabled?(clipStageLabel(this,actor)||actor.label):this.operationScene?.plan.seatedFlex?'LoveBoard':this.operationScene?.plan.note||'公式手順を確認してください。');
   const connector=document.getElementById('operation-connector'),connectorState=actor?.flex?.map(id=>this.fasteners.entities.get(id)?.mesh.userData.flexState).find(s=>s?.connectorPhase),notice=currentLanguage()==='ja'&&enabled?connectorNotice(actor,this.operationProgress>=1,connectorState):null;
   if(connector){connector.hidden=!notice;if(notice){const label=connector.querySelector('a'),body=connector.querySelector('span');label.textContent=notice.title;label.href=notice.url;label.title=`メーカーの資料：${notice.part}`;body.textContent=notice.body;}}
   set('stage-hint',this.operationScene?.full?'完成形':this.operationScene?.plan.handheld?'LoveBoard一式を手に持って配線する':this.operationScene?.plan.workspace==='printer'?(this.state?.flow==='upgrade'?'本体での作業':'本体への取り付け'):'作業台でサブアセンブリを組み立て');
@@ -621,14 +622,14 @@ export class PrinterViewer{
  loop(now){if(this.disposed)return;this.raf=requestAnimationFrame(this.loop);if(document.hidden||!this.container.clientWidth||!this.container.clientHeight){if(this.playing&&this.playing.suspendedAt===undefined)this.playing.suspendedAt=now;return;}if(this.playing?.suspendedAt!==undefined){this.playing.start+=now-this.playing.suspendedAt;delete this.playing.suspendedAt;}let moving=false;this.controls.update();followTieWorkingView(this);followElectronicsTie(this);
   if(this.autoplayPending){this.playStep();}
   if(this.cameraTween){const q=this.cameraTween;const p=THREE.MathUtils.clamp((now-q.start)/(reduced?1:600),0,1);const e=1-Math.pow(1-p,3);this.camera.position.lerpVectors(q.from,q.to,e);this.controls.target.lerpVectors(q.fromT,q.toT,e);this.camera.lookAt(this.controls.target);moving=true;if(p===1)this.cameraTween=null;}
-  if(this.playing){const progress=Math.max(this.operationProgress,Math.min(1,(now-this.playing.start)/this.playing.duration));this.setProgress(progress);moving=true;if(progress===1){this.playing=false;this.updateOperationUI(true);}}
+  if(this.playing){const prevLabel=clipStageLabel(this);const progress=Math.max(this.operationProgress,Math.min(1,(now-this.playing.start)/this.playing.duration));this.setProgress(progress);moving=true;if(progress===1){this.playing=false;this.updateOperationUI(true);}else if(prevLabel!==clipStageLabel(this))this.updateOperationUI(true);}
   if(this.operationScene?.full){const target=this.doorOpen?-Math.PI/2:0;if(this.doorAngle!==target){this.doorAngle=THREE.MathUtils.lerp(this.doorAngle??0,target,reduced?1:.1);if(Math.abs(this.doorAngle-target)<.0001)this.doorAngle=target;this.applyDoorPose(this.doorAngle);moving=true;}}
   if(this.dirty||moving){this.renderFrame();this.updateLabels();this.dirty=false;}
  }
  renderFrame(){
   const info=this.renderer.info,autoReset=info?.autoReset,wasDetail=this.workDetail?.visible;
   if(info){info.reset();info.autoReset=false;}
-  try{this.renderer.render(this.scene,this.camera);this.workDetail?.render(this);}
+  try{if(!(this.clipPassage||=new ClipPassage()).render(this)){this.renderer.render(this.scene,this.camera);this.workDetail?.render(this);}}
   finally{if(info)info.autoReset=autoReset;}
   if(wasDetail!==this.workDetail?.visible)this.calloutLayout=null;
  }

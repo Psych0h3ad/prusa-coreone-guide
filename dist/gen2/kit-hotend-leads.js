@@ -1,4 +1,5 @@
 import {createRetainedLane} from './kit-native-heater-clip.js';
+import {clipClock} from './kit-clip-passage.js';
 // SPDX-License-Identifier: MIT
 import * as T from 'three';
 import {createSeatedHeaterLane} from './kit-native-heater.js';
@@ -171,11 +172,11 @@ export function createKitHotendLeads(viewer,heaterOwners){
  function write(c){
   // Each detail starts with its plug aligned at the socket. The other plug
   // stays where the preceding operation left it until its own detail opens.
-  const progress=viewer.operationProgress*2;
   let clock=installed?2:0;
   if(connecting){
-   if(c.r)clock=1+Math.min(progress,1);
-   else if(progress>=1)clock=Math.min(progress,2);
+   const seat2=clipClock(viewer.operationProgress).seat2;
+   if(c.r)clock=1+Math.min(seat2,1);
+   else if(seat2>=1)clock=Math.min(seat2,2);
   }
   // No write or solve is needed on an unchanged seated drawing. Validate the
   // complete source binding below before any write, including an invalidation.

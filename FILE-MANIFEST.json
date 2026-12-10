@@ -4813,8 +4813,8 @@
     },
     {
       "path": "dist/credits.html",
-      "bytes": 104291,
-      "sha256": "f38d929726afd543b894ec5d7bb15c7e0b04e56483499601a25d13fdeef7d87c"
+      "bytes": 105172,
+      "sha256": "caac0fc561fc1fe47c5602094643e07d725140744dbeaeab5b35d198f5d96153"
     },
     {
       "path": "dist/credits.js",
@@ -5561,8 +5561,8 @@
     },
     {
       "path": "dist/gen2-dist/viewer.js",
-      "bytes": 78818,
-      "sha256": "8e58c1edbe699568be8a7d0fa5772745494583bfe4a6f1d70c4ff343b82d7883"
+      "bytes": 79113,
+      "sha256": "3e3be756c976e3059dcf2fea9f41a4b72911f4a3bc563716d5a6abaa6c75fdea"
     },
     {
       "path": "dist/gen2-dist/work-detail.js",
@@ -5636,8 +5636,8 @@
     },
     {
       "path": "dist/gen2.html",
-      "bytes": 268917,
-      "sha256": "45b1a5b5c7629fca1dd03f89b5f6cd217ff475bde75855c024448b4656f61238"
+      "bytes": 269795,
+      "sha256": "79b67b047b6ee098d05ad5e0b5b12826043960c14bd3a1f5262549152aba74c2"
     },
     {
       "path": "dist/gen2/base-programs.js",
@@ -5784,13 +5784,13 @@
     },
     {
       "path": "dist/gen2/kit-hotend-leads.js",
-      "bytes": 16877,
-      "sha256": "d558c23264f9f540de62780f54845385061bc992e88598755d27dd57c958c35d"
+      "bytes": 16930,
+      "sha256": "3fb182df1b5c8b350403e1a808fe4b6c7dc48a0f77596f1e5a99d58bf6bf21d8"
     },
     {
       "path": "dist/gen2/kit-hotend-program.js",
-      "bytes": 4439,
-      "sha256": "db0b2a9b76837910b7a102525efb53dd2edbb4213dac98d9943e00ac48a80e4a"
+      "bytes": 4481,
+      "sha256": "19953b40b79b9a8b0bea7146b1ae3c6f004a2d6b267fa68f8384bef9f442bcab"
     },
     {
       "path": "dist/gen2/kit-insertion-curve.js",
@@ -6334,8 +6334,8 @@
     {
       "path": "dist/guides.html",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
-      "bytes": 3902,
-      "sha256": "b35171ee4519c27cb2e9bd0e77820a9d071a6fb5bb9293d226381b872e58a415"
+      "bytes": 4681,
+      "sha256": "9ff520ad5c086499287e68e29de9b5f2f5161fcd35141e26c2970705cde2934e"
     },
     {
       "path": "dist/hall-sensor-layout.js",
@@ -6575,8 +6575,8 @@
     },
     {
       "path": "dist/index.html",
-      "bytes": 72024,
-      "sha256": "5108bf11b13138c2d1cbc2006678c8d5570dfca4087a14c06256c972968b0e47"
+      "bytes": 72904,
+      "sha256": "c7f613c6f883eb60808df958d6c4cc4bb83af0acb6d88c4481763bcd6a9176ec"
     },
     {
       "path": "dist/initial-setup-data.js",
@@ -7221,8 +7221,8 @@
     },
     {
       "path": "dist/maintenance.html",
-      "bytes": 65716,
-      "sha256": "750a7d58d4c1980423cc0cc77069d19ae853c86ba54a39f7586c2a43f780957a"
+      "bytes": 66537,
+      "sha256": "67fa294c4b4db736e9d49b64f5d5f1c7afe53cfc51dec9f80564e257518586c4"
     },
     {
       "path": "dist/maintenance.js",
@@ -7514,8 +7514,8 @@
     },
     {
       "path": "dist/original.html",
-      "bytes": 71528,
-      "sha256": "ae82844eac2ae3bbcc793300c2f3e3f0aef4c7c7ab3c3ad0deb745b62db3c69f"
+      "bytes": 72157,
+      "sha256": "7cc176043278adeb64bb464021cee278394186060e435467d56bad1a897160c3"
     },
     {
       "path": "dist/original/alignment.js",
@@ -10248,7 +10248,7 @@
       "path": "source/classic-idler-assembly/PREFERRED-SOURCE.json",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
       "bytes": 1934,
-      "sha256": "e03fe333feecfed419aba5a8c9a786586ddc504b41847022f04127cb3d543f39"
+      "sha256": "d17ec8b5d4d9e996df272264334811b7ab6563e15f8fc3ead1283c4176afa22a"
     },
     {
       "path": "source/classic-idler-assembly/SOURCES.json",
@@ -10301,8 +10301,8 @@
     {
       "path": "source/classic-idler-assembly/runtime/gen2-dist/viewer.js",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
-      "bytes": 78818,
-      "sha256": "8e58c1edbe699568be8a7d0fa5772745494583bfe4a6f1d70c4ff343b82d7883"
+      "bytes": 79113,
+      "sha256": "3e3be756c976e3059dcf2fea9f41a4b72911f4a3bc563716d5a6abaa6c75fdea"
     },
     {
       "path": "source/connector-loaded-curved/CC-BY-SA-4.0.txt",
@@ -11247,7 +11247,7 @@
       "path": "source/guide-directory/PREFERRED-SOURCE.json",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
       "bytes": 839,
-      "sha256": "b0f1d74aa86669b4b58e7beb6b85d535b53d8fc453c16242e5481156552041d9"
+      "sha256": "9ec370cf8e3dfa72618cf0208d885bad5f4d766b96210ebffd3af3ebc48d6516"
     },
     {
       "path": "source/guide-directory/README.md",
@@ -11276,8 +11276,8 @@
     {
       "path": "source/guide-directory/runtime/guides.html",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
-      "bytes": 3902,
-      "sha256": "b35171ee4519c27cb2e9bd0e77820a9d071a6fb5bb9293d226381b872e58a415"
+      "bytes": 4681,
+      "sha256": "9ff520ad5c086499287e68e29de9b5f2f5161fcd35141e26c2970705cde2934e"
     },
     {
       "path": "source/hotend-rebuild/README.txt",
@@ -14866,7 +14866,7 @@
       "noticeScope": "SPDX:MIT",
       "path": "source/workbench-navigation/PREFERRED-SOURCE.json",
       "bytes": 4306,
-      "sha256": "61073a77e52c7b03bdae725bd979c3e11bec68ad14f28c7818d11785ed1e5819"
+      "sha256": "9931f7c58382caf937147bedeb4fcc09dc991898e8f8533f19ceb07435c008c0"
     },
     {
       "noticeScope": "SPDX:MIT",
@@ -15151,6 +15151,17 @@
       "path": "dist/gen2/j6-placed.js",
       "bytes": 1961,
       "sha256": "bf668cab023e25541413c238e17d6ab0647f91d697317dcfc86747b245fea0fc"
+    },
+    {
+      "path": "dist/gen2/kit-clip-passage.js",
+      "bytes": 13477,
+      "sha256": "309d9f639806990c2abe4e5e08d11dfac405a51cd92a46bef04be5ebcf77ba8f"
+    },
+    {
+      "path": "dist/sitemap.xml",
+      "noticeScope": "per-file-notices-no-repository-wide-grant",
+      "bytes": 625,
+      "sha256": "154f1a6669f44c0ffe2509c0e36c1aa52b3f7463ec2b05688d6f4f79746a8408"
     }
   ]
 }
