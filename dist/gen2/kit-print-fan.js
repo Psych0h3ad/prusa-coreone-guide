@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: MIT
 import * as T from 'three';
 import {FLOWS} from '../data.js';
+import {socketCentre} from '../loveboard-layout.js';
+import {SERVICE_FAN_ROUTES} from '../service-fan-routing.js?v=20261111-94';
+import {ServiceFanCurve} from '../service-fan-frame.js?v=20261111-94';
 import {CurvedTermination} from '../loaded-material-curve.js';
 import {canWriteLoadedCurvedPort} from '../loaded-curved-port.js';
 import {writeLayeredGeometry} from '../loaded-layered-geometry.js';
@@ -9,6 +12,20 @@ const stepID=1130683, print='servicePrintLead', sensor='hotendThermistor0';
 const smooth=(x,a,b)=>T.MathUtils.smootherstep(x,a,b);
 const window=(x,a,b,c,d)=>smooth(x,a,b)*(1-smooth(x,c,d));
 
+function sampleStage(at,u0,u1,steps){
+  const stages=SERVICE_FAN_ROUTES[print]?.stages;
+  const stage=stages?.find(s=>Math.abs(s.at-at)<1e-6);
+  if(!stage)throw Error(`Missing ${print} stage at ${at}`);
+  const curve=new ServiceFanCurve(stage.points.map(p=>new T.Vector3(...p)));
+  return Array.from({length:steps+1},(_,i)=>curve.getPoint(u0+(u1-u0)*i/steps).toArray());
+}
+
+function padBounds(pts,pad){
+  const min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];
+  for(const p of pts)for(let k=0;k<3;k++){if(p[k]<min[k])min[k]=p[k];if(p[k]>max[k])max[k]=p[k];}
+  return [min[0]-pad[0],min[1]-pad[1],min[2]-pad[2],max[0]+pad[3],max[1]+pad[4],max[2]+pad[5]];
+}
+
 export function kitPrintFanProgram(primary,primitive){
   const source=primary.gen2Source,lines=[1130705,1130697];
   if(source?.manualID!==2454||source.guideID!==1117463||source.stepID!==stepID||
@@ -16,12 +33,33 @@ export function kitPrintFanProgram(primary,primitive){
     primitive?.actors.length!==2||!primitive.actors.every((a,i)=>a.flex?.[0]===print&&a.to===[.85,1][i]))
     throw Error('Expected the channel and J5 insertion operations from kit 6.52');
   const retained=['lbNtcLead','serviceHotendFanLead','hotendHeater0','hotendHeater1','hotendThermistor0','hotendThermistor1'];
+  // Derive both routing guides and callout anchors directly from the rendered
+  // servicePrintLead stages (0.85 cover channel, 1.0 wiring-space loop to J5).
+  const groovePath=sampleStage(.85,.18,.60,24);
+  const loopToJ5Path=sampleStage(1,.60,1,32);
+  const j5=socketCentre('J5');
+  const labels=[
+    'プリントファンのケーブルを樹脂カバーの溝に通す',
+    '配線スペースにループを作り、LoveBoard左列中央のJ5に差し込む'
+  ];
   return {...primitive,viewBounds:[-62,-47,368,-20,8,404],viewMinDistance:70,
-    solidRefs:[...new Set([...primitive.solidRefs,...retained])],
-    actors:primitive.actors.map((a,i)=>({...a,officialLine:lines[i],
+    // Keep Printhead-cover (860) opaque as in 6.51 so its cable groove is visible.
+    transparentRefs:(primitive.transparentRefs??[]).filter(ref=>ref!==860),
+    solidRefs:[...new Set([...primitive.solidRefs,860,...retained])],
+    actors:primitive.actors.map((a,i)=>({...a,label:labels[i],officialLine:lines[i],
       gen2Source:{manualID:2454,guideID:1117463,stepID,lineIDs:[lines[i]],photoIDs:source.photoIDs,binding:'exact-line'},
-      ...(i?{connectorDirectionCAD:[-.32,-1,.2],connectorPadding:2,connectorMinDistance:44}:
-        {focusBounds:[-53,-44,370,-24,4,398],cameraDirectionCAD:[-1,-.55,.43],focusPadding:2,focusMinDistance:75})
+      ...(i?{
+        anchors:[j5],calloutAvoidBounds:padBounds([...loopToJ5Path,j5],[3,3,3,3,3,3]),
+        guideRadius:1.8,guideTube:.16,guideArrowLength:4,
+        connectorDirectionCAD:[-.42,-1,.18],connectorPadding:6,connectorMinDistance:54
+      }:{
+        flexGuidePathsCAD:[{ownerId:print,points:groovePath,targetIndex:4}],
+        guideShowsInstalledTrack:true,
+        anchors:[groovePath[11]],calloutAvoidBounds:padBounds(groovePath,[3,3,3,3,3,3]),
+        guideRadius:2,guideTube:.22,guideArrowLength:5,
+        focusBounds:padBounds(groovePath,[7,6,6,9,10,10]),
+        cameraDirectionCAD:[-1,-.45,.35],focusPadding:3,focusMinDistance:58
+      })
     }))};
 }
 

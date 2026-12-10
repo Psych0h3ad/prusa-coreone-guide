@@ -5636,8 +5636,8 @@
     },
     {
       "path": "dist/gen2.html",
-      "bytes": 269795,
-      "sha256": "48716f620fb86cfae95ba13f3d36cda19dd5c826a1f4b7db810a1af551aa8729"
+      "bytes": 269843,
+      "sha256": "1562d1de64f87d07afeac1a09cd14eb4b2ebaf9348bc20a4cb93b7579de57058"
     },
     {
       "path": "dist/gen2/base-programs.js",
@@ -5819,8 +5819,8 @@
     },
     {
       "path": "dist/gen2/kit-print-fan.js",
-      "bytes": 6810,
-      "sha256": "7538ac81a750349245f07d27808d7bd4a76bf716b1461aa36912c69614b6cf47"
+      "bytes": 8794,
+      "sha256": "e5a2709f0ed807f41f538745664bb037cf577e8ccd1bb58c8c91a08e6ba9e3ae"
     },
     {
       "path": "dist/gen2/kit-print-root.js",
@@ -6334,8 +6334,8 @@
     {
       "path": "dist/guides.html",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
-      "bytes": 4681,
-      "sha256": "9ff520ad5c086499287e68e29de9b5f2f5161fcd35141e26c2970705cde2934e"
+      "bytes": 5045,
+      "sha256": "dd6dfd57b497d6b2d95fc65fc869f8837eb6e7993c1457379992155cbb35823a"
     },
     {
       "path": "dist/hall-sensor-layout.js",
@@ -11247,7 +11247,7 @@
       "path": "source/guide-directory/PREFERRED-SOURCE.json",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
       "bytes": 839,
-      "sha256": "9ec370cf8e3dfa72618cf0208d885bad5f4d766b96210ebffd3af3ebc48d6516"
+      "sha256": "a5c986591019a0c3c5a56f85809cfe12b47a41fa237862fc1d93e4ff8944e06c"
     },
     {
       "path": "source/guide-directory/README.md",
@@ -11276,8 +11276,8 @@
     {
       "path": "source/guide-directory/runtime/guides.html",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
-      "bytes": 4681,
-      "sha256": "9ff520ad5c086499287e68e29de9b5f2f5161fcd35141e26c2970705cde2934e"
+      "bytes": 5045,
+      "sha256": "dd6dfd57b497d6b2d95fc65fc869f8837eb6e7993c1457379992155cbb35823a"
     },
     {
       "path": "source/hotend-rebuild/README.txt",
@@ -14866,7 +14866,7 @@
       "noticeScope": "SPDX:MIT",
       "path": "source/workbench-navigation/PREFERRED-SOURCE.json",
       "bytes": 4306,
-      "sha256": "d41816a9c7f030c0ec7c25662220ae3d4fd3e0aaad40317cf96fc637cb9d09c8"
+      "sha256": "4f8527e8fafdf580573699ba98afa324359e5dee976a13d7ff474b4be7c56bf9"
     },
     {
       "noticeScope": "SPDX:MIT",
