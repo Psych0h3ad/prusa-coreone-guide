@@ -33,7 +33,7 @@
     {
       "distribution": "dist/gen2-dist/viewer.js",
       "source": "source/classic-idler-assembly/runtime/gen2-dist/viewer.js",
-      "sha256": "3e3be756c976e3059dcf2fea9f41a4b72911f4a3bc563716d5a6abaa6c75fdea"
+      "sha256": "6612cbaabd680f0e1f84c985c52cbd5ce1f1902e15f878eeee226b06f1ea61d1"
     },
     {
       "distribution": "dist/gen2-dist/cable-assembly/text.js",

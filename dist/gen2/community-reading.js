@@ -6,7 +6,9 @@ const loading = new Map();
 export async function prepare(lang) {
   if (!languages.has(lang) || books.has(lang)) return;
   if (!loading.has(lang)) {
-    const request = fetch(new URL('../locales/gen2-community-' + lang + '.json', import.meta.url), {integrity:integrity[lang]})
+    const url = new URL('../locales/gen2-community-' + lang + '.json', import.meta.url);
+    url.searchParams.set('v', integrity[lang]);
+    const request = fetch(url, {integrity:integrity[lang]})
       .then(response => {
         if (!response.ok) throw Error('Community guide ' + response.status);
         return response.json();

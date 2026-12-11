@@ -81,7 +81,12 @@ function updateMobile(){
  $('#workspace').dataset.mobileView=mobileView;
  document.body.classList.toggle('cad-view',compact.matches&&mobileView==='model');
  document.querySelectorAll('[data-mobile-view]').forEach(b=>{if(b.tagName==='BUTTON')b.setAttribute('aria-pressed',String(b.dataset.mobileView===mobileView));});
- $('#mobile-previous').disabled=n.previous===undefined;$('#mobile-next').disabled=n.next===undefined;
+ for(const direction of ['previous','next']){
+  const button=$('#mobile-'+direction),target=FLOWS[state.flow].steps[n[direction]];
+  button.disabled=!target;
+  button.querySelector('.step-destination').textContent=target?`${target.chapter+1}.${target.officialStep}`:'';
+ }
+ $('#operation-panel').dataset.step=s.officialId;
  $('#mobile-complete').disabled=n.disabled;$('#mobile-complete').textContent=n.label;
  $('#mobile-position').textContent=`第${s.chapter+1}章 · 手順${s.officialStep} / ${s.chapterSteps}　（全体 ${n.position} / ${n.total}）`;
  $('#mobile-action-hint').textContent=n.previewNext?'3D表示のまま次の手順へ進みます。':n.readFirst?'作業内容と注意事項を確認してください。':n.verified?'この手順は確認済みです。':!n.valid?'説明を読み、手順末尾のチェックを入れてください。':'確認済みにして次の手順へ進みます。';

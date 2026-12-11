@@ -1,1 +1,1 @@
-export const integrity={"ja":"sha256-gHfuFh6k17hcRBLDOEc6dqFTrn2EXgxCjgOfrI6WWCU=","en":"sha256-6FeqKgdZNQ/SwLACdDU1OthK0i9sTH9/TJoX3mO+WAE=","cs":"sha256-fIyIIPQBfVxKLOgQUaHBGg+7eyDX5K7DEmi9XTnLOcg=","de":"sha256-ZQZasSpJGecyea5+atopw/0LJSmTRd4AcmtGXHbykcA="};
+export const integrity={"ja":"sha256-TuDt4trebCzbh5A2rt5jgCxTf3odQK/YwhWizQf5Xz8=","en":"sha256-6FeqKgdZNQ/SwLACdDU1OthK0i9sTH9/TJoX3mO+WAE=","cs":"sha256-fIyIIPQBfVxKLOgQUaHBGg+7eyDX5K7DEmi9XTnLOcg=","de":"sha256-ZQZasSpJGecyea5+atopw/0LJSmTRd4AcmtGXHbykcA="};

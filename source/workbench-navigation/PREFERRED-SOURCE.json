@@ -72,7 +72,7 @@
     },
     {
       "path": "dist/gen2.html",
-      "sha256": "1562d1de64f87d07afeac1a09cd14eb4b2ebaf9348bc20a4cb93b7579de57058"
+      "sha256": "17bd40f815c76c500433be78bdf6b00aa0bf00d4fcd1dba300d68266379463d0"
     },
     {
       "path": "dist/maintenance.html",
@@ -84,7 +84,7 @@
     },
     {
       "path": "dist/gen2-dist/app.js",
-      "sha256": "fb549a6fe93422b69e2ee1c3327287dc1086f1fa25c50d69fe0500ce2babbe5c"
+      "sha256": "5f102d721cd3322e701e5ee2702e0e4f2e8526e6ad3fab0c3f5ed65033975f1d"
     },
     {
       "path": "dist/maintenance.js",

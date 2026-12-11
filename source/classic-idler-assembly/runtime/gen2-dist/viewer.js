@@ -461,7 +461,14 @@ export class PrinterViewer{
    if(actor.flex){
     const bayLock=this.operationScene.plan.chapter===6&&this.operationScene.plan.step===56&&actor.flex.includes('box4');
     for(const points of this.fasteners.guides(actor)){
-     points.coordinateOwner?.updateWorldMatrix(true,false);const frame=points.coordinateOwner?.matrixWorld??this.printer.matrixWorld;const world=points.map(p=>p.clone().applyMatrix4(frame));const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(world),guideMaterial(world,3));line.computeLineDistances();line.userData.ownedGeometry=true;line.renderOrder=20;guide.add(line);
+     points.coordinateOwner?.updateWorldMatrix(true,false);const frame=points.coordinateOwner?.matrixWorld??this.printer.matrixWorld;
+     const world=points.map(p=>p.clone().applyMatrix4(frame));
+     if(actor.guideMouthCAD&&world.length>1){
+      // The cable path tracks its wire exit. Show the same travel at the mating face.
+      const offset=vec(actor.guideMouthCAD).multiplyScalar(.001).applyMatrix4(frame).sub(world.at(-1));
+      for(const point of world)point.add(offset);
+     }
+     const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(world),guideMaterial(world,3));line.computeLineDistances();line.userData.ownedGeometry=true;line.renderOrder=20;guide.add(line);
      if(actor.guideShowsInstalledTrack)continue;
      const end=world.at(-1),dir=end.clone().sub(world.at(-2)).normalize(),arrow=actor.guideArrowLength??(bayLock?3:9);guide.add(overlayArrow(new THREE.ArrowHelper(dir,end.clone().addScaledVector(dir,-arrow),arrow,0xfd5000,Math.min(4,arrow*.45),Math.min(2,arrow*.23))));
      const ring=new THREE.Mesh(new THREE.TorusGeometry(actor.guideRadius??(bayLock?1:4),actor.guideTube??(bayLock?.12:.6),6,24),new THREE.MeshBasicMaterial({color:0xfd5000,transparent:true,depthTest:false,depthWrite:false}));ring.position.copy(world[points.targetIndex??1]);ring.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),dir);ring.renderOrder=21;ring.userData.ownedGeometry=true;guide.add(ring);
@@ -557,6 +564,23 @@ export class PrinterViewer{
   const e=this.fasteners.entities.get(actor.flex.find(id=>this.fasteners.entities.has(id))),end=e.curve.getPointAt(1).clone().multiplyScalar(e.id.startsWith('lb')?.001:1).applyMatrix4(e.mesh.matrixWorld);
   b=actor.connectorFocusBounds?new THREE.Box3(vec(actor.connectorFocusBounds.slice(0,3)).add(e.curve.getPointAt(1).clone().sub(e.tail)).multiplyScalar(.001),vec(actor.connectorFocusBounds.slice(3)).add(e.curve.getPointAt(1).clone().sub(e.tail)).multiplyScalar(.001)).applyMatrix4(e.mesh.matrixWorld):new THREE.Box3().setFromCenterAndSize(end,vec([16,16,16]));
   if(!actor.connectorFocusBounds)for(const m of this.meshes.filter(m=>m.userData.connector===notice.socket&&visibleInScene(m)))b.union(new THREE.Box3().setFromObject(m));
+  if(actor.connectorContext){
+   // Use both cable exits and the full approach. The two side ports share a
+   // camera even when the user enters an insertion halfway through a share link.
+   const context=new THREE.Box3();
+   for(const id of actor.connectorContext){
+    const lead=this.fasteners.entities.get(id);
+    if(!lead)continue;
+    const frame=lead.mesh.matrixWorld;
+    const includeMM=point=>context.expandByPoint(point.clone().multiplyScalar(.001).applyMatrix4(frame));
+    includeMM(lead.origin);
+    for(const pose of lead.poses.filter(p=>p.at>=0&&p.at<=1)){
+     includeMM(pose.points[0]);includeMM(pose.points.at(-1));
+    }
+    for(const m of this.meshes.filter(m=>m.userData.connector===lead.definition.socket&&visibleInScene(m)))context.union(new THREE.Box3().setFromObject(m));
+   }
+   if(!context.isEmpty())b=context;
+  }
   b.expandByScalar(actor.connectorPadding??3);this.controls.minDistance=actor.connectorMinDistance??28;
   const out=SOCKETS[notice.socket].out;connectorDirection=vec(actor.connectorDirectionCAD??(out[1]?[-.7,-1,.45]:out[0]?[1,-1,.45]:[.3,-1,1])).transformDirection(this.printer.matrixWorld);
  }else{b.expandByScalar(actor.focusPadding??plan?.operationPadding??(actor.flex?18:35));this.controls.minDistance=actor.focusMinDistance??140;}
@@ -575,7 +599,11 @@ export class PrinterViewer{
   if(this.controls.enableDamping){const position=this.camera.position.clone(),target=this.controls.target.clone();this.controls.enableDamping=false;this.controls.update();this.camera.position.copy(position);this.controls.target.copy(target);this.controls.update();this.controls.enableDamping=true;}
   if(instant||reduced){this.cameraTween=null;this.camera.position.copy(pose.position);this.controls.target.copy(pose.target);this.controls.update();}else this.cameraTween={from:this.camera.position.clone(),to:pose.position,fromT:this.controls.target.clone(),toT:pose.target,start:performance.now()};this.dirty=true;
  }
- setView(view,instant=false,guided=false){clearElectronicsTie(this);clearAssemblyTeachingCamera(this);clearTieWorkingViewOffset(this);clearMainLoomCutViewOffset(this);clearPulleyViewOffset(this);clearMainPlugViewOffset(this);if(!guided)this.holdCamera();this.currentView=view;if(focusOriginalBedMountView(this,view,instant))return;if(guided&&focusAssemblyTeachingCamera(this,this.activeOperation||0,instant))return;if(guided&&focusTieWorkingView(this,this.activeOperation||0,instant))return;if(guided&&view==='main-loom-cut-working'&&focusMainLoomCutView(this,this.activeOperation||0,instant))return;const desk=guided&&this.operationScene?.plan.gen2Pulley;const direction=desk?vec([desk.side==='X'?-.40:.40,-1,-.75]).transformDirection(this.printer.matrixWorld):rearWorkingDirection(viewDirection(view),this.operationScene?.plan);const box=this.sceneBounds||this.defaultBounds||new THREE.Box3(vec([-230,0,-280]),vec([230,580,280]));this.moveCamera(frameBox(box,direction,this.camera.fov,this.camera.aspect,1.2,this.operationScene?.plan.viewMinDistance??140),instant);}
+ setView(view,instant=false,guided=false){clearElectronicsTie(this);clearAssemblyTeachingCamera(this);clearTieWorkingViewOffset(this);clearMainLoomCutViewOffset(this);clearPulleyViewOffset(this);clearMainPlugViewOffset(this);if(!guided)this.holdCamera();this.currentView=view;
+  if(guided&&!this.manualCamera&&!this.operationScene?.full&&this.sceneActors?.[this.activeOperation||0]?.connectorContext){
+   this.focusOperation(this.activeOperation||0,instant,view);return;
+  }
+  if(focusOriginalBedMountView(this,view,instant))return;if(guided&&focusAssemblyTeachingCamera(this,this.activeOperation||0,instant))return;if(guided&&focusTieWorkingView(this,this.activeOperation||0,instant))return;if(guided&&view==='main-loom-cut-working'&&focusMainLoomCutView(this,this.activeOperation||0,instant))return;const desk=guided&&this.operationScene?.plan.gen2Pulley;const direction=desk?vec([desk.side==='X'?-.40:.40,-1,-.75]).transformDirection(this.printer.matrixWorld):rearWorkingDirection(viewDirection(view),this.operationScene?.plan);const box=this.sceneBounds||this.defaultBounds||new THREE.Box3(vec([-230,0,-280]),vec([230,580,280]));this.moveCamera(frameBox(box,direction,this.camera.fov,this.camera.aspect,1.2,this.operationScene?.plan.viewMinDistance??140),instant);}
  resetCamera(){this.manualCamera=false;this.currentView=this.guidedView||'perspective';const index=this.activeOperation||0;if(this.sceneActors?.[index]?.flex||this.sceneActors?.[index]?.focusMotion)this.focusOperation(index,false,this.currentView);else this.setView(this.currentView,false,true);}
 
  zoom(factor){this.holdCamera();const d=this.camera.position.clone().sub(this.controls.target).multiplyScalar(factor);d.clampLength(this.controls.minDistance,this.controls.maxDistance);this.camera.position.copy(this.controls.target).add(d);this.dirty=true;}

@@ -1,15 +1,16 @@
 // SPDX-License-Identifier: MIT
 import * as T from 'three';
 import {FLOWS} from '../data.js';
+import {socketCentre} from '../loveboard-layout.js';
 import {CurvedTermination} from '../loaded-material-curve.js';
 import {canWriteLoadedCurvedPort} from '../loaded-curved-port.js';
 import {writeLayeredGeometry} from '../loaded-layered-geometry.js';
 
 const stepID=1130713;
 const operations=[
-  ['lbMotorLead',1130727,'Eモーターのケーブルを上向きのJ4に差し込む',[.34,-1,1]],
-  ['lbLoadcellLead',1130735,'下側のロードセルケーブルを右上のJ14に差し込む',[1,-1,.37]],
-  ['lbFilamentLead',1130743,'上側のフィラメントセンサーケーブルを右下のJ2に差し込む',[1,-1,.34]]
+  ['lbMotorLead',1130727,'Eモーターの線を上向きのJ4に差し込む','J4'],
+  ['lbLoadcellLead',1130735,'下から出るロードセルの線を右上のJ14に差し込む','J14'],
+  ['lbFilamentLead',1130743,'上から出るフィラメントセンサーの線を右下のJ2に差し込む','J2']
 ];
 export function kitSensorConnectionsProgram(primary,primitive){
   const s=primary.gen2Source;
@@ -21,10 +22,15 @@ export function kitSensorConnectionsProgram(primary,primitive){
     solidRefs:[...new Set([...(primitive.solidRefs??[]),'servicePrintLead','lbNtcLead','serviceHotendFanLead',
       'hotendThermistor0','hotendThermistor1','hotendHeater0','hotendHeater1','loveBoard'])],
     actors:primitive.actors.map((a,i)=>{
-      const [,line,label,dir]=operations[i];
+      const [,line,label,socket]=operations[i];
+      const mouth=socketCentre(socket);
+      const context=i?['lbLoadcellLead','lbFilamentLead']:['lbMotorLead'];
       return {...a,label,officialLine:line,gen2Source:{manualID:2454,guideID:1117463,stepID,
-        lineIDs:[line],photoIDs:s.photoIDs,binding:'exact-line'},connectorDirectionCAD:dir,
-        connectorPadding:2,connectorMinDistance:43,cutToConnectorOnPlay:i>0};
+        lineIDs:[line],photoIDs:s.photoIDs,binding:'exact-line'},
+        connectorContext:context,connectorDirectionCAD:i?[1,-.56,.19]:[-1,-.85,.85],
+        connectorPadding:1.5,connectorMinDistance:48,anchors:[mouth],guideMouthCAD:mouth,
+        calloutAvoidBounds:[mouth[0]-7,mouth[1]-5,mouth[2]-6,mouth[0]+7,mouth[1]+5,mouth[2]+6],
+        guideRadius:2,guideTube:.17,guideArrowLength:3.5};
     })};
 }
 
