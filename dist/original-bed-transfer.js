@@ -10,7 +10,10 @@ const selected=v=>!v.operationScene?.full&&(v.operationScene?.plan.detachedBedPa
 function toPrinter(v,node){const m=new T.Matrix4();for(;node&&node!==v.printer;node=node.parent){if(node.matrixAutoUpdate)node.updateMatrix();m.premultiply(node.matrix);}if(node!==v.printer)throw Error('Detached bed must remain in printer hierarchy');return m;}
 function authored(v,bed){return toPrinter(v,bed.parent).multiply(new T.Matrix4().compose(bed.userData.sceneRestPosition,bed.userData.sceneRestQuaternion,bed.scale));}
 // During insertion the free ends are on the chamber side of the rear panel.
-const looseTransfer=v=>v.state?.flow==='build'&&[1123678,842794].includes(v.operationScene?.plan.gen2Source?.stepID??v.operationScene?.plan.originalSource?.stepID);
+// The One+ build uses the base flow directly, without a source-plan adapter.
+const looseTransfer=v=>v.state?.flow==='build'&&[1123678,842794,988314].includes(
+ v.operationScene?.plan.gen2Source?.stepID??v.operationScene?.plan.originalSource?.stepID??FLOWS.build.steps[v.state.index]?.officialId
+);
 const loosePackets=new WeakMap();
 const looseSkins=new Set(['bedWire','rgbWire','bedNtcAssembly','xbBedMinus','xbBedPlus']);
 const bendEnd=new T.Vector3(.09100061307,.145,.27054599205);

@@ -5637,7 +5637,7 @@
     {
       "path": "dist/gen2.html",
       "bytes": 280175,
-      "sha256": "f763ddb679366139a21fab3a058da8822301919d06062f6cde034589590f374f"
+      "sha256": "1f820c1d98f03ef588e9c46fb3f52b11a76865104f05b5b24c1b5487e48b9ee4"
     },
     {
       "path": "dist/gen2/base-programs.js",
@@ -6576,7 +6576,7 @@
     {
       "path": "dist/index.html",
       "bytes": 73639,
-      "sha256": "4511cc95a4098560e5cf4238723a6ae8965dfd6766bf84633f126c723489edfb"
+      "sha256": "4b64761e0f9e239db99cc652ba64cc9bf6f3441441f8c8ebdad219845b36626a"
     },
     {
       "path": "dist/initial-setup-data.js",
@@ -7222,7 +7222,7 @@
     {
       "path": "dist/maintenance.html",
       "bytes": 66843,
-      "sha256": "546bb5626b3c7a66773c5f6e9a6d455b4a72225faeb6a56fd3a34026b581b3e2"
+      "sha256": "14173f3839116f18b8bfada949ace281f7e87c733114aa8bf79b1203682f7e6a"
     },
     {
       "path": "dist/maintenance.js",
@@ -7450,8 +7450,8 @@
     },
     {
       "path": "dist/original-bed-transfer.js",
-      "bytes": 8281,
-      "sha256": "d8eee861e0a498536a5322776f05f5b2511e05d543d6a31d5e967e09048d72bd"
+      "bytes": 8415,
+      "sha256": "eaaab2a85ca4bef01ca97d7cd87a3f86a4b8c23cc94a3a24097f373e65ed10ef"
     },
     {
       "path": "dist/original-heatbed-loose-rgb.js",
@@ -7515,7 +7515,7 @@
     {
       "path": "dist/original.html",
       "bytes": 72895,
-      "sha256": "b07c5b8278dad09d39b570122fd547c7e2e86c4870dd1eac7d86e579d31f3d6d"
+      "sha256": "e01c413494426aefbed2aaf40df44e1e93005e7feb2c8c643cda6c8ae87edb45"
     },
     {
       "path": "dist/original/alignment.js",
@@ -11876,7 +11876,7 @@
     {
       "path": "source/original-bed-mount-assembly/PREFERRED-SOURCE.json",
       "bytes": 4614,
-      "sha256": "1d21cfd5d106d94668b6919921fc2c04b38455fdaa43a174f71d12d3d130fece"
+      "sha256": "64105ea4a79f60acfb81a3ccfa0e428028efbfbe4aec31d65ee98b632b157555"
     },
     {
       "path": "source/original-bed-mount-assembly/README.txt",
@@ -14866,7 +14866,7 @@
       "noticeScope": "SPDX:MIT",
       "path": "source/workbench-navigation/PREFERRED-SOURCE.json",
       "bytes": 4306,
-      "sha256": "42ac5d7fef993a2acefd573b6971af7b99736946edb94677a634069e7fe49d81"
+      "sha256": "2845bdb6f483f66f2c404c2cdf23b2e47c2b128e0be3be7a346e93570d561a5f"
     },
     {
       "noticeScope": "SPDX:MIT",
