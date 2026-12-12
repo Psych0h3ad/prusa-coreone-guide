@@ -5,6 +5,8 @@ import {gen2RailProgram} from './rail-program.js';
 import {kitHeadDuct} from './kit-head-duct.js';
 import {kitNextruderMount} from './kit-nextruder-mount.js';
 import {kitSensorConnectionsProgram} from './kit-sensor-wiring.js';
+import {kitCoverInventory,kitBoardCheck} from './kit-head-checks.js';
+import {kitHeadCoversProgram} from './kit-head-covers.js';
 import {kitBedJig} from './jig-plan.js';
 import {kitWiperProgram} from './kit-wiper-plan.js';
 import {kitChamberFanPlacement} from './kit-chamber-fan-plan.js';
@@ -57,6 +59,13 @@ export function installGen2Kit(){
   else if(primary.officialId===1129759){program=kitHeadDuct(primary,primitive);mode='new-gen2-program';audit='Four LoveBoard main-cable operations, including the half-turn, rigid turnover and mount channel.';}
   else if(primary.officialId===1129365){program=kitNextruderMount(primary,primitive);mode='new-gen2-program';audit='Kit 6.23: install the three spacers, transfer the assembled head and secure each M3x10.';}
   else if(primary.officialId===1130713){program=kitSensorConnectionsProgram(primary,primitive);mode='new-gen2-program';audit='E motor to J4, lower loadcell to J14, upper filament sensor to J2.';}
+  else if(primary.officialId===1130751){program=kitCoverInventory(primary,primitive);mode='new-gen2-program';audit='Identify the lever cover, left cover and two screw lengths on the bench.';}
+  else if(primary.officialId===1130803){program=kitBoardCheck(primary,primitive);mode='new-gen2-program';audit='Inspect all nine LoveBoard sockets and check the harness before closing the covers.';}
+  else if(primary.officialId===1130838){program=kitHeadCoversProgram(primary,primitive);mode='new-gen2-program';audit='Fit both covers, check the cable clearance, secure three screws and verify the rear route.';}
+  else if(primary.officialId===1130954||primary.officialId===1130980){
+   program={...primitive,note:primary.communityReading.instruction,photoCheck:null,chapterPause:true,
+    viewBounds:[-51,-86,309,52,-5,475],viewMinDistance:160,camera:'perspective'};
+  }
   else if([1142321,1142391,1142440,1142493].includes(primary.officialId)){
    program=kitWiperProgram(primary);mode='new-gen2-program';audit='Kit source 2454, four-stage wiper assembly. Official R1 holder with native and illustrative stock.';
   }

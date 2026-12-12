@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 import * as T from 'three';
+import {coverLead} from './kit-cover-leads.js';
 import {FLOWS} from '../data.js';
 import {socketCentre} from '../loveboard-layout.js';
 import {SERVICE_FAN_ROUTES} from '../service-fan-routing.js?v=20261111-94';
@@ -129,7 +130,8 @@ function redraw(e,source,curves,seeds){
 export function kitPrintFanWiring(viewer){
   const index=FLOWS.build.steps.findIndex(s=>s.officialId===stepID);
   const records=new Map();
-  let enabled=false,routing=false,active=true;
+  const checkIndex=FLOWS.build.steps.findIndex(s=>s.officialId===1130803);
+  let enabled=false,routing=false,active=true,tucked=false;
   function restore(id){
     const rec=records.get(id);
     if(!rec)return;
@@ -156,6 +158,7 @@ export function kitPrintFanWiring(viewer){
       const on=index>=0&&state.flow==='build'&&FLOWS.build.manualID===2454&&state.index>=index&&
         state.comparison!=='before'&&!state.explore;
       if(enabled&&!on){restore(sensor);restore(print);}
+      tucked=on&&checkIndex>=0&&state.index>=checkIndex;
       enabled=on;routing=on&&state.index===index;
     },
     follow(){
@@ -165,7 +168,8 @@ export function kitPrintFanWiring(viewer){
       const clock=e.mesh.userData.flexState.amount;
       if(!routing&&clock!==1){restore(sensor);restore(print);return;}
       const blend=smooth(clock,.18,.48),turn=-T.MathUtils.degToRad(65)*blend;
-      write(e,turn,r=>r.curves.map((c,i)=>{
+      write(e,tucked?'tucked':turn,r=>r.curves.map((c,i)=>{
+        if(tucked)return coverLead(c,i+2);
         const direction=c.bank.D.clone().transformDirection(r.nativeFrameMM.clone().invert());
         // Stagger the free-span tangents where the three jackets leave the channel.
         const handle=.25*T.MathUtils.lerp(1,[.70,1.20,1.10][i],blend);

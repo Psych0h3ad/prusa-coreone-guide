@@ -5316,8 +5316,8 @@
     },
     {
       "path": "dist/gen2-dist/app.js",
-      "bytes": 57386,
-      "sha256": "5f102d721cd3322e701e5ee2702e0e4f2e8526e6ad3fab0c3f5ed65033975f1d"
+      "bytes": 57848,
+      "sha256": "63d0d8a5a8a0e12678cb58064e1b34c7e96e334e4cf8fe4b04b5263acc03fd7a"
     },
     {
       "path": "dist/gen2-dist/assembly-director.js",
@@ -5446,8 +5446,8 @@
     },
     {
       "path": "dist/gen2-dist/mobile.css",
-      "bytes": 22301,
-      "sha256": "e9d8806a25f86579e25c932e0bfbb83c8b78b60f5fd42b2e35a2a50d5bf4cf4c"
+      "bytes": 23113,
+      "sha256": "de0ee83a5db838a06cc2d37422a4d16649ecf8d8a4db65cd6802fd51e28eeb63"
     },
     {
       "path": "dist/gen2-dist/nextruder.js",
@@ -5561,8 +5561,8 @@
     },
     {
       "path": "dist/gen2-dist/viewer.js",
-      "bytes": 80465,
-      "sha256": "6612cbaabd680f0e1f84c985c52cbd5ce1f1902e15f878eeee226b06f1ea61d1"
+      "bytes": 83723,
+      "sha256": "4b78d91d89bc2e5709fbd1ed4f72768296fad24cde28cefc417a3f5e49d47252"
     },
     {
       "path": "dist/gen2-dist/work-detail.js",
@@ -5636,8 +5636,8 @@
     },
     {
       "path": "dist/gen2.html",
-      "bytes": 270095,
-      "sha256": "17bd40f815c76c500433be78bdf6b00aa0bf00d4fcd1dba300d68266379463d0"
+      "bytes": 270580,
+      "sha256": "4e745bedc09a052a5e33597c2857b2470431733f2c1aad09b047f5edaa06354f"
     },
     {
       "path": "dist/gen2/base-programs.js",
@@ -5784,8 +5784,8 @@
     },
     {
       "path": "dist/gen2/kit-hotend-leads.js",
-      "bytes": 16930,
-      "sha256": "3fb182df1b5c8b350403e1a808fe4b6c7dc48a0f77596f1e5a99d58bf6bf21d8"
+      "bytes": 17335,
+      "sha256": "646d1d2348525b7cc9fde00509b9f2a421b5d314c27d64a72266ab338f8b20a6"
     },
     {
       "path": "dist/gen2/kit-hotend-program.js",
@@ -5819,8 +5819,8 @@
     },
     {
       "path": "dist/gen2/kit-print-fan.js",
-      "bytes": 8794,
-      "sha256": "e5a2709f0ed807f41f538745664bb037cf577e8ccd1bb58c8c91a08e6ba9e3ae"
+      "bytes": 9046,
+      "sha256": "30e1bf70e2e5fb730d3dc5af76083a5a306f870b568bc14accaef43bb117cc4a"
     },
     {
       "path": "dist/gen2/kit-print-root.js",
@@ -5829,8 +5829,8 @@
     },
     {
       "path": "dist/gen2/kit-sensor-wiring.js",
-      "bytes": 4796,
-      "sha256": "721e1a4ba2d3ced740928e6032327ebbf3731af53ea91f4cf2eb832d7164fcef"
+      "bytes": 5920,
+      "sha256": "c9a374c221e1c233ae7dbd2ed19c476053845936bc9f8b0cb093a2cfe085fc57"
     },
     {
       "path": "dist/gen2/kit-socket-seat.js",
@@ -5904,8 +5904,8 @@
     },
     {
       "path": "dist/gen2/public-coverage.js",
-      "bytes": 5284,
-      "sha256": "1f5516c85f3408b7b12eeeb71a86b4c68a4d491da64eb906009ffd79abdf5c4f"
+      "bytes": 5268,
+      "sha256": "a137a9a810cf4b60e1b4023a5805be1a84945ff89df32d35318b31a883f9e988"
     },
     {
       "path": "dist/gen2/public-display.js",
@@ -5920,12 +5920,12 @@
     {
       "path": "dist/gen2/public-integrity.js",
       "bytes": 262,
-      "sha256": "86d9bc8e0fa58b6cf60dac40a5aa290db4bd7c2b9e12f5cc20b82186dc7b06f4"
+      "sha256": "d323faf63da16ca889067f9a0f4aed596fee43a566d297df691547a21430dd62"
     },
     {
       "path": "dist/gen2/public-primary.js",
-      "bytes": 2005,
-      "sha256": "a1545de6ce67817f4e6bbded5f8be0ac9e3293d410b14bfd6e253ddd0b4caf38"
+      "bytes": 2060,
+      "sha256": "03e07daf07876bb613434cd1949734482e9a6a99d52a35420e7603670fc97fb5"
     },
     {
       "path": "dist/gen2/rail-labels.js",
@@ -5974,8 +5974,8 @@
     },
     {
       "path": "dist/gen2/register-kit.js",
-      "bytes": 10651,
-      "sha256": "643a605ef2ee1a6afec032586b93688b8296c50662d056a15f8080a7a0154239"
+      "bytes": 11643,
+      "sha256": "b7cbcc633b9c1e0f0e0f9096c3d80b00740a32af0072de995fce39160d7b387e"
     },
     {
       "path": "dist/gen2/register-upgrade.js",
@@ -6845,8 +6845,8 @@
     },
     {
       "path": "dist/locales/gen2-community-ja.json",
-      "bytes": 227439,
-      "sha256": "4ee0ede2dade6c2cdb879036aede63802c537f7a1d40afd8c215a2cd07f95f3f"
+      "bytes": 228161,
+      "sha256": "22b9c9138c2dd0e82ff4e11abb5b23f7581d9bf0bf2ad4791b29c89e549fb4b2"
     },
     {
       "path": "dist/locales/manual-cs.json",
@@ -10248,7 +10248,7 @@
       "path": "source/classic-idler-assembly/PREFERRED-SOURCE.json",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
       "bytes": 1934,
-      "sha256": "c120919cbc0d974e26bb7042a24608e96c32edd2efba7456e8fc6668fa2f4203"
+      "sha256": "c257c7e1af32fca025052c0f21a5a9a1259c57b4258d2e692f398f8b490c5aa3"
     },
     {
       "path": "source/classic-idler-assembly/SOURCES.json",
@@ -10301,8 +10301,8 @@
     {
       "path": "source/classic-idler-assembly/runtime/gen2-dist/viewer.js",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
-      "bytes": 80465,
-      "sha256": "6612cbaabd680f0e1f84c985c52cbd5ce1f1902e15f878eeee226b06f1ea61d1"
+      "bytes": 83723,
+      "sha256": "4b78d91d89bc2e5709fbd1ed4f72768296fad24cde28cefc417a3f5e49d47252"
     },
     {
       "path": "source/connector-loaded-curved/CC-BY-SA-4.0.txt",
@@ -14866,7 +14866,7 @@
       "noticeScope": "SPDX:MIT",
       "path": "source/workbench-navigation/PREFERRED-SOURCE.json",
       "bytes": 4306,
-      "sha256": "968c76275df2d0212c5af12751923505b818dbf0e35192865b76b362b6207e2c"
+      "sha256": "43db2c731ee839fd6c4f8271658c1744d61c4b0951698c0eeab67dc526b5a736"
     },
     {
       "noticeScope": "SPDX:MIT",
@@ -15162,6 +15162,21 @@
       "noticeScope": "per-file-notices-no-repository-wide-grant",
       "bytes": 625,
       "sha256": "154f1a6669f44c0ffe2509c0e36c1aa52b3f7463ec2b05688d6f4f79746a8408"
+    },
+    {
+      "path": "dist/gen2/kit-cover-leads.js",
+      "bytes": 2266,
+      "sha256": "97a10078e0df04f19d138e791edd1d45d0a72cccac399bf67a43deb69d6463d3"
+    },
+    {
+      "path": "dist/gen2/kit-head-checks.js",
+      "bytes": 3440,
+      "sha256": "514c79e7b9b4838987a212903d55431e3f41dc7dae36e25ba96c388e7c955cd1"
+    },
+    {
+      "path": "dist/gen2/kit-head-covers.js",
+      "bytes": 5324,
+      "sha256": "f42bd338aeff96dffa63705d8fa7b89eb1c519a2eaab5a67790996273d5463ca"
     }
   ]
 }

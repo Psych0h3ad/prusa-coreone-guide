@@ -34,28 +34,52 @@ export function kitSensorConnectionsProgram(primary,primitive){
     })};
 }
 
+// Fitted free spans behind the lever cover. Handle fractions and bank
+// directions use each plug's local axes. Keep the factory lead-in, stock
+// length and straight terminal entry even when viewing the seated harness.
+const tucked={
+  lbFilamentLead:[
+    [.28,[.994774,.065950,-.077946]],[.36,[.865814,.496899,-.058805]],[.40,[.815988,.575594,-.053431]]
+  ],
+  lbLoadcellLead:[
+    [.12,[.720761,.367136,.587975]],[.36,[.714893,.417435,.560960]],
+    [.40,[.686552,.510539,.517683]],[.44,[.623686,.638151,.451418]]
+  ]
+};
 export function kitSensorWiring(viewer){
-  const index=FLOWS.build.steps.findIndex(s=>s.officialId===stepID),id='lbLoadcellLead';
-  let enabled=false,active=true,rec;
-  function restore(){
+  const index=FLOWS.build.steps.findIndex(s=>s.officialId===stepID);
+  const checkIndex=FLOWS.build.steps.findIndex(s=>s.officialId===1130803);
+  const records=new Map();
+  let enabled=false,active=true,packed=false;
+  function restore(id){
+    const rec=records.get(id);
     if(!rec)return;
+    records.delete(id);
     const e=viewer.fasteners.entities.get(id);
     if(e===rec.entity&&e.loadedCurved===rec.result&&canWriteLoadedCurvedPort(e)){
       const s=e.mesh.userData.flexState;
       e.lastKey='';e.update(s.from,s.to,s.t);
     }
-    rec=undefined;
   }
-  function dress(amount){
+  function restoreAll(){for(const id of records.keys())restore(id);}
+  function dress(id){
     const e=viewer.fasteners.entities.get(id);
-    if(!e?.mesh.visible||!e.loadedCurved||amount===0){restore();return;}
+    const amount=e?.mesh.userData.flexState?.amount??0;
+    const tuck=packed&&amount>=1;
+    if(!e?.mesh.visible||!e.loadedCurved||amount===0||(!tuck&&id==='lbFilamentLead')){restore(id);return;}
+    let rec=records.get(id);
     if(!canWriteLoadedCurvedPort(e))return;
     if(!rec||rec.entity!==e||rec.result!==e.loadedCurved){
       const source=e.loadedCurved;
       rec={entity:e,source,seeds:source.layout.layouts.map(l=>new T.Vector3().fromBufferAttribute(e.geometry.attributes.normal,l.outer))};
-    }else if(amount===rec.amount)return;
+      records.set(id,rec);
+    }else if(amount===rec.amount&&tuck===rec.tuck)return;
     const r=rec.source,inverse=r.nativeFrameMM.clone().invert();
     const curves=r.curves.map((c,i)=>{
+      if(tuck){
+        const [handle,direction]=tucked[id][i];
+        return new CurvedTermination(c.source,c.stockMM,r.nativeFrameMM,r.slots[i],c.prefixMM,handle,0,direction);
+      }
       // The outside conductor turns as J14 completes its axial approach. Its
       // longer tangent keeps the bend clear of the plug and the parked J2.
       const [start,end,turn,handleFraction]=[
@@ -74,19 +98,20 @@ export function kitSensorWiring(viewer){
     rec.result={...r,curves,measuredMM:curves.map(c=>c.measuredMM),
       stripPointsMM:curves.map(c=>c.getPointAt(1-1.7/c.getLength()).toArray()),
       coreEndsMM:curves.map(c=>c.getPointAt(1).toArray())};
-    rec.amount=amount;e.loadedCurved=rec.result;
+    rec.amount=amount;rec.tuck=tuck;e.loadedCurved=rec.result;
   }
   return {
     sync(s){
-      enabled=index>=0&&s.flow==='build'&&FLOWS.build.manualID===2454&&s.index>=index&&!s.explore;
-      if(!enabled)restore();
+      enabled=index>=0&&s.flow==='build'&&FLOWS.build.manualID===2454&&(s.index>=index||s.explore);
+      packed=checkIndex>=0&&(s.index>=checkIndex||s.explore);
+      if(!enabled)restoreAll();
     },
     follow(){
       if(!active||!enabled||viewer.disposed)return;
-      const amount=viewer.fasteners.entities.get('lbLoadcellLead')?.mesh.userData.flexState?.amount??0;
-      dress(amount);
+      dress('lbLoadcellLead');
+      dress('lbFilamentLead');
     },
-    retire(){restore();active=false;}
+    retire(){restoreAll();active=false;}
   };
 }
 

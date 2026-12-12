@@ -96,7 +96,7 @@ function updateMobile(){
 }
 function disableOperationUI(){
  for(const id of ['operation-play','operation-start','operation-end','operation-progress'])$('#'+id).disabled=true;
- $('#operation-play').textContent=t('再生');$('#operation-play').setAttribute('aria-pressed','false');$('#operation-position').textContent=t('写真で確認');$('#operation-title').textContent=t('この画面の説明と写真で確認できます。');
+ $('#board-compare').hidden=true;$('#operation-play').textContent=t('再生');$('#operation-play').setAttribute('aria-pressed','false');$('#operation-position').textContent=t('写真で確認');$('#operation-title').textContent=t('この画面の説明と写真で確認できます。');
 }
 function modelFailed(graphics=false){
  moduleLoading?.remove();moduleLoading=undefined;
@@ -301,6 +301,15 @@ $('#instructions').addEventListener('change',e=>{if(e.target.id==='handle-varian
 $('#modal').addEventListener('change',e=>{if(!reviewIsCurrent())return;if(e.target.id==='review-variant'&&current().chooseVariant){state.build.variant=e.target.value;$('#modal').close();go(state[state.flow].index);return;}if(e.target.dataset.reviewCheck!==undefined)setStepCheck(Number(e.target.dataset.reviewCheck),e.target.checked);});
 $('#previous').onclick=()=>go(state[state.flow].index-1,-1);$('#next').onclick=()=>go(state[state.flow].index+1);$('#help').onclick=help;$('#about').onclick=about;$('#library-nav').onclick=library;$('#workspace-nav').onclick=()=>$('#workspace').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
 $('#modal-close').onclick=()=>$('#modal').close();$('#modal').addEventListener('click',e=>{if(e.target!==$('#modal'))return;const r=$('#modal').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('#modal').close();});
+$('#board-compare').onclick=()=>{
+ if(!viewer?.operationScene?.plan.boardInspection||!viewer.sceneActors?.length)return;
+ const actors=viewer.sceneActors,fromPort=actors[viewer.activeOperation]?.checkSocket;
+ const index=actors.findIndex(a=>fromPort?!a.checkSocket:a.checkSocket===viewer.lastSocket);
+ viewer.manualCamera=false;
+ viewer.seek((Math.max(index,0)+.5)/actors.length);
+ viewer.resetCamera();
+ syncSharedLocation();
+};
 $('#operation-play').onclick=()=>{viewer?.togglePlayback();syncSharedLocation();};
 $('#operation-start').onclick=()=>{viewer?.seek(0);syncSharedLocation();};
 $('#operation-end').onclick=()=>{viewer?.seek(1);syncSharedLocation();};

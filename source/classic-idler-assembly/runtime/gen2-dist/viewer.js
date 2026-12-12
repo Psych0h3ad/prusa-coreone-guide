@@ -136,6 +136,7 @@ export class PrinterViewer{
   const pmrem=new THREE.PMREMGenerator(this.renderer);const room=new RoomEnvironment();try{this.environmentTarget=pmrem.fromScene(room,.04);this.scene.environment=this.environmentTarget.texture;}finally{room.dispose();pmrem.dispose();}
   const floor=new THREE.Mesh(new THREE.PlaneGeometry(4000,4000),new THREE.ShadowMaterial({opacity:.16}));floor.rotation.x=-Math.PI/2;floor.position.y=-.65;floor.receiveShadow=true;this.scene.add(floor);
   const grid=new THREE.GridHelper(2400,80,0xd4d8cc,0xe2e5db);grid.position.y=-.5;grid.material.transparent=true;grid.material.opacity=.34;this.scene.add(grid);
+  this.workSurface=[floor,grid];
   this.printer=new THREE.Group();this.printer.rotation.x=-Math.PI/2;this.printer.scale.setScalar(1000);this.scene.add(this.printer);
   this.arrowLayer=new THREE.Group();this.scene.add(this.arrowLayer);
   this.workDetail=new WorkDetail(container);
@@ -358,6 +359,7 @@ export class PrinterViewer{
   this.operationScene=gen2IdlerScene(this,this.operationScene,state,FLOWS[state.flow].steps[state.index],FLOWS.build);
   if(this.kitRailStock)this.operationScene=withKitRailWiring(this.kitRailStock,this.operationScene,FLOWS.build.steps[state.index]);
   const scene=this.operationScene;
+  for(const object of this.workSurface)object.visible=scene.full||!scene.plan.guidedInspection;
   this.solidNodes=new Set(this.director.resolve(scene.plan.solidRefs||[]));
   this.fasteners.restore(scene.flexStates);
   this.printer.rotation.set(-Math.PI/2,0,0);
@@ -384,7 +386,7 @@ export class PrinterViewer{
   if(!this.rearSupports){this.rearSupports=createRearSupports();this.printer.add(this.rearSupports);}
   this.rearSupports.visible=scene.plan.pose==='printer-back';
   if(scene.plan.pose==='printer-back')this.printer.rotation.set(Math.PI,0,0);
-  this.sceneActors=[];this.activeOperation=0;this.lastOperationFocus=undefined;this.lastFocusSettled=false;this.operationProgress=scene.actors.length?0:1;this.autoplayPending=scene.actors.length>0&&!reduced;
+  this.sceneActors=[];this.activeOperation=0;this.lastOperationFocus=undefined;this.lastFocusSettled=false;this.operationProgress=scene.actors.length?0:1;this.autoplayPending=scene.actors.length>0&&!reduced&&!scene.plan.guidedInspection;
   this.clearGuides();
   for(const [key,g] of Object.entries(this.groups)){g.position.copy(g.userData.base);g.rotation.z=0;g.visible=key!=='alternate';g.userData.highlight=false;}
   const visible=new Set(scene.visible);this.inspectionNodes=new Set(this.director.resolve(scene.plan.inspectRefs||[]));
@@ -457,7 +459,11 @@ export class PrinterViewer{
   }
   this.sceneActors.forEach((actor,i)=>{
    const guide=new THREE.Group();this.arrowLayer.add(guide);this.guideGroups.push(guide);if(this.operationScene.plan.gen2Pulley)return;
-   if(actor.attentionBounds){const region=operationRegion(this.director.resolve(actor.attentionRefs),actor.attentionBounds);if(region){if(actor.inspection)region.material.opacity=.18;guide.add(region);}}
+   if(actor.attentionBounds){
+    const targets=actor.checkSocket?actor.nodes.filter(m=>m.userData.connector===actor.checkSocket):this.director.resolve(actor.attentionRefs);
+    const region=operationRegion(targets,actor.attentionBounds);
+    if(region){if(actor.inspection)region.material.opacity=.18;guide.add(region);}
+   }
    if(actor.flex){
     const bayLock=this.operationScene.plan.chapter===6&&this.operationScene.plan.step===56&&actor.flex.includes('box4');
     for(const points of this.fasteners.guides(actor)){
@@ -478,7 +484,10 @@ export class PrinterViewer{
    if(actor.inspection&&actor.attentionBounds){
     // A check identifies a connector; an insertion arrow would imply movement.
     // Keep the actual socket and its cavity visible inside a light dashed frame.
-    const b=actor.attentionBounds,y=b[4]+.3,points=[[b[0],y,b[2]],[b[3],y,b[2]],[b[3],y,b[5]],[b[0],y,b[5]],[b[0],y,b[2]]].map(p=>vec(p).multiplyScalar(.001).applyMatrix4(this.printer.matrixWorld));
+    const b=actor.attentionBounds,side=actor.inspectionPlane==='yz';
+    const a=side?b[1]:b[0],c=side?b[4]:b[3];
+    const points=[[a,b[2]],[c,b[2]],[c,b[5]],[a,b[5]],[a,b[2]]].map(([u,z])=>
+     vec(side?[(b[0]+b[3])/2,u,z]:[u,b[4]+.3,z]).multiplyScalar(.001).applyMatrix4(this.printer.matrixWorld));
     const outline=new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),new THREE.LineDashedMaterial({color:0xfd5000,dashSize:1.4,gapSize:.8,depthTest:false,depthWrite:false}));outline.computeLineDistances();outline.userData.ownedGeometry=true;outline.renderOrder=22;guide.add(outline);
     const el=document.createElement('div');el.className='operation-callout';el.textContent=`${sourceIndex(actor,i)+1}  ${actor.label}`;document.getElementById('hotspots').append(el);this.guideLabels.push({el,point:vec(actor.anchors[0]).multiplyScalar(.001).applyMatrix4(this.printer.matrixWorld),index:i});return;
    }
@@ -550,11 +559,23 @@ export class PrinterViewer{
   const play=document.getElementById('operation-play');if(play){play.disabled=!enabled;play.textContent=tr(this.playing?'一時停止':this.operationProgress>=1?'もう一度再生':'再生');play.setAttribute('aria-pressed',String(!!this.playing));}
   const slider=document.getElementById('operation-progress');if(slider){slider.disabled=!enabled;slider.value=String(Math.round((this.operationProgress||0)*1000));}
   for(const id of ['operation-start','operation-end']){const e=document.getElementById(id);if(e)e.disabled=!enabled;}
-  set('operation-position',enabled?`${sourceIndex(actor,this.activeOperation||0)+1} / ${this.operationScene?.plan.actors?.length||this.sceneActors.length}`:this.operationScene?.plan.seatedFlex?'3Dモデル':'写真で確認');
+  const plan=this.operationScene?.plan;
+  const panel=document.getElementById('operation-panel');
+  if(panel){
+   const mode=actor?.checkSocket?'ports':plan?.boardInspection&&enabled?'harness':plan?.guidedInspection&&enabled?'parts':plan?.chapterPause&&!this.operationScene.full?'pause':'';
+   if(panel.dataset.inspection!==mode)panel.dataset.inspection=mode;
+   const compare=document.getElementById('board-compare');
+   if(compare){
+    compare.hidden=mode!=='ports'&&mode!=='harness';
+    if(!compare.hidden)set('board-compare',mode==='ports'?'配線を見る':'端子に戻る');
+    if(mode==='ports')this.lastSocket=actor.checkSocket;
+   }
+  }
+  set('operation-position',enabled?`${sourceIndex(actor,this.activeOperation||0)+1} / ${plan?.actors?.length||this.sceneActors.length}`:plan?.chapterPause&&!this.operationScene.full?'':plan?.seatedFlex?'3Dモデル':'写真で確認');
   set('operation-title',enabled?(clipStageLabel(this,actor)||actor.label):this.operationScene?.plan.seatedFlex?'LoveBoard':this.operationScene?.plan.note||'公式手順を確認してください。');
   const connector=document.getElementById('operation-connector'),connectorState=actor?.flex?.map(id=>this.fasteners.entities.get(id)?.mesh.userData.flexState).find(s=>s?.connectorPhase),notice=currentLanguage()==='ja'&&enabled?connectorNotice(actor,this.operationProgress>=1,connectorState):null;
   if(connector){connector.hidden=!notice;if(notice){const label=connector.querySelector('a'),body=connector.querySelector('span');label.textContent=notice.title;label.href=notice.url;label.title=`メーカーの資料：${notice.part}`;body.textContent=notice.body;}}
-  set('stage-hint',this.operationScene?.full?'完成形':this.operationScene?.plan.handheld?'LoveBoard一式を手に持って配線する':this.operationScene?.plan.workspace==='printer'?(this.state?.flow==='upgrade'?'本体での作業':'本体への取り付け'):'作業台でサブアセンブリを組み立て');
+  set('stage-hint',this.operationScene?.full?'完成形':plan?.workspace==='head-parts'?'カバーやねじを選んで確認':actor?.checkSocket?'配線を隠して端子の位置を表示':plan?.boardInspection?'カバーを付ける前の配線':plan?.chapterPause?'Nextruderの完成形':this.operationScene?.plan.handheld?'LoveBoard一式を手に持って配線する':this.operationScene?.plan.workspace==='printer'?(this.state?.flow==='upgrade'?'本体での作業':'本体への取り付け'):'作業台でサブアセンブリを組み立て');
  }
  togglePlayback(){if(!this.sceneActors?.length)return false;this.autoplayPending=false;if(this.playing){this.playing=false;this.updateOperationUI(true);return false;}return this.playStep(false);}
  playOperation(requested){const index=this.sceneActors?.findIndex((actor,i)=>sourceIndex(actor,i)===requested);if(!this.loaded||index===undefined||index<0)return false;this.seek(index/this.sceneActors.length);this.playStep(false);return true;}
@@ -586,7 +607,11 @@ export class PrinterViewer{
  }else{b.expandByScalar(actor.focusPadding??plan?.operationPadding??(actor.flex?18:35));this.controls.minDistance=actor.focusMinDistance??140;}
  const guided=actor.camera||plan?.operationCamera;const direction=connectorDirection||(!settled&&actor.cameraDirectionCAD?vec(actor.cameraDirectionCAD).transformDirection(this.printer.matrixWorld):rearWorkingDirection(guided?viewDirection(guided).normalize():plan?.pose==='printer-back'?vec([plan.step===45?-1000:1000,80,-1200]).normalize():view?viewDirection(view).normalize():this.camera.position.clone().sub(this.controls.target).normalize(),plan));this.moveCamera(frameBox(b,direction,this.camera.fov,this.camera.aspect,1.2,single&&!settled?actor.connectorMinDistance??28:actor.focusMinDistance??140),instant);}
  seek(progress){this.playing=false;this.autoplayPending=false;this.setProgress(progress);const settled=!!(this.operationProgress===1&&this.operationScene?.plan.settledFocus);if((this.sceneActors?.[this.activeOperation]?.flex||this.sceneActors?.[this.activeOperation]?.focusMotion)&&(this.lastOperationFocus!==this.activeOperation||settled!==this.lastFocusSettled))this.focusOperation(this.activeOperation);this.updateOperationUI(true);}
- applyMaterials(){if(!this.director)return;const operationCutaway=new Set(this.director.resolve(this.sceneActors?.[this.activeOperation]?.transparentRefs||[]));for(const mesh of this.meshes){const key=mesh.userData.part;const g=this.groups[key];const mats=Array.isArray(mesh.material)?mesh.material:[mesh.material];for(const m of mats){if(m.emissive){m.emissive.set(!mesh.userData.preserveColours&&(mesh.userData.active||g.userData.highlight)?'#fd5000':'#000000');m.emissiveIntensity=this.inspectionNodes?.has(mesh)?.55:this.selected===key ? .35 : .12;}const ext=['sideLeft','sideRight','back','top','door','windowLeft','windowRight'].includes(key);if(m.userData.originalColor){m.color.copy(m.userData.originalColor);if(mesh.userData.active&&!mesh.userData.preserveColours)m.color.lerp(highlightColor,this.inspectionNodes?.has(mesh)?.72:.28);}const base=m.userData.originalOpacity??1,inspectionCut=this.inspectionNodes?.size&&!this.inspectionNodes.has(mesh),cutaway=this.operationScene?.plan.contextOpacity,head=mesh.userData.cadPath?.includes(788)||['mainPlate','pgAssembly','pgRing','idlerBearing1','idlerBearing2','idlerPin1','idlerPin2','loveBoard','loveMainPlug','hotend','hotendLeads'].includes(key);const inspectCut=this.operationScene?.plan.transparentRefs?.some(id=>mesh.userData.cadPath?.includes(id))||this.operationScene?.plan.inspectBoard&&!['loveBoard','loveMainPlug','hotend','hotendLeads'].includes(key);m.opacity=operationCutaway.has(mesh)?Math.min(base,.08):this.solidNodes?.has(mesh)||this.inspectionNodes?.has(mesh)?base:inspectionCut?Math.min(base,.045):inspectCut&&!this.operationScene.full?.08:cutaway&&!this.operationScene.full&&!head?Math.min(base,cutaway):this.ghost&&ext?Math.min(base,.055):base;m.transparent=m.opacity<1;m.depthWrite=m.opacity>=.3;}}syncChamberFanAnatomy(this);syncPartMarkings(this.partMarkings,this.state);this.dirty=true;}
+ applyMaterials(){if(!this.director)return;const operationCutaway=new Set(this.director.resolve(this.sceneActors?.[this.activeOperation]?.transparentRefs||[]));for(const mesh of this.meshes){const key=mesh.userData.part;const g=this.groups[key];const mats=Array.isArray(mesh.material)?mesh.material:[mesh.material];for(const m of mats){if(m.emissive){m.emissive.set(!mesh.userData.preserveColours&&(mesh.userData.active||g.userData.highlight)?'#fd5000':'#000000');m.emissiveIntensity=this.inspectionNodes?.has(mesh)?.55:this.selected===key ? .35 : .12;}const ext=['sideLeft','sideRight','back','top','door','windowLeft','windowRight'].includes(key);if(m.userData.originalColor){m.color.copy(m.userData.originalColor);if(mesh.userData.active&&!mesh.userData.preserveColours)m.color.lerp(highlightColor,this.inspectionNodes?.has(mesh)?.72:.28);}const base=m.userData.originalOpacity??1,inspectionCut=this.inspectionNodes?.size&&!this.inspectionNodes.has(mesh),cutaway=this.operationScene?.plan.contextOpacity,head=mesh.userData.cadPath?.includes(788)||['mainPlate','pgAssembly','pgRing','idlerBearing1','idlerBearing2','idlerPin1','idlerPin2','loveBoard','loveMainPlug','hotend','hotendLeads'].includes(key);const inspectCut=this.operationScene?.plan.transparentRefs?.some(id=>mesh.userData.cadPath?.includes(id))||this.operationScene?.plan.inspectBoard&&!['loveBoard','loveMainPlug','hotend','hotendLeads'].includes(key);m.opacity=operationCutaway.has(mesh)?Math.min(base,.08):this.solidNodes?.has(mesh)||this.inspectionNodes?.has(mesh)?base:inspectionCut?Math.min(base,.045):inspectCut&&!this.operationScene.full?.08:cutaway&&!this.operationScene.full&&!head?Math.min(base,cutaway):this.ghost&&ext?Math.min(base,.055):base;
+    // Three caches a different shader for opaque materials. Recompile only
+    // when a cover enters or leaves a see-through inspection.
+    if(m.transparent!==(m.opacity<1)){m.transparent=m.opacity<1;m.needsUpdate=true;}
+    m.depthWrite=m.opacity>=.3;}}syncChamberFanAnatomy(this);syncPartMarkings(this.partMarkings,this.state);this.dirty=true;}
  setGhost(value){this.ghost=value;this.applyMaterials();}
  setLabels(value){this.labels=value;document.getElementById('hotspots').hidden=!value;this.setProgress(this.operationProgress);this.dirty=true;}
  setDoor(value){this.doorOpen=value;this.dirty=true;}
@@ -600,7 +625,7 @@ export class PrinterViewer{
   if(instant||reduced){this.cameraTween=null;this.camera.position.copy(pose.position);this.controls.target.copy(pose.target);this.controls.update();}else this.cameraTween={from:this.camera.position.clone(),to:pose.position,fromT:this.controls.target.clone(),toT:pose.target,start:performance.now()};this.dirty=true;
  }
  setView(view,instant=false,guided=false){clearElectronicsTie(this);clearAssemblyTeachingCamera(this);clearTieWorkingViewOffset(this);clearMainLoomCutViewOffset(this);clearPulleyViewOffset(this);clearMainPlugViewOffset(this);if(!guided)this.holdCamera();this.currentView=view;
-  if(guided&&!this.manualCamera&&!this.operationScene?.full&&this.sceneActors?.[this.activeOperation||0]?.connectorContext){
+  if(guided&&!this.manualCamera&&!this.operationScene?.full&&(this.operationScene?.plan.guidedInspection||this.operationScene?.plan.sourceStepID===1130838||this.sceneActors?.[this.activeOperation||0]?.connectorContext)){
    this.focusOperation(this.activeOperation||0,instant,view);return;
   }
   if(focusOriginalBedMountView(this,view,instant))return;if(guided&&focusAssemblyTeachingCamera(this,this.activeOperation||0,instant))return;if(guided&&focusTieWorkingView(this,this.activeOperation||0,instant))return;if(guided&&view==='main-loom-cut-working'&&focusMainLoomCutView(this,this.activeOperation||0,instant))return;const desk=guided&&this.operationScene?.plan.gen2Pulley;const direction=desk?vec([desk.side==='X'?-.40:.40,-1,-.75]).transformDirection(this.printer.matrixWorld):rearWorkingDirection(viewDirection(view),this.operationScene?.plan);const box=this.sceneBounds||this.defaultBounds||new THREE.Box3(vec([-230,0,-280]),vec([230,580,280]));this.moveCamera(frameBox(box,direction,this.camera.fov,this.camera.aspect,1.2,this.operationScene?.plan.viewMinDistance??140),instant);}
@@ -616,7 +641,40 @@ export class PrinterViewer{
   this.moveCamera(frameBox(box,direction,this.camera.fov,this.camera.aspect));this.select(key,specific);return true;
  }
  select(key,specific){this.selected=key;for(const [k,g]of Object.entries(this.groups))g.userData.highlight=k===key;this.applyMaterials();this.onSelect?.(key,specific);}
- pick(e){const rect=this.renderer.domElement.getBoundingClientRect();this.pointer.set((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);this.raycaster.setFromCamera(this.pointer,this.camera);const hits=this.raycaster.intersectObjects([...this.meshes,...(this.chamberFanAnatomy?.pickTargets||[])],false).filter(h=>visibleInScene(h.object));const hit=hits.find(h=>!h.object.userData.glass)||hits[0];if(hit){const owner=this.chamberFanAnatomy?.selectionOwners.get(hit.object)||hit.object;this.select(owner.userData.part,owner);}}
+ pick(e){
+  const rect=this.renderer.domElement.getBoundingClientRect();
+  this.pointer.set((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);
+  this.raycaster.setFromCamera(this.pointer,this.camera);
+  const actor=this.sceneActors?.[this.activeOperation];
+  const tray=this.operationScene?.plan.workspace==='head-parts'&&this.sceneActors?.length;
+  if(actor?.checkSocket||tray){
+   const nodes=tray?this.sceneActors.flatMap(a=>a.nodes):actor.nodes;
+   const hit=this.raycaster.intersectObjects(nodes,false).find(h=>visibleInScene(h.object));
+   let target=hit?.object;
+   // A bolt head can cover only a few CSS pixels on a phone. Allow a touch
+   // just beside it, without changing a direct hit on a neighbouring part.
+   if(!target&&tray){
+    let nearest=22;
+    for(const mesh of nodes){
+     if(!visibleInScene(mesh))continue;
+     const p=new THREE.Box3().setFromObject(mesh).getCenter(new THREE.Vector3()).project(this.camera);
+     const distance=Math.hypot((p.x-this.pointer.x)*rect.width/2,(p.y-this.pointer.y)*rect.height/2);
+     if(p.z>=-1&&p.z<=1&&distance<nearest){nearest=distance;target=mesh;}
+    }
+   }
+   if(!target)return;
+   const socket=target.userData.connector;
+   const index=this.sceneActors.findIndex(a=>tray?a.nodes.includes(target):socket&&a.checkSocket===socket);
+   if(index>=0){
+    if(tray)this.manualCamera=false;
+    this.seek((index+.5)/this.sceneActors.length);
+   }
+   return;
+  }
+  const hits=this.raycaster.intersectObjects([...this.meshes,...(this.chamberFanAnatomy?.pickTargets||[])],false).filter(h=>visibleInScene(h.object));
+  const hit=hits.find(h=>!h.object.userData.glass)||hits[0];
+  if(hit){const owner=this.chamberFanAnatomy?.selectionOwners.get(hit.object)||hit.object;this.select(owner.userData.part,owner);}
+ }
  async playStep(restart=true){
   if(!this.loaded||!this.sceneActors?.length)return false;
   this.autoplayPending=false;
@@ -657,8 +715,16 @@ export class PrinterViewer{
  renderFrame(){
   const info=this.renderer.info,autoReset=info?.autoReset,wasDetail=this.workDetail?.visible;
   if(info){info.reset();info.autoReset=false;}
+  // Expose socket faces for identification without changing the installation
+  // state. The harness check immediately following uses the same wired board.
+  const actor=this.sceneActors?.[this.activeOperation];
+  const hidden=actor?.checkSocket?this.meshes.filter(m=>m.visible&&m.userData.part!=='loveBoard'):null;
+  if(hidden)for(const mesh of hidden)mesh.visible=false;
   try{if(!(this.clipPassage||=new ClipPassage()).render(this)){this.renderer.render(this.scene,this.camera);this.workDetail?.render(this);}}
-  finally{if(info)info.autoReset=autoReset;}
+  finally{
+   if(hidden)for(const mesh of hidden)mesh.visible=true;
+   if(info)info.autoReset=autoReset;
+  }
   if(wasDetail!==this.workDetail?.visible)this.calloutLayout=null;
  }
  saveImage(){this.renderFrame();const a=document.createElement('a');a.href=this.renderer.domElement.toDataURL('image/png');a.download='Prusa-CORE-One-Assembly.png';a.click();}

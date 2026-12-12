@@ -1,3 +1,4 @@
+import {coverLead} from './kit-cover-leads.js';
 import {createRetainedLane} from './kit-native-heater-clip.js';
 import {clipClock} from './kit-clip-passage.js';
 // SPDX-License-Identifier: MIT
@@ -42,6 +43,8 @@ export function createKitHotendLeads(viewer,heaterOwners){
   return {id,e,g,mesh,update,r,layout:r?.layout,attributes,index,indices,owner,stagesRef,pointRefs,numbers,stock,radius,sourceFrame,source,M,wire:wire%2,cache:null,report:null,written:false,solves:0,hits:0};
  });
  let active=true,enabled=false,connecting=false,installed=false;
+ const checkIndex=FLOWS.build.steps.findIndex(step=>step.officialId===1130803);
+ let tucked=false;
  const connectionIndex=FLOWS.build.steps.findIndex(step=>step.officialId===1130653);
  const j1Inverse=molexSocketFrame('J1').invert();
  function owns(c){
@@ -130,9 +133,10 @@ export function createKitHotendLeads(viewer,heaterOwners){
  // Lazily build the two installed lanes on the source-owned geometry. Rigid ends
  // and plug vertices keep their seated bytes. The prep owner keeps its parked input.
  function seated(c){
-
-  if(c.seatedLane)return c.seatedLane;
-  const curve=installedCurve(c);
+  const packed=tucked&&c.r;
+  const key=packed?'coverLane':'seatedLane';
+  if(c[key])return c[key];
+  const curve=packed?coverLead(installedCurve(c),c.wire):installedCurve(c);
   if(c.r){
    // Use the same tube frames on the last moving frame and on later steps.
    // Keep both annular end caps in phase with their jacket and copper rings.
@@ -142,7 +146,7 @@ export function createKitHotendLeads(viewer,heaterOwners){
    const end=c.layout.layouts[0].frame*3;
    for(const name of ['position','normal'])
     arrays[name].set(c.attributes[name].array.subarray(0,end));
-   return c.seatedLane={arrays,curve};
+   return c[key]={arrays,curve};
   }
   const identity=new T.Matrix4();
   draw(c,curve,identity,32/256*c.stock,10/256*c.stock);
@@ -261,6 +265,9 @@ export function createKitHotendLeads(viewer,heaterOwners){
   sync(state){const flow=FLOWS[state.flow],step=flow?.steps[state.index],next=active&&state.flow==='build'&&flow.manualID===2454&&!state.explore&&state.comparison!=='before'&&stages.has(step?.officialId);const later=active&&state.flow==='build'&&flow.manualID===2454&&!state.explore&&state.comparison!=='before'&&state.index>connectionIndex;
    if((enabled||installed)&&!next&&!later)for(const c of records)restore(c);
 
+   const pack=later&&checkIndex>=0&&state.index>=checkIndex;
+   if(tucked!==pack)for(const c of records)if(c.r)c.versions=null;
+   tucked=pack;
    enabled=next;installed=later;connecting=next&&step.officialId===1130653;},
   follow(){
    if(!active||(!enabled&&!installed))return;
@@ -272,6 +279,6 @@ export function createKitHotendLeads(viewer,heaterOwners){
     write(c);
    }
   },
-  retire(){if(!active)return;for(const c of records){restore(c);c.cache=null;c.seatedLane=null;c.fittedCurve=null;}enabled=false;active=false;}
+  retire(){if(!active)return;for(const c of records){restore(c);c.cache=null;c.coverLane=null;c.seatedLane=null;c.fittedCurve=null;}enabled=false;active=false;}
  };
 }

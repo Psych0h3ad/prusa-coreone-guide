@@ -1,7 +1,9 @@
 import {headers} from './public-headers.js';
 import {integrity} from './public-integrity.js';
 
-const response=await fetch(new URL('../locales/gen2-community-ja.json',import.meta.url),{integrity:integrity.ja});
+const url=new URL('../locales/gen2-community-ja.json',import.meta.url);
+url.searchParams.set('v',integrity.ja);
+const response=await fetch(url,{integrity:integrity.ja});
 if(!response.ok) throw Error('Cannot load the public Japanese assembly guide');
 const japanese=await response.json();
 
