@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) CORE One Community Guide contributors
 // Bounded retries for idempotent local model inputs. Parsing failures are final.
+import {readBinary} from './packed-binary.js';
 const transient=new Set([408,425,429,500,502,503,504]);
 export class AssetRequestError extends Error{
  constructor(url,status,attempts,cause){super(`Model input request failed (${status??'network'}, ${attempts} attempts): ${url}`,cause?{cause}:undefined);this.name='AssetRequestError';this.url=String(url);this.status=status??null;this.attempts=attempts;}
@@ -34,4 +35,8 @@ async function request(url,kind,{signal,onRetry,fetcher=globalThis.fetch,wait=pa
  }
 }
 export const requestAssetJSON=(url,options)=>request(url,'json',options);
-export const requestAssetBuffer=(url,options)=>request(url,'buffer',options);
+export const requestAssetBuffer=(url,options)=>{
+ const original=()=>request(url,'buffer',options);
+ if(options?.fetcher)return original();
+ return readBinary(url,original,options?.signal);
+};

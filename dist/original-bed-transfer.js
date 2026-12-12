@@ -23,26 +23,38 @@ export function keepLeadColour(v,mesh){
   (isBedLead(mesh)||['xbBedPlusLug','xbBedMinusLug'].includes(mesh.userData.component));
 }
 const loosePackets=new WeakMap();
+const lugNames=new Set(['xbBedMinusLug','xbBedPlusLug','xbBedMinusFixedLug','xbBedPlusFixedLug']);
 function restoreLoosePacket(v){
  const packet=loosePackets.get(v);
  if(!packet)return;
  for(const row of packet){
   const {geometry,source,folded}=row,attrs=geometry.attributes;
-  if(attrs.position.array!==folded.position)continue;
   for(const key of ['position','normal']){
+   if(attrs[key].array!==folded[key])continue;
    attrs[key].array=source[key];
    attrs[key].needsUpdate=true;
+   if(key==='position'){
+    row.version=attrs.position.version;
+    geometry.boundingBox=source.box;geometry.boundingSphere=source.sphere;
+   }else row.normalVersion=attrs.normal.version;
   }
-  row.version=attrs.position.version;
-  geometry.boundingBox=source.box;geometry.boundingSphere=source.sphere;
  }
  if(!(looseTransfer(v)||resting(v))||!selected(v))loosePackets.delete(v);
 }
 
-function foldLoosePacket(v,height){
+function currentSource(row){
+ const {geometry,position,normal,source}=row;
+ return row.mesh.geometry===geometry&&geometry.attributes.position===position&&geometry.attributes.normal===normal&&
+  position.array===source.position&&normal.array===source.normal&&position.version===row.version&&normal.version===row.normalVersion;
+}
+function foldLoosePacket(v,height,leads){
  let packet=loosePackets.get(v);
- if(!packet||packet.some(row=>row.mesh.geometry!==row.geometry||row.geometry.attributes.position.array!==row.source.position||row.geometry.attributes.position.version!==row.version)){
-  packet=v.meshes.filter(isBedLead).map(captureLead);
+ if(!packet||packet.length!==leads.length||packet.some((row,i)=>row.mesh!==leads[i]||!currentSource(row))){
+  const previous=packet;
+  packet=leads.map(mesh=>{
+   const row=previous?.find(r=>r.mesh===mesh);
+   return row&&currentSource(row)?row:captureLead(mesh);
+  });
   loosePackets.set(v,packet);
  }
  if(!packet.some(row=>row.id==='bedWire')||packet.some(row=>!row.ready))return null;
@@ -70,17 +82,25 @@ export function detachedBedDatum(v,bed,box){
 }
 export function followDetachedBedPacket(v){
  if(!selected(v))return;
- const bed=v.meshes.find(m=>m.userData.cadIndex===659),now=toPrinter(v,bed),sourceFrame=authored(v,bed);
+ const bedOnly=viewerBedOnly(v),leads=[],members=[];
+ let bed;
+ for(const mesh of v.meshes){
+  const {cadIndex,component,flexId}=mesh.userData;
+  if(!bed&&cadIndex===659)bed=mesh;
+  if(isBedLead(mesh)){
+   leads.push(mesh);
+   if(!bedOnly||flexId!=='rgbWire')members.push(mesh);
+  }else if(lugNames.has(component))members.push(mesh);
+ }
+ const now=toPrinter(v,bed),sourceFrame=authored(v,bed);
  // This source primitive translates the complete carrier along its insertion
  // axis. Copy its authored linear frame; do not manufacture tiny rotations by
  // multiplying a matrix by a numerically computed inverse of that same frame.
  for(const i of[0,1,2,3,4,5,6,7,8,9,10,11,15])if(!Object.is(now.elements[i],sourceFrame.elements[i]))throw Error('Detached bed packet requires its audited translation-only carrier primitive');
  const delta=new T.Matrix4().makeTranslation(now.elements[12]-sourceFrame.elements[12],now.elements[13]-sourceFrame.elements[13],now.elements[14]-sourceFrame.elements[14]);
- const loosePose=(looseTransfer(v)||resting(v))?foldLoosePacket(v,delta.elements[14]*1000):null;
- const skins=viewerBedOnly(v)?['bedWire','bedNtcAssembly','xbBedMinus','xbBedPlus']:['bedWire','rgbWire','bedNtcAssembly','xbBedMinus','xbBedPlus'];
- const lugNames=['xbBedMinusLug','xbBedPlusLug','xbBedMinusFixedLug','xbBedPlusFixedLug'];
- for(const mesh of v.meshes){
-  const skin=skins.includes(mesh.userData.flexId),lug=lugNames.includes(mesh.userData.component);if(!skin&&!lug)continue;
+ const loosePose=(looseTransfer(v)||resting(v))?foldLoosePacket(v,delta.elements[14]*1000,leads):null;
+ for(const mesh of members){
+  const skin=isBedLead(mesh),lug=lugNames.has(mesh.userData.component);
   const parent=toPrinter(v,mesh.parent),source=skin?new T.Matrix4().compose(mesh.userData.restPosition,mesh.userData.restQuaternion,mesh.scale):mesh.matrix.clone();
   if(lug){mesh.updateMatrix();source.copy(mesh.matrix);}
   if(loosePose&&lug&&!mesh.userData.component.endsWith('FixedLug')){
@@ -89,7 +109,7 @@ export function followDetachedBedPacket(v){
   }
   // This audited primitive is a translation. Preserve the actual writer's
   // quaternion/scale; repeated affine decomposition drifts borrowed lug frames.
-  if(viewerBedOnly(v)){
+  if(bedOnly){
   const localDelta=new T.Vector3(delta.elements[12],delta.elements[13],delta.elements[14]).applyMatrix3(new T.Matrix3().setFromMatrix4(parent.clone().invert()));
   if(skin){mesh.position.copy(mesh.userData.restPosition);mesh.quaternion.copy(mesh.userData.restQuaternion);}
   mesh.position.add(localDelta);

@@ -1,3 +1,4 @@
+import {loadPackedSTL} from './packed-binary.js';
 import * as THREE from 'three';
 import {STLLoader} from './vendor/STLLoader.js';
 import {smoothCreases} from './surface-geometry.js?v=20261111-94';
@@ -14,7 +15,7 @@ export async function createXYMountParts(sourceMeshes){
   const m=new THREE.Mesh(source.geometry,source.material.clone());m.position.fromArray(center).multiplyScalar(.001);
   m.userData={part:'xy',component:`xyMount${side}${suffix}`,componentOnly:true,cadName:`${side} motor-mount pulley ${suffix} / solid ${solid+1}`,preserveCadName:true,sourceSolid:solid,xyMountOwnerCAD:f.mount,officialProductIDS:2245,officialSource:source.userData.officialSource,geometryProvenance:'Exact existing Pulley-A10 complete3-solid CAD; Original/Plus common spare compatibility via official product2245. No Gen2 hardware identity claim.',assemblyPrimitive:'xy-mount-374'};meshes.push(m);
  }
- const stl=await new STLLoader().loadAsync('./assets/xy-mount/assembly-multi-tool-r2.stl');
+ const stl=await loadPackedSTL(new STLLoader(),'./assets/xy-mount/assembly-multi-tool-r2.stl');
  ownedGeometry.push(stl);
  stl.translate(...XY_TOOL_SOURCE_FRAME.map(x=>-x));stl.applyMatrix4(new THREE.Matrix4().makeBasis(new THREE.Vector3(0,0,1),new THREE.Vector3(-1,0,0),new THREE.Vector3(0,-1,0)));stl.scale(.001,.001,.001);smoothCreases(stl);
  const tool=new THREE.Mesh(stl,material);tool.position.fromArray(XY_MOUNT_FRAMES.right.pair).multiplyScalar(.001);tool.userData={part:'xy',component:'xyMountAssemblyTool',componentOnly:true,toolOnly:true,cadName:'Assembly Multi Tool R2 (official STL)',preserveCadName:true,officialSource:'https://www.printables.com/model/1167816',officialFileID:5506949,license:'GPL-2.0',assemblyPrimitive:'xy-mount-374'};meshes.push(tool);

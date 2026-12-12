@@ -1,17 +1,69 @@
 const words={
- ja:['動作を選択','再生し直す','この動作をもう一度再生'],
- en:['Choose an action','Replay','Replay this action'],
- cs:['Vybrat úkon','Znovu','Přehrát tento úkon znovu'],
- de:['Aktion auswählen','Wiederholen','Diese Aktion wiederholen']
+ ja:['動作を選択','再生し直す','この動作をもう一度再生','再生速度'],
+ en:['Choose an action','Replay','Replay this action','Playback speed'],
+ cs:['Vybrat úkon','Znovu','Přehrát tento úkon znovu','Rychlost přehrávání'],
+ de:['Aktion auswählen','Wiederholen','Diese Aktion wiederholen','Wiedergabegeschwindigkeit']
 };
+const speedOptions=['0.5','1','2','5','10','11'];
+const speedKey='speed-prusa-assembly';
+
+function speedPreference(){
+ try{return speedValue(localStorage.getItem(speedKey));}catch{return null;}
+}
+function speedValue(value){return speedOptions.includes(value)?Number(value):1;}
+
+function scalePlayback(viewer,factor,anchor){
+ const clock=viewer?.playing;
+ if(!clock||factor===1)return;
+ const time=anchor??clock.suspendedAt??performance.now();
+ clock.duration*=factor;
+ clock.start=time-viewer.operationProgress*clock.duration;
+}
 
 export function installOperationNav({panel,getViewer,language,translate,position,onNavigate,syncLink}){
  const heading=panel.querySelector('.operation-heading');
  const counter=panel.querySelector('#operation-position'),title=panel.querySelector('#operation-title');
- let picker,replay,choice,lastActors,lastLanguage,stopBound;
+ const speedViewers=new WeakSet();
+ let picker,replay,choice,speedPicker,lastActors,lastLanguage,stopBound;
+ let speed=speedPreference()??1;
+ function setSpeed(next){
+  if(next===speed)return;
+  const viewer=getViewer();
+  if(speedViewers.has(viewer))scalePlayback(viewer,speed/next);
+  speed=next;
+  if(speedPicker)speedPicker.value=String(speed);
+ }
+ function bindSpeed(viewer){
+  if(speedViewers.has(viewer))return;
+  speedViewers.add(viewer);
+  const playStep=viewer.playStep;
+  viewer.playStep=function(...args){
+   const before=this.playing,result=playStep.apply(this,args),clock=this.playing;
+   // Both viewers create the clock synchronously. Preserve its identity so a
+   // bounded replay still stops at the selected action, even after a speed change.
+   if(clock&&clock!==before&&speed!==1)
+    scalePlayback(this,1/speed,clock.start+this.operationProgress*clock.duration);
+   return result;
+  };
+  scalePlayback(viewer,1/speed);
+ }
+ window.addEventListener('storage',event=>{
+  if(event.key===speedKey)setSpeed(speedValue(event.newValue));
+ });
+ window.addEventListener('pageshow',event=>{
+  if(event.persisted)setSpeed(speedPreference()??speed);
+ });
  function mount(){
   const style=document.createElement('link');style.rel='stylesheet';
-  style.href=new URL('./operation-nav.css?v=action-7adc05f688ad73',import.meta.url).href;document.head.append(style);
+  style.href=new URL('./operation-nav.css?v=guide-4bb3afe98d7320',import.meta.url).href;document.head.append(style);
+  speedPicker=document.createElement('select');speedPicker.className='speed-select';speedPicker.dataset.noTranslate='';
+  speedPicker.replaceChildren(...speedOptions.map(value=>new Option(value+'×',value)));
+  speedPicker.value=String(speed);
+  panel.querySelector('#operation-play').after(speedPicker);
+  speedPicker.addEventListener('change',()=>{
+   setSpeed(speedValue(speedPicker.value));
+   try{localStorage.setItem(speedKey,String(speed));}catch{}
+  });
   choice=document.createElement('div');choice.className='op-choice';
   picker=document.createElement('select');picker.dataset.noTranslate='';
   replay=document.createElement('button');replay.type='button';replay.className='op-replay';replay.dataset.noTranslate='';
@@ -26,9 +78,10 @@ export function installOperationNav({panel,getViewer,language,translate,position
   const v=getViewer(),actors=v?.loaded&&!v.disposed&&!v.operationScene?.full?v.sceneActors:null;
   if(!actors?.length){
    stopBound?.();lastActors=null;
-   if(picker){picker.hidden=replay.hidden=true;heading.classList.remove('op-enabled');choice.classList.remove('op-choose');}
+   if(picker){picker.hidden=replay.hidden=speedPicker.hidden=true;heading.classList.remove('op-enabled');choice.classList.remove('op-choose');}
    return;
   }
+  bindSpeed(v);
   if(!picker)mount();
   const lang=language(),labels=words[lang]??words.en;
   if(actors!==lastActors||lang!==lastLanguage){
@@ -41,7 +94,8 @@ export function installOperationNav({panel,getViewer,language,translate,position
    });
    picker.replaceChildren(...options);picker.setAttribute('aria-label',labels[0]);picker.title=labels[0];
    replay.textContent=labels[1];replay.setAttribute('aria-label',labels[2]);replay.title=labels[2];
-   picker.hidden=actors.length===1;replay.hidden=false;choice.classList.toggle('op-choose',actors.length>1);heading.classList.add('op-enabled');
+   speedPicker.setAttribute('aria-label',labels[3]);speedPicker.title=labels[3];
+   picker.hidden=actors.length===1;replay.hidden=speedPicker.hidden=false;choice.classList.toggle('op-choose',actors.length>1);heading.classList.add('op-enabled');
   }
   const i=v.activeOperation??0;const value=String(actors[i]?.sourceIndex??i);
   if(picker.value!==value)picker.value=value;

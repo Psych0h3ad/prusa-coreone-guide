@@ -35,7 +35,51 @@ export function captureLead(mesh){
   const d=p.distanceToSquared(V(-108,148,25));
   if(d<best){best=d;start=k;}
  }
- return {id,mesh,geometry,stride,source,folded,version:position.version,centres,distances,start,ready:best<25&&start>2&&start<200};
+ return {id,mesh,geometry,stride,source,folded,position,normal,version:position.version,normalVersion:normal.version,centres,distances,start,ready:best<25&&start>2&&start<200};
+}
+
+// The source profile and its material frames stay fixed throughout the lift.
+function prepareSections(row){
+ const {start,centres,stride,source}=row;
+ const tangent=new T.Vector3(),normal=new T.Vector3(),side=new T.Vector3();
+ row.sections=[];row.points=[];
+ for(let k=start;k<=rows;k++){
+  tangent.subVectors(centres[Math.min(k+1,rows)],centres[Math.max(start,k-1)]).normalize();
+  normal.fromArray(source.position,k*stride*3).multiplyScalar(1000).sub(centres[k]).normalize();
+  if(k===start)row.firstNormal=normal.clone();
+  normal.addScaledVector(tangent,-normal.dot(tangent)).normalize();
+  row.sections[k]=new T.Matrix4().makeBasis(normal,side.crossVectors(tangent,normal),tangent).transpose();
+  row.points[k]=new T.Vector3();
+ }
+ row.endTangent=tangent;
+}
+
+// Three's sphere uses the exact AABB centre. Find that box once, then
+// measure radii from the same rounded Float32 positions the GPU receives.
+function measureFoldedBounds(row){
+ const {folded,position,geometry}=row;
+ if(!(folded.position instanceof Float32Array)||position.itemSize!==3||position.normalized||position.isInterleavedBufferAttribute||geometry.morphAttributes.position){
+  folded.box=null;folded.sphere=null;
+  return;
+ }
+ const data=folded.position;
+ let minX=Infinity,minY=Infinity,minZ=Infinity,maxX=-Infinity,maxY=-Infinity,maxZ=-Infinity;
+ for(let i=0;i<data.length;i+=3){
+  const x=data[i],y=data[i+1],z=data[i+2];
+  minX=Math.min(minX,x);minY=Math.min(minY,y);minZ=Math.min(minZ,z);
+  maxX=Math.max(maxX,x);maxY=Math.max(maxY,y);maxZ=Math.max(maxZ,z);
+ }
+ const box=folded.box??=new T.Box3(),sphere=folded.sphere??=new T.Sphere();
+ box.min.set(minX,minY,minZ);box.max.set(maxX,maxY,maxZ);
+ const centre=box.getCenter(sphere.center);
+ let radiusSquared=0;
+ for(let i=0;i<data.length;i+=3){
+  const x=centre.x-data[i],y=centre.y-data[i+1],z=centre.z-data[i+2];
+  radiusSquared=Math.max(radiusSquared,x*x+y*y+z*z);
+ }
+ sphere.radius=Math.sqrt(radiusSquared);
+ // Let the standard geometry checks diagnose invalid positions.
+ if(!Number.isFinite(sphere.radius)){folded.box=null;folded.sphere=null;}
 }
 
 // Tangent-continuous spans sampled into an arc-length table. Only the
@@ -70,6 +114,15 @@ function spine(h,gen2){
  }
  return path;
 }
+function carrierFrames(axis){
+ let along=down;
+ const across=right.clone(),up=V(0,1,0),turn=new T.Quaternion();
+ return axis.map((p,i)=>{
+  const t=axis[Math.min(axis.length-1,i+1)].clone().sub(axis[Math.max(0,i-1)]).normalize();
+  turn.setFromUnitVectors(along,t);across.applyQuaternion(turn);up.applyQuaternion(turn);along=t;
+  return {p,across:across.clone(),up:up.clone()};
+ });
+}
 function route(row,axis,h,exitY,gen2){
  const {side,level,fan}=lanes[row.id];
  const path=[],stations=[];
@@ -82,13 +135,10 @@ function route(row,axis,h,exitY,gen2){
  }
  // Transport the four cross-section offsets with the sleeve, then spread
  // the unloaded conductors apart as they settle on the plate.
- let along=down;
- const across=right.clone(),up=V(0,1,0),turn=new T.Quaternion();
  for(let i=0;i<axis.length;i++){
-  const p=axis[i],t=axis[Math.min(axis.length-1,i+1)].clone().sub(axis[Math.max(0,i-1)]).normalize();
-  turn.setFromUnitVectors(along,t);across.applyQuaternion(turn);up.applyQuaternion(turn);along=t;
+  const {p,across,up}=axis[i];
   const q=p.clone().addScaledVector(across,side).addScaledVector(up,level);
-  if(i<5)q.lerp(p0.clone().add(p).sub(axis[0]),1-smooth(i,0,5));
+  if(i<5)q.lerp(p0.clone().add(p).sub(axis[0].p),1-smooth(i,0,5));
   if(i>96&&fan){
    const spread=1-smooth(p.y,-155,exitY-6);
    q.x+=fan*15*spread;
@@ -129,7 +179,8 @@ function route(row,axis,h,exitY,gen2){
 function writePose(row,axis,h,exitY,gen2){
  const {source,folded,start,centres,distances,stride,geometry}=row;
  const {path,stations}=route(row,axis,h,exitY,gen2);
- const points=[];
+ if(!row.sections)prepareSections(row);
+ const points=row.points;
  let budget=distances[rows]-distances[start];
  // Restore the small amount lost to polygonal chords at tight bends.
  for(let pass=0;pass<2;pass++){
@@ -137,64 +188,61 @@ function writePose(row,axis,h,exitY,gen2){
   for(let k=start;k<=rows;k++){
    const s=budget*(k-start)/(rows-start);
    while(i<stations.length-1&&stations[i]<s)i++;
-   (points[k]??=new T.Vector3()).lerpVectors(path[i-1],path[i],(s-stations[i-1])/(stations[i]-stations[i-1]));
-   if(k>start)actual+=points[k].distanceTo(points[k-1]);
+   points[k].lerpVectors(path[i-1],path[i],(s-stations[i-1])/(stations[i]-stations[i-1]));
+   if(pass===0&&k>start)actual+=points[k].distanceTo(points[k-1]);
   }
-  budget+=distances[rows]-distances[start]-actual;
+  if(pass===0)budget+=distances[rows]-distances[start]-actual;
  }
  const q=new T.Quaternion(),p=new T.Vector3(),basis=new T.Matrix4();
  const rotate=(a,b,origin,target)=>{
   const b3=b*3,r=basis.makeRotationFromQuaternion(q).elements;
   const from=source.position,to=folded.position,before=source.normal,after=folded.normal;
   p.copy(origin).applyQuaternion(q).negate().add(target).multiplyScalar(.001);
+  const xx=r[0],xy=r[4],xz=r[8],yx=r[1],yy=r[5],yz=r[9],zx=r[2],zy=r[6],zz=r[10];
+  const tx=p.x,ty=p.y,tz=p.z;
   for(let i=a*3;i<b3;i+=3){
    const x=from[i],y=from[i+1],z=from[i+2],nx=before[i],ny=before[i+1],nz=before[i+2];
-   to[i]=r[0]*x+r[4]*y+r[8]*z+p.x;
-   to[i+1]=r[1]*x+r[5]*y+r[9]*z+p.y;
-   to[i+2]=r[2]*x+r[6]*y+r[10]*z+p.z;
-   after[i]=r[0]*nx+r[4]*ny+r[8]*nz;
-   after[i+1]=r[1]*nx+r[5]*ny+r[9]*nz;
-   after[i+2]=r[2]*nx+r[6]*ny+r[10]*nz;
+   to[i]=xx*x+xy*y+xz*z+tx;
+   to[i+1]=yx*x+yy*y+yz*z+ty;
+   to[i+2]=zx*x+zy*y+zz*z+tz;
+   after[i]=xx*nx+xy*ny+xz*nz;
+   after[i+1]=yx*nx+yy*ny+yz*nz;
+   after[i+2]=zx*nx+zy*ny+zz*nz;
   }
  };
  // Transport the profile, independently of the old routing bends.
- const originalN=new T.Vector3(),newN=new T.Vector3(),oldT=new T.Vector3(),newT=new T.Vector3();
- const ref=new T.Matrix4(),dest=new T.Matrix4(),side=new T.Vector3();
+ const newN=row.firstNormal.clone(),newT=new T.Vector3();
+ const dest=new T.Matrix4(),side=new T.Vector3();
  const prev=down.clone();
  for(let k=start;k<=rows;k++){
   const next=Math.min(k+1,rows),last=Math.max(start,k-1);
-  oldT.subVectors(centres[next],centres[last]).normalize();
   newT.subVectors(points[next],points[last]).normalize();
-  originalN.fromArray(source.position,k*stride*3).multiplyScalar(1000).sub(centres[k]).normalize();
-  if(k===start)newN.copy(originalN);
   newN.applyQuaternion(q.setFromUnitVectors(prev,newT));
   newN.addScaledVector(newT,-newN.dot(newT)).normalize();
   prev.copy(newT);
-  originalN.addScaledVector(oldT,-originalN.dot(oldT)).normalize();
-  ref.makeBasis(originalN,side.crossVectors(oldT,originalN),oldT).transpose();
   dest.makeBasis(newN,side.crossVectors(newT,newN),newT);
-  q.setFromRotationMatrix(dest.multiply(ref)).normalize();
+  q.setFromRotationMatrix(dest.multiply(row.sections[k])).normalize();
   rotate(k*stride,(k+1)*stride,centres[k],points[k]);
  }
  // The cap at the bed end stays put. The other cap, crimps, pin housing
  // and markings share a single rigid transform with the last section.
  const cap=(rows+1)*stride;
  if(row.id!=='bedWire'){
-  q.setFromUnitVectors(oldT,newT);
+  q.setFromUnitVectors(row.endTangent,newT);
   rotate(cap+1,geometry.attributes.position.count,centres[rows],points[rows]);
   row.terminal=new T.Matrix4().makeRotationFromQuaternion(q).setPosition(p.copy(centres[rows]).applyQuaternion(q).negate().add(points[rows]).multiplyScalar(.001));
  }
  row.exitY=points[rows].y;
- folded.box=null;folded.sphere=null;
+ measureFoldedBounds(row);
 }
 
 export function settleBedLeads(packet,h,gen2){
  h=Math.max(0,h);
- if(packet.height===h)return;
- const axis=spine(h,gen2);
+ if(packet.height===h&&packet.gen2===gen2)return;
+ const axis=carrierFrames(spine(h,gen2));
  const sleeve=packet.find(row=>row.id==='bedWire');
  if(!sleeve)return;
  writePose(sleeve,axis,h,0,gen2);
  for(const row of packet)if(row!==sleeve)writePose(row,axis,h,sleeve.exitY,gen2);
- packet.height=h;
+ packet.height=h;packet.gen2=gen2;
 }

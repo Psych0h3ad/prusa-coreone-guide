@@ -25,13 +25,40 @@ async function readModel(response,onProgress,onPhase){
  }catch(error){await reader.cancel(error).catch(()=>{});throw error;}
 }
 
+// Request the large base model alongside the viewer's module graph. The
+// manual-only path never invokes this. A failed import releases an unclaimed
+// buffer. Once claimed the regular viewer owns parsing and raw fallback.
+let early;
+export function prepareCoreCAD(signal,loading){
+ if(early||signal.aborted||typeof DecompressionStream!=='function'||globalThis.navigator?.connection?.saveData)return;
+ const controller=new AbortController(),job=early={progress:loading?.transfer,phase:loading?.stage};
+ const cancel=()=>{if(early===job)early=undefined;controller.abort();};
+ signal.addEventListener('abort',cancel,{once:true});
+ job.claim=(progress,phase)=>{
+  signal.removeEventListener('abort',cancel);
+  early=undefined;
+  job.progress=progress;job.phase=phase;
+  if(job.latest)progress?.(job.latest);
+  if(job.stage)phase?.(job.stage);
+  return job.promise;
+ };
+ job.promise=fetch(new URL(CAD_TRANSPORT.compressed,import.meta.url),{signal:controller.signal,priority:'low'})
+  .then(response=>readModel(response,event=>{job.latest=event;job.progress?.(event);},
+   stage=>{job.stage=stage;job.phase?.(stage);}))
+  .catch(()=>null);
+}
+
 export async function loadCoreCAD(loader,onProgress,onPhase){
  const original=new URL(CAD_TRANSPORT.original,import.meta.url).href;
  const fallback=()=>{onPhase?.('network');return loader.loadAsync(original,event=>{onProgress?.(event);if(event.total>0&&event.loaded>=event.total)onPhase?.('parse');});};
  onPhase?.('network');
  if(typeof DecompressionStream!=='function')return fallback();
  let buffer;
- try{buffer=await readModel(await fetch(new URL(CAD_TRANSPORT.compressed,import.meta.url)),onProgress,onPhase);}
+ try{
+  buffer=early?await early.claim(onProgress,onPhase):
+   await readModel(await fetch(new URL(CAD_TRANSPORT.compressed,import.meta.url)),onProgress,onPhase);
+  if(!buffer)return fallback();
+ }
  catch{return fallback();}
  onPhase?.('parse');
  return loader.parseAsync(buffer,new URL('./assets/',import.meta.url).href);

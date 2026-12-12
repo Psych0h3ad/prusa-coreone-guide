@@ -96,11 +96,14 @@ def add_transfer_copies(web):
         raise ValueError('Missing asset catalogue marker')
     packs = {}
     prefixes = ('assets/nextruder/', 'assets/sensor/', 'assets/molex/', 'assets/corexy/',
-                'assets/hotend/', 'cable-assembly/native/models/')
+                'assets/hotend/', 'cable-assembly/native/models/', 'assets/door/',
+                'assets/xy-mount/', 'assets/upgrade/', 'assets/hardware/', 'assets/j13/',
+                'cable-assembly/boundary/frozen-boundary-v1/')
     for path, raw in sorted(web.items()):
         supported = path.startswith(prefixes) and path.endswith(('.stl', '.glb', '.bin'))
-        routing = path == 'cable-assembly/boundary/frozen-boundary-v1/material.json'
-        if not (supported or routing) or len(raw) < 131072:
+        routing = path in ('cable-assembly/boundary/frozen-boundary-v1/material.json',
+                           'cable-assembly/event-fe.bin')
+        if not (supported or routing) or len(raw) < 32768:
             continue
         packed = gzip.compress(raw, compresslevel=6, mtime=0)
         if len(packed) > len(raw) * .85:

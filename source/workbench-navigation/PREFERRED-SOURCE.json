@@ -13,12 +13,12 @@
     {
       "source": "source/workbench-navigation/runtime/operation-nav.js",
       "distribution": "dist/operation-nav.js",
-      "sha256": "bee61617cb927150fa55e49a037e5a86e0e536a51addd4fcc509dfd99c857bee"
+      "sha256": "282b1f5896babd85abdc87fe9ec7c27f9732f90be88600f7354425a8865748ce"
     },
     {
       "source": "source/workbench-navigation/runtime/operation-nav.css",
       "distribution": "dist/operation-nav.css",
-      "sha256": "7adc05f688ad733955c6428977e2d51f0f3eb1ac04405dd8efe94d9a34286eb8"
+      "sha256": "4bb3afe98d73200849b20b459624cf489c05e499148c429db6c81d7ab188b69a"
     },
     {
       "source": "source/workbench-navigation/runtime/model-reading.js",
@@ -64,27 +64,27 @@
   "hosts": [
     {
       "path": "dist/index.html",
-      "sha256": "8c055dfa69a697203bb7eefd9da6b2eb6bd3cef0fab74d6fe45d58129fdcc1e5"
+      "sha256": "b36171ebb3b5b2bf583e04c6c7514554e9efb051f77a489e297c73fa0f0bdcbd"
     },
     {
       "path": "dist/original.html",
-      "sha256": "cbf31a9fe7d09dd38015c366cba29a5556c2c4918c2ea90cbde6ef9ab24d0956"
+      "sha256": "2fc9608f149ecf864e2f4c302c0106171173fa474c5e7aa99825a2e55c667202"
     },
     {
       "path": "dist/gen2.html",
-      "sha256": "10c8136763244090b21ce257a0515c5b2636f9f7198724348fd29132b0563569"
+      "sha256": "fa866d14a7f1eb6091b9b3c141341ff719d3f2d1ba082778b1bdcffdc2bf9223"
     },
     {
       "path": "dist/maintenance.html",
-      "sha256": "7d9b9e2e2de82a331a267ef30d92148077a3912968f3a22d8aeefab2c966e84f"
+      "sha256": "cce1a4c440f9bec0dbbc7e29e7fdadcf2d423d98e06da80a3e7870b0d970b853"
     },
     {
       "path": "dist/app.js",
-      "sha256": "b290890b7754e7be5fd587c74056bf5285ce12f813653808527a6a687d93c316"
+      "sha256": "be0a75497adf6c9c53820e889479c1e79753a30e87f4f54907e500551868e1dc"
     },
     {
       "path": "dist/gen2-dist/app.js",
-      "sha256": "b54978b9d3026a100c01b324e7b01b0f112c4a0bc645d1745140b5bfc355a408"
+      "sha256": "fade08051a9a4c916cceef60fb93d737b196322f120afe23706df2b753487e99"
     },
     {
       "path": "dist/maintenance.js",

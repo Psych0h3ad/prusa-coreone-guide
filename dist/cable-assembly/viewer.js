@@ -1,4 +1,4 @@
-import {readBinary} from '../packed-binary.js';
+import {readBinary,prepareHardware} from '../packed-binary.js';
 import{installStep349WorkingView}from'./camera/working-view.js?v=20261113-116';
 import{PrinterViewer as SourceViewer}from'../assembly-viewer.js?v=20261113-118';
 import{translateDOM}from'./text.js?v=20261112-113';
@@ -25,8 +25,10 @@ export class PrinterViewer extends SourceViewer{
   let native;try{native=await createNativeJoinConsumer({root:this.printer,source:this.step349Inputs.boundary.seatedProxyReference,packetOptions:this.step349Inputs.packetOptions});}finally{inputs.releaseSourceTemplates?.();}
   if(this.disposed){native.dispose();release();return;}native.packet.group.visible=false;native.packet.group.removeFromParent();this.step349PreparedNative=native;
   loadingUI.remove();if(this.loadingElement===loading)this.loadingElement=undefined;if(this.loadingUI===loadingUI)this.loadingUI=undefined;
-  adopted=true;return await super.load(gltf);
+  adopted=true;
+  const stop=this.stopHardware=prepareHardware();
+  try{return await super.load(gltf);}finally{stop();this.stopHardware=undefined;}
   }catch(error){preparedInputs?.releaseSourceTemplates?.();release();cad.then(release,()=>{});throw error;}
  }
- dispose(){const native=this.step349PreparedNative;this.step349PreparedNative=undefined;try{return super.dispose();}finally{native?.dispose();}}
+ dispose(){this.stopHardware?.();const native=this.step349PreparedNative;this.step349PreparedNative=undefined;try{return super.dispose();}finally{native?.dispose();}}
 }

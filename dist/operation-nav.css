@@ -21,3 +21,45 @@
  #operation-panel .op-replay{width:44px;min-width:44px;padding:0;font-size:0}
  #operation-panel .op-replay::after{content:"↺";font:22px/1 system-ui}
 }
+
+#operation-panel .speed-select {
+  flex: none;
+  width: 54px;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 0 3px;
+  border: 1px solid #d9ddd3;
+  border-radius: 4px;
+  background: #fff;
+  color: #292e28;
+  font: inherit;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+#operation-panel .speed-select:focus-visible {
+  outline: 2px solid #a83d00;
+  outline-offset: -2px;
+}
+
+@media (max-width: 479px), (max-width: 1000px) and (max-height: 600px) and (pointer: coarse) {
+  #operation-panel .operation-controls:has(> .speed-select:not([hidden])) {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  #operation-panel .operation-controls:has(> .speed-select:not([hidden])) button {
+    min-width: 44px;
+    padding-inline: 4px;
+  }
+
+  #operation-panel .operation-controls:has(> .speed-select:not([hidden])) #operation-play {
+    min-width: 68px;
+    white-space: normal;
+  }
+
+  #operation-panel .operation-controls:has(> .speed-select:not([hidden])) #operation-progress {
+    flex: 1 1 44px;
+  }
+}
