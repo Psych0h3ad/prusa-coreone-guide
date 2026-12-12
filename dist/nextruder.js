@@ -1,3 +1,4 @@
+import {loadPackedSTL} from './packed-binary.js';
 import {createPgPlanetGeometry,createPgCarrierGeometry,createPgRingGeometry} from './pg-gear-reference.js';
 import {createNativeMainPacket615}from './native-main-packet.js';
 import {canonical as mainCanonical615}from './loveboard-main-canonical.js';
@@ -36,13 +37,13 @@ export async function createNextruder(){
   const g=new T.BoxGeometry((x1-x0)/1000,(y1-y0)/1000,(z1-z0)/1000);g.translate((x0+x1)/2000,(y0+y1)/2000,(z0+z1)/2000);collect(g,key,mat);
  }
  for(const row of rows){
-  const g=await stl.loadAsync('./assets/nextruder/'+row.file);g.scale(.001,.001,.001);smoothCreases(g);
+  const g=await loadPackedSTL(stl,'./assets/nextruder/'+row.file);g.scale(.001,.001,.001);smoothCreases(g);
   const m=new T.Matrix4().set(...row.matrix.flat());m.elements[12]/=1000;m.elements[13]/=1000;m.elements[14]/=1000;g.applyMatrix4(m);
   collect(g,row.key,'dark',false,{toolOnly:!!row.toolOnly,officialSource:'https://www.printables.com/model/1167816-core-one-printable-parts'});
  }
  const hotendRows=await fetch('./assets/hotend/meshes.json').then(r=>r.json());
  for(const row of hotendRows){
-  const g=await stl.loadAsync('./assets/hotend/'+row.file);g.translate(...row.offset);g.scale(.001,.001,.001);smoothCreases(g);
+  const g=await loadPackedSTL(stl,'./assets/hotend/'+row.file);g.translate(...row.offset);g.scale(.001,.001,.001);smoothCreases(g);
   const maintenanceComponent=['nozzle-tube.stl','heatbreak.stl','nozzle-tip.stl'].includes(row.file)?'serviceNozzle':row.file==='silicone-sock.stl'?'serviceSock':'serviceBlock';
   collect(g,row.key,row.material,false,{communitySource:'https://www.printables.com/model/1533491-prusa-core-one-full-cad-with-nextruder-hotend',maintenanceComponent,maintenanceRegion:({'nozzle-tube.stl':'regionTube','heatbreak.stl':'regionHeatbreak','nozzle-tip.stl':'regionTip'}[row.file]||'')});
  }

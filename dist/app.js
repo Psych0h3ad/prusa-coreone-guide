@@ -70,15 +70,37 @@ let viewerStatus='idle',viewerAttempt=0;
 const loadViewer=createViewerLoader();let moduleLoading,viewerModuleReload=false;
 const reading=createModelReading({button:$('#mobile-model-context'),instructions:stepInstructions,translate:translateDOM,showDetails:showStepReview});
 function navState(){const l=state[state.flow];return navigationState({steps:FLOWS[state.flow].steps,index:l.index,variant:state.build.variant,done:l.done,checked:l.checks[l.index]||[],view:mobileView});}
+function focusNextCheck(){
+ const check=$('#instructions [data-check]:not(:checked)');
+ if(!check)return;
+ check.closest('label').scrollIntoView({block:'center',behavior:'instant'});
+ check.focus({preventScroll:true});
+}
 function updateMobile(){
+ const primary=$('#complete-step');
+ if(primary&&currentLanguage()==='ja'){
+  const needsCheck=!!$('#instructions [data-check]:not(:checked)')&&!primary.classList.contains('completed');
+  if(needsCheck&&!primary.classList.contains('jump-to-check')){
+   primary.dataset.defaultCaption=primary.innerHTML;
+   primary.textContent='確認欄へ移動';
+   primary.classList.add('jump-to-check');
+  }else if(!needsCheck&&primary.classList.contains('jump-to-check')){
+   primary.innerHTML=primary.dataset.defaultCaption;
+   primary.classList.remove('jump-to-check');
+  }
+  if(needsCheck)primary.disabled=false;
+ }
  const n=navState(),s=current();
  $('#workspace').dataset.mobileView=mobileView;
  document.body.classList.toggle('cad-view',compact.matches&&mobileView==='model');
  document.querySelectorAll('[data-mobile-view]').forEach(b=>{if(b.tagName==='BUTTON')b.setAttribute('aria-pressed',String(b.dataset.mobileView===mobileView));});
  $('#mobile-previous').disabled=n.previous===undefined;$('#mobile-next').disabled=n.next===undefined;
- $('#mobile-complete').disabled=n.disabled;$('#mobile-complete').textContent=n.label;
+ const jumpToCheck=n.disabled&&!n.valid&&!n.verified&&!n.readFirst&&!n.previewNext&&currentLanguage()==='ja'&&mobileView==='guide'&&!!$('#instructions [data-check]:not(:checked)');
+ $('#mobile-complete').disabled=n.disabled&&!jumpToCheck;
+ $('#mobile-complete').textContent=jumpToCheck?'確認欄へ移動':n.label;
+ $('#mobile-complete').classList.toggle('jump-to-check',jumpToCheck);
  $('#mobile-position').textContent=`第${s.chapter+1}章 · 手順${s.officialStep} / ${s.chapterSteps}　（全体 ${n.position} / ${n.total}）`;
- $('#mobile-action-hint').textContent=n.previewNext?'3D表示のまま次の手順へ進みます。':n.readFirst?'作業内容と注意事項を確認してください。':n.verified?'この手順は確認済みです。':!n.valid?'説明を読み、手順末尾のチェックを入れてください。':'確認済みにして次の手順へ進みます。';
+ $('#mobile-action-hint').textContent=jumpToCheck?'作業後にチェックを入れてください。':n.previewNext?'3D表示のまま次の手順へ進みます。':n.readFirst?'作業内容と注意事項を確認してください。':n.verified?'この手順は確認済みです。':!n.valid?'説明を読み、手順末尾のチェックを入れてください。':'確認済みにして次の手順へ進みます。';
  reading.update(s,currentLanguage(),state.flow,state.build.variant,compact.matches&&mobileView==='model');
  $('#page-title').textContent=state.flow==='build'?(FLOWS.build.manualID===2251?FLOWS.build.title:'CORE One+ 組み立てガイド'):'CORE One → CORE One+ アップグレード';
  translateDOM($('#mobile-workbar'));translateDOM($('.mobile-bottom'));translateDOM($('#page-title'));translateDOM($('#mobile-model-context'));
@@ -276,7 +298,7 @@ document.addEventListener('click',e=>{
  if(b.dataset.findStep){const k=b.dataset.findStep;let i=FLOWS[state.flow].steps.findIndex((s,i)=>i>0&&s.parts.includes(k));if(i<0){switchFlow(PARTS[k].old?'upgrade':'build');i=FLOWS[state.flow].steps.findIndex((s,i)=>i>0&&s.parts.includes(k));}if(i>=0)go(i);else toast('この部品はユニットの一部として取り付けます');return;}
  if(b.hasAttribute('data-close-modal')){$('#modal').close();return;}
  if(b.dataset.libraryPart){const k=b.dataset.libraryPart;$('#modal').close();explore=true;comparison=PARTS[k]?.old?'before':'after';render();const mesh=b.dataset.mesh?viewer?.records.find(x=>x.id===b.dataset.mesh)?.mesh:undefined;focusPart(k,mesh);return;}
- if(b.id==='complete-step')complete();if(b.id==='play-animation')playOperation(0);if(b.id==='learn-controls')help();if(b.id==='focus-reference'){if(compact.matches)setMobileView('model');else ensureViewer();viewer?.setView(current().view||'perspective');}
+ if(b.id==='complete-step'){if(b.classList.contains('jump-to-check'))focusNextCheck();else complete();}if(b.id==='play-animation')playOperation(0);if(b.id==='learn-controls')help();if(b.id==='focus-reference'){if(compact.matches)setMobileView('model');else ensureViewer();viewer?.setView(current().view||'perspective');}
 });
 $('#instructions').addEventListener('change',e=>{if(e.target.id==='handle-variant'){state.build.variant=e.target.value;go(state[state.flow].index);return;}if(e.target.dataset.check===undefined)return;const i=Number(e.target.dataset.check);if(setStepCheck(i,e.target.checked))$(`#instructions [data-check="${i}"]`)?.focus?.({preventScroll:true});});
 $('#modal').addEventListener('change',e=>{if(!reviewIsCurrent())return;if(e.target.id==='review-variant'&&current().chooseVariant){state.build.variant=e.target.value;$('#modal').close();go(state[state.flow].index);return;}if(e.target.dataset.reviewCheck!==undefined)setStepCheck(Number(e.target.dataset.reviewCheck),e.target.checked);});
@@ -318,7 +340,11 @@ const cv=document.createElement('button');cv.id='complete-view';cv.className='co
 document.addEventListener('error',e=>{if(e.target.matches?.('.reference-photo img'))e.target.hidden=true;},true);
 $('#mobile-previous').onclick=()=>{const n=navState();if(n.previous!==undefined)go(n.previous,-1);};
 $('#mobile-next').onclick=()=>{const n=navState();if(n.next!==undefined)go(n.next);};
-$('#mobile-complete').onclick=()=>{const n=navState();if(n.previewNext){if(n.next!==undefined)go(n.next);return;}if(n.readFirst){showStepReview();return;}if(n.disabled)return;const before=state[state.flow].index,final=current().final;if(n.verified&&!final){if(n.next!==undefined)go(n.next);return;}complete();if(!final&&state[state.flow].index===before&&n.next!==undefined)go(n.next);};
+$('#mobile-complete').onclick=()=>{const n=navState();if(n.previewNext){if(n.next!==undefined)go(n.next);return;}if(n.readFirst){showStepReview();return;}
+ if(n.disabled){
+  focusNextCheck();
+  return;
+ }const before=state[state.flow].index,final=current().final;if(n.verified&&!final){if(n.next!==undefined)go(n.next);return;}complete();if(!final&&state[state.flow].index===before&&n.next!==undefined)go(n.next);};
 $('#touch-model-toggle').onclick=()=>{if(!viewer?.loaded){toast('3Dモデルを読み込み中です。');return;}viewer.setInteraction(!viewer.interactionEnabled);};
 $('#modal').addEventListener('close',()=>{if($('#modal').open)return;document.body.classList.remove('dialog-open');refreshLibrary=undefined;});
 compact.addEventListener('change',()=>{updateMobile();if(!compact.matches)ensureViewer();requestAnimationFrame(()=>viewer?.resize());});

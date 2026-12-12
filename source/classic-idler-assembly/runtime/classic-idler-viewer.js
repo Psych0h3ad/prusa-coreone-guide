@@ -100,6 +100,19 @@ function releaseUnadoptedCAD(scene,retired){const geometries=new Set(),materials
 const guideMaterial=(points,maxDash=7)=>{const length=points.slice(1).reduce((n,p,i)=>n+p.distanceTo(points[i]),0),dashSize=Math.min(maxDash,Math.max(1,length/5));return new THREE.LineDashedMaterial({color:0xfd5000,dashSize,gapSize:dashSize*.6,transparent:true,depthTest:false,depthWrite:false});};
 const overlayArrow=arrow=>{arrow.traverse(o=>{if(o.material){o.renderOrder=22;o.material.transparent=true;o.material.depthTest=false;o.material.depthWrite=false;}});return arrow;};
 
+// CAD vertices stay fixed across steps. Moving cables update their position
+// attribute in place or replace it, so keep the revision as well as identity.
+const boundsRevision=new WeakMap();
+function meshBounds(geometry){
+ const pos=geometry.getAttribute('position');
+ const revision=pos?.isInterleavedBufferAttribute?pos.data.version:pos?.version;
+ const previous=boundsRevision.get(geometry);
+ if(!geometry.boundingBox||!previous||previous.pos!==pos||previous.revision!==revision||geometry.morphAttributes.position){
+  geometry.computeBoundingBox();
+  boundsRevision.set(geometry,{pos,revision});
+ }
+ return geometry.boundingBox;
+}
 export class PrinterViewer{
  retainPreparationGeometries(){
   const retained=this.preparationGeometries??=new Map(),keep=geometry=>{if(!geometry||retained.has(geometry))return;const disposed=()=>{retained.delete(geometry);geometry.removeEventListener("dispose",disposed);};retained.set(geometry,disposed);geometry.addEventListener("dispose",disposed);};
@@ -313,10 +326,12 @@ export class PrinterViewer{
   this.hotendHook=createHotendHook(this);
   this.director=new AssemblyDirector(this.meshes,this.sharedFE?.planFor);
   loadingUI.items('finishing',2,5);
+  if(!await loadingUI.paint())return;
   preparePgMechanism(this);
   loadingUI.items('finishing',3,5);
   installBedFamily15(this);installHeatbedAssembly(this);
   loadingUI.items('finishing',4,5);
+  if(!await loadingUI.paint())return;
   this.printer.updateMatrixWorld(true);const bbox=new THREE.Box3().setFromObject(this.printer);const center=bbox.getCenter(new THREE.Vector3());this.printer.position.set(-center.x,-bbox.min.y,-center.z);this.printerOrigin=this.printer.position.clone();this.height=bbox.max.y-bbox.min.y;
   this.defaultBounds=bbox.clone().translate(this.printer.position);this.defaultTarget=this.defaultBounds.getCenter(new THREE.Vector3());this.setView('perspective',true,true);this.setupHotspots();loadingUI.items('finishing',5,5);loadingUI.items('motions',0,2);if(!await loadingUI.paint())return;const sourceBundle=this.fasteners.entities.get('xyWires').geometry;await installCorexy577(this);if(this.disposed)return;
   if(sourceBundle!==this.fasteners.entities.get('xyWires').geometry)sourceBundle.dispose();
@@ -387,7 +402,7 @@ export class PrinterViewer{
   this.printer.position.copy(this.printerOrigin);this.printer.updateMatrixWorld(true);
   followLcdEarth(this);followLcdRibbon(this);followStepperSplitter(this);followBasePins(this);followFeHardware(this);
   const inv=this.printer.matrixWorld.clone().invert();
-  const localBox=nodes=>{const b=new THREE.Box3();for(const m of nodes){m.geometry.computeBoundingBox();b.union(m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld).applyMatrix4(inv));}return b;};
+  const localBox=nodes=>{const b=new THREE.Box3();for(const m of nodes){b.union(meshBounds(m.geometry).clone().applyMatrix4(m.matrixWorld).applyMatrix4(inv));}return b;};
   const allActors=new Set(scene.actors.flatMap(a=>a.nodes));
   const contextBox=localBox(scene.visible.filter(m=>!allActors.has(m)));
   for(const actor of scene.actors){
@@ -572,7 +587,7 @@ export class PrinterViewer{
  focus(key,specific){
   const group=specific||this.groups[key];if(!group||!visibleInScene(group))return false;
   group.updateWorldMatrix(true,true);const box=new THREE.Box3();
-  group.traverseVisible(node=>{if(!node.isMesh)return;node.geometry.computeBoundingBox();if(node.geometry.boundingBox)box.union(node.geometry.boundingBox.clone().applyMatrix4(node.matrixWorld));});
+  group.traverseVisible(node=>{if(!node.isMesh)return;const bounds=meshBounds(node.geometry);if(bounds)box.union(bounds.clone().applyMatrix4(node.matrixWorld));});
   if(box.isEmpty())return false;
   this.holdCamera();const direction=this.camera.position.clone().sub(this.controls.target).normalize();
   this.moveCamera(frameBox(box,direction,this.camera.fov,this.camera.aspect));this.select(key,specific);return true;

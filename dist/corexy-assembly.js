@@ -1,3 +1,4 @@
+import {loadPackedSTL} from './packed-binary.js';
 import {createOriginalBedMountParts} from './original-bed-mount-model.js';
 import {createXYMountParts} from './xy-mount-model.js';
 import * as THREE from 'three';
@@ -10,7 +11,7 @@ export async function createCoreXYParts(sourceMeshes,{isCurrent=()=>true}={}){
  const data=await response.json(),meshes=[],geometries=new Set(),loader=new STLLoader();
  try{
   for(const spec of data.meshes){
-   let geometry=await loader.loadAsync('./assets/corexy/'+spec.file);geometry.scale(.001,.001,.001);const source=geometry;geometry=smoothCreases(source);if(geometry!==source)source.dispose();
+   let geometry=await loadPackedSTL(loader,'./assets/corexy/'+spec.file);geometry.scale(.001,.001,.001);const source=geometry;geometry=smoothCreases(source);if(geometry!==source)source.dispose();
    geometries.add(geometry);const material=new THREE.MeshStandardMaterial(FINISHES[spec.finish]),mesh=new THREE.Mesh(geometry,material);material.userData.finish=spec.finish;
    mesh.position.fromArray(spec.origin).multiplyScalar(.001);mesh.userData={part:spec.key,cadName:spec.sourcePart,officialSource:data.source};mesh.castShadow=true;mesh.receiveShadow=true;meshes.push(mesh);
   }
@@ -21,7 +22,7 @@ export async function createCoreXYParts(sourceMeshes,{isCurrent=()=>true}={}){
    mesh.userData={part:'leftBearingScrews',cadName:'M3x8rT',sourceCAD:id,officialSource:'https://www.printables.com/model/1520471'};mesh.castShadow=true;mesh.receiveShadow=true;meshes.push(mesh);
   }
   for(const spec of data.idler.solids){
-   let geometry=await loader.loadAsync('./assets/corexy/'+spec.file);geometry.scale(.001,.001,.001);const source=geometry;geometry=smoothCreases(source);if(geometry!==source)source.dispose();geometries.add(geometry);
+   let geometry=await loadPackedSTL(loader,'./assets/corexy/'+spec.file);geometry.scale(.001,.001,.001);const source=geometry;geometry=smoothCreases(source);if(geometry!==source)source.dispose();geometries.add(geometry);
    for(const instance of data.idler.instances){
     const material=new THREE.MeshStandardMaterial(FINISHES[spec.finish]),mesh=new THREE.Mesh(geometry,material);material.userData.finish=spec.finish;
     mesh.position.fromArray(instance.center).multiplyScalar(.001);mesh.userData={part:instance.key,cadName:data.idler.sourcePart,officialSource:data.source,sourceSolid:spec.solid};mesh.castShadow=true;mesh.receiveShadow=true;meshes.push(mesh);

@@ -38,3 +38,80 @@
     display: inline-flex;
   }
 }
+
+/* Show the instructions above the fold, with a stable target for the checklist. */
+#instructions .checklist label:focus-within{outline:2px solid #bd4200;outline-offset:3px;border-radius:3px}
+#instructions .checklist label{scroll-margin-block:96px 148px}
+#complete-step.jump-to-check,#mobile-complete.jump-to-check{color:#983400;background:#fff6ef;border:1px solid #e2a47d;font-weight:650}
+#chapter-menu button[aria-current=step]{background:#fff0e6;color:#923400;box-shadow:inset 3px 0 #fa5700;font-weight:700}
+#chapter-menu button[aria-current=step] .step-status{color:#983400}
+body:has(#mobile-workbar) .intro .breadcrumb,body:has(#mobile-workbar) .intro p:not(.wip-note){display:none}
+body:has(#mobile-workbar) .intro h1{line-height:1.3;letter-spacing:0;margin:0}
+@media(min-width:1001px){
+ body:has(#mobile-workbar) .header{min-height:64px;height:auto;padding-block:4px}
+ body:has(#mobile-workbar) .header .brand img{width:78px}
+ body:has(#mobile-workbar) .intro{padding:12px 0;align-items:center}
+ body:has(#mobile-workbar) .intro h1{font-size:clamp(20px,1.65vw,28px)}
+ body:has(#mobile-workbar) .intro>div{display:flex;align-items:baseline;gap:4px 22px;flex-wrap:wrap}
+ body:has(#mobile-workbar) .intro .wip-note{margin:0;font-size:12px}
+ body:has(#mobile-workbar) .project-tabs{min-height:56px;height:auto}
+ body:has(#mobile-workbar) .project-tab{min-height:56px;height:auto;padding-block:6px}
+ body:has(#mobile-workbar) .workspace{height:clamp(492px,calc(100dvh - 198px),1100px)}
+ body:has(#mobile-workbar) .stage-topbar{min-height:50px;height:auto;padding-block:4px}
+ body:has(#mobile-workbar) .instruction-content{padding:18px 20px}
+ body:has(#mobile-workbar) .step-description{line-height:1.82}
+ body:has(#mobile-workbar) .stage-column .step-navigation{min-height:54px;padding-block:5px}
+ body:has(#mobile-workbar) .instructions h2{font-size:clamp(20px,1.5vw,25px);line-height:1.4;text-wrap:pretty}
+}
+@media(max-width:760px),(max-width:1000px) and (max-height:600px) and (pointer:coarse){
+ body:not(.cad-view):has(#mobile-workbar) .header{min-height:62px;height:auto;padding:calc(4px + env(safe-area-inset-top,0px)) 12px 4px;gap:10px}
+ body:has(#mobile-workbar) .has-edition-selector.header .header-right>.language-control{display:none}
+ body:has(#mobile-workbar) .brand.guide-home{padding:0;margin:0;gap:1px}
+ body:has(#mobile-workbar) .brand.guide-home img{width:65px}
+ body:has(#mobile-workbar) .brand.guide-home [data-guide-label]{font-size:11px}
+ body:has(#mobile-workbar) .header-right .edition-selector select{font-size:14px;min-width:0;padding-inline:6px}
+ body:has(#mobile-workbar) .intro{padding:9px 2px}
+ body:has(#mobile-workbar) .intro h1{font-size:17px}
+ body:has(#mobile-workbar) .intro .wip-note{font-size:11px;line-height:1.4;margin:3px 0 0}
+ body:has(#mobile-workbar) .project-tabs{min-height:46px;overflow-x:auto;scrollbar-width:thin}
+ body:has(#mobile-workbar) .project-tab{min-height:46px;min-width:max-content;padding:6px 9px;white-space:nowrap;font-size:12px}
+ body:has(#mobile-workbar) .project-tab small{margin:0}
+ body:has(#mobile-workbar):lang(ja) .project-tab:is(#build-tab,#upgrade-tab,.maintenance-entry){font-size:0;gap:0}
+ body:has(#mobile-workbar):lang(ja) .project-tab:is(#build-tab,#upgrade-tab,.maintenance-entry)>*{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ body:has(#mobile-workbar):lang(ja) .project-tab:is(#build-tab,#upgrade-tab,.maintenance-entry)::before{font-size:clamp(11px,3.1vw,14px);font-weight:600;line-height:1.5}
+ body:has(#mobile-workbar):lang(ja) #build-tab::before{content:"組み立て"}
+ body:has(#mobile-workbar):lang(ja) #upgrade-tab::before{content:"アップグレード"}
+ body:has(#mobile-workbar):lang(ja) .maintenance-entry::before{content:"メンテナンス"}
+ body:has(#mobile-workbar):lang(ja) #upgrade-tab{flex:1.2}
+ body:not(.cad-view) .mobile-workbar{padding-block:4px}
+ body:not(.cad-view) .mobile-workbar button{min-height:44px}
+ body:not(.cad-view) #workspace .sidebar{padding:8px 14px}
+ body:not(.cad-view) #workspace .progress-block{gap:5px}
+ body:not(.cad-view) .instruction-content{padding:10px 15px 20px}
+ body:not(.cad-view) .instruction-content .step-meta{margin-bottom:4px}
+ body:not(.cad-view) .instruction-content h2{font-size:clamp(19px,5.3vw,23px);line-height:1.45;margin-bottom:12px}
+ body:not(.cad-view) .instruction-content .step-description{line-height:1.8}
+ body:not(.cad-view) .instruction-content .step-meta .icon-button{min-height:44px}
+ body:not(.cad-view) #mobile-action-hint{line-height:1.35;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ body:has(#mobile-workbar) :is(.progress-track>*,.mobile-workbar button,.project-tab,.primary-button){transition:none}
+}
+
+/* Keep the picker controls in view while the step list scrolls. */
+#modal[open]:has(#chapter-menu){margin:auto;inset:0;padding:16px 18px calc(12px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 20px)}
+#modal:has(#chapter-menu) .modal-title{font-size:20px;line-height:32px;margin:0;padding-right:38px}
+#modal:has(#chapter-menu) .modal-intro{display:none}
+#modal:has(#chapter-menu) .modal-close{right:9px;top:9px}
+#modal:has(#chapter-menu) #modal-content{display:flex;flex-direction:column}
+#modal:has(#chapter-menu) .step-find--picker{margin:8px 0 0}
+#modal:has(#chapter-menu) .step-find-results{max-height:calc(100dvh - 196px);overflow-y:auto}
+#modal #chapter-menu{order:1;overflow-y:auto;overscroll-behavior:contain;height:clamp(140px,calc(100dvh - 368px),470px);border-block:1px solid var(--line)}
+#modal:has(#chapter-menu) .chapter-menu-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:0}
+#modal:has(#chapter-menu) .chapter-menu-actions :is(button,a){min-height:44px;display:flex;align-items:center;justify-content:center;padding:5px 3px;font-size:13px;text-align:center;line-height:1.3}
+#modal:has(#chapter-menu) .chapter-settings{margin:0}
+#modal:has(#chapter-menu) .chapter-settings[open]{margin-bottom:8px}
+@media(max-height:465px){
+ #modal:has(#chapter-menu) .chapter-menu-actions,#modal:has(#chapter-menu) .chapter-settings{order:2}
+ #modal:has(#chapter-menu) .step-find-results{max-height:45dvh}
+}

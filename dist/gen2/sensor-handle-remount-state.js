@@ -1,3 +1,4 @@
+import {followRemountTube} from './upgrade-sensor-tube.js';
 import {FLOWS} from '../data.js?v=20261112-113';
 import {SENSOR_HANDLE_REMOUNT as D} from './sensor-handle-remount-data.js';
 import {remountPose,workpiecePose,remountAttachmentRefs} from './sensor-handle-remount-frames.js';
@@ -11,15 +12,16 @@ export function withSensorHandleRemountState(scene,state,director){
   add(D.handleRefs,n<first?'stockHandle':n<restore?'lean':'identity');
   add([162],n<first?'stock162':n<restore?'lean':'identity');add([164],n<second?'stock164':n<restore?'lean':'identity');
   add([D.tubeRef],n<tube?'stockTube':'identity');
-  add(D.sensorRefs,n<lean?'identity':n<first?'sensorSupport':n<second?'firstTilt':n<restore?'lean':'identity');
+  add(D.sensorRefs,n<first?'identity':n<second?'firstTilt':n<restore?'lean':'identity');
  }
  if(n>=lean&&n<restore)add([...D.coreRefs,...D.panelHardwareRefs],'lean');
  else if(n>metal&&n<lean)add(D.panelHardwareRefs,'removedMetal');
- const blend=n<=lean?0:n<restore?1:0;
+ const blend=n<=first?0:n<restore?1:0;
  return{...scene,visible:[...shown],plan:{...scene.plan,workpiecePoses:[...(scene.plan.workpiecePoses||[]),...poses],gen2SupportedSensorHandle:true,gen2SensorTetherRestBlend:blend,gen2SupportedHandleStock:{sourceRemoval:D.handleRemoval,firstMate:D.firstStep,secondMate:D.secondStep,installed:n>restore,stock:receipts,attachmentRefs:remountAttachmentRefs(),noNewStock:true}}};
 }
 export function sensorHandleTetherBlend(viewer){
  if(!viewer.operationScene?.plan.gen2SupportedSensorHandle)return undefined;
+ followRemountTube(viewer);
  const actors=viewer.sceneActors||[],q=Math.max(0,Math.min(1,viewer.operationProgress||0))*actors.length,i=Math.min(actors.length-1,Math.floor(q)),t=q>=actors.length?1:q-Math.floor(q);let value=viewer.operationScene.plan.gen2SensorTetherRestBlend||0;
  for(let j=0;j<=i;j++){const b=actors[j]?.gen2SensorTetherBlend;if(!b)continue;if(j<i)value=b[1];else{const e=t*t*(3-2*t);value=b[0]+(b[1]-b[0])*e;}}
  return value;

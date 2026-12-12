@@ -58,6 +58,8 @@ export function installRearMain(viewer,{referenceData}={}){
    try{original.apply(this,args);}finally{this.W.copy(stockWidth);}
    for(const n of ['position','normal'])cache[n]=g.attributes[n].array.slice();cache.sourceKey=this.lastKey;
    const q=this.mesh.userData.flexState;cache.currentMatrix=matrix;cache.currentRotation=rotation;
+   // Slide the unanchored second tie along the bundle, clear of the NTC branch.
+   if(e.id==='bundle2')matrix.elements[12]=viewer.state?.flow==='build'?9:0;
    const p=new T.Vector3();for(const n of ['position','normal']){
     const attr=g.attributes[n];for(let i=0;i<attr.count;i++){p.fromBufferAttribute(attr,i);if(n==='position')p.multiplyScalar(1000).applyMatrix4(cache.currentMatrix).multiplyScalar(.001);else p.transformDirection(cache.currentRotation);attr.setXYZ(i,p.x,p.y,p.z);}attr.needsUpdate=true;
    }

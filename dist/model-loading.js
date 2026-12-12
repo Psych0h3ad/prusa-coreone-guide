@@ -39,16 +39,23 @@ export function createModelLoading(container,{stage='code',language=()=>document
  const steps=phases.filter(group=>withCableInputs||group[0]!=='inputs');
  let current=stage,transfer=null,parts=null,files=null,workers=null,retry=null,closed=false,last='';
  const lang=()=>['ja','en','cs','de'].indexOf(language()),text=k=>(words[k]||words.code)[Math.max(0,lang())];
+ let formatter,formatterLocale;
  function render(){
-  if(closed)return;const locale=['ja','en','cs','de'][Math.max(0,lang())],number=n=>new Intl.NumberFormat(locale,{maximumFractionDigits:1,minimumFractionDigits:1}).format(n/1e6);
-  element.dataset.loadingStage=current;
-  const label=text(current);title.textContent=text(overview?'title':'taskTitle');if(heading.textContent!==label)heading.textContent=label;progress.setAttribute('aria-label',label);
+  if(closed)return;const locale=['ja','en','cs','de'][Math.max(0,lang())];
+  if(element.dataset.loadingStage!==current)element.dataset.loadingStage=current;
+  const label=text(current),titleText=text(overview?'title':'taskTitle');
+  if(title.textContent!==titleText)title.textContent=titleText;
+  if(heading.textContent!==label){heading.textContent=label;progress.setAttribute('aria-label',label);}
   let total=null,value=null,message='';
-  if(transfer){const {loaded}=transfer,known=transfer.lengthComputable!==false&&Number.isFinite(transfer.total)&&transfer.total>0&&loaded<=transfer.total;if(known){total=transfer.total;value=loaded;message=`${number(loaded)} / ${number(total)} MB · ${Math.floor(loaded/total*100)}%`;}else message=`${number(loaded)} MB ${text('received')}`;}
+  if(transfer){
+   if(formatterLocale!==locale){formatter=new Intl.NumberFormat(locale,{maximumFractionDigits:1,minimumFractionDigits:1});formatterLocale=locale;}
+   const number=n=>formatter.format(n/1e6),{loaded}=transfer,known=transfer.lengthComputable!==false&&Number.isFinite(transfer.total)&&transfer.total>0&&loaded<=transfer.total;
+   if(known){total=transfer.total;value=loaded;message=`${number(loaded)} / ${number(total)} MB · ${Math.floor(loaded/total*100)}%`;}else message=`${number(loaded)} MB ${text('received')}`;
+  }
   if(parts){total=parts.total;value=parts.done;message=`${parts.done} / ${parts.total} ${text(parts.label||'partCount')}`;}
   const index=steps.findIndex(group=>group.includes(current));
-  if(overview&&index>=0){const caption=`${text('preparation')} ${index+1} / ${steps.length}`,group=steps[index],fraction=total>0?value/total:0;count.textContent=caption;progress.max=steps.length;progress.value=index+(group.indexOf(current)+fraction)/group.length;progress.setAttribute('aria-valuetext',`${caption} · ${label}${message?' · '+message:''}`);}
-  else {count.textContent='';progress.removeAttribute('aria-valuetext');if(total!==null){progress.max=total;progress.value=value;}else progress.removeAttribute('value');}
+  if(overview&&index>=0){const caption=`${text('preparation')} ${index+1} / ${steps.length}`,group=steps[index],fraction=total>0?value/total:0;if(count.textContent!==caption)count.textContent=caption;progress.max=steps.length;progress.value=index+(group.indexOf(current)+fraction)/group.length;progress.setAttribute('aria-valuetext',`${caption} · ${label}${message?' · '+message:''}`);}
+  else {if(count.textContent)count.textContent='';progress.removeAttribute('aria-valuetext');if(total!==null){progress.max=total;progress.value=value;}else progress.removeAttribute('value');}
   if(amount.textContent!==message)amount.textContent=message;const extra=[retry?`${text('retry')} ${retry.attempt} / ${retry.maxAttempts}`:'',files===null?'':`${files} ${text('files')}`,workers?`${text('parallel')} ${workers.active} / ${workers.limit}`:''].filter(Boolean).join(' · ');if(detail.textContent!==extra)detail.textContent=extra;
  }
  const observer=typeof MutationObserver==='function'?new MutationObserver(render):null;observer?.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});render();

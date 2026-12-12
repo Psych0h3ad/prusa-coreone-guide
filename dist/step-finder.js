@@ -245,10 +245,28 @@ export function createStepFinder({getContext,select,openChapters,isCompact}) {
     sync(){
       const host=document.getElementById('chapters');
       if(!sidebar)sidebar=control(host,'sidebar');else sidebar.refresh();
+      if(!isCompact())requestAnimationFrame(()=>{
+        if(!host.isConnected||!host.clientHeight)return;
+        const current=host.querySelector('.chapter-step[aria-current="step"]');
+        if(!current)return;
+        const row=current.getBoundingClientRect(),pane=host.getBoundingClientRect();
+        if(row.top<pane.top||row.bottom>pane.bottom){
+          host.scrollTop+=row.top-pane.top-(pane.height-row.height)/2;
+        }
+      });
     },
     mountPicker(menu){
       browse(menu);
       picker=control(menu.parentElement.querySelector('[data-finder-anchor]'),'picker');
+      // The dialogue is already open. Keep the current row in reach when
+      // returning from the model, also when the last chapter was expanded.
+      requestAnimationFrame(()=>{
+        if(!menu.isConnected||!menu.closest('dialog[open]'))return;
+        const current=menu.querySelector('[aria-current="step"]');
+        if(!current)return;
+        const row=current.getBoundingClientRect();
+        menu.scrollTop+=row.top-menu.getBoundingClientRect().top+(row.height-menu.clientHeight)/2;
+      });
     }
   };
 }

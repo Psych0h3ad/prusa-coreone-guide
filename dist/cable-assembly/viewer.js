@@ -1,3 +1,4 @@
+import {readBinary} from '../packed-binary.js';
 import{installStep349WorkingView}from'./camera/working-view.js?v=20261113-116';
 import{PrinterViewer as SourceViewer}from'../assembly-viewer.js?v=20261113-118';
 import{translateDOM}from'./text.js?v=20261112-113';
@@ -19,7 +20,7 @@ export class PrinterViewer extends SourceViewer{
   const release=()=>{if(!preparedCAD||adopted||released)return;released=true;const geometries=new Set(),materials=new Set(),textures=new Set();preparedCAD.scene.traverse(node=>{if(node.geometry)geometries.add(node.geometry);for(const m of(Array.isArray(node.material)?node.material:[node.material]).filter(Boolean))materials.add(m);});for(const m of materials)for(const value of Object.values(m))if(value?.isTexture)textures.add(value);geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());textures.forEach(t=>t.dispose());};
   const cad=this.loadSourceCAD(loadingUI.transfer,loadingUI.stage).then(gltf=>{preparedCAD=gltf;if(this.disposed)release();else if(!inputsReady)loadingUI.stage('inputs');return gltf;});
   try{
-  const read=async url=>{const r=await fetch(url);if(!r.ok)throw Error('Step349 input unavailable: '+url);const b=new Uint8Array(await r.arrayBuffer());loadingUI.files(++files);return b;};const inputsJob=(isPhysicalFEPlus(FLOWS)?prepareSharedFE(read).then(data=>{if(this.disposed)return;this.sharedFE=createSharedFEOwner(this,data);return prepareStep349Inputs(read,{feHarness:this.sharedFE});}):prepareStep349Inputs(read)).then(inputs=>{preparedInputs=inputs;if(this.disposed)inputs?.releaseSourceTemplates?.();inputsReady=true;return inputs;});
+  const read=async url=>{const b=new Uint8Array(await readBinary(url));loadingUI.files(++files);return b;};const inputsJob=(isPhysicalFEPlus(FLOWS)?prepareSharedFE(read).then(data=>{if(this.disposed)return;this.sharedFE=createSharedFEOwner(this,data);return prepareStep349Inputs(read,{feHarness:this.sharedFE});}):prepareStep349Inputs(read)).then(inputs=>{preparedInputs=inputs;if(this.disposed)inputs?.releaseSourceTemplates?.();inputsReady=true;return inputs;});
   const [gltf,inputs]=await Promise.all([cad,inputsJob]);if(this.disposed){inputs?.releaseSourceTemplates?.();release();return;}this.step349Inputs=inputs;loadingUI.stage('routes');if(!await loadingUI.paint()){release();return;}
   let native;try{native=await createNativeJoinConsumer({root:this.printer,source:this.step349Inputs.boundary.seatedProxyReference,packetOptions:this.step349Inputs.packetOptions});}finally{inputs.releaseSourceTemplates?.();}
   if(this.disposed){native.dispose();release();return;}native.packet.group.visible=false;native.packet.group.removeFromParent();this.step349PreparedNative=native;

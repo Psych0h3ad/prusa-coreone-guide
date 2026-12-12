@@ -1,3 +1,4 @@
+import {followInputCollet} from './collet-fit.js';
 import * as T from 'three';
 import {FLOWS} from './data.js?v=20261112-113';
 import {SIDE_PTFE_SEATS as seats} from './side-ptfe-seats.js';
@@ -101,6 +102,7 @@ export function followSidePtfeCompletion(viewer){
  // it never overwrites a current explicit collet insertion actor.
  const follow=(mesh,source)=>{if(!source||viewer.sceneActors?.some(a=>a.nodes?.includes(mesh)))return;source.updateMatrix();const d=source.matrix.clone().multiply(api.baseMatrices.get(source).clone().invert());d.decompose(mesh.position,mesh.quaternion,mesh.scale);};
  follow(api.meshes[0],api.oldHandle);follow(api.meshes[1],body);
+ followInputCollet(viewer,api.meshes[0]);
  const e=viewer.fasteners?.entities.get('ptfeTube');if(api.tube&&e!==api.tube)return;if(!e||e.mesh.userData.flexState?.phase!==5){restoreOriginalTube(viewer,api);api.lastReport={active:false,reason:'Original non-terminal PTFE phase retained'};return;}
  const s=viewer.state,step=FLOWS[s?.flow]?.steps[s?.index];if(!step){restoreOriginalTube(viewer,api);return;}
  const prepared=assemblyFeed(viewer,e.mesh.userData.flexState.phase),sampleOwner=e.sample===api.tubeSample&&e.geometry===api.tubeGeometry&&e.mesh.geometry===api.tubeGeometry&&(!e.mesh.userData.sidePtfeJoin||e.mesh.userData.sidePtfeJoin===api.joinTag);

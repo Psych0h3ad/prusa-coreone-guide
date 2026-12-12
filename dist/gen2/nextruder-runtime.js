@@ -26,8 +26,8 @@ function factoryLead(viewer,id){if(viewer.fasteners.entities.has(id))return null
 export function bindGen2NextruderRuntime(viewer,runtime){
  if(owners.has(viewer.director))throw Error('One head source owner per director required');
  const added=[factoryLead(viewer,'lbNtcLead'),factoryLead(viewer,'serviceHotendFanLead')].filter(Boolean);bindLoadedPortViewer(viewer);viewer.director.cache.clear();
- const frames={identity:I(),leftOut:move([-35,0,10]),leftClear:move([-80,0,60]),rightOut:move([35,0,0]),rightClear:move([80,0,70]),clipReleased:move([0,0,-16]),clipOut:move([-35,0,-16]),clipClear:move([-80,-80,70]),fanOut:move([0,-45,0]),fanClear:move([0,-95,65]),bodyOut:move([0,-85,0]),bodyClear:move([0,-120,80]),shroudOut:move([0,0,-100]),shroudClear:move([80,-100,-100]),boardReleased:move([0,4,3]),boardClear:move([0,35,12])};
- const clipPivot=V([-18,-43,337]);frames.clipReleased=move(clipPivot.toArray()).multiply(new T.Matrix4().makeRotationY(T.MathUtils.degToRad(-40))).multiply(move(clipPivot.clone().negate().toArray())).premultiply(move([-10,0,30]));frames.clipOut=frames.clipReleased.clone().premultiply(move([-35,0,0]));
+ const frames={identity:I(),leftOut:move([-35,0,10]),leftClear:move([-80,0,60]),rightOut:move([35,0,0]),rightClear:move([80,0,70]),clipReleased:move([-15,0,-6]),clipOut:move([-50,0,-6]),clipClear:move([-80,-62,202]),clipOutside:move([-315,-45,202]),fanOut:move([0,-45,0]),fanClear:move([0,-95,65]),bodyOut:move([0,-66,0]),bodyClear:move([0,-62,234]),bodyOutside:move([-320,-330,234]),shroudOut:move([0,0,-100]),shroudClear:move([80,-100,-100]),boardReleased:move([0,4,3]),boardClear:move([0,35,12])};
+ const clipPivot=V([-18,-43,337]);
  // Native lower hook is released along the existing source cover motion.
  const P=V([-27,-40.8952524,364]),Q=new T.Quaternion().setFromAxisAngle(V([0,1,0]),T.MathUtils.degToRad(-25));frames.leftOut=move(P.toArray()).multiply(new T.Matrix4().makeRotationFromQuaternion(Q)).multiply(move(P.clone().negate().toArray()));frames.leftOut.premultiply(move([-35,0,10]));
  const resources=[],supports=[];

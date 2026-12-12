@@ -1,3 +1,4 @@
+import {readBinary,loadPackedSTL} from '../packed-binary.js';
 import * as T from 'three';
 import {writePreparationPtfeLift,writePreparationPtfeWithdrawal,writePreparationGuideWithdrawal,restorePreparationGuidePose,canWritePreparationGuide} from './gen2-preparation-ptfe-joint.js';
 import {gen2A01GuideAllowsUpdate} from './gen2-upgrade-a01-guide.js';
@@ -52,16 +53,16 @@ class BowdenBend{
 }
 export async function createPtfeHardware(meshes){
  const base='./assets/nextruder/',response=await fetch(base+'ptfe-hardware.json');if(!response.ok)throw Error('PTFE部品を読み込めません');const spec=await response.json(),loader=new STLLoader();
- const cacheResponse=await fetch(base+spec.motion.file);if(!cacheResponse.ok)throw Error('PTFEの動作を読み込めません');const cache=await cacheResponse.json(),dataResponse=await fetch(base+cache.data);if(!dataResponse.ok)throw Error('PTFEの動作を読み込めません');const data=new Float32Array(await dataResponse.arrayBuffer());
+ const cacheResponse=await fetch(base+spec.motion.file);if(!cacheResponse.ok)throw Error('PTFEの動作を読み込めません');const cache=await cacheResponse.json(),data=new Float32Array(await readBinary(base+cache.data));
  if(data.length!==cache.keys.length*(cache.segments+1)*3)throw Error('PTFEの動作データが一致しません');
  const source=meshes.find(m=>m.userData.cadIndex===818);if(!source)throw Error('PTFE継手の取付位置がありません');
  const fitting=[];
  for(const [i,file]of spec.fitting.files.entries()){
-  let g=await loader.loadAsync(base+file);g.scale(.001,.001,.001);g=smoothCreases(g);const mesh=new T.Mesh(g,material(i?'#303332':'#b5b9b9',i?0:.7));mesh.userData={part:'head',cadIndex:818,cadPath:[...source.userData.cadPath],cadName:spec.fitting.name,supplement:true,illustrative:true,geometryNote:spec.fitting.geometryType,officialSource:spec.fitting.source,license:spec.fitting.license};mesh.castShadow=true;mesh.receiveShadow=true;fitting.push(mesh);
+  let g=await loadPackedSTL(loader,base+file);g.scale(.001,.001,.001);g=smoothCreases(g);const mesh=new T.Mesh(g,material(i?'#303332':'#b5b9b9',i?0:.7));mesh.userData={part:'head',cadIndex:818,cadPath:[...source.userData.cadPath],cadName:spec.fitting.name,supplement:true,illustrative:true,geometryNote:spec.fitting.geometryType,officialSource:spec.fitting.source,license:spec.fitting.license};mesh.castShadow=true;mesh.receiveShadow=true;fitting.push(mesh);
  }
  for(const mesh of fitting)mesh.userData.preserveCadName=true;
  for(const mesh of meshes.filter(m=>m.userData.cadIndex===818))mesh.userData.manualExcluded=true;
- let g=await loader.loadAsync(base+spec.bend.file);g.scale(.001,.001,.001);
+ let g=await loadPackedSTL(loader,base+spec.bend.file);g.scale(.001,.001,.001);
  const upright=new T.Matrix4().set(...spec.bend.sourceToUpright.flat()),placement=new T.Matrix4().fromArray(spec.bend.placement);for(const i of[12,13,14]){upright.elements[i]*=.001;placement.elements[i]*=.001;}g.applyMatrix4(placement.multiply(upright));g=smoothCreases(g);
  const bend=new T.Mesh(g,material('#303332'));bend.castShadow=true;bend.receiveShadow=true;
  return {meshes:fitting,entities:[new PtfeTube(cache,data),new BowdenBend(bend)]};

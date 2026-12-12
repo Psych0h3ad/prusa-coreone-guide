@@ -14,6 +14,16 @@ export function bindGen2ElectronicsSensorRoute(viewer,runtime){
  let active=true,cache,receipt;
  function current(){return active&&!viewer.disposed&&viewer.gen2Runtime===runtime&&runtime.active&&viewer.fasteners.entities.get('sensorWire')===e&&e.geometry===g&&e.mesh.geometry===g&&g.index===index&&g.attributes.position===p&&g.attributes.normal===n&&p.array===pa&&n.array===na;}
  function enabled(){const s=viewer.state,f=FLOWS[s?.flow],released=f?.steps.findIndex(r=>r.officialId===1110863);return s?.flow==='upgrade'&&f?.manualID===2435&&released>=0;}
+ const sourceEndpoint=e.endpoint,endpointDescriptor=Object.getOwnPropertyDescriptor(e,'endpoint');
+ function endpoint(amount){
+  if(!current())throw Error('Retained FILAMENT endpoint has retired or changed');
+  const point=sourceEndpoint.call(this,amount);
+  if(viewer.state?.flow==='build'&&viewer.operationScene?.plan?.sourceStepID===1132128&&amount>1.55&&amount<2){
+   // Guide the housing past the bed power lead before the straight insertion.
+   point.x-=2.5*Math.sin(Math.PI*(amount-1.55)/.45)**2;
+  }
+  return point;
+ }
  const wrapped=function(amount,bulge=0){
   if(!current())throw Error('Retained FILAMENT route generation has retired or changed');
   if(!enabled())return source.call(this,amount,bulge);
@@ -41,6 +51,14 @@ export function bindGen2ElectronicsSensorRoute(viewer,runtime){
   let at=part.start;const point=new T.Vector3(),normal=new T.Vector3(),centre=new T.Vector3(),put=(ring,side)=>{const a=section.positions[side%8],b=section.normals[side%8];curve.getPointAt(ring/samples,centre);point.copy(centre).addScaledVector(ns[ring],a[0]).addScaledVector(bs[ring],a[1]).addScaledVector(tangents[ring],a[2]);normal.copy(ns[ring]).multiplyScalar(b[0]).addScaledVector(bs[ring],b[1]).addScaledVector(tangents[ring],b[2]);p.setXYZ(at,point.x*.001,point.y*.001,point.z*.001);n.setXYZ(at,normal.x,normal.y,normal.z);at++;};
   for(let ring=1;ring<=samples;ring++)for(let j=1;j<=8;j++){put(ring-1,j-1);put(ring,j-1);put(ring-1,j);put(ring,j-1);put(ring,j);put(ring-1,j);}
  };
- e.makeTail=wrapped;e.writeTube=wrappedWrite;
- const api={get active(){return current()&&e.makeTail===wrapped&&e.writeTube===wrappedWrite;},get receipt(){return receipt;},retire(){if(!active)return;const owns=current()&&e.makeTail===wrapped&&e.writeTube===wrappedWrite&&e.update===sourceUpdate,s={...e.mesh.userData.flexState};active=false;if(e.makeTail===wrapped){if(descriptor)Object.defineProperty(e,'makeTail',descriptor);else delete e.makeTail;}if(e.writeTube===wrappedWrite){if(writeDescriptor)Object.defineProperty(e,'writeTube',writeDescriptor);else delete e.writeTube;}if(owns&&Number.isFinite(s.from)&&Number.isFinite(s.to)&&Number.isFinite(s.t))sourceUpdate.call(e,s.from,s.to,s.t);cache=null;}};return api;
+ e.makeTail=wrapped;e.writeTube=wrappedWrite;e.endpoint=endpoint;
+ const api={get active(){return current()&&e.makeTail===wrapped&&e.writeTube===wrappedWrite&&e.endpoint===endpoint;},get receipt(){return receipt;},retire(){
+  if(!active)return;
+  const owns=api.active&&e.update===sourceUpdate,s={...e.mesh.userData.flexState};
+  active=false;
+  if(e.endpoint===endpoint){if(endpointDescriptor)Object.defineProperty(e,'endpoint',endpointDescriptor);else delete e.endpoint;}
+  if(e.makeTail===wrapped){if(descriptor)Object.defineProperty(e,'makeTail',descriptor);else delete e.makeTail;}
+  if(e.writeTube===wrappedWrite){if(writeDescriptor)Object.defineProperty(e,'writeTube',writeDescriptor);else delete e.writeTube;}
+  if(owns&&Number.isFinite(s.from)&&Number.isFinite(s.to)&&Number.isFinite(s.t))sourceUpdate.call(e,s.from,s.to,s.t);cache=null;
+ }};return api;
 }

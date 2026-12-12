@@ -49,11 +49,11 @@ export function gen2CoreBedProgram(id,{heatbedTransferPrimitive}={}){
  return null;
 }
 
-// Membership is explicit: PCB/sheet, both whole clamp covers, their three plain
-// nuts and retainer, power-terminal fasteners/washers/factory locknuts, and eight
-// bed-top screws. Native667/784,
+// Membership is explicit: PCB/sheet, both sheet locating pins, both whole clamp
+// covers, their three plain nuts and retainer, power-terminal fasteners/washers/
+// factory locknuts, and eight bed-top screws. Native667/784,
 // carrier638, LED664/665/666 and their hardware remain on the carrier.
-export const GEN2_CARRIED_BED_NATIVE=[659,661,780,786,697,699,701,703,705,747,749,751,753,755,777,779,725,727,729,731,733,735,737,739];
+export const GEN2_CARRIED_BED_NATIVE=[659,661,781,785,780,786,697,699,701,703,705,747,749,751,753,755,777,779,725,727,729,731,733,735,737,739];
 export function withGen2RaisedBed(scene,{carrierZMM}){
  if(!scene.plan.gen2BedBuilt)return scene;
  if(!Number.isFinite(carrierZMM))throw Error('Actual independently measured carrier/LED source datum required');

@@ -60,6 +60,7 @@ export function remountPose(director,name){
  const clearScrew=/^clear(162|164)$/.exec(name);if(clearScrew)return move(rightHandleScrewFrame(Number(clearScrew[1])).out.multiplyScalar(30).add(V([45,0,0])).toArray());
  if(name==='tubeClear')return remountPose(director,'tubeOut').multiply(move([65,0,0]));
  if(name==='handleClear')return move([100,0,-15]);
+ if(name==='leanOutside')return move([150,0,45]).multiply(rows.lean);
  if(name==='sensorReleased')return move([0,0,-20]);
  if(name==='sensorDown')return move([0,0,-60]);
  if(name==='handleReleased')return move([35,0,-15]);

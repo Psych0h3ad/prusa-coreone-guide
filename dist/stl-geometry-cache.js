@@ -1,3 +1,4 @@
+import {loadPackedSTL} from './packed-binary.js';
 import {DefaultLoadingManager} from 'three';
 import {STLLoader} from './vendor/STLLoader.js';
 
@@ -31,8 +32,9 @@ export function loadReusableSTL(loader,url){
  // their original loading behavior. Full query strings remain part of a key.
  const base=globalThis.document?.baseURI||globalThis.location?.href||import.meta.url,u=new URL(url,base);
  const selected=u.pathname.includes('/assets/sensor/')&&reusable.has(decodeURIComponent(u.pathname.split('/').at(-1)));
- if(!selected||loader.constructor!==STLLoader||loader.parse!==STLLoader.prototype.parse||loader.manager!==DefaultLoadingManager||loader.path||loader.withCredentials||Object.keys(loader.requestHeader||{}).length)return loader.loadAsync(url);
- return pool.get(u.href,()=>loader.loadAsync(url));
+ if(loader.constructor!==STLLoader||loader.parse!==STLLoader.prototype.parse||loader.manager!==DefaultLoadingManager||loader.path||loader.withCredentials||Object.keys(loader.requestHeader||{}).length)return loader.loadAsync(url);
+ if(!selected)return loadPackedSTL(loader,url);
+ return pool.get(u.href,()=>loadPackedSTL(loader,url));
 }
 export function clearReusableSTLCache(){pool.clear();}
 export function reusableSTLCacheSnapshot(){return pool.snapshot;}

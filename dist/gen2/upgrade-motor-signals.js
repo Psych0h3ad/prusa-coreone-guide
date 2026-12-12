@@ -1,10 +1,26 @@
 import {FLOWS} from '../data.js?v=20261112-113';
 import {createRetainedMotorSignalSource,returnXBuddyAssemblySource} from '../xbuddy-complete-owner.js';
 const IDs=['xbCompleteX','xbCompleteY'];
+function clearBedCableCover(lease){
+ const lead=lease.entities.get('xbCompleteY');
+ const route=lead.fixedRoute.clone();
+ // Carry the rear span above the highest bed position, inside the back panel.
+ // Retain the motor splice, connector and stock length of each conductor.
+ for(const p of route.points){
+  if(p.z===280&&p.y===145&&p.x>=-140&&p.x<=140){p.y=126;p.z=315;}
+  else if(p.x===150&&p.z===280)p.z=316;
+  else if(p.x===-172&&p.z===283)p.z=315;
+ }
+ route.updateArcLengths();
+ lead.fixedRoute=route;
+ lead.lastAmount=undefined;
+ lead.update(0,0,1);
+}
+
 export function bindGen2MotorSignalSource(viewer,runtime){
  let active=true,lease=null,receipt=null,bedOwner=null;const current=()=>active&&!viewer.disposed&&viewer.gen2Runtime===runtime&&runtime.active;
  const enabled=s=>s?.flow==='upgrade'&&FLOWS.upgrade.manualID===2435;
- const api={get active(){return current();},get bedOwner(){return bedOwner;},get receipt(){return receipt;},sync(state){if(!current())return;if(!enabled(state)){if(lease){receipt={...lease.receipt(),retirement:lease.retire()};lease=null;}return;}if(lease&&!lease.active)throw Error('Current source motor signal ownership changed; no retired callback is reacquired');if(!lease){if(!viewer.bedFamily15?.active)return;bedOwner=viewer.bedFamily15;if(!returnXBuddyAssemblySource(viewer))throw Error('Existing whole-signal owner did not return its source');lease=createRetainedMotorSignalSource(viewer,{current});viewer.sceneSignature=undefined;}},
+ const api={get active(){return current();},get bedOwner(){return bedOwner;},get receipt(){return receipt;},sync(state){if(!current())return;if(!enabled(state)){if(lease){receipt={...lease.receipt(),retirement:lease.retire()};lease=null;}return;}if(lease&&!lease.active)throw Error('Current source motor signal ownership changed; no retired callback is reacquired');if(!lease){if(!viewer.bedFamily15?.active)return;bedOwner=viewer.bedFamily15;if(!returnXBuddyAssemblySource(viewer))throw Error('Existing whole-signal owner did not return its source');lease=createRetainedMotorSignalSource(viewer,{current});clearBedCableCover(lease);viewer.sceneSignature=undefined;}},
  follow(){if(!current()||!lease||!enabled(viewer.state))return;lease.follow(viewer.state.explore||viewer.state.comparison==='before');receipt=lease.receipt();},
  retire(){if(!active)return;active=false;if(lease){receipt={...lease.receipt(),retirement:lease.retire()};lease=null;}}};return api;
 }

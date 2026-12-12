@@ -1,3 +1,6 @@
+import {chapterSeven} from './kit-chapter-seven.js';
+import {chapterEight} from './kit-chapter-eight.js';
+import {chapterNine} from './kit-chapter-nine.js';
 import {kitBedMount} from './bed-mount-program.js';
 import {rightLowerProfile} from './lower-profile.js';
 import {prepareGen2JapanesePrimary,localizeGen2JapanesePlan} from './ja-completion.js';
@@ -16,6 +19,7 @@ import {kitHeatsinkConnectionProgram} from './kit-heatsink-connections.js';
 import {gen2KitHotendProgram} from './kit-hotend-program.js';
 import {FLOWS} from '../data.js?v=20261112-113';
 import {ASSEMBLY_PLAN} from '../assembly-plan-runtime.js?v=20261113-116';
+const chapterPrograms={6:chapterSeven,7:chapterEight,8:chapterNine};
 import {HEATBED_ASSEMBLY} from '../heatbed-assembly-data.js';
 import {GEN2_KIT_PRIMARY} from './kit-primary.js';
 import {GEN2_SOURCE_BINDINGS} from './source-bindings.js';
@@ -89,6 +93,15 @@ export function installGen2Kit(){
   // Source-same is a program mapping, never a geometry equivalence certificate.
   program.gen2DriveProgram=primary.officialId===1126362||primary.officialId===1126438;
   program=gen2RailProgram(source,primary,program);
+  const refine=chapterPrograms[primary.chapter];
+  if(refine){
+   const next=refine(primary,program);
+   if(next!==program){
+    program=next;
+    mode=program.actors.length?'new-gen2-program':'primary-without-dedicated-actor';
+    audit='Gen 2 chapter '+(primary.chapter+1)+' assembly and inspection, source step '+primary.officialStep+'.';
+   }
+  }
   program=bindGen2SourcePlan(source,program,{audit});
   program.gen2BedBuilt=primary.chapter>3||primary.chapter===3&&primary.officialStep>=23;
   if(program.gen2BedBuilt)program.gen2RgbSourceZMM=HEATBED_ASSEMBLY.bedReferenceZMM;

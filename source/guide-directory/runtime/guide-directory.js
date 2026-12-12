@@ -112,7 +112,7 @@ function render() {
   const language = [query, stored(languageKey)].find(value => Object.hasOwn(translations, value)) ?? 'ja';
   const words = translations[language];
   document.documentElement.lang = language;
-  document.title = words.title;
+  document.title = language === 'ja' ? words.title + '｜CORE Oneシリーズ' : words.title;
   languageSelect.value = language;
   languageSelect.closest('label').hidden = false;
   for (const element of elements) element.textContent = words[element.dataset.copy];

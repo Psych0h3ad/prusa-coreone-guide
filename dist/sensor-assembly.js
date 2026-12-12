@@ -1,3 +1,4 @@
+import {loadPackedGlb} from './packed-binary.js';
 import * as THREE from 'three';
 import {STLLoader} from './vendor/STLLoader.js';
 import {GLTFLoader} from './vendor/GLTFLoader.js';
@@ -9,7 +10,7 @@ import {loadReusableSTL} from './stl-geometry-cache.js?v=20261113-128';
 // Source-local mating frames are retained in mm; the renderer uses metres.
 export async function createSensorInternals(sourceMeshes=[],records=[]){
  const meshes=[],geometries=new Set(),materials=new Set(),covers=[],handles=[],loader=new STLLoader(),gltf=new GLTFLoader();
- const load=async url=>{let source;if(url.endsWith('.glb')){const result=await gltf.loadAsync(url);result.scene.traverse(m=>{if(m.isMesh){source=m.geometry;(Array.isArray(m.material)?m.material:[m.material]).forEach(x=>x.dispose());}});if(!source)throw Error('Sensor geometry is missing');}else source=await loadReusableSTL(loader,url);source.scale(.001,.001,.001);const g=smoothCreases(source);if(g!==source)source.dispose();geometries.add(g);return g;};
+ const load=async url=>{let source;if(url.endsWith('.glb')){const result=await loadPackedGlb(gltf,url);result.scene.traverse(m=>{if(m.isMesh){source=m.geometry;(Array.isArray(m.material)?m.material:[m.material]).forEach(x=>x.dispose());}});if(!source)throw Error('Sensor geometry is missing');}else source=await loadReusableSTL(loader,url);source.scale(.001,.001,.001);const g=smoothCreases(source);if(g!==source)source.dispose();geometries.add(g);return g;};
  const add=(key,geometry,finish={})=>{
   const material=new THREE.MeshStandardMaterial({color:'#afb2b3',metalness:.85,roughness:.26,envMapIntensity:.65,...finish});materials.add(material);
   const mesh=new THREE.Mesh(geometry,material),matrix=new THREE.Matrix4().set(...SENSOR_ASSEMBLY.partWorld[key].flat());

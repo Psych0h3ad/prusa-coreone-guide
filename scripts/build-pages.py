@@ -25,7 +25,7 @@ IN THE SOFTWARE.
 This notice applies only to this packaging script. Input assets retain their separate terms.
 """
 from pathlib import Path, PurePosixPath
-import argparse, hashlib, json, shutil, zipfile
+import argparse, gzip, hashlib, json, shutil, zipfile
 
 GEOMETRY = {'.glb', '.stl', '.bin', '.gz', '.f64'}
 PREFERRED_GEOMETRY_SOURCE = {'source/side-ir-service/geometry/M2x8-source.stl', 'source/fe-harness-runtime/inputs/terminal2.bin', 'source/fe-harness-runtime/inputs/terminal4-index.bin', 'source/fe-harness-runtime/inputs/terminal4-normal.bin', 'source/fe-harness-runtime/inputs/terminal4-position.bin', 'source/fe-harness-runtime/inputs/wire12.bin', 'source/fe-harness-runtime/inputs/wire34.bin'}
@@ -87,6 +87,33 @@ def write_zip(target, files):
             info.external_attr = 0o100644 << 16
             z.writestr(info, files[name], compresslevel=6)
 
+def add_transfer_copies(web):
+    # Retain the original assets for direct links, source builds and fallback.
+    # Only compress data already present in the verified public distribution.
+    entry = 'packed-binary.js'
+    marker = b'const packs={};'
+    if web[entry].count(marker) != 1:
+        raise ValueError('Missing asset catalogue marker')
+    packs = {}
+    prefixes = ('assets/nextruder/', 'assets/sensor/', 'assets/molex/', 'assets/corexy/',
+                'assets/hotend/', 'cable-assembly/native/models/')
+    for path, raw in sorted(web.items()):
+        supported = path.startswith(prefixes) and path.endswith(('.stl', '.glb', '.bin'))
+        routing = path == 'cable-assembly/boundary/frozen-boundary-v1/material.json'
+        if not (supported or routing) or len(raw) < 131072:
+            continue
+        packed = gzip.compress(raw, compresslevel=6, mtime=0)
+        if len(packed) > len(raw) * .85:
+            continue
+        digest = sha(raw)
+        if gzip.decompress(packed) != raw:
+            raise ValueError('Geometry round trip failed for ' + path)
+        packs[path] = [digest, len(raw)]
+        web['assets/transfer/' + digest + '.gz'] = packed
+    table = json.dumps(packs, ensure_ascii=True, separators=(',', ':')).encode()
+    web[entry] = web[entry].replace(marker, b'const packs=' + table + b';')
+
+
 def build(root, output):
     root = root.resolve()
     output = output.resolve()
@@ -96,6 +123,7 @@ def build(root, output):
         raise ValueError('Output cannot replace source or input assets')
     files = verified_files(root)
     web = {n[5:]: b for n, b in files.items() if n.startswith('dist/')}
+    add_transfer_copies(web)
     expected = set(web) | {'source.zip', '.nojekyll'}
     if output.exists():
         if output.is_symlink() or any(p.is_symlink() for p in output.rglob('*')):

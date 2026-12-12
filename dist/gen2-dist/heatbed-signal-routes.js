@@ -65,7 +65,15 @@ export function geometryParts(kind,z,family,mate,routing=1,channel=null,rgbSourc
 
  const fullExt=externalPacking(family,kind),rawExt=kind==='rgb'?slice(fullExt,0,(()=>{let lo=0,hi=1;for(let i=0;i<40;i++){const m=(lo+hi)/2;if(fullExt.getPointAt(m).x>72)lo=m;else hi=m;}return(hi+lo)/2*fullExt.getLength();})()):fullExt,entryCorrection=sleeve.getPointAt(1).sub(rawExt.getPointAt(0)),ext=new ArcCurve(u=>rawExt.getPointAt(u).addScaledVector(entryCorrection,1-Q(Math.min(1,u*rawExt.getLength()/16))),512),e=ext.getPointAt(1),et=ext.getTangentAt(1),level=kind==='rgb'?306:315,side=kind==='rgb'?190:188,A=V([14,side,level]),B=V([-38,side,level]),baseBank=new T.LineCurve3(A,B),peelT=V(kind==='rgb'?[0,.84,.54258639865]:[-1,0,0]).normalize(),peelEnd=kind==='rgb'?e.clone().add(V([-32,0,0])).addScaledVector(peelT,16):V([e.x-16,191,e.z+24]),peel=peelFromPower(e,et,kind,peelEnd,peelT),rear=cubic(peelEnd,peelT,A,V([-1,0,0]),18,16),p=D[kind].tailMM,tail=V(p).add(V([0,18*(1-mate),0])),out=V([0,-1,0]),holeY=kind==='rgb'?170.8:172;
 
- const inletTop=V([kind==='rgb'?-68.2994:-70.8,holeY,kind==='rgb'?level-30:265]);if(kind==='ntc'&&routing<.25)inletTop.lerp(V([-88,188,300]),1-Q(routing/.25));if(kind==='rgb'&&routing<.25)inletTop.z+=14*(1-Q(routing/.25));const throat=V([inletTop.x,inletTop.y,kind==='rgb'?225:235]),turn=kind==='ntc'?ntcInletTurn(B,inletTop,routing):cubic(B,V([-1,0,0]),inletTop,V([0,0,-1]),20,20),after=[new T.LineCurve3(inletTop,throat)];
+ const inletTop=V([kind==='rgb'?-68.2994:-70.8,holeY,kind==='rgb'?level-30:265]);if(kind==='ntc'&&routing<.25)inletTop.lerp(V([-88,188,300]),1-Q(routing/.25));if(kind==='rgb'&&routing<.25)inletTop.z+=14*(1-Q(routing/.25));const throat=V([inletTop.x,inletTop.y,kind==='rgb'?225:235]),turn=kind==='ntc'?ntcInletTurn(B,inletTop,routing):cubic(B,V([-1,0,0]),inletTop,V([0,0,-1]),20,20),after=[];
+ // Keep the top opening fixed. Below it the two jackets bend past the side
+ // of the FILAMENT plug, leaving its straight insertion travel free.
+ if(channel?.filamentRoute){
+  throat.x+=kind==='ntc'?2:4;
+  throat.z-=kind==='ntc'?5:3;
+  const down=V([0,0,-1]),handle=(inletTop.z-throat.z)/3;
+  after.push(cubic(inletTop,down,throat,down,handle,handle));
+ }else after.push(new T.LineCurve3(inletTop,throat));
 
  if(kind==='rgb')after.push(cubic(throat,V([0,0,-1]),tail.clone().add(V([0,14,0])),out,12,18));
 

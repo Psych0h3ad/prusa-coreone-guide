@@ -1,5 +1,9 @@
 import * as T from 'three';
-export const V=p=>new T.Vector3(...p),Q=t=>(t=Math.max(0,Math.min(1,t)))*t*t*(10+t*(-15+6*t));
+export const V=p=>new T.Vector3(...p);
+// Evaluate the nearer half of the quintic so the final frame cannot round
+// above one when the construction sequence hands over to the next stage.
+const ramp=t=>t*t*t*(10+t*(-15+6*t));
+export const Q=t=>t<=0?0:t>=1?1:t<=.5?ramp(t):1-ramp(1-t);
 // The table integrates the actual geometric centreline. Stock is not a
 // replacement label for a curve of a different length.
 export class ArcCurve extends T.Curve{

@@ -22,6 +22,14 @@ const mix=(a,b,t)=>a+(b-a)*t;
 const vec=p=>new T.Vector3(...p);
 const segments=192,tailSegments=48,ribbonStride=8;
 const ribbonCorners=[0,1,1,2,2,3,3,0];
+// Draw the trimmed ends out along the free tail in each tie's local frame.
+const offcutPullMM={sensor:vec([-12,0,0]),bundle1:vec([12,0,0]),bundle2:vec([12,0,0])};
+class SensorTieRoute extends TieRoute {
+ point(u,v,w=0){
+  // Lean the loose crown away from the Y motor lead below the two beam slots.
+  return super.point(u-.3*Math.max(0,v-12),v,w);
+ }
+}
 // Fixed buffers: animation updates positions/normals, never replaces the mesh.
 class Ribbon {
  constructor(g,offset,count,width,thickness){Object.assign(this,{g,offset,count,width,thickness});this.remaining=new Float64Array(count+1);this.points=Array.from({length:count+1},()=>new T.Vector3());this.tangent=new T.Vector3();this.previous=new T.Vector3();this.normal=new T.Vector3();this.side=new T.Vector3();this.rotation=new T.Quaternion();this.fallback=new T.Vector3();}
@@ -51,7 +59,12 @@ function material(color){const m=new T.MeshStandardMaterial({color,roughness:.72
 class FlexibleTie {
  constructor(def){
   def={...def,strapProfile:strapProfile(def.id)};
-  def=textileDefinition(def);Object.assign(this,def);this.routeModel=textileRoute(def,def.id==='motorY'?new MotorYTieRoute(def):new TieRoute(def));this.origin=vec(def.p);this.U=vec(def.u);this.V=vec(def.v);this.W=new T.Vector3().crossVectors(this.U,this.V).normalize();this.Out=this.V;
+  // Feed the first rear tie diagonally past the bed return lead.
+  if(def.id==='bundle1')def.approach=[0,Math.SQRT1_2,Math.SQRT1_2];
+  def=textileDefinition(def);Object.assign(this,def);
+  const Route=def.id==='sensor'?SensorTieRoute:def.id==='motorY'?MotorYTieRoute:TieRoute;
+  this.routeModel=textileRoute(def,new Route(def));
+  this.origin=vec(def.p);this.U=vec(def.u);this.V=vec(def.v);this.W=new T.Vector3().crossVectors(this.U,this.V).normalize();this.Out=this.V;
   const headOffset=(segments+1)*ribbonStride+(tailSegments+1)*ribbonStride,g=new T.BufferGeometry(),lock=def.strap?createStrapBuckleGeometry(def.width):createTieLockGeometry(def.width||2.4);
   this.lockPosition=lock.attributes.position.array.slice();const lockUV=lock.attributes.uv;
   g.setAttribute('position',new T.BufferAttribute(new Float32Array((headOffset+lock.attributes.position.count)*3),3).setUsage(T.DynamicDrawUsage));
@@ -75,7 +88,14 @@ class FlexibleTie {
   // Cut once, then let the detached excess move away from the workpiece.
   // Before that instant the strip keeps its original material length.
   const detached=q.cut&&t<1,drop=ease((t-.94)/.06),excess=Math.max(0,route.length-route.loopLength-2.5);
-  for(let i=0;i<=tailSegments;i++){const f=i/tailSegments,p=this.offcut.points[i];if(detached){route.at(route.loopLength+2.5+f*excess,p);p.addScaledVector(this.V,drop*30);}else p.copy(this.loop.points[0]);}
+  const pull=offcutPullMM[this.id];
+  for(let i=0;i<=tailSegments;i++){
+   const f=i/tailSegments,p=this.offcut.points[i];
+   if(detached){
+    route.at(route.loopLength+2.5+f*excess,p);
+    if(pull)p.addScaledVector(pull,drop);else p.addScaledVector(this.V,drop*30);
+   }else p.copy(this.loop.points[0]);
+  }
   const cutSection=this.id==='motorY'&&detached?{tangent:this.loop.tangent,side:this.loop.side,offset:this.loop.offset+this.loop.count*ribbonStride,translation:this.V.clone().multiplyScalar(drop*30)}:null;
   this.offcut.write(this.offcut.points,this.W,detached?1:0,!this.strap,cutSection);
   const head=route.at(q.start),pos=this.ribbonGeometry.attributes.position,headW=this.loop.firstSide,root=this.id==='motorY'?route.rootAxis.clone():this.loop.firstTangent.clone().negate();if(this.strap&&Math.abs(q.start)<1e-6)root.copy(this.U);

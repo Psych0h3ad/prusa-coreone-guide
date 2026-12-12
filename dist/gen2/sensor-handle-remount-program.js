@@ -7,14 +7,16 @@ const actor=(id,refs,label,lines,from,to,extra={})=>({refs:refs.slice(),label,of
 function ordered(actors){const seen=new Set();return actors.map(a=>{const first=a.refs?.some(r=>!seen.has(r));a.refs?.forEach(r=>seen.add(r));return{...a,carry:!first};});}
 const plan=(id,actors,extra={})=>({workspace:'printer',pose:'printer-standing',chapter:0,step:0,seed:[],actors:ordered(actors),focus:[...D.coreRefs,...D.handleRefs,...D.sensorRefs],sourceStepID:id,gen2Generation:'retained-plus',gen2PhysicalDispatch:'source-specific-retained-sensor-handle',pendingMechanicalActions:[],gen2SensorHandleSource:true,camera:'right-perspective',...extra});
 export function sensorHandleRemountProgram(id){
- if(id===D.leanStep)return plan(id,[actor(id,D.sensorRefs,'接続中のセンサーを支え、外した鋼板を立て掛ける前に作業空間を空ける',[1143794],'identity','sensorSupport',{gen2SensorTetherBlend:[0,1],gen2RemountMotion:{from:'identity',via:['sensorDown'],to:'sensorSupport'}}),actor(id,[...D.coreRefs,...D.panelHardwareRefs],'U字の切り欠きを上にして、同じ右金属パネルをプリンターに立て掛ける',[1143794,1143802,1143810],'removedMetal','lean',{gen2RightCarrierStaging:true,gen2RemountMotion:{from:'removedMetal',via:['outboardUpright','tiltLowOutside','leanLiftOut'],to:'lean'}})],{gen2SensorPanelLean:true,note:'楕円形の開口部を右側にし、パネルを支えて立て掛けます。'});
+ if(id===D.leanStep)return plan(id,[actor(id,[...D.coreRefs,...D.panelHardwareRefs],'U字の切り欠きを上に向け、右側板を機体の外側から立て掛ける',[1143794,1143802,1143810],'removedMetal','lean',{
+  gen2RightCarrierStaging:true,gen2RemountMotion:{from:'removedMetal',via:['leanOutside','leanLiftOut'],to:'lean'}
+ })],{gen2SensorPanelLean:true,note:'長円の開口を右へ向けます。センサーを支えたまま側板を立て掛けます。'});
  if(id===D.firstStep){
   const A=[actor(id,D.handleRefs,'同じ側面ハンドルを支え、左の穴を作業位置へ向ける',[1143832],'stockHandle','preHandle',{gen2RemountMotion:{from:'stockHandle',via:['stockHandle-high','stockHandle-outside','preHandleFar'],to:'preHandle'}}),
    actor(id,[162],'保管した1本目のM3x8rTを左の穴へ向ける',[1143832],'stock162','pre-screw162-out8',{gen2RemountMotion:{from:'stock162',via:['stock162-high','stock162-outside','pre-screw162-out30'],to:'pre-screw162-out8'}}),
    actor(id,[162],'左の穴にM3x8rTを通す',[1143832],'pre-screw162-out8','pre-screw162-out1'),
    actor(id,[...D.handleRefs,162],'ハンドルと同じねじをパネルの開口部に合わせる',[1143840],'preHandle','nearHandle',{gen2RemountCarryScrew:162}),
    actor(id,[...D.handleRefs,162],'ねじをパネルに通し、ハンドルを支える',[1143848],'nearHandle','lean',{gen2RemountCarryScrew:162}),
-   actor(id,D.sensorRefs,'接続中のセンサーを支え、反対側から最初のねじへ案内する',[1143856],'sensorSupport','sensorNear'),
+   actor(id,D.sensorRefs,'接続中のセンサーを支え、反対側から最初のねじへ案内する',[1143856],'identity','sensorNear',{gen2SensorTetherBlend:[0,1],gen2RemountMotion:{from:'identity',via:['sensorDown','sensorSupport'],to:'sensorNear'}}),
    actor(id,D.sensorRefs,'最初の取り付け穴をねじに合わせる',[1143864],'sensorNear','firstTilt'),
    actor(id,[162],'センサーを支えながら最初のM3x8rTを締める',[1143864],'lean-screw162-out1','lean',{handling:false,gen2RemountMotion:{from:'lean-screw162-out1',to:'lean',threadRef:162,threadMM:1}})];
   return plan(id,A,{gen2SensorHandleFirst:true,note:'最初のねじが掛かるまでセンサーとハンドルを支えます。配線は接続したままです。'});

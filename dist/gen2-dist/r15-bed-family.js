@@ -45,8 +45,8 @@ export function installBedFamily15(viewer){
   return{geometry,position:p,array:p.array,version:p.version,nodes,values};
  }
  function sameNativeFrame(a,b){return a&&b&&a.geometry===b.geometry&&a.position===b.position&&a.array===b.array&&a.version===b.version&&a.nodes.length===b.nodes.length&&a.nodes.every((n,i)=>n===b.nodes[i])&&a.values.length===b.values.length&&a.values.every((n,i)=>Object.is(n,b.values[i]));}
- function nativeZ(){const accessDatum=wiperCarrierDatum(viewer,box);if(accessDatum!==null)return accessDatum;
-  const detached=detachedBedDatum(viewer,heatbed,box);if(detached!==null)return detached;
+ function nativeZ(){const detached=detachedBedDatum(viewer,heatbed,box);if(detached!==null)return detached;
+  const accessDatum=wiperCarrierDatum(viewer,box);if(accessDatum!==null)return accessDatum;
   const xBuddy=viewer.operationScene?.plan.serviceTask==='xbuddy';
   if(xBuddy&&!nativeWasXBuddy)resumeNativeDatum=lastNonXBuddyDatum;
   nativeWasXBuddy=xBuddy;

@@ -4,7 +4,7 @@ import {loadedCurvedAssets} from './loaded-curved-assets.js';
 import {yChannelExit02} from './xbuddy-y-channel-route02.js';
 import {buildYConductorRoutes03,Y_ENTRY03} from './xbuddy-y-entry03.js';
 import * as T from 'three';
-import {GLTFLoader} from './vendor/GLTFLoader.js';
+import {loadNativePacketAssets} from './cable-assembly/native-packet-assets.js';
 import {XBUDDY_PORTS,xBuddyPortCentre,xBuddyPortBounds} from './xbuddy-layout.js';
 import {nativeJ13Geometry,J13_DATUM,deformJ13Latch,prepareNativeJ13} from './native-j13.js';
 import {ribbonProfile,baseRibbonProfile} from './lcd-ribbon.js';
@@ -24,14 +24,12 @@ const leaseOwned=q=>leasePredicates.get(q)?.()===true;
 const writerStorage=new WeakMap();
 const rememberStorage=g=>{if(!writerStorage.has(g))writerStorage.set(g,captureGeometryStorage(g));return g;};
 function rewriteOwnedGeometry(g,next){const result=rewriteGeometry(g,next,writerStorage.get(g));if(result===next)rememberStorage(next);return result;}
-const sourceRoot=new URL('./cable-assembly/native/',new URL("../xbuddy-complete-owner.js",import.meta.url).href);
 let assets,pending;
 export function prepareXBuddyCompleteAssets(){return assets?Promise.resolve(assets):pending??=prepare().catch(e=>{pending=null;throw e;});}
 async function prepare(){
  await prepareNativeJ13();
  await loadMolexCad();
- const load=async name=>{const r=await fetch(new URL(name,sourceRoot));if(!r.ok)throw Error('Required xBuddy source asset unavailable: '+name);return r.json();};
- const [calibration,anatomy,...scenes]=await Promise.all([load('packet/calibration.json'),load('packet/anatomy-materials.json'),...['2-215083-4','9-338069-4'].map(id=>new GLTFLoader().loadAsync(new URL('models/'+id+'.glb',sourceRoot).href))]);
+ const {calibration,anatomy,scenes}=await loadNativePacketAssets();
  const headerRoot=new URL('./assets/xbuddy-replacement/headers/',new URL("../xbuddy-complete-owner.js",import.meta.url).href),metaResponse=await fetch(new URL('manifest.json',headerRoot));if(!metaResponse.ok)throw Error('Required authored VT4 manifest unavailable');const headerMeta=await metaResponse.json(),headerResponse=await fetch(new URL('xb-vt4-reference.bin',headerRoot));if(!headerResponse.ok)throw Error('Required authored VT4 reference unavailable');const headerBuffer=await headerResponse.arrayBuffer(),count=headerMeta.parts['xb-vt4-reference'].vertices*3;if(headerBuffer.byteLength!==count*8)throw Error('Invalid authored VT4 reference buffer');
  assets={calibration,anatomy,scenes,vt4:{meta:headerMeta.parts['xb-vt4-reference'],positions:new Float32Array(headerBuffer,0,count),normals:new Float32Array(headerBuffer,count*4,count)}};publishXBuddyAssetsReady();return assets;
 }
