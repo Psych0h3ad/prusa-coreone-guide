@@ -13,6 +13,7 @@ import {MotorYLead} from './motor-y-lead.js';
 import {createTieLockGeometry,createStrapBuckleGeometry} from './tie-lock.js?v=20261111-94';
 import {TIES,CABLES,TIE_STATES} from './fastener-data.js?v=20261111-94';
 import {attachHotendPlug} from './hotend-plug.js?v=20261111-94';
+import {hangHotendPair} from './hotend-lead-sag.js';
 import {clikMateMotion,clikMatePress}from './clik-mate-plug.js?v=20261111-94';
 import {earthRoute,LCD_EARTH_LOOSE,LCD_EARTH_TAIL_LENGTH} from './lcd-cable-motion.js?v=20261111-94';
 import {LcdRibbonCable,LCD_RIBBON_LOOSE} from './lcd-ribbon.js?v=20261111-94';
@@ -128,7 +129,8 @@ class RoutedCable {
   if(this.routeStages.some(s=>s.points.length!==this.loose.length))throw Error('Cable routing stages need matching control points: '+def.id);
   this.curve=new T.CatmullRomCurve3(this.loose.map(p=>p.clone()),false,'centripetal');this.curve.arcLengthDivisions=1024;
   this.geometry=new T.TubeGeometry(this.curve,256,def.radius*.001,8,false);
-  if(def.id.endsWith('0')){this.plug=attachHotendPlug(this.geometry,def.id.includes('Heater'));this.peer=CABLES.find(d=>d.id===def.id.slice(0,-1)+'1').routeStages;}
+  this.peer=CABLES.find(d=>d.id===def.id.slice(0,-1)+(def.id.endsWith('0')?'1':'0')).routeStages;
+  if(def.id.endsWith('0'))this.plug=attachHotendPlug(this.geometry,def.id.includes('Heater'));
   this.mesh=new T.Mesh(this.geometry,this.plug?[material(def.color),material(def.id.includes('Heater')?'#303332':'#e8e0ce')]:material(def.color));
   this.mesh.userData={part:'hotendLeads',cadName:def.name,flexId:def.id,supplement:true};this.mesh.castShadow=false;this.lastKey='';this.update(0,0,1);
  }
@@ -136,20 +138,35 @@ class RoutedCable {
   if(!canWriteLoadedCurvedPort(this))return;
   const key=`${from}:${to}:${t}`;if(this.lastKey===key)return;this.lastKey=key;const motion=this.id.startsWith('hotendThermistor')?clikMateMotion(from,to,t):null,amount=motion?motion.amount:mix(from,to,ease(t));
   const stages=this.routeStages,next=stages.findIndex(s=>s.at>=amount),a=stages[Math.max(0,next-1)],b=stages[Math.max(0,next)],u=b.at===a.at?1:(amount-a.at)/(b.at-a.at);
-  this.curve.points.forEach((p,i)=>p.lerpVectors(a.points[i],b.points[i],u));this.curve.updateArcLengths();
+  this.curve.points.forEach((p,i)=>p.lerpVectors(a.points[i],b.points[i],u));
+  const peerEnd=hangHotendPair(this.curve.points,this.peer[Math.max(0,next-1)].points,this.peer[Math.max(0,next)].points,u,amount,this.id.includes('Heater'));
+  this.curve.updateArcLengths();
   const frames=this.curve.computeFrenetFrames(256,false),p=this.geometry.attributes.position,n=this.geometry.attributes.normal,normal=new T.Vector3();
   for(let i=0;i<=256;i++){const c=this.curve.getPointAt(i/256);for(let j=0;j<=8;j++){const a=j/8*Math.PI*2,x=-Math.cos(a),y=Math.sin(a),k=i*9+j;normal.copy(frames.normals[i]).multiplyScalar(x).addScaledVector(frames.binormals[i],y);n.setXYZ(k,normal.x,normal.y,normal.z);p.setXYZ(k,c.x+normal.x*this.radius*.001,c.y+normal.y*this.radius*.001,c.z+normal.z*this.radius*.001);}}
   const axis=this.seated.at(-1).clone().sub(this.seated.at(-2)).normalize(),clearance=this.seated.at(-1).clone().sub(this.curve.getPointAt(1)).dot(axis)*1000,latch=motion?clikMatePress(motion,clearance):0;
-  if(this.plug){const pa=this.peer[Math.max(0,next-1)].points.at(-1),pb=this.peer[Math.max(0,next)].points.at(-1);this.plug.write(this.curve,new T.Vector3(...pa).lerp(new T.Vector3(...pb),u).multiplyScalar(.001),latch);}
-  if(this.id.startsWith('hotendThermistor'))writeLoadedCurvedPort(this,this.plug?.loadedNativeFrame);
+  if(this.plug)this.plug.write(this.curve,peerEnd,latch);
+  if(this.id.startsWith('hotendThermistor')){
+   this.plugOwner?.update(from,to,t);
+   writeLoadedCurvedPort(this,(this.plug||this.plugOwner?.plug)?.loadedNativeFrame);
+  }
   p.needsUpdate=true;n.needsUpdate=true;this.geometry.computeBoundingBox();this.geometry.computeBoundingSphere();this.mesh.userData.flexState={from,to,t,amount,latch,connectorPhase:motion?.phase};
  }
- guide(to=1){const i=this.routeStages.findIndex(s=>s.at>=to),a=this.routeStages[Math.max(0,i-1)],b=this.routeStages[Math.max(0,i)],u=b.at===a.at?1:(to-a.at)/(b.at-a.at);return a.points.map((p,k)=>p.clone().lerp(b.points[k],u));}
+ guide(to=1){
+  const i=this.routeStages.findIndex(s=>s.at>=to),lo=Math.max(0,i-1),hi=Math.max(0,i);
+  const a=this.routeStages[lo],b=this.routeStages[hi],u=b.at===a.at?1:(to-a.at)/(b.at-a.at);
+  const points=a.points.map((p,k)=>p.clone().lerp(b.points[k],u));
+  hangHotendPair(points,this.peer[lo].points,this.peer[hi].points,u,to,this.id.includes('Heater'));
+  return points;
+ }
 }
 export function createFasteners(additions=[],{excludedCableIds=[]}={}){
  const cableEntities=CABLES.filter(d=>!excludedCableIds.includes(d.id)).map(d=>additions.find(e=>e.id===d.id)||(d.id==='motorYWire'?new MotorYLead(d):d.id==='earthR'?new LcdEarthCable({...d,samples:512,color:'#343735'}):d.id==='lcdWire'?new LcdRibbonCable(d):d.loosePoints?new RoutedCable(d):new FlexibleCable(d)));
  const entities=new Map([...TIES.map(d=>{if(d.alignCable){const cable=cableEntities.find(e=>e.id===d.alignCable);let at=0,best=Infinity;for(let i=0;i<=1000;i++){const p=cable.curve.getPoint(i/1000),distance=(p.x*1000-d.p[0])**2+(p.y*1000-d.p[1])**2;if(distance<best){best=distance;at=i/1000;}}const w=cable.curve.getTangent(at);w.z=0;w.normalize();if(w.x<0)w.negate();d={...d,v:[w.y,-w.x,0]};}if(d.strap)d={...d,bandSweep:createStrapSweep(cableEntities.find(e=>e.id==='mainSleeve').curve,d)};return d.id==='box5'?new CrossflowTie5(d):new FlexibleTie(d);}),...cableEntities].map(e=>[e.id,e]));
  for(const entity of additions)if(!entities.has(entity.id))entities.set(entity.id,entity);
- bindLoadedThermistorPair(entities.get('hotendThermistor0'),entities.get('hotendThermistor1'));
+ const primary=entities.get('hotendThermistor0'),secondary=entities.get('hotendThermistor1');
+ if(primary instanceof RoutedCable&&secondary instanceof RoutedCable){
+  // On a seek, solve each conductor against the plug at the same progress.
+  secondary.plugOwner=primary;secondary.lastKey='';secondary.update(0,0,1);
+ }else bindLoadedThermistorPair(primary,secondary);
  return {entities,meshes:[...entities.values()].map(e=>e.mesh),restore(states={}){for(const [id,e]of entities){const state=states[id]||0;e.update(state,state,1);}},animate(actor,t){for(const id of actor.flex){const e=entities.get(id);e.update(actor.fromStates[id]||0,actor.to,t);}},guides(actor){const aperture=apertureGuidesLocal(actor);if(aperture)return aperture;return actor.flex.map(id=>{const e=entities.get(id);return actor.cableApproach===id?[vec(id==='lcdWire'?LCD_RIBBON_LOOSE:LCD_EARTH_LOOSE).multiplyScalar(.001),e.attachmentReference.clone()]:e.guide(actor.to,actor.fromStates?.[id]);}).filter(points=>points?.length>1);}};
 }

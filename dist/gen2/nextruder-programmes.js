@@ -17,7 +17,7 @@ export function gen2NextruderProgram(id,s){
  if(s?.officialId!==id||s.gen2Source?.manualID!==2435||s.gen2Source.guideID!==1110664)throw Error('Actual2435/1110664 primary head source required');
  const a=[],pending=[];
  if(id===1111073){
-  a.push(screw(s,1111669,879,[-1,0,0],20),pose(s,1111670,[858],text(s,1111670),'identity','leftOut'),pose(s,1111671,HEAD_REFS.left,'同じ左カバーとM3x10を保管する','leftOut','leftStored',['leftClear']));
+  a.push(screw(s,1111669,879,[-1,0,0],20),pose(s,1111670,[858],text(s,1111670),'identity','leftOut',['leftRelease']),pose(s,1111671,HEAD_REFS.left,'同じ左カバーとM3x10を保管する','leftOut','leftStored',['leftClear']));
   a.push(flex(s,1111673,['hotendThermistor0','hotendThermistor1'],'ホットエンドサーミスター'),flex(s,1111673,['hotendHeater0','hotendHeater1'],'ヒーター'),flex(s,1111673,['servicePrintLead'],'プリントファン'),flex(s,1111673,['lbNtcLead'],'ヒートシンクNTC'),flex(s,1111673,['serviceHotendFanLead'],'ヒートシンクファン'),flex(s,1111675,['lbMotorLead'],'上側のEモーター'));
   const thermistor=a.find(x=>x.flex?.includes('hotendThermistor0'));thermistor.label=thermistorParkingLabel();thermistor.gen2Source.lineIDs.unshift(1111672);Object.assign(thermistor,{focusMotion:false,focusFlexGuide:true,operationFocus:[],focusRefs:[],focusPadding:10,focusMinDistance:58,cameraDirectionCAD:[-.8,-1,.35]});
   const heater=a.find(x=>x.flex?.includes('hotendHeater0'));heater.label='ヒーター：配線側のロックを押し、コネクターをまっすぐ抜く';heater.gen2Source.lineIDs.unshift(1111672);heater.gen2NextruderLatch={lineID:1111672,phase:'unlock',pullPhase:'withdraw'};Object.assign(heater,{focusMotion:false,focusFlexGuide:true,operationFocus:[],focusRefs:[],focusPadding:9,focusMinDistance:48,cameraDirectionCAD:[-.8,-1,.35]});

@@ -1,7 +1,9 @@
 import * as T from 'three';
-import {canWriteLoadedCurvedPort} from '../loaded-curved-port.js';
+import {canWriteLoadedCurvedPort,loveboardNativeFrame,mountedContactForPort} from '../loaded-curved-port.js';
 import {writeLayeredGeometry} from '../loaded-layered-geometry.js';
-import {MaterialPolyline,CurvedTermination} from '../loaded-material-curve.js';
+import {CurvedTermination} from '../loaded-material-curve.js';
+import {createMotorDuctCurves} from '../loaded-motor-duct.js';
+import {molexSocketFrame} from '../molex-frames.js';
 const V=a=>new T.Vector3(...a),keys=['position','normal'];
 function frameFor(end,axis){const y=axis.clone().normalize(),x=V([1,0,0]).projectOnPlane(y);if(x.lengthSq()<.01)x.set(0,0,1).projectOnPlane(y);x.normalize();const z=x.clone().cross(y).normalize();return new T.Matrix4().makeBasis(x,y,z).setPosition(end.clone().addScaledVector(y,-2.75).addScaledVector(z,-1.25));}
 function snapshot(g){return Object.fromEntries(keys.map(k=>[k,{attribute:g.attributes[k],array:g.attributes[k].array}]));}
@@ -37,16 +39,46 @@ export function createRetainedMaterialWriter(viewer,id,{prefixMM=null,bankWorldD
 
 // The ordinary source provider remains the single entity/storage owner. This
 // source-specific hand pose rewrites its complete layers after that provider.
-const parked=new WeakMap();
-export function writeParkedLoadedLead(viewer,id,{positionMM,prefixMM,bankWorldDirection,sourceOffsetMM=null,releasePrefixMM=null}){
- const e=viewer.fasteners.entities.get(id),r=e?.loadedCurved,amount=e?.mesh.userData.flexState?.amount;
- if(!r||!Number.isFinite(amount)||amount>=1||!canWriteLoadedCurvedPort(e)||viewer.disposed)return false;
- if(releasePrefixMM!==null)prefixMM+=(releasePrefixMM-prefixMM)*T.MathUtils.clamp(-amount,0,1);
+const parked=new WeakMap(),motorLeadId='lbMotorLead',motorParkMM=V([-9,-29,430.5]);
+const motorParkWeight=amount=>1-T.MathUtils.smoothstep(amount,0,.5);
+function motorParkFrame(frame,weight){
+ return frame.clone().setPosition(new T.Vector3().setFromMatrixPosition(frame).lerp(motorParkMM,weight));
+}
+export function motorUnplugGuide(viewer){
+ const e=viewer.fasteners.entities.get(motorLeadId),axis=e.out.clone().negate();
+ const frame=new T.Matrix4().makeBasis(e.across,e.up,axis);
+ const poses=e.poses.filter(p=>p.at>=0).slice().reverse(),points=[];
+ for(let i=0;i<poses.length-1;i++){
+  const a=poses[i],b=poses[i+1];
+  for(let j=0;j<=12;j++){
+   if(i&&j===0)continue;
+   const t=j/12,tail=a.points.at(-1).clone().lerp(b.points.at(-1),t),amount=T.MathUtils.lerp(a.at,b.at,t);
+   const native=loveboardNativeFrame(e,frame.setPosition(tail)),parkedFrame=motorParkFrame(native,motorParkWeight(amount));
+   points.push(tail.add(new T.Vector3().setFromMatrixPosition(parkedFrame).sub(new T.Vector3().setFromMatrixPosition(native))).toArray());
+  }
+ }
+ return points;
+}
+export function writeParkedMotorLead(viewer){
+ const id=motorLeadId;
+ const e=viewer.fasteners.entities.get(id),r=e?.loadedCurved,q=e?.mesh.userData.flexState;
+ if(!r||!Number.isFinite(q?.amount)||!canWriteLoadedCurvedPort(e)||viewer.disposed)return false;
+ // Leave the latch, axial pull and mounted contacts to the native J4 writer.
+ // Bring the free span out only after the terminal has cleared the inlet.
+ const weight=motorParkWeight(q.amount);
+ if(!weight||q.latch||r.withdrawalMM<7||r.contact.supportBoundsOverlap){
+  delete e.gen2RetainedPark;
+  return false;
+ }
  let c=parked.get(e);if(c?.source!==r){const g=e.geometry,start=r.layout.housingOffset*3,per=(r.layout.samples+1)*(r.layout.sides+1);c={source:r,p:g.attributes.position.array.slice(start),n:g.attributes.normal.array.slice(start),seeds:r.sourcePaths.map((_,i)=>new T.Vector3().fromBufferAttribute(g.attributes.normal,i*per))};parked.set(e,c);}
- const u=1-T.MathUtils.clamp(amount,0,1),frame=r.nativeFrameMM.clone(),from=new T.Vector3().setFromMatrixPosition(frame);frame.setPosition(from.lerp(V(positionMM),u));
- const delta=frame.clone().multiply(r.nativeFrameMM.clone().invert()),direction=V(bankWorldDirection).transformDirection(frame.clone().invert()).toArray(),paths=sourceOffsetMM?r.sourcePaths.map(p=>new MaterialPolyline(Array.from({length:257},(_,i)=>{const u=i/256,L=p.getLength(),weight=T.MathUtils.smoothstep(u*L,2,10)*(1-T.MathUtils.smoothstep(u*L,38,46));return p.getPointAt(u).addScaledVector(V(sourceOffsetMM),weight);}))) :r.sourcePaths,curves=paths.map((p,i)=>new CurvedTermination(p,r.stockMM[i],frame,r.slots[i],prefixMM,.15,0,direction)),g=e.geometry;
- writeLayeredGeometry(r.layout,{curves,radii:r.radiiMM,seeds:c.seeds,nativeFrame:frame,slots:r.slots,contactAngle:0});
+ const frame=motorParkFrame(r.nativeFrameMM,weight);
+ const relative=molexSocketFrame(r.socket).invert().multiply(frame);
+ const contact=mountedContactForPort(r.socket,relative,r.slots);
+ if(contact.supportBoundsOverlap)throw Error('Parked E-motor plug entered the J4 inlet');
+ const delta=frame.clone().multiply(r.nativeFrameMM.clone().invert()),g=e.geometry;
+ const curves=createMotorDuctCurves(r.sourcePaths,r.stockMM,frame,r.slots);
+ writeLayeredGeometry(r.layout,{curves,radii:r.radiiMM,seeds:c.seeds,nativeFrame:frame,slots:r.slots,contactAngle:contact.angleRadians,contactAngles:contact.rows.map(row=>row.angleRadians)});
  const p=new T.Vector3(),n=new T.Vector3(),start=r.layout.housingOffset;for(let i=0;i<c.p.length/3;i++){p.fromArray(c.p,i*3).multiplyScalar(1000).applyMatrix4(delta).multiplyScalar(.001);n.fromArray(c.n,i*3).transformDirection(delta);g.attributes.position.setXYZ(start+i,p.x,p.y,p.z);g.attributes.normal.setXYZ(start+i,n.x,n.y,n.z);}g.attributes.position.needsUpdate=g.attributes.normal.needsUpdate=true;g.computeBoundingBox();g.computeBoundingSphere();
- e.gen2RetainedPark={source:id==='lbMotorLead'?'1111675':'1111673',stockMM:r.stockMM.slice(),measuredMM:curves.map(c=>c.measuredMM),prefixMM,curves,frameMM:frame,fullSourceStock:true};return true;
+ e.gen2RetainedPark={source:'1111675',stockMM:r.stockMM.slice(),measuredMM:curves.map(c=>c.measuredMM),prefixMM:curves.map(c=>c.prefixMM),curves,frameMM:frame,fullSourceStock:true};return true;
 }
 export function clearParkedLoadedLead(viewer,id){const e=viewer.fasteners.entities.get(id);if(!e||!parked.has(e))return;parked.delete(e);delete e.gen2RetainedPark;e.lastKey='';const q=e.mesh.userData.flexState;if(q&&canWriteLoadedCurvedPort(e))e.update(q.from,q.to,q.t);}

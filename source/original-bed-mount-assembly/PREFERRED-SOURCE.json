@@ -53,7 +53,7 @@
     },
     {
       "path": "dist/original-bed-transfer.js",
-      "sha256": "eaaab2a85ca4bef01ca97d7cd87a3f86a4b8c23cc94a3a24097f373e65ed10ef"
+      "sha256": "6ba323ff11dd89406455c4d5b3eced239d655b703b996676acce6558d855cdd8"
     },
     {
       "path": "dist/original-heatbed-loose-rgb.js",

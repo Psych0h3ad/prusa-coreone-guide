@@ -17,12 +17,8 @@ export function bindGen2ElectronicsSensorRoute(viewer,runtime){
  const sourceEndpoint=e.endpoint,endpointDescriptor=Object.getOwnPropertyDescriptor(e,'endpoint');
  function endpoint(amount){
   if(!current())throw Error('Retained FILAMENT endpoint has retired or changed');
-  const point=sourceEndpoint.call(this,amount);
-  if(viewer.state?.flow==='build'&&viewer.operationScene?.plan?.sourceStepID===1132128&&amount>1.55&&amount<2){
-   // Guide the housing past the bed power lead before the straight insertion.
-   point.x-=2.5*Math.sin(Math.PI*(amount-1.55)/.45)**2;
-  }
-  return point;
+  const clearBedLead=viewer.state?.flow==='build'&&viewer.operationScene?.plan?.sourceStepID===1132128;
+  return sourceEndpoint.call(this,amount,clearBedLead);
  }
  const wrapped=function(amount,bulge=0){
   if(!current())throw Error('Retained FILAMENT route generation has retired or changed');

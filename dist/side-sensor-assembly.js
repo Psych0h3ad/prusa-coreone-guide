@@ -90,8 +90,11 @@ class SideSensorCable {
   this.mesh.userData={part:'cables',cadName:'側面フィラメントセンサーケーブル',flexId:this.id,supplement:true,preserveColours:true,sideSensor:true,manufacturerPart:'5025780300',source:SIDE_SENSOR_SOURCES.guide};
   this.update(1,1,1);
  }
- endpoint(amount){
-  return this.station(amount,[[1,[-109,218,258]],[1.4,[this.entry.x,218,231]],[1.6,[this.entry.x,194,231]],[2,this.entry.clone().add(vec([0,0,14])).toArray()],[3,this.entry.toArray()]]);
+ endpoint(amount,clearBedLead=true){
+  const point=this.station(amount,[[1,[-109,218,258]],[1.4,[this.entry.x,218,231]],[1.6,[this.entry.x,194,231]],[2,this.entry.clone().add(vec([0,0,14])).toArray()],[3,this.entry.toArray()]]);
+  // Swing the loose plug past the bed power lead, then enter FILAMENT axially.
+  if(clearBedLead&&amount>1.55&&amount<2)point.x-=2.5*Math.sin(Math.PI*(amount-1.55)/.45)**2;
+  return point;
  }
  station(amount,stations){
   if(amount<=stations[0][0])return vec(stations[0][1]);if(amount>=stations.at(-1)[0])return vec(stations.at(-1)[1]);

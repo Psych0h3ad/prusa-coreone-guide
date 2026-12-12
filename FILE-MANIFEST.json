@@ -4714,8 +4714,8 @@
     {
       "path": "dist/classic-idler-viewer.js",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
-      "bytes": 76845,
-      "sha256": "b87500c75a624a34d86cfef1a25c1d5537f17e9f6f87bb016e7241cbe67cc5a2"
+      "bytes": 76928,
+      "sha256": "f940c89e117dbe405a05b89580321bd90740f89df38723d1e23ad2d16e5fe78d"
     },
     {
       "path": "dist/classic-idler-words.js",
@@ -4984,8 +4984,8 @@
     },
     {
       "path": "dist/fasteners.js",
-      "bytes": 18699,
-      "sha256": "370ba35a904d8a6f3b4c7e0a3a0fc50e44036377141072d5ca59d4971b3aab23",
+      "bytes": 19269,
+      "sha256": "50c39850b24cb5e7b319da6b77b678834d600c018ac1d16b5f97bc8c332731fc",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -5396,8 +5396,8 @@
     },
     {
       "path": "dist/gen2-dist/heatbed-signal-routes.js",
-      "bytes": 7641,
-      "sha256": "4b60330e326eba195164a38d3cc20386fc5ff04710d09dd5d3050ee95bcb482b"
+      "bytes": 7731,
+      "sha256": "7e55cc9f88889943612147b0aa07c6b1e06474ed56bf1e77617bb0f563959a68"
     },
     {
       "path": "dist/gen2-dist/hotend-plug.js",
@@ -5561,8 +5561,8 @@
     },
     {
       "path": "dist/gen2-dist/viewer.js",
-      "bytes": 84368,
-      "sha256": "cae87ea753143508779c8d1f31c47eed01bcff5d70584f9ef3bbfa6e59caf62e"
+      "bytes": 84451,
+      "sha256": "55dc1b11d3daafb69ea38c50c46f9c31a0cf14c415d2e7b287e0e2961e6f304b"
     },
     {
       "path": "dist/gen2-dist/work-detail.js",
@@ -5636,8 +5636,8 @@
     },
     {
       "path": "dist/gen2.html",
-      "bytes": 280175,
-      "sha256": "1f820c1d98f03ef588e9c46fb3f52b11a76865104f05b5b24c1b5487e48b9ee4"
+      "bytes": 280639,
+      "sha256": "10c8136763244090b21ce257a0515c5b2636f9f7198724348fd29132b0563569"
     },
     {
       "path": "dist/gen2/base-programs.js",
@@ -5689,8 +5689,8 @@
     },
     {
       "path": "dist/gen2/electronics-sensor-route.js",
-      "bytes": 7962,
-      "sha256": "7bf9d415bc1251ad0f4f2d5e857296a9dd9fd0a9aa85e498611de69888405aeb"
+      "bytes": 7807,
+      "sha256": "a1d370d20edfbd6e5e1d26fce4b1cc418d8e4ba41b94bbeadb4e7f771784429e"
     },
     {
       "path": "dist/gen2/heater-material.js",
@@ -5869,18 +5869,18 @@
     },
     {
       "path": "dist/gen2/nextruder-material.js",
-      "bytes": 10815,
-      "sha256": "e621659d4b70361968672ef3ed0afb09f3b581a43aa7e0076e6bd2d98a1c391e"
+      "bytes": 11908,
+      "sha256": "eff027a381e9aa3e66942f0150dde4ccda2c6aa43e22262a7da1e795810c88c3"
     },
     {
       "path": "dist/gen2/nextruder-programmes.js",
-      "bytes": 6794,
-      "sha256": "48c5e66a0acfd89325436ba68a62bac517c89ddc713127c4bec6d803b588f182"
+      "bytes": 6810,
+      "sha256": "1e9b159e6644d79d00fb50d10e2db9cf2c6daf57ddde542387827cd144b3be70"
     },
     {
       "path": "dist/gen2/nextruder-runtime.js",
-      "bytes": 20077,
-      "sha256": "0d063b7cf8323c8db372e65fccb736ee2b4ca2a13bab073d8017214f64bb128c"
+      "bytes": 20808,
+      "sha256": "3fafbac75d40118984329f9f18201a973f6b1552be1cdcd28a32912ccd1f20db"
     },
     {
       "path": "dist/gen2/nextruder-state.js",
@@ -6575,8 +6575,8 @@
     },
     {
       "path": "dist/index.html",
-      "bytes": 73639,
-      "sha256": "4b64761e0f9e239db99cc652ba64cc9bf6f3441441f8c8ebdad219845b36626a"
+      "bytes": 73896,
+      "sha256": "8c055dfa69a697203bb7eefd9da6b2eb6bd3cef0fab74d6fe45d58129fdcc1e5"
     },
     {
       "path": "dist/initial-setup-data.js",
@@ -7221,8 +7221,8 @@
     },
     {
       "path": "dist/maintenance.html",
-      "bytes": 66843,
-      "sha256": "14173f3839116f18b8bfada949ace281f7e87c733114aa8bf79b1203682f7e6a"
+      "bytes": 66887,
+      "sha256": "7d9b9e2e2de82a331a267ef30d92148077a3912968f3a22d8aeefab2c966e84f"
     },
     {
       "path": "dist/maintenance.js",
@@ -7450,8 +7450,8 @@
     },
     {
       "path": "dist/original-bed-transfer.js",
-      "bytes": 8415,
-      "sha256": "eaaab2a85ca4bef01ca97d7cd87a3f86a4b8c23cc94a3a24097f373e65ed10ef"
+      "bytes": 6760,
+      "sha256": "6ba323ff11dd89406455c4d5b3eced239d655b703b996676acce6558d855cdd8"
     },
     {
       "path": "dist/original-heatbed-loose-rgb.js",
@@ -7514,8 +7514,8 @@
     },
     {
       "path": "dist/original.html",
-      "bytes": 72895,
-      "sha256": "e01c413494426aefbed2aaf40df44e1e93005e7feb2c8c643cda6c8ae87edb45"
+      "bytes": 73152,
+      "sha256": "cbf31a9fe7d09dd38015c366cba29a5556c2c4918c2ea90cbde6ef9ab24d0956"
     },
     {
       "path": "dist/original/alignment.js",
@@ -8090,8 +8090,8 @@
     },
     {
       "path": "dist/side-sensor-assembly.js",
-      "bytes": 14944,
-      "sha256": "09dfa241a8b4b9f263d789e45b4c0edd99784f1deaeaf0ba15c5e21fce756ac0",
+      "bytes": 15157,
+      "sha256": "e2e550a7906a38806841d7ee1013198663e9920acdca9a58cd38486b22d20e5a",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -8154,8 +8154,8 @@
     },
     {
       "path": "dist/stepper-splitter.js",
-      "bytes": 15018,
-      "sha256": "9b15ed99e18ac6d2c248f0e39f1bb756f0682704d1635d91584b77d43efdbd22",
+      "bytes": 15319,
+      "sha256": "77969e358162c8b2d05639275522d90cdc5b3b893acd73eab9da4bd4fe6dbff6",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -10248,7 +10248,7 @@
       "path": "source/classic-idler-assembly/PREFERRED-SOURCE.json",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
       "bytes": 1934,
-      "sha256": "3b44a6d89b2314a584aead3dda58486a6cbec7d1d7bf78094e317f444a86d6a7"
+      "sha256": "dea0648c37f8deb9f70d42972ee98422504106b6006e234533aa868400b18824"
     },
     {
       "path": "source/classic-idler-assembly/SOURCES.json",
@@ -10283,8 +10283,8 @@
     {
       "path": "source/classic-idler-assembly/runtime/classic-idler-viewer.js",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
-      "bytes": 76845,
-      "sha256": "b87500c75a624a34d86cfef1a25c1d5537f17e9f6f87bb016e7241cbe67cc5a2"
+      "bytes": 76928,
+      "sha256": "f940c89e117dbe405a05b89580321bd90740f89df38723d1e23ad2d16e5fe78d"
     },
     {
       "path": "source/classic-idler-assembly/runtime/classic-idler-words.js",
@@ -10301,8 +10301,8 @@
     {
       "path": "source/classic-idler-assembly/runtime/gen2-dist/viewer.js",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
-      "bytes": 84368,
-      "sha256": "cae87ea753143508779c8d1f31c47eed01bcff5d70584f9ef3bbfa6e59caf62e"
+      "bytes": 84451,
+      "sha256": "55dc1b11d3daafb69ea38c50c46f9c31a0cf14c415d2e7b287e0e2961e6f304b"
     },
     {
       "path": "source/connector-loaded-curved/CC-BY-SA-4.0.txt",
@@ -11876,7 +11876,7 @@
     {
       "path": "source/original-bed-mount-assembly/PREFERRED-SOURCE.json",
       "bytes": 4614,
-      "sha256": "64105ea4a79f60acfb81a3ccfa0e428028efbfbe4aec31d65ee98b632b157555"
+      "sha256": "f16831807496149371c8a10f6bcb285243467417de87be465900f2c4f31a924f"
     },
     {
       "path": "source/original-bed-mount-assembly/README.txt",
@@ -14866,7 +14866,7 @@
       "noticeScope": "SPDX:MIT",
       "path": "source/workbench-navigation/PREFERRED-SOURCE.json",
       "bytes": 4306,
-      "sha256": "2845bdb6f483f66f2c404c2cdf23b2e47c2b128e0be3be7a346e93570d561a5f"
+      "sha256": "ff55d8b7655e0c049cc86a29bb7bb28216aa011138bad5959fbac69d227b136f"
     },
     {
       "noticeScope": "SPDX:MIT",
@@ -15217,6 +15217,16 @@
       "path": "dist/packed-binary.js",
       "bytes": 1861,
       "sha256": "c787081a78db93909141898dc0335d6295e644e29511437c6d814cfef3db3054"
+    },
+    {
+      "path": "dist/heatbed-free-span.js",
+      "bytes": 8472,
+      "sha256": "c23abb65b37f210077cfe9c197c79016bcac0be486b2dac180152b53fdc032b1"
+    },
+    {
+      "path": "dist/hotend-lead-sag.js",
+      "bytes": 3342,
+      "sha256": "04f9635feaccf32c8c987af2c7126ba9967c8175b0135f27a565100a08172557"
     }
   ]
 }

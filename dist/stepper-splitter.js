@@ -107,12 +107,14 @@ export function followStepperSplitter(viewer){
    // Shape depends on the physical end pose, never on a chapter number.
    // This also keeps arbitrary seeks and adjacent manual steps continuous.
    const through=Math.max(0,Math.min(1,(free.z+.014)/.022))*Math.max(0,Math.min(1,(free.x+.151)/.021));
-   const hole=new T.Vector3(hardware.j6ServiceTailOffsetMM?-.139:-.130,hardware.j6ServiceTailOffsetMM?.1665:.170,-.008),lead=free.clone().addScaledVector(back,.005);
+   // Offset the normal build route within the oval to give the FE leads
+   // their own lane. Keep the service fixture on its existing lane.
+   const hole=new T.Vector3(hardware.j6ServiceTailOffsetMM?-.139:-.128,hardware.j6ServiceTailOffsetMM?.1665:.173,-.008),lead=free.clone().addScaledVector(back,.005);
    const under=new T.Vector3(-.151,.157,hardware.j6ServiceTailOffsetMM?-.0105:-.005);
    if(free.z>=.008-1e-12){
     // Once the tail is above the plate, the through-hole stays fixed. Form
     // the loose bend above that hole, then carry it around the PE lead.
-    const gate=new T.Vector3(-.130,.170,.006);
+    const gate=new T.Vector3(hole.x,hole.y,.006);
     const formed=Math.min(1,(Math.hypot(free.x+.130,free.y-.170)+Math.max(0,free.z-.008))/.015);
     const straight=back.z<0?Math.min(.005,Math.max(0,(free.z-.006)/-back.z)):.005;
     const exit=free.clone().addScaledVector(back,straight);
@@ -137,7 +139,9 @@ export function followStepperSplitter(viewer){
    // to ZR, so routing does not lengthen the cable by the height of the box.
    const gate=prefix.findIndex(p=>Math.abs(p.x+.151)<1e-8&&Math.abs(p.y-.157)<1e-8);
    const a=points[gate],b=points[gate+1];
-   const loose=[[-55,130,-5],[-55,60,-5],[-158,60,-5],[-166,144,-5],[-181.3,144,-8]].map(p=>hardware.j6ServiceTailOffsetMM?[p[0],p[1],-10.5]:p);
+   // Let the unsupported middle hang below its guides. The length solve
+   // trades lateral spread for the drop as the ZR end takes up the slack.
+   const loose=[[-55,130,-11],[-55,60,-23],[-158,60,-23],[-166,144,-14],[-181.3,144,-8]].map(p=>hardware.j6ServiceTailOffsetMM?[p[0],p[1],-10.5]:p);
    const fractions=[.15,.3,.5,.75,.85];
    const withSlack=amount=>[...points.slice(0,gate+1),...loose.map((p,i)=>a.clone().lerp(b,fractions[i]).lerp(new T.Vector3(...p).multiplyScalar(.001),amount)),...points.slice(gate+1)].filter((p,i,ps)=>!i||p.distanceTo(ps[i-1])>1e-9).map(p=>p.clone().multiplyScalar(1000));
    let lo=0,hi=1;for(let i=0;i<15;i++){const mid=(lo+hi)/2;if(roundedLength(withSlack(mid).map(p=>p.toArray()),1,j6Trim)<730)lo=mid;else hi=mid;}

@@ -47,9 +47,11 @@ export function geometryParts(kind,z,family,mate,routing=1,channel=null,rgbSourc
 
   // power terminals, not the RGB cutout. Keep the source LED connection and
 
-  // first four controls; rise through the actual PCB cutout shown by988186.
+  // rear controls. Turn inside the new front-left joint before the long run.
 
-  const source=CABLES.find(c=>c.id==='rgbWire').points,points=source.map((p,i)=>V(i===source.length-1?[-94,88,69.5]:p).add(V([0,0,i===source.length-1||rgbSourceZMM===null?dz:rgbSourceZMM-D.bedReferenceZMM]))),original=new T.CatmullRomCurve3(points,false,'centripetal');original.arcLengthDivisions=2048;
+  const source=CABLES.find(c=>c.id==='rgbWire').points,points=source.map((p,i)=>V(i===source.length-1?[-94,88,69.5]:p).add(V([0,0,i===source.length-1||rgbSourceZMM===null?dz:rgbSourceZMM-D.bedReferenceZMM])));
+  points.splice(1,0,V([-106.4,-140,points[0].z]),V([-104.5,-132,points[0].z]));
+  const original=new T.CatmullRomCurve3(points,false,'centripetal');original.arcLengthDivisions=2048;
 
   const above=V([-94,104,79.3+dz]),bridge=cubic(original.getPoint(1),original.getTangent(1),above,V([0,1,0]),5,5),entry=channelEntry('rgb',z),raise=channel?.enabled?channel.raise:1,placement=channel?.enabled?channel.rgb:1;prefix.push(original,raise===1?bridge:new ArcCurve(t=>bridge.getPointAt(t).add(V([0,0,-3*(1-raise)*Math.sin(Math.PI*t)**2])),512),placement===1?entry:new ArcCurve(t=>{const s=t*entry.getLength();return entry.getPointAt(t).add(V([0,0,5*(1-placement)*Q((s-24)/6)*(1-Q((s-(entry.getLength()-12))/12))]));},2048));
 
