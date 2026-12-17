@@ -8,6 +8,10 @@ export function encodeOriginalProgress(state,flows){
 export function decodeOriginalProgress(saved,flows){
  if(flows.build.manualID!==2251||!saved?.sourceProgress)return saved;
  const p=saved.sourceProgress;if(p.edition!=='original2251'||p.manualID!==2251)return undefined;
- const steps=flows.build.steps,index=id=>steps.findIndex(s=>s.officialId===Number(id)),cursor=index(p.cursor);
- return {...saved,flow:'build',build:{...saved.build,index:cursor<0?0:cursor,done:(p.done||[]).map(index).filter(i=>i>=0),checks:Object.fromEntries(Object.entries(p.checks||{}).map(([id,v])=>[index(id),v]).filter(([i])=>i>=0))}};
+ const indices=new Map(flows.build.steps.map((s,i)=>[String(s.officialId),i]));
+ const index=id=>(typeof id==='string'||Number.isSafeInteger(id))?indices.get(String(id)):undefined;
+ const done=Array.isArray(p.done)?p.done.map(index).filter(Number.isInteger):[];
+ const checks=p.checks&&typeof p.checks==='object'&&!Array.isArray(p.checks)?p.checks:{};
+ const byIndex=Object.entries(checks).map(([id,v])=>[index(id),v]).filter(([i])=>Number.isInteger(i));
+ return {...saved,flow:'build',build:{...saved.build,index:index(p.cursor)??0,done,checks:Object.fromEntries(byIndex)}};
 }

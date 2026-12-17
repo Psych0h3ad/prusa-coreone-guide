@@ -95,6 +95,11 @@ function node(tag,cls,text){
 function button(cls,text){
   const el=node('button',cls,text);el.type='button';return el;
 }
+function completionMark(label){
+  const check=node('span','step-find-check','✓');
+  check.setAttribute('role','img');check.setAttribute('aria-label',label);
+  return check;
+}
 const copyFor=lang=>words[lang]??words.en;
 // First canonical step identifies the two classic books that own this table.
 const classicFirstStep={build:982324,upgrade:1014808};
@@ -143,6 +148,9 @@ export function createStepFinder({getContext,select,openChapters,isCompact}) {
     const options=node('div','step-find-options'),motion=button('step-find-motion'),count=node('span','step-find-count');
     motion.setAttribute('aria-pressed','false');count.setAttribute('role','status');options.append(motion,count);
     const results=node('div','step-find-results');
+    results.id='step-find-results-'+view;
+    search.setAttribute('aria-controls',results.id);search.setAttribute('aria-keyshortcuts','/');
+    motion.setAttribute('aria-controls',results.id);
     root.append(bar,options,results);host.before(root);
     let language,limit=pageSize,motionOnly=false,revision=0;
     function update(allowLoad=true) {
@@ -154,7 +162,7 @@ export function createStepFinder({getContext,select,openChapters,isCompact}) {
       root.classList.toggle('step-find-active',filtering);
       const normal=isPicker?root.parentElement.querySelectorAll(':scope > .chapter-menu-actions, .chapter-settings, #chapter-menu'):[host];
       for(const el of normal)el.hidden=filtering;
-      results.hidden=!filtering;options.hidden=!isPicker&&!filtering&&document.activeElement!==search;
+      results.hidden=!filtering;options.hidden=!isPicker&&!filtering&&!root.contains(document.activeElement);
       if(!filtering){count.textContent='';results.replaceChildren();return;}
       const rows=indexed(ctx),query=normalize(q),criteria=termsOf(query,q);
       const classic=criteria.guide&&ctx.book.steps[0]?.officialId===classicFirstStep[ctx.flow];
@@ -177,19 +185,21 @@ export function createStepFinder({getContext,select,openChapters,isCompact}) {
         if(hit)body.append(node('small','step-find-hit',hit));
         if(ctx.currentIndex===row.index)item.setAttribute('aria-current','step');
         item.append(number,body);
-        if(ctx.done.includes(row.index)){const check=node('span','step-find-check','✓');check.setAttribute('aria-label',w.complete);item.append(check);}
+        if(ctx.done.includes(row.index))item.append(completionMark(w.complete));
         fragment.append(item);
       }
       if(!matches.length)fragment.append(node('p','step-find-empty',w.empty));
       if(matches.length>limit){const more=button('step-find-more',w.more);more.dataset.findMore='';fragment.append(more);}
       results.replaceChildren(fragment);
     }
-    const reset=()=>{search.value='';motionOnly=false;limit=pageSize;update();};
-    search.addEventListener('input',()=>{limit=pageSize;update();});
+    // A changed query starts at its best match, unlike paging or a progress refresh.
+    const filter=()=>{limit=pageSize;results.scrollTop=0;update();};
+    const reset=()=>{search.value='';motionOnly=false;filter();};
+    search.addEventListener('input',filter);
     search.addEventListener('focus',()=>{options.hidden=false;});
     root.addEventListener('focusout',e=>{if(!isPicker&&!root.contains(e.relatedTarget)&&!search.value.trim()&&!motionOnly)options.hidden=true;});
-    clear.addEventListener('click',()=>{search.value='';limit=pageSize;search.focus();update();});
-    motion.addEventListener('click',()=>{motionOnly=!motionOnly;limit=pageSize;update();});
+    clear.addEventListener('click',()=>{search.value='';search.focus();filter();});
+    motion.addEventListener('click',()=>{motionOnly=!motionOnly;filter();});
     results.addEventListener('click',e=>{
       const more=e.target.closest('[data-find-more]');
       if(more){const first=limit;limit+=pageSize;update();results.querySelectorAll('[data-find-index]')[first]?.focus();return;}
@@ -200,13 +210,25 @@ export function createStepFinder({getContext,select,openChapters,isCompact}) {
       if(!isPicker)host.querySelector('[aria-current="step"]')?.focus({preventScroll:true});
     });
     root.addEventListener('keydown',e=>{
-      if(e.isComposing||e.keyCode===229)return;
+      // The guide's document-level arrows must not advance a step during search.
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.stopPropagation();return;}
+      if(e.isComposing||e.keyCode===229||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return;
       if(e.key==='Escape'&&(search.value||motionOnly)){e.preventDefault();e.stopPropagation();reset();search.focus();return;}
-      const items=[...results.querySelectorAll('[data-find-index]')],i=items.indexOf(e.target);
-      if(e.key==='Enter'&&e.target===search&&items.length){e.preventDefault();items[0].click();return;}
-      if(!items.length||!['ArrowDown','ArrowUp'].includes(e.key))return;
-      e.preventDefault();e.stopPropagation();
-      if(e.key==='ArrowUp'&&i<=0)search.focus();else items[Math.max(0,Math.min(items.length-1,i+(e.key==='ArrowDown'?1:-1)))].focus();
+      if(e.key==='Enter'&&e.target===search){
+        const first=results.querySelector('[data-find-index]');
+        if(first){e.preventDefault();first.click();}
+        return;
+      }
+      if(!['ArrowDown','ArrowUp','Home','End'].includes(e.key)||!results.childElementCount)return;
+      const item=e.target.closest('[data-find-index],[data-find-more]');
+      let target;
+      if(e.key==='ArrowDown')target=item?(item.nextElementSibling??item):results.firstElementChild;
+      if(e.key==='ArrowUp'&&item)target=item.previousElementSibling??search;
+      if(e.key==='Home'&&item)target=results.firstElementChild;
+      if(e.key==='End'&&item)target=results.lastElementChild;
+      if(target===search||target?.matches('button')){
+        e.preventDefault();e.stopPropagation();target.focus();
+      }
     });
     update();
     return {root,search,reset,refresh(){if(getContext().lang!==language)reset();else update();}};
@@ -228,7 +250,9 @@ export function createStepFinder({getContext,select,openChapters,isCompact}) {
           const item=button('');item.dataset.step=i;
           if(i===ctx.currentIndex)item.setAttribute('aria-current','step');
           const checked=ctx.done.includes(i);
-          item.append(node('span','step-status'+(checked?' done':''),checked?'✓':s.officialStep),node('span','',ctx.project(s).title));fragment.append(item);
+          item.append(node('span','step-status'+(checked?' done':''),s.officialStep),node('span','',ctx.project(s).title));
+          if(checked)item.append(completionMark(w.complete));
+          fragment.append(item);
         }
         details.append(fragment);
       }
@@ -236,9 +260,16 @@ export function createStepFinder({getContext,select,openChapters,isCompact}) {
     });
   }
   document.addEventListener('keydown',e=>{
-    if(e.defaultPrevented||e.key!=='/'||e.ctrlKey||e.altKey||e.metaKey||e.isComposing||document.querySelector('dialog[open]')||e.target.closest?.('input,textarea,select,[contenteditable=true]'))return;
+    if(e.defaultPrevented||e.key!=='/'||e.ctrlKey||e.altKey||e.metaKey||e.isComposing||e.keyCode===229||e.target.isContentEditable||e.target.closest?.('input,textarea,select'))return;
+    if(document.querySelector('dialog[open]')){
+      if(picker?.root.closest('dialog[open]')?.contains(e.target)){e.preventDefault();picker.search.focus();}
+      return;
+    }
     e.preventDefault();
-    if(isCompact()){openChapters();picker?.search.focus();}else sidebar?.search.focus();
+    // The expanded 3D stage makes the desktop sidebar inert. Use the
+    // same modal picker as on mobile without leaving the model.
+    if(isCompact()||sidebar?.root.closest('[inert]')){openChapters();picker?.search.focus();}
+    else sidebar?.search.focus();
   });
   return {
     settingsLabel(){return ({ja:'ガイドと言語',en:'Guide and language',cs:'Průvodce a jazyk',de:'Anleitung und Sprache'})[getContext().lang];},

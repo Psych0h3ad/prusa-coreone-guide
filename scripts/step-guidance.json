@@ -6401,5 +6401,725 @@
         "Eine Platine und ein Stepper-Splitter-Kabel liegen bereit"
       ]
     ]
+  },
+  "983155": {
+    "description": [
+      "底板は「Metal parts 1/3」に入っています。折り曲げた縁を上にして置き、結束バンドを6本そろえます。",
+      "Find the bottom panel in Metal parts 1/3. Lay it with the bent edges facing up and set out six zip ties.",
+      "Spodní panel najdete v balení Metal parts 1/3. Položte ho ohnutými okraji nahoru a připravte si šest stahovacích pásek.",
+      "Nehmen Sie die Bodenplatte aus Metal parts 1/3. Legen Sie sie mit den abgewinkelten Kanten nach oben hin und legen Sie sechs Kabelbinder bereit."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
+  },
+  "983903": {
+    "description": [
+      "防振フット4個は四隅に貼り付けます。M3x4rTの8本はフット用ではなく、後で底板をフレームに固定するときに使います。",
+      "The four feet stick to the corners. Set the eight M3x4rT screws aside: they secure the bottom panel to the frame later, not the feet.",
+      "Čtyři nožky se lepí do rohů. Osm šroubů M3x4rT odložte stranou. Později jimi připevníte spodní panel k rámu, nikoli nožky.",
+      "Die vier Füße werden an den Ecken angeklebt. Legen Sie die acht M3x4rT-Schrauben beiseite. Sie befestigen damit später die Bodenplatte am Rahmen, nicht die Füße."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
+  },
+  "984321": {
+    "description": [
+      "Delta電源（240 W、24 V）とM4x6rを2本用意し、xBuddy用の電源ケーブル2本とPower Panicケーブル1本を分けて置きます。",
+      "Set out the Delta power supply (240 W, 24 V) and two M4x6r screws. Separate the two xBuddy power cables from the single Power Panic cable.",
+      "Připravte si zdroj Delta (240 W, 24 V) a dva šrouby M4x6r. Oddělte oba napájecí kabely xBuddy od kabelu Power Panic.",
+      "Legen Sie das Delta-Netzteil (240 W, 24 V) und zwei M4x6r-Schrauben bereit. Legen Sie die beiden xBuddy-Stromkabel getrennt vom Power-Panic-Kabel ab."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
+  },
+  "984549": {
+    "description": [
+      "xBuddyケース用のサーマルパッドは長方形が1枚、正方形が2枚です。保護フィルムはまだ剥がさず、次の手順で基板もそろえます。",
+      "Identify the three thermal pads for the xBuddy box: one rectangular and two square. Leave the protective films on for now. The boards are listed in the next step.",
+      "Pro skříňku xBuddy potřebujete jednu obdélníkovou a dvě čtvercové teplovodivé podložky. Ochranné fólie zatím nesnímejte. Desky najdete v následujícím kroku.",
+      "Für die xBuddy-Box benötigen Sie ein rechteckiges und zwei quadratische Wärmeleitpads. Lassen Sie die Schutzfolien vorerst darauf. Die Platinen sind im nächsten Schritt aufgeführt."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
+  },
+  "984627": {
+    "description": [
+      "xBuddy本体と拡張基板は取り付け直前まで静電気防止袋に入れておきます。拡張ケーブルと、プリント部品の組み立て用マルチツールも用意します。",
+      "Keep the xBuddy board and its extension board in their antistatic bags until needed. Also set out the extension cable and the printed Assembly-multi-tool.",
+      "Desky xBuddy a xBuddy Extension ponechte až do použití v antistatických sáčcích. Připravte si také propojovací kabel a vytištěný přípravek Assembly-multi-tool.",
+      "Lassen Sie die xBuddy-Platine und die Erweiterungsplatine bis zum Einsatz in den Antistatikbeuteln. Legen Sie das Verbindungskabel und das gedruckte Assembly-multi-tool bereit."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
+  },
+  "984983": {
+    "description": [
+      "ESP-WiFiとカバーを用意します。先に使う短いM3x6を2本、後で使う長いM3x12を1本に分けておきます。",
+      "Set out the ESP-WiFi module and its cover. Use the two short M3x6 screws first. Keep the longer M3x12 screw separate for later.",
+      "Připravte si modul ESP-WiFi a jeho kryt. Nejprve použijete dva kratší šrouby M3x6. Delší šroub M3x12 dejte stranou na později.",
+      "Legen Sie das ESP-WiFi-Modul und die Abdeckung bereit. Zuerst kommen die beiden kurzen M3x6-Schrauben zum Einsatz. Legen Sie die längere M3x12-Schraube für später beiseite."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
+  },
+  "985127": {
+    "description": [
+      "背面パネル用のグロメットは大（19/16 mm）と小（13.5/10 mm）が各2個です。15.5 mmのシーリングプラグと分けます。",
+      "Sort the back-panel grommets into two large ones (19/16 mm) and two small ones (13.5/10 mm). Keep the 15.5 mm sealing plug separate.",
+      "Roztřiďte průchodky zadního panelu na dvě velké (19/16 mm) a dvě malé (13,5/10 mm). Záslepku 15,5 mm dejte zvlášť.",
+      "Sortieren Sie die Tüllen für die Rückwand: zwei große (19/16 mm) und zwei kleine (13,5/10 mm). Legen Sie den 15,5-mm-Stopfen separat bereit."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
+  },
+  "985421": {
+    "description": [
+      "電源端子に使う6-32ネジ4本と、ケーブルカバー用のM3x10rTネジ2本を分けます。カバーにはM3nS角ナットも2個使います。",
+      "Separate the four 6-32 terminal screws from the two M3x10rT screws for the cable cover. The cover also needs two M3nS square nuts.",
+      "Oddělte čtyři šrouby 6-32 pro svorky od dvou šroubů M3x10rT pro kryt kabelů. Ke krytu patří také dvě čtyřhranné matice M3nS.",
+      "Trennen Sie die vier 6-32-Klemmschrauben von den beiden M3x10rT-Schrauben für die Kabelabdeckung. Für die Abdeckung benötigen Sie auch zwei M3nS-Vierkantmuttern."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
+  },
+  "986241": {
+    "description": [
+      "「Electronics & Fasteners」からxLCDケーブルとメインFE接地ケーブルを取り出します。xLCDケーブルはQRラベルのある端を確認します。",
+      "Take the xLCD cable and the main FE ground cable from Electronics & Fasteners. Find the end of the xLCD cable marked with a QR label.",
+      "Z balení Electronics & Fasteners vyjměte kabel xLCD a hlavní zemnicí kabel FE. Na kabelu xLCD najděte konec se štítkem s QR kódem.",
+      "Nehmen Sie das xLCD-Kabel und das FE-Haupterdungskabel aus Electronics & Fasteners. Suchen Sie das Ende des xLCD-Kabels mit dem QR-Etikett."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
+  },
+  "986567": {
+    "description": [
+      "FEケーブルの④の端子を確認し、M3x6を1本とM3wワッシャーを1枚そろえます。ワッシャーはネジ頭と端子の間に入ります。",
+      "Identify terminal ④ on the FE cable. Set out one M3x6 screw and one M3w washer. The washer goes between the screw head and the terminal.",
+      "Na kabelu FE najděte oko ④. Připravte si jeden šroub M3x6 a jednu podložku M3w. Podložka patří mezi hlavu šroubu a oko.",
+      "Suchen Sie den Kabelschuh ④ am FE-Kabel. Legen Sie eine M3x6-Schraube und eine M3w-Unterlegscheibe bereit. Die Scheibe gehört zwischen Schraubenkopf und Kabelschuh."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
+  },
+  "986717": {
+    "description": [
+      "ここで使うのは電源ユニット本体のカバー（CORE-One-PSU-cover）です。先ほどのケーブルカバーとは別の部品で、M3x10を2本使います。",
+      "Select the cover for the power supply itself (CORE-One-PSU-cover), not the cable cover used earlier. Set aside two M3x10 screws for it.",
+      "Vyberte kryt samotného zdroje (CORE-One-PSU-cover), nikoli dříve použitý kryt kabelů. Připravte si k němu dva šrouby M3x10.",
+      "Wählen Sie die Abdeckung für das Netzteil selbst (CORE-One-PSU-cover), nicht die zuvor verwendete Kabelabdeckung. Legen Sie dafür zwei M3x10-Schrauben bereit."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
+  },
+  "986949": {
+    "description": [
+      "MK52（24 V）の赤と黒のケーブルを1本ずつ用意します。端子ごとにM3x10rT、M3nN、M3wを1個ずつ、2組に分けておきます。",
+      "Set out one red and one black cable for the MK52 (24 V) heatbed. Make two sets of fasteners, each with one M3x10rT screw, one M3nN nut and one M3w washer.",
+      "Připravte si červený a černý kabel pro vyhřívanou podložku MK52 (24 V). Pro každou ze dvou svorek si dejte stranou jeden šroub M3x10rT, jednu matici M3nN a jednu podložku M3w.",
+      "Legen Sie das rote und das schwarze Kabel für das MK52-Heizbett (24 V) bereit. Stellen Sie für jeden der beiden Anschlüsse je eine M3x10rT-Schraube, eine M3nN-Mutter und eine M3w-Scheibe zusammen."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
+  },
+  "987120": {
+    "description": [
+      "ケーブルカバーは下側（Bed-cable-cover-bottom）から使います。ここでそろえるナットはM3nが3個で、端子用のM3nNとは異なります。",
+      "Start with the lower cable cover (Bed-cable-cover-bottom). Set out three M3n nuts, not the M3nN nuts used for the terminals.",
+      "Začněte spodním krytem kabelů (Bed-cable-cover-bottom). Připravte si tři matice M3n, nikoli matice M3nN použité na svorkách.",
+      "Beginnen Sie mit der unteren Kabelabdeckung (Bed-cable-cover-bottom). Legen Sie drei M3n-Muttern bereit, nicht die M3nN-Muttern für die Anschlüsse."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
+  },
+  "987658": {
+    "description": [
+      "左右のベッドマウントと後部スペーサーを並べ、青い袋のLM8UUを2個確認します。M3nが2個、M3nNが10個なので分けておきます。",
+      "Lay out the left and right bed mounts and the rear spacer. Look for two LM8UU bearings in blue bags. Keep the two M3n nuts separate from the ten M3nN nuts.",
+      "Připravte si levý a pravý držák podložky a zadní rozpěrku. V modrých sáčcích hledejte dvě ložiska LM8UU. Oddělte dvě matice M3n od deseti matic M3nN.",
+      "Legen Sie den linken und rechten Heizbetthalter und den hinteren Abstandshalter bereit. Die beiden LM8UU-Lager sind in blauen Beuteln. Trennen Sie die zwei M3n-Muttern von den zehn M3nN-Muttern."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
+  },
+  "988128": {
+    "description": [
+      "上側カバー（CORE-One-bed-cable-cover-top）とM3x10を2本用意します。ヒートベッドの配線に使う布スリーブは520 × 8 mmです。",
+      "Set out the upper cover (CORE-One-bed-cable-cover-top) and two M3x10 screws. Choose the 520 × 8 mm textile sleeve for the heatbed cables.",
+      "Připravte si horní kryt (CORE-One-bed-cable-cover-top) a dva šrouby M3x10. Na kabely vyhřívané podložky použijte textilní návlek 520 × 8 mm.",
+      "Legen Sie die obere Abdeckung (CORE-One-bed-cable-cover-top) und zwei M3x10-Schrauben bereit. Wählen Sie für die Heizbettkabel den Gewebeschlauch mit 520 × 8 mm."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
+  },
+  "988620": {
+    "description": [
+      "布スリーブの固定用に結束バンドを1本、電源端子用に6-32ネジを2本用意します。端子ネジはM3ネジとは分けておきます。",
+      "Set out one zip tie for the textile sleeve and two 6-32 screws for the power terminals. Keep these terminal screws separate from the M3 screws.",
+      "Připravte si jednu stahovací pásku na textilní návlek a dva šrouby 6-32 pro napájecí svorky. Nemíchejte je se šrouby M3.",
+      "Legen Sie einen Kabelbinder für den Gewebeschlauch und zwei 6-32-Schrauben für die Stromanschlüsse bereit. Halten Sie diese von den M3-Schrauben getrennt."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
+  },
+  "988878": {
+    "description": [
+      "CoreXYプレートの横にロッドホルダーを並べます。前側は左用と右用が1個ずつ、後ろ側は同じ形が2個です。",
+      "Lay the four rod holders next to the CoreXY plate. The two front holders are different, one left and one right. The two rear holders are identical.",
+      "Vedle desky CoreXY rozložte čtyři držáky tyčí. Vpředu je jeden levý a jeden pravý držák. Oba zadní držáky jsou stejné.",
+      "Legen Sie die vier Stangenhalter neben die CoreXY-Platte. Vorn gibt es einen linken und einen rechten Halter. Die beiden hinteren Halter sind identisch."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
+  },
+  "989604": {
+    "description": [
+      "左右のXYモーターマウントと、先ほど使った組み立て用マルチツールを用意します。スペーサー2個は「Small parts & fasteners」の袋に入っています。",
+      "Set out the left and right XY motor mounts and the Assembly-multi-tool used earlier. Find both spacers in the Small parts & fasteners bag.",
+      "Připravte si levý a pravý držák motorů XY a již použitý přípravek Assembly-multi-tool. Obě rozpěrky najdete v sáčku Small parts & fasteners.",
+      "Legen Sie die linke und rechte XY-Motorhalterung und das bereits verwendete Assembly-multi-tool bereit. Die beiden Abstandshalter finden Sie im Beutel Small parts & fasteners."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
+  },
+  "989688": {
+    "description": [
+      "モーターマウント用にGT2-20アイドラープーリーを6個そろえます。テンショナー用の2個は後の手順で別に用意します。",
+      "Count out six GT2-20 idler pulleys for the motor mounts. The two idlers for the belt tensioners are a separate pair, listed later.",
+      "Na držáky motorů si připravte šest volných kladek GT2-20. Další dvě kladky pro napínáky řemenů jsou uvedeny zvlášť v pozdějším kroku.",
+      "Legen Sie sechs GT2-20-Umlenkrollen für die Motorhalterungen bereit. Die zwei weiteren Rollen für die Riemenspanner sind später gesondert aufgeführt."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
+  },
+  "989942": {
+    "description": [
+      "今度はテンショナー用のGT2-20アイドラープーリーを2個用意します。M3x12は1本だけなので、M3x18とM3x30から分けておきます。",
+      "Set out the two GT2-20 idlers for the belt tensioners. There is only one M3x12 screw in this set. Keep it separate from the M3x18 and M3x30 screws.",
+      "Nyní si připravte dvě volné kladky GT2-20 pro napínáky řemenů. Jediný šroub M3x12 dejte zvlášť od šroubů M3x18 a M3x30.",
+      "Legen Sie nun zwei GT2-20-Umlenkrollen für die Riemenspanner bereit. Sortieren Sie die einzige M3x12-Schraube getrennt von den M3x18- und M3x30-Schrauben."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
+  },
+  "990008": {
+    "description": [
+      "左右のテンショナーと、プリント部品のBelt-tensioner-pulleyを2個用意します。後者は先ほどのGT2-20とは別の部品です。",
+      "Identify the left and right tensioners and two printed Belt-tensioner-pulley parts. These printed parts are not the GT2-20 idlers from the previous step.",
+      "Připravte si levý a pravý napínák a dva tištěné díly Belt-tensioner-pulley. Nezaměňte je s kladkami GT2-20 z předchozího kroku.",
+      "Legen Sie den linken und rechten Riemenspanner und die zwei Druckteile Belt-tensioner-pulley bereit. Verwechseln Sie die Druckteile nicht mit den GT2-20-Umlenkrollen aus dem vorigen Schritt."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
+  },
+  "990260": {
+    "description": [
+      "組み立て済みのテンショナーを左右に分け、ネジは長さ順にM3x6を2本、M3x18を1本、M3x30を5本並べます。",
+      "Identify the assembled left and right tensioners. Sort the screws by length: two M3x6, one M3x18 and five M3x30.",
+      "Rozlište levý a pravý sestavený napínák. Šrouby seřaďte podle délky: dva M3x6, jeden M3x18 a pět M3x30.",
+      "Legen Sie die montierten Riemenspanner nach links und rechts getrennt bereit. Sortieren Sie die Schrauben nach Länge: zwei M3x6, eine M3x18 und fünf M3x30."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
+  },
+  "990804": {
+    "description": [
+      "後部ストッパー（Bed-stop-rear）に使うM3nS角ナット3個とM3x8rTネジ3本をそろえます。角ナットは両面から入れます。",
+      "Set out three M3nS square nuts and three M3x8rT screws for the rear stop (Bed-stop-rear). The nuts will be inserted from both sides.",
+      "K zadnímu dorazu (Bed-stop-rear) si připravte tři čtyřhranné matice M3nS a tři šrouby M3x8rT. Matice se vkládají z obou stran.",
+      "Legen Sie für den hinteren Anschlag (Bed-stop-rear) drei M3nS-Vierkantmuttern und drei M3x8rT-Schrauben bereit. Die Muttern werden von beiden Seiten eingesetzt."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
+  },
+  "991148": {
+    "description": [
+      "組み立てたX軸・Y軸モーターとNextruderホルダーを用意します。ベルトは2本で、取り回す段はXが上、Yが下です。",
+      "Set out the assembled X and Y motors and the Nextruder holder. There are two belts: the X belt runs on the upper level and the Y belt on the lower level.",
+      "Připravte si sestavené motory os X a Y a držák Nextruderu. Řemeny jsou dva: řemen osy X vede nahoře a řemen osy Y dole.",
+      "Legen Sie die montierten X- und Y-Motoren und den Nextruder-Halter bereit. Der X-Riemen verläuft oben, der Y-Riemen unten."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
+  },
+  "991812": {
+    "description": [
+      "ボーデンガイドとM3nS角ナット1個、結束バンド2本を用意します。M3x10は5本のうち4本を先にNextruderホルダーで使います。",
+      "Set out the Bowden guide, one M3nS square nut and two zip ties. Of the five M3x10 screws, the first four secure the Nextruder holder.",
+      "Připravte si vedení bowdenu, jednu čtyřhrannou matici M3nS a dvě stahovací pásky. Z pěti šroubů M3x10 použijete nejprve čtyři na držák Nextruderu.",
+      "Legen Sie die Bowden-Führung, eine M3nS-Vierkantmutter und zwei Kabelbinder bereit. Von den fünf M3x10-Schrauben benötigen Sie zuerst vier für den Nextruder-Halter."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
+  },
+  "992162": {
+    "description": [
+      "ドアセンサーは「Cables 1/3」に入っています。銀色のM2.5x10と結束バンド4本を用意し、うち1本はセンサー配線用に残します。",
+      "Find the door sensor in Cables 1/3. Set out the silver M2.5x10 screw and four zip ties. Reserve one tie for the sensor cable.",
+      "Dveřní senzor najdete v krabičce Cables 1/3. Připravte si stříbrný šroub M2.5x10 a čtyři stahovací pásky. Jednu pásku ponechte na kabel senzoru.",
+      "Der Türsensor liegt in Cables 1/3. Legen Sie die silberne M2.5x10-Schraube und vier Kabelbinder bereit. Heben Sie einen Kabelbinder für das Sensorkabel auf."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
+  },
+  "992486": {
+    "description": [
+      "「Rods」の箱から長さ330 mm、直径8 mmのスムースロッドを2本選びます。M3x8rTも1本用意します。",
+      "Select two smooth rods from the Rods box, each 330 mm long and 8 mm in diameter. Set aside one M3x8rT screw.",
+      "Z krabice Rods vyberte dvě hladké tyče o délce 330 mm a průměru 8 mm. Odložte si jeden šroub M3x8rT.",
+      "Wählen Sie aus der Schachtel Rods zwei glatte Stangen mit 330 mm Länge und 8 mm Durchmesser. Legen Sie eine M3x8rT-Schraube bereit."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
+  },
+  "992996": {
+    "description": [
+      "アイドラーレバーAとBをそろえ、693 2RSベアリング2個にピンを1本ずつ組み合わせて置きます。筒型スペーサーは1個です。",
+      "Set out idler levers A and B. Pair each of the two 693 2RS bearings with a pin on the bench. There is only one tubular spacer.",
+      "Připravte si páčky přítlačné kladky A a B. Vedle každého ze dvou ložisek 693 2RS položte jeden čep. Trubková rozpěrka je jen jedna.",
+      "Legen Sie die Idler-Hebel A und B bereit. Legen Sie neben jedes der beiden 693-2RS-Lager einen Stift. Es gibt nur eine Distanzhülse."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
+  },
+  "993108": {
+    "description": [
+      "「Electronics」からPGギア一式、ヒートシンク一式、メインプレート、PGリング、PG組み立てアダプターを取り出します。モーターは次の手順で用意します。",
+      "Find the PG assembly, heatsink assembly, main plate, PG ring and PG assembly adapter in Electronics. The motor is listed in the next step.",
+      "V balení Electronics najděte sestavu PG, sestavu chladiče, hlavní desku Main-plate, kroužek PG a montážní adaptér PG. Motor je v dalším kroku.",
+      "Nehmen Sie die PG-Baugruppe, den Kühlkörper mit Anbauteilen, die Grundplatte, den PG-Ring und den PG-Montageadapter aus Electronics. Der Motor folgt im nächsten Schritt."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
+  },
+  "993174": {
+    "description": [
+      "厚さ0.1 mmの薄いスペーサーは「Electronics」内の「Nextruder」の袋に入っています。モーターとM3x25イモネジと一緒に用意します。",
+      "Look for the thin 0.1 mm spacer in the Nextruder bag inside Electronics. Set it out with the extruder motor and the M3x25 set screw.",
+      "Tenkou podložku o tloušťce 0,1 mm najdete v sáčku Nextruder v balení Electronics. Připravte si ji spolu s motorem extruderu a stavěcím šroubem M3x25.",
+      "Die nur 0,1 mm dicke Distanzscheibe liegt im Beutel Nextruder in der Packung Electronics. Legen Sie sie zusammen mit dem Extrudermotor und dem M3x25-Gewindestift bereit."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
+  },
+  "993631": {
+    "description": [
+      "Idler-swivelは2個、間に挟むスペーサーは1個です。M3x20rTとM3x30は各2本なので、長さ別に分けておきます。",
+      "Find both Idler-swivel parts and the single spacer that fits between them. Separate the two M3x20rT screws from the two longer M3x30 screws.",
+      "Připravte si dva díly Idler-swivel a jednu rozpěrku mezi ně. Oddělte dva šrouby M3x20rT od dvou delších šroubů M3x30.",
+      "Legen Sie beide Idler-swivel-Teile und die einzelne Distanzhülse dazwischen bereit. Trennen Sie die beiden M3x20rT-Schrauben von den beiden längeren M3x30-Schrauben."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
+  },
+  "994021": {
+    "description": [
+      "ホットエンドファン用のM3x18を2本、ケーブルクリップ用のM3x4rTを2本に分けます。後で使うプリントファンとは別のファンです。",
+      "Group two M3x18 screws with the hotend fan and two M3x4rT screws with its cable clip. The print fan is a different part used later.",
+      "K ventilátoru hotendu položte dva šrouby M3x18 a ke sponě kabelů dva šrouby M3x4rT. Tiskový ventilátor je jiný díl, použijete ho později.",
+      "Legen Sie zwei M3x18-Schrauben zum Hotend-Lüfter und zwei M3x4rT-Schrauben zum Kabelclip. Der Bauteillüfter ist ein anderes Teil und wird erst später benötigt."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
+  },
+  "994233": {
+    "description": [
+      "「Electronics」のLoveBoard基板を、マウントとは別に用意します。取り付けるまでは静電気防止袋に入れたままにします。",
+      "Locate the LoveBoard in Electronics. It is separate from the printed mount. Leave the board in its antistatic bag until installation.",
+      "Desku LoveBoard najdete v balení Electronics. Jde o jiný díl než tištěný držák. Až do montáže ji nechte v antistatickém sáčku.",
+      "Die LoveBoard-Platine liegt in Electronics und ist ein separates Teil zum gedruckten Halter. Lassen Sie die Platine bis zum Einbau im Antistatikbeutel."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
+  },
+  "994571": {
+    "description": [
+      "「Printed parts」からPTFEチューブ用のBowden-bendと、メインケーブル用のMain-cable-clipを1個ずつ取り出します。先に使うのはクリップです。",
+      "Find one Bowden-bend for the PTFE tube and one Main-cable-clip for the main cable in Printed parts. The cable clip is used first.",
+      "Z balení Printed parts vyjměte díl Bowden-bend pro PTFE trubičku a díl Main-cable-clip pro hlavní kabel. Nejdřív použijete sponu kabelu.",
+      "Nehmen Sie den Bowden-bend für den PTFE-Schlauch und den Main-cable-clip für das Hauptkabel aus Printed parts. Den Kabelclip benötigen Sie zuerst."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
+  },
+  "994964": {
+    "description": [
+      "プリントファンとシュラウドを並べ、シュラウドに入れるM3nS角ナットを3個用意します。ファン固定用のM3x25はM3x10の2本と分けておきます。",
+      "Set out the print fan, its shroud and three M3nS square nuts for the shroud. Keep the M3x25 fan screw separate from the two M3x10 screws.",
+      "Připravte si tiskový ventilátor, kryt Fan-shroud a tři čtyřhranné matice M3nS pro kryt. Šroub M3x25 pro ventilátor oddělte od dvou šroubů M3x10.",
+      "Legen Sie den Bauteillüfter, den Luftkanal und drei M3nS-Vierkantmuttern für den Luftkanal bereit. Trennen Sie die M3x25-Schraube für den Lüfter von den beiden M3x10-Schrauben."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
+  },
+  "995114": {
+    "description": [
+      "「Electronics」からPrusaホットエンド一式と手締めネジ2本を取り出します。ネジは先にヒートシンクへ浅く入れて使います。",
+      "Find the Prusa hotend assembly and two thumb screws in Electronics. The screws will go loosely into the heatsink before the hotend is inserted.",
+      "V balení Electronics najděte sestavu hotendu Prusa a dva šrouby s rýhovanou hlavou. Před vložením hotendu je zlehka zašroubujete do chladiče.",
+      "Nehmen Sie die Prusa-Hotend-Baugruppe und zwei Rändelschrauben aus Electronics. Die Schrauben werden vor dem Einsetzen des Hotends locker in den Kühlkörper eingedreht."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
+  },
+  "995354": {
+    "description": [
+      "レバーが付くのが右カバーです。左右のカバーとM3x10を1本、M3x6を2本用意し、取り付ける前にLoveBoardの配線を確認します。",
+      "The cover with the lever goes on the right. Set out both covers, one M3x10 screw and two M3x6 screws. Check the LoveBoard wiring before fitting the covers.",
+      "Kryt s páčkou patří vpravo. Připravte si oba kryty, jeden šroub M3x10 a dva šrouby M3x6. Před nasazením krytů zkontrolujte zapojení desky LoveBoard.",
+      "Die Abdeckung mit dem Hebel gehört nach rechts. Legen Sie beide Abdeckungen, eine M3x10- und zwei M3x6-Schrauben bereit. Prüfen Sie vor der Montage die Verkabelung des LoveBoards."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
+  },
+  "996103": {
+    "description": [
+      "CoreXYユニットと背面プロファイルを固定するM3x4rTを4本そろえます。長さはネジ頭を除いて4 mmです。",
+      "Set out four M3x4rT screws to secure the CoreXY unit to the rear profiles. Measure the 4 mm length from under the screw head.",
+      "Připravte si čtyři šrouby M3x4rT k upevnění jednotky CoreXY k zadním profilům. Délka 4 mm se měří od spodní strany hlavy šroubu.",
+      "Legen Sie vier M3x4rT-Schrauben zur Befestigung der CoreXY-Einheit an den hinteren Profilen bereit. Die Länge von 4 mm wird ab der Unterseite des Schraubenkopfs gemessen."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
+  },
+  "996155": {
+    "description": [
+      "センサー本体・レバー・スイッチを並べます。磁石は10 × 6 × 2 mmが2個、磁石に引き寄せられる直径7 mmのボールは1個です。",
+      "Lay out the sensor body, lever and switch. Identify two 10 × 6 × 2 mm magnets and one 7 mm ball attracted to the magnets.",
+      "Připravte si tělo senzoru, páčku a spínač. Najděte dva magnety 10 × 6 × 2 mm a jednu kuličku o průměru 7 mm, kterou magnety přitahují.",
+      "Legen Sie Sensorgehäuse, Hebel und Schalter bereit. Dazu gehören zwei Magnete mit 10 × 6 × 2 mm und eine von den Magneten angezogene Kugel mit 7 mm Durchmesser."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
+  },
+  "996357": {
+    "description": [
+      "IRセンサー、ケーブル、カバーをそろえます。小さいM2x8は1本だけです。M3x10の2本と混ぜないように分けておきます。",
+      "Set out the IR sensor, cable and cover. Keep the single smaller M2x8 screw separate from the two M3x10 screws.",
+      "Připravte si IR senzor, kabel a kryt. Jediný menší šroub M2x8 oddělte od dvou šroubů M3x10.",
+      "Legen Sie IR-Sensor, Kabel und Abdeckung bereit. Trennen Sie die einzelne kleinere M2x8-Schraube von den beiden M3x10-Schrauben."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
+  },
+  "996577": {
+    "description": [
+      "組み立てた側面フィラメントセンサーに、PTFEチューブを受けるコレット1個と、配線固定用の結束バンド3本を用意します。",
+      "Bring over the assembled side filament sensor. Set out one collet for the PTFE tube and three zip ties for the wiring.",
+      "Připravte si sestavený boční senzor filamentu, jednu kleštinu pro PTFE trubičku a tři stahovací pásky na kabeláž.",
+      "Legen Sie den zusammengebauten seitlichen Filamentsensor, eine Spannzange für den PTFE-Schlauch und drei Kabelbinder für die Leitungen bereit."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
+  },
+  "996763": {
+    "description": [
+      "NFCコイルとケーブル、32 × 25 mmの粘着フィルムは「Electronics & Chamber parts」に入っています。貼り付け先はEl-box-coverの内側です。",
+      "Find the NFC coil, its cable and the 32 × 25 mm adhesive film in Electronics & Chamber parts. The coil attaches to the inside of the El-box-cover.",
+      "V balení Electronics & Chamber parts najdete cívku NFC, kabel a lepicí fólii 32 × 25 mm. Cívka se lepí na vnitřní stranu krytu El-box-cover.",
+      "Spule, NFC-Kabel und die 32 × 25 mm große Klebefolie liegen in Electronics & Chamber parts. Die Spule wird innen am El-box-cover befestigt."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
+  },
+  "997066": {
+    "description": [
+      "金属製の背面カバーは「Metal parts 2/3」、xBuddyカバーは「Metal parts 3/3」です。2枚を区別し、M3x4rTも8本そろえます。",
+      "Find the metal back cover in Metal parts 2/3 and the xBuddy cover in Metal parts 3/3. Keep the covers separate and set out eight M3x4rT screws.",
+      "Zadní plechový kryt najdete v balení Metal parts 2/3, kryt xBuddy v Metal parts 3/3. Rozlište oba kryty a připravte si osm šroubů M3x4rT.",
+      "Die Rückwandabdeckung liegt in Metal parts 2/3, die xBuddy-Abdeckung in Metal parts 3/3. Halten Sie beide Abdeckungen auseinander und legen Sie acht M3x4rT-Schrauben bereit."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
+  },
+  "997492": {
+    "description": [
+      "左側の金属パネルを選びます。ハンドル用にM3x5rTを2本、パネルを本体に留めるためにナイロンリベットを11本用意します。",
+      "Choose the left metal panel. Set out two M3x5rT screws for the handle and eleven nylon rivets to attach the panel to the printer.",
+      "Vyberte levý plechový panel. Připravte si dva šrouby M3x5rT na madlo a jedenáct nylonových nýtů k upevnění panelu k tiskárně.",
+      "Wählen Sie das linke Seitenblech. Legen Sie zwei M3x5rT-Schrauben für den Griff und elf Nylonnieten zur Befestigung des Blechs am Drucker bereit."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
+  },
+  "997984": {
+    "description": [
+      "「Plexi set」の側面カバー2枚と、ナイロンリベット10本を用意します。どちらのカバーも表裏両面に保護フィルムがあります。",
+      "Take the two side covers from the Plexi set and count out ten nylon rivets. Each cover has protective film on both faces.",
+      "Z balení Plexi set vyjměte oba boční kryty a připravte si deset nylonových nýtů. Oba kryty mají na obou stranách ochrannou fólii.",
+      "Nehmen Sie beide Seitenabdeckungen aus dem Plexi set und legen Sie zehn Nylonnieten bereit. Beide Abdeckungen haben auf jeder Seite eine Schutzfolie."
+    ],
+    "checks": [
+      [
+        "部品表の種類と数量を確認し、必要な部品を用意した",
+        "I checked the listed part types and quantities and prepared the required parts",
+        "Zkontroloval(a) jsem uvedené typy a počty dílů a připravil(a) potřebné díly",
+        "Die aufgeführten Teiletypen und Stückzahlen sind geprüft und die benötigten Teile vorbereitet"
+      ]
+    ]
   }
 }

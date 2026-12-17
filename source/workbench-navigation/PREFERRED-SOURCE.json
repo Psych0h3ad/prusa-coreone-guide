@@ -3,12 +3,12 @@
     {
       "source": "source/workbench-navigation/runtime/step-finder.js",
       "distribution": "dist/step-finder.js",
-      "sha256": "7bf23ca931dd193a1ec0f97c748bf1ba5874ba842f4abeb066b506ca1cafe80c"
+      "sha256": "4dc61b19ea4211e5e493e29e59b7989b573afec46c8d26cc6d7dcf805910e195"
     },
     {
       "source": "source/workbench-navigation/runtime/step-finder.css",
       "distribution": "dist/step-finder.css",
-      "sha256": "d3942d23a39936d859377c42b11d6bdc2c218b25e2a702ca1deadeda77252d5f"
+      "sha256": "f5e37dec57403d14929765f8c9be1b4d584565c52d614a7cb6eb2b31fdd56633"
     },
     {
       "source": "source/workbench-navigation/runtime/operation-nav.js",
@@ -48,47 +48,57 @@
     {
       "source": "source/workbench-navigation/runtime/guide-access.js",
       "distribution": "dist/guide-access.js",
-      "sha256": "ad227e87aea9b9d37abcd0507721c0e61e6e33299c28e35307d487d0f1707839"
+      "sha256": "825ffdb95217dd117434edaf3afc61b30470ee690ebcefad04324f508708b838"
     },
     {
       "source": "source/workbench-navigation/runtime/guide-access.css",
       "distribution": "dist/guide-access.css",
-      "sha256": "492ee07bf32c90be2000f3139ecfdec4385261e988c8a85626a7e0237fa53477"
+      "sha256": "104bd0f18215b8fab8d4ae6a4bbeecf598475a0ab25b8cb454df56d267ee0eac"
     },
     {
       "source": "source/workbench-navigation/runtime/maintenance-assembly-return.js",
       "distribution": "dist/maintenance-assembly-return.js",
       "sha256": "a42ab06e4458fc0bf5f9a32a3a72b6a9a96f1bf9448bf5234775e1913faab937"
+    },
+    {
+      "source": "source/workbench-navigation/runtime/progress-session.js",
+      "distribution": "dist/progress-session.js",
+      "sha256": "1de26966735d18fab10f3ba8e162c8e3efe1cb18d3253bbf104ed194de385c96"
+    },
+    {
+      "source": "source/workbench-navigation/runtime/progress-transfer.js",
+      "distribution": "dist/progress-transfer.js",
+      "sha256": "54acf8b363cc6e747bdc897bd43e2fa41c37656d08bd8c8a2547cce252205b5e"
     }
   ],
   "hosts": [
     {
       "path": "dist/index.html",
-      "sha256": "b36171ebb3b5b2bf583e04c6c7514554e9efb051f77a489e297c73fa0f0bdcbd"
+      "sha256": "2748278c23547d3bf8aa41f8606bad24dc1e37f59a0746a5b0394c5c2fb499b4"
     },
     {
       "path": "dist/original.html",
-      "sha256": "2fc9608f149ecf864e2f4c302c0106171173fa474c5e7aa99825a2e55c667202"
+      "sha256": "ed5d33b63054dc792248a5e351b4b95811e5047dc5372bd63ea5562fdf622cab"
     },
     {
       "path": "dist/gen2.html",
-      "sha256": "fa866d14a7f1eb6091b9b3c141341ff719d3f2d1ba082778b1bdcffdc2bf9223"
+      "sha256": "3cab650063a7440d5a29bda393987d4ec4963c4da3dde9fa66b4624cce6c4caf"
     },
     {
       "path": "dist/maintenance.html",
-      "sha256": "cce1a4c440f9bec0dbbc7e29e7fdadcf2d423d98e06da80a3e7870b0d970b853"
+      "sha256": "02593723aca2d26b2ea92904bbec9b45f37412b0fda296a7c46c912e4790ed64"
     },
     {
       "path": "dist/app.js",
-      "sha256": "be0a75497adf6c9c53820e889479c1e79753a30e87f4f54907e500551868e1dc"
+      "sha256": "8b26d76de63a1a96433d045865697c3223f38e1e183f0134dc2bfd78d9ddff71"
     },
     {
       "path": "dist/gen2-dist/app.js",
-      "sha256": "fade08051a9a4c916cceef60fb93d737b196322f120afe23706df2b753487e99"
+      "sha256": "32d30cdb22abb7e941c9830984d9d8f49389d3c6b34ffc7fda5d7341be722d4d"
     },
     {
       "path": "dist/maintenance.js",
-      "sha256": "ec072d046c65ed74c81bd28ea7fef807ba2b1b01264bb5b9e5a9590184b692db"
+      "sha256": "11b68dcd4d6f833ef9fa9346d2006a0c25f95858cb417b2486e6e5b5ea407047"
     },
     {
       "path": "dist/maintenance.css",
@@ -104,11 +114,11 @@
     },
     {
       "path": "dist/i18n.js",
-      "sha256": "a6836bf0a0bfe38418d6353e4a307c814bfa7152243d960ce156b0d72bae0e10"
+      "sha256": "e1054eadb093168b0d9cf6dcf77429f10886de1499f800a94d50cac1d08fedaf"
     },
     {
       "path": "dist/gen2-dist/i18n.js",
-      "sha256": "5b8b936a930ff32e3610bc0a84b385eb7f94cdb5ba2ed230336c2309da311e47"
+      "sha256": "0f2bd80a7acca44f77644bdf3a4f24b1fc2dc562c4d2b233c91a9f311307b7e2"
     }
   ]
 }

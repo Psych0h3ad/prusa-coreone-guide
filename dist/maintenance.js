@@ -1,5 +1,5 @@
 import {assemblyReturnLink} from './maintenance-assembly-return.js?v=return-a42ab06e4458fc';
-import {guideLink, localizeGuideLinks, rememberGuide} from './guide-access.js?v=guide251-ad227e87aea9b9';
+import {guideLink, localizeGuideLinks, rememberGuide} from './guide-access.js?v=guide-825ffdb95217dd';
 import {attachResourceMonitor} from './resource-monitor.js';
 import {filamentOutcomeHTML,filamentOutcome} from './filament-maintenance-controls.js';
 import {createMaintenanceSharing} from './maintenance-step-share.js?v=guide251-499a5f073d1b5f';

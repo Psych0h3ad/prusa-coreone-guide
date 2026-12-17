@@ -88,10 +88,40 @@ function sourceLine(line,note){
  return `<li data-source-line="${line.lineID}"${official||erratum?' data-no-translate':''}${erratum?' data-assembly-lab-erratum title="Assembly Lab correction"':''}>${text}${note}</li>`;
 }
 const sourceDetailsLabel={ja:'公式の作業手順',en:'Official instructions',cs:'Oficiální postup',de:'Offizielle Anleitung'};
+// Show the kit's own wiring diagram while fitting the plugs. Use its photo ID,
+// not a gallery index: the photo order can change between guide revisions.
+const wiringLabel={
+ ja:'LoveBoardの公式配線図を開く（6.55）',
+ en:'Open the official LoveBoard wiring diagram (6.55)',
+ cs:'Otevřít oficiální schéma zapojení desky LoveBoard (6.55)',
+ de:'Offiziellen LoveBoard-Anschlussplan öffnen (6.55)'
+};
+function wiringReference(step){
+ if(step.gen2Source?.manualID!==2454||![1130623,1130653,1130683,1130713].includes(step.officialId))return '';
+ const check=FLOWS.build.steps.find(s=>s.officialId===1130803);
+ const diagram=check?.figureLinks?.find(photo=>photo.id===1187729);
+ if(!diagram)return '';
+ return `<a href="${esc(diagram.href)}" target="_blank" rel="noopener noreferrer">${esc(wiringLabel[currentLanguage()]||wiringLabel.en)}</a>`;
+}
+// Gen 2 upgrade 1.1: a combined conversion starts in the INDX guide.
+// Keep the standard upgrade path and all later section-specific links intact.
+const combinedGuide='https://help.prusa3d.com/article/assemblling-the-prusa-indx-core-one-with-the-gen-2-upgrade_1147602';
+const upgradeResources={
+ ja:['機種別のアップグレード経路','Gen 2とINDXを同時に取り付ける場合は、Prusaの専用手順から開始'],
+ en:['Upgrade paths by model','Installing Gen 2 and INDX together? Start with Prusa’s combined guide'],
+ cs:['Možnosti přestavby podle modelu','Instalujete Gen 2 a INDX současně? Začněte společným návodem od Prusy'],
+ de:['Upgrade-Pfade nach Modell','Gen 2 und INDX gleichzeitig einbauen? Hier geht es zur kombinierten Anleitung von Prusa']
+};
+function upgradeEntryLinks(row){
+ const [paths,combined]=upgradeResources[currentLanguage()]||upgradeResources.en;
+ const link=(url,label)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
+ return row.resources.map(url=>link(url,url.endsWith('_1253002')?paths:url)).join('')+link(combinedGuide,combined);
+}
 export function stepInstructions(step){
  const row=step.communityReading;
  if(!row)return sourceInstructions(step);
- const links=row.resources.map(url=>`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(url.replace(/^(?:https?:\/\/|mailto:)/,''))}</a>`).join(' · ');
+ const links=step.gen2Source?.manualID===2435&&step.officialId===1116634?upgradeEntryLinks(row):
+  [wiringReference(step),...row.resources.map(url=>`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(url.replace(/^(?:https?:\/\/|mailto:)/,''))}</a>`)].filter(Boolean).join(' · ');
  const support=coverageNote(step.officialId,currentLanguage());
  if(step.figureLinks) return '<div data-no-translate><p class="step-description" data-community-instruction>'+esc(row.instruction)+'</p>'+(support?'<p class="manual-source-meta" data-gen2-coverage>'+esc(support)+'</p>':'')+(links?'<p class="manual-source-meta">'+links+'</p>':'')+'</div>';
  const instructions=sourceInstructions(step);

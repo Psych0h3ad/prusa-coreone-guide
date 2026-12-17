@@ -381,6 +381,15 @@ z-motor-sequence-plan.js?v=20261117-179
 z-motor-sequence-source.js?v=20261117-179
 z-motor-shafts.js?v=20261117-179
 z-motor-working-view.js?v=20261118-218
+anim-viewer-frame.js?v=guide-cc28ea382d85ae
+cad-surfaces.js?v=guide-dd9e098a8c973f
+surface-pool.js?v=guide-ceb523d1610a5b
+surface-transfer.js?v=guide-2c8c81011ccd75
+viewer.js?v=guide-9de9cefb333acd
+classic-idler-viewer.js?v=guide-dd9a5f7c0d0c4f
+gen2-dist/viewer.js?v=guide-eb5f8d146fe3bc
+gen2-dist/manual-reference.js?v=guide-156388721062cb
+gen2-dist/manual-reference.js?v=guide-224b0e04fe826a
 `;
 const networkImport = /Failed to fetch dynamically imported module|error loading dynamically imported module|Importing a module script failed|Failed to load module script/i;
 

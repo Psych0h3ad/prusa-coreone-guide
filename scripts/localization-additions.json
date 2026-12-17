@@ -784,10 +784,10 @@
     "Senzor dvířek · konektor pro oválný otvor",
     "Türsensor · Stecker für die ovale Öffnung"
   ],
-  "ネジ固定式ハンドルの構成では182手順にアニメーションがあります（組み立て159、アップグレード23）。接着式ハンドルの構成では181手順です（組み立て158、アップグレード23）。作業台での組み立てと本体への取り付けを区別し、破線と薄い形で方向と取付位置を示します。工具や手の動きは再現しません。右サイドパネルを戻す工程では、固定前の最後の位置合わせを表示します。": [
-    "With the door handle fastened by screws, animations cover 182 steps (159 assembly, 23 upgrade). With a glued door handle, they cover 181 steps (158 assembly, 23 upgrade). Bench assembly and installation on the printer are shown separately. Dashed lines and ghost parts indicate direction and fitting positions. Tool and hand movements are not simulated. The right side panel step shows the final alignment before fastening.",
-    "Pro madlo dveří upevněné šrouby jsou animace dostupné ve 182 krocích (159 montáž, 23 upgrade). Pro lepené madlo je to 181 kroků (158 montáž, 23 upgrade). Sestavení na stole a instalace na tiskárnu jsou zobrazeny zvlášť. Přerušované čáry a průhledné díly ukazují směr a polohu. Pohyby nástrojů a rukou nejsou simulovány. Krok pravého bočního panelu ukazuje konečné zarovnání před upevněním.",
-    "Mit angeschraubtem Türgriff stehen Animationen in 182 Schritten zur Verfügung (159 Montage, 23 Upgrade). Mit angeklebtem Türgriff sind es 181 Schritte (158 Montage, 23 Upgrade). Montage auf dem Tisch und Einbau am Drucker werden getrennt gezeigt. Gestrichelte Linien und transparente Teile zeigen Richtung und Einbauposition. Werkzeug- und Handbewegungen werden nicht simuliert. Der Schritt für die rechte Seitenwand zeigt die letzte Ausrichtung vor dem Befestigen."
+  "ネジ固定式ハンドルの構成では195手順にアニメーションがあります（組み立て172、アップグレード23）。接着式ハンドルの構成では194手順です（組み立て171、アップグレード23）。作業台での組み立てと本体への取り付けを区別し、破線と薄い形で方向と取付位置を示します。工具や手の動きは再現しません。右サイドパネルを戻す工程では、固定前の最後の位置合わせを表示します。": [
+    "With the door handle fastened by screws, animations cover 195 steps (172 assembly, 23 upgrade). With a glued door handle, they cover 194 steps (171 assembly, 23 upgrade). Bench assembly and installation on the printer are shown separately. Dashed lines and ghost parts indicate direction and fitting positions. Tool and hand movements are not simulated. The right side panel step shows the final alignment before fastening.",
+    "Pro madlo dveří upevněné šrouby jsou animace dostupné ve 195 krocích (172 montáž, 23 upgrade). Pro lepené madlo je to 194 kroků (171 montáž, 23 upgrade). Sestavení na stole a instalace na tiskárnu jsou zobrazeny zvlášť. Přerušované čáry a průhledné díly ukazují směr a polohu. Pohyby nástrojů a rukou nejsou simulovány. Krok pravého bočního panelu ukazuje konečné zarovnání před upevněním.",
+    "Mit angeschraubtem Türgriff stehen Animationen in 195 Schritten zur Verfügung (172 Montage, 23 Upgrade). Mit angeklebtem Türgriff sind es 194 Schritte (171 Montage, 23 Upgrade). Montage auf dem Tisch und Einbau am Drucker werden getrennt gezeigt. Gestrichelte Linien und transparente Teile zeigen Richtung und Einbauposition. Werkzeug- und Handbewegungen werden nicht simuliert. Der Schritt für die rechte Seitenwand zeigt die letzte Ausrichtung vor dem Befestigen."
   ],
   "xLCDを配線の上に沿わせ、ラッチを上向きに接続する": [
     "Route xLCD above the other cables and connect it with the latch facing up",
@@ -923,5 +923,340 @@
     "Push the collet into the sensor",
     "Zatlačte kleštinu do senzoru",
     "Spannzange in den Sensor drücken"
+  ],
+  "CORE One+の追加部品とセンサー内部は、取り付け位置や動きを説明するための参考表示です。寸法やすき間の確認、セルフテストは実機で行ってください。Gen 2の組み立てとアップグレードは、ガイド一覧から別に選べます。": [
+    "CORE One+ additions and sensor internals illustrate positions and movement. Check dimensions and clearances and run the selftest on the printer. Kit assembly and upgrades for Gen 2 have separate entries in the guide directory.",
+    "Doplňky CORE One+ a vnitřek senzoru ilustrují polohu a pohyb dílů. Rozměry a vůle ověřte a selftest spusťte na skutečné tiskárně. Montáž a upgrade Gen 2 najdete v seznamu návodů samostatně.",
+    "Die CORE One+ Ergänzungen und das Sensorinnere veranschaulichen Einbaupositionen und Bewegungen. Prüfen Sie Maße und Abstände und führen Sie den Selbsttest am Drucker aus. Für den Zusammenbau und das Upgrade der Gen 2 gibt es eigene Einträge in der Anleitungsauswahl."
+  ],
+  "3Dで位置と向きを確認し、ネジの種類、締め付け、配線、検査・校正は同じ番号の公式手順で確認してください。実機のセルフテストは、プリンターで実行します。キットの箱に記載された機種とガイドが一致することを確認してください。": [
+    "Use 3D to inspect position and orientation. Check screw types, tightening, wiring, inspection and calibration in the matching official step. Run the selftest on your printer. Match the guide to the model printed on the kit box.",
+    "Ve 3D ověřte polohu a orientaci. Typy šroubů, dotažení, zapojení, kontrolu a kalibraci ověřte v odpovídajícím oficiálním kroku. Selftest spusťte na tiskárně. Zkontrolujte, že návod odpovídá modelu uvedenému na krabici stavebnice.",
+    "Prüfen Sie Position und Ausrichtung in 3D. Schraubentypen, Anziehen, Verkabelung, Prüfung und Kalibrierung entnehmen Sie dem jeweiligen offiziellen Schritt. Führen Sie den Selbsttest am Drucker aus. Prüfen Sie, ob die Anleitung zum Modell auf dem Karton passt."
+  ],
+  "CORE One+ (Gen 2) のキット組み立てと、CORE One+からGen 2へのアップグレードを練習するガイドです。": [
+    "Practise assembling the CORE One+ (Gen 2) kit or upgrading a CORE One+ to Gen 2.",
+    "Zde si můžete vyzkoušet sestavení stavebnice CORE One+ (Gen 2) nebo upgrade z CORE One+ na Gen 2.",
+    "Hier üben Sie den Zusammenbau des CORE One+ (Gen 2) Bausatzes oder das Upgrade vom CORE One+ auf Gen 2."
+  ],
+  "組み立ては公式マニュアル2454、アップグレードは2435に対応しています。初代CORE Oneは、先にCORE One+へアップグレードしてください。": [
+    "Kit assembly follows official manual 2454 and the upgrade follows 2435. If you have an original CORE One, upgrade it to CORE One+ first.",
+    "Sestavení stavebnice odpovídá oficiálnímu návodu 2454, upgrade návodu 2435. Původní CORE One nejdřív upgradujte na CORE One+.",
+    "Der Zusammenbau folgt der offiziellen Anleitung 2454, das Upgrade der Anleitung 2435. Rüsten Sie einen ursprünglichen CORE One zuerst auf CORE One+ auf."
+  ],
+  "Gen 2 組み立て手順 ↗": [
+    "Gen 2 kit assembly ↗",
+    "Sestavení stavebnice Gen 2 ↗",
+    "Gen 2 Bausatz zusammenbauen ↗"
+  ],
+  "Gen 2 アップグレード手順 ↗": [
+    "Gen 2 upgrade ↗",
+    "Upgrade na Gen 2 ↗",
+    "Upgrade auf Gen 2 ↗"
+  ],
+  "CORE One+ 組み立て・アップグレード — Prusa組み立てガイド": [
+    "CORE One+ assembly and upgrade | Prusa Assembly Guide",
+    "CORE One+: sestavení a upgrade | Návod k sestavení tiskáren Prusa",
+    "CORE One+: Aufbau und Upgrade | Montageanleitung für Prusa-Drucker"
+  ],
+  "CORE One+の組み立てと、CORE OneからCORE One+へのアップグレード手順。写真と3Dモデルで部品の位置や向きを確認できます。": [
+    "Assemble a CORE One+ kit or upgrade a CORE One to CORE One+. Use photos and 3D models to check part placement and orientation.",
+    "Sestavte tiskárnu CORE One+ ze stavebnice nebo upgradujte CORE One na CORE One+. Podle fotografií a 3D modelů si ověřte polohu a orientaci dílů.",
+    "Bauen Sie den CORE One+ aus dem Bausatz zusammen oder rüsten Sie den CORE One zum CORE One+ auf. Prüfen Sie die Position und Ausrichtung der Teile anhand von Fotos und 3D-Modellen."
+  ],
+  "CORE One 組み立て — Prusa組み立てガイド": [
+    "Original CORE One kit assembly | Prusa Assembly Guide",
+    "CORE One (první generace): sestavení stavebnice | Návod k sestavení tiskáren Prusa",
+    "CORE One (erste Generation): Aufbau des Bausatzes | Montageanleitung für Prusa-Drucker"
+  ],
+  "CORE Oneの組み立て手順。写真と3Dモデルで、各工程の部品位置や組み付け方向を確認できます。": [
+    "Assemble the original CORE One kit step by step. Use photos and 3D models to check where each part goes and which way it faces.",
+    "Sestavte tiskárnu CORE One první generace krok za krokem. Podle fotografií a 3D modelů si ověřte, kam jednotlivé díly patří a jak je natočit.",
+    "Bauen Sie den CORE One der ersten Generation Schritt für Schritt zusammen. Fotos und 3D-Modelle zeigen, wohin die einzelnen Teile gehören und wie sie ausgerichtet werden."
+  ],
+  "CORE One+ (Gen 2) 組み立て・アップグレード — Prusa組み立てガイド": [
+    "CORE One+ (Gen 2) assembly and upgrade | Prusa Assembly Guide",
+    "CORE One+ (Gen 2): sestavení a upgrade | Návod k sestavení tiskáren Prusa",
+    "CORE One+ (Gen 2): Aufbau und Upgrade | Montageanleitung für Prusa-Drucker"
+  ],
+  "CORE One+ (Gen 2) の組み立てと、CORE One+からCORE One+ (Gen 2) へのアップグレード手順。写真と3Dモデルで各工程の部品位置や組み付け方向を確認できます。": [
+    "Assemble a CORE One+ (Gen 2) kit or upgrade a CORE One+ to Gen 2. Use photos and 3D models to check part placement and orientation at each step.",
+    "Sestavte tiskárnu CORE One+ (Gen 2) ze stavebnice nebo upgradujte CORE One+ na Gen 2. V každém kroku si podle fotografií a 3D modelů ověřte polohu a orientaci dílů.",
+    "Bauen Sie den CORE One+ (Gen 2) aus dem Bausatz zusammen oder rüsten Sie den CORE One+ auf Gen 2 auf. Prüfen Sie bei jedem Schritt die Position und Ausrichtung der Teile anhand von Fotos und 3D-Modellen."
+  ],
+  "ja_JP": [
+    "en_US",
+    "cs_CZ",
+    "de_DE"
+  ],
+  "RGBは基板の切り欠きから引き上げ、NTCをその下へ通します。すべてのケーブルを通路へ収めます。": [
+    "Pull the RGB cable up through the cutout in the board. Route the thermistor cable underneath it and tuck all the cables into the channel.",
+    "Protáhněte kabel RGB výřezem v desce nahoru. Pod ním veďte kabel termistoru a všechny kabely uložte do drážky.",
+    "Ziehen Sie das RGB-Kabel durch den Platinenausschnitt nach oben. Führen Sie das Thermistorkabel darunter hindurch und legen Sie alle Kabel in den Kanal."
+  ],
+  "矩形の切り欠きからRGBケーブルを上へ引く": [
+    "Pull the RGB cable up through the rectangular cutout",
+    "Protáhněte kabel RGB obdélníkovým výřezem nahoru",
+    "RGB-Kabel durch den rechteckigen Ausschnitt nach oben ziehen"
+  ],
+  "NTCをRGBケーブルの下からカバーの通路へ案内する": [
+    "Guide the thermistor cable under the RGB cable and into the cover channel",
+    "Veďte kabel termistoru pod kabelem RGB do drážky v krytu",
+    "Thermistorkabel unter dem RGB-Kabel in den Kanal der Abdeckung führen"
+  ],
+  "RGBケーブルをカバーの通路へ収める": [
+    "Tuck the RGB cable into the cover channel",
+    "Uložte kabel RGB do drážky v krytu",
+    "RGB-Kabel in den Kanal der Abdeckung legen"
+  ],
+  "黒・赤の電源ケーブルを同じ通路へ収める": [
+    "Tuck the black and red power cables into the same channel",
+    "Do stejné drážky uložte černý a červený napájecí kabel",
+    "Schwarzes und rotes Stromkabel in denselben Kanal legen"
+  ],
+  "先端はカバー内に約10mm残します。M3x10の2本を順番に締め、残りのスリーブを束に巻き付けます。": [
+    "Leave about 10 mm of sleeving inside the cover. Tighten both M3x10 screws in sequence and wrap the rest of the sleeving around the bundle.",
+    "Uvnitř krytu ponechte asi 10 mm textilního rukávu. Postupně utáhněte oba šrouby M3x10 a zbytek rukávu omotejte kolem svazku.",
+    "Lassen Sie etwa 10 mm des Textilschlauchs in der Abdeckung. Ziehen Sie beide M3x10-Schrauben nacheinander an und wickeln Sie den restlichen Schlauch um das Kabelbündel."
+  ],
+  "スリーブの先端約50mmをケーブル束に通す": [
+    "Put about 50 mm of sleeving onto the cable bundle",
+    "Navlékněte na svazek kabelů asi 50 mm textilního rukávu",
+    "Etwa 50 mm des Textilschlauchs über das Kabelbündel ziehen"
+  ],
+  "スリーブの先端をカバー内へ約10mm差し込む": [
+    "Insert about 10 mm of sleeving into the cover",
+    "Zasuňte přibližně 10 mm rukávu do krytu",
+    "Etwa 10 mm des Schlauchs in die Abdeckung schieben"
+  ],
+  "スリーブを引き抜かずに上カバーを合わせる": [
+    "Align the upper cover while keeping the sleeving in place",
+    "Přidržte rukáv na místě a vyrovnejte horní kryt",
+    "Textilschlauch festhalten und obere Abdeckung ausrichten"
+  ],
+  "1本目のM3x10ねじで上カバーを固定する": [
+    "Secure the upper cover with the first M3x10 screw",
+    "Upevněte horní kryt prvním šroubem M3x10",
+    "Obere Abdeckung mit der ersten M3x10-Schraube befestigen"
+  ],
+  "2本目のM3x10ねじで上カバーを固定する": [
+    "Secure the upper cover with the second M3x10 screw",
+    "Upevněte horní kryt druhým šroubem M3x10",
+    "Obere Abdeckung mit der zweiten M3x10-Schraube befestigen"
+  ],
+  "残りのスリーブをケーブル束へ巻き付ける": [
+    "Wrap the rest of the sleeving around the cable bundle",
+    "Omotejte zbývající rukáv kolem kabelového svazku",
+    "Restlichen Textilschlauch um das Kabelbündel wickeln"
+  ],
+  "RGBを先に接続し、電源とサーミスターは未接続で残す": [
+    "Connect RGB first. Leave power and the thermistor disconnected.",
+    "Nejprve zapojte RGB. Napájení a termistor nechte odpojené.",
+    "Zuerst RGB anschließen. Stromversorgung und Thermistor noch nicht anschließen."
+  ],
+  "RGB LEDケーブルをxBuddyボックス左側の穴へ通す": [
+    "Feed the RGB LED cable through the left opening in the xBuddy box",
+    "Protáhněte kabel RGB LED levým otvorem v boxu xBuddy",
+    "RGB-LED-Kabel durch die linke Öffnung der xBuddy-Box führen"
+  ],
+  "拡張基板の一番右のRGBW LED端子へ接続する": [
+    "Connect it to the rightmost RGBW LED connector on the expansion board",
+    "Zapojte ho do konektoru RGBW LED zcela vpravo na rozšiřující desce",
+    "Am RGBW-LED-Anschluss ganz rechts auf der Erweiterungsplatine einstecken"
+  ],
+  "電源ケーブルを左側の穴へ通し、まだ接続せず下げておく": [
+    "Feed the power cables through the left opening and leave them hanging disconnected",
+    "Protáhněte napájecí kabely levým otvorem a nechte je volně viset odpojené",
+    "Stromkabel durch die linke Öffnung führen und unverbunden hängen lassen"
+  ],
+  "サーミスターケーブルも左側の穴へ通し、まだ接続しない": [
+    "Feed the thermistor cable through the left opening and leave it disconnected",
+    "Protáhněte kabel termistoru levým otvorem a zatím ho nezapojujte",
+    "Thermistorkabel durch die linke Öffnung führen und noch nicht anschließen"
+  ],
+  "ケーブルを結束バンドの下へ通し、黒・赤を順番に固定してからサーミスターを接続する": [
+    "Route the cables under the cable tie, secure the black terminal and then the red terminal, and connect the thermistor.",
+    "Veďte kabely pod stahovací páskou. Upevněte nejprve černou a potom červenou svorku a zapojte termistor.",
+    "Kabel unter dem Kabelbinder führen. Zuerst den schwarzen, dann den roten Kabelschuh befestigen und den Thermistor anschließen."
+  ],
+  "ケーブルが結束バンドの下を通ることを確認する": [
+    "Check that the cables pass under the cable tie",
+    "Zkontrolujte, zda kabely procházejí pod stahovací páskou",
+    "Prüfen, ob die Kabel unter dem Kabelbinder verlaufen"
+  ],
+  "黒い電源端子を左側へ合わせる": [
+    "Align the black power terminal on the left",
+    "Vyrovnejte černou napájecí svorku vlevo",
+    "Schwarzen Kabelschuh links ausrichten"
+  ],
+  "左側の黒い端子を6-32ねじでしっかり固定する": [
+    "Secure the left black terminal firmly with a 6-32 screw",
+    "Pevně upevněte levou černou svorku šroubem 6-32",
+    "Linken schwarzen Kabelschuh mit einer 6-32-Schraube fest anziehen"
+  ],
+  "赤い電源端子を右側へ合わせる": [
+    "Align the red power terminal on the right",
+    "Vyrovnejte červenou napájecí svorku vpravo",
+    "Roten Kabelschuh rechts ausrichten"
+  ],
+  "右側の赤い端子も6-32ねじでしっかり固定する": [
+    "Secure the right red terminal firmly with a 6-32 screw",
+    "Pevně upevněte pravou červenou svorku šroubem 6-32",
+    "Rechten roten Kabelschuh mit einer 6-32-Schraube fest anziehen"
+  ],
+  "緑のHラベルのサーミスターをBED TEMPへ接続する": [
+    "Connect the thermistor with the green H tag to BED TEMP",
+    "Zapojte termistor se zeleným štítkem H do konektoru BED TEMP",
+    "Thermistor mit dem grünen H-Etikett an BED TEMP anschließen"
+  ],
+  "脱落防止ピンは外さず、レールの保存用グリスを布で拭き取ってください。": [
+    "Keep the safety pins in place. Wipe the preservative lubricant off the rail with a cloth.",
+    "Pojistky nechte na místě. Hadříkem z kolejnice otřete konzervační mazivo.",
+    "Sicherungsstifte eingesetzt lassen. Konservierungsmittel mit einem Tuch von der Schiene abwischen."
+  ],
+  "両端から3番目の穴へM3×6を入れ、軽く仮止めします。本締めは後の位置調整で行います。": [
+    "Insert M3×6 screws in the third holes from both ends. Tighten lightly; final tightening comes after alignment.",
+    "Do třetích otvorů od obou konců vložte šrouby M3×6. Jen lehce utáhněte; dotáhnete je při pozdějším zarovnání.",
+    "M3×6 in die dritten Bohrungen von beiden Enden einsetzen. Nur leicht anziehen; festgezogen wird erst bei der späteren Ausrichtung."
+  ],
+  "穴を合わせ、レールをビームに載せる": [
+    "Align the holes and place the rail on the beam",
+    "Zarovnejte otvory a položte kolejnici na nosník",
+    "Bohrungen ausrichten und Schiene auf den Träger legen"
+  ],
+  "キャリッジをレールの中央へ動かす": [
+    "Move the carriage to the centre of the rail",
+    "Posuňte vozík doprostřed kolejnice",
+    "Schlitten in die Mitte der Schiene bewegen"
+  ],
+  "両端から3番目の穴へM3×6を1本入れる": [
+    "Insert one M3×6 in the third holes from both ends",
+    "Vložte jeden šroub M3×6 do třetího otvoru od obou konců",
+    "Eine M3×6 in die dritte Bohrung von beiden Enden einsetzen"
+  ],
+  "M3×6を軽く締め、仮止めにする": [
+    "Tighten the M3×6 lightly; leave it loose for alignment",
+    "Šroub M3×6 lehce utáhněte, zatím jej nedotahujte",
+    "M3×6 leicht anziehen und zur Ausrichtung locker lassen"
+  ],
+  "この手順ではキャリッジを動かさないでください。ピンを4番目の穴に残し、M3×6は軽く仮止めします。": [
+    "Do not move the carriage in this step. Keep the pins in the fourth holes and tighten the M3×6 screws only lightly.",
+    "V tomto kroku s vozíkem nehýbejte. Pojistky ponechte ve čtvrtých otvorech a šrouby M3×6 utáhněte jen lehce.",
+    "Den Schlitten in diesem Schritt nicht bewegen. Stifte in den vierten Bohrungen lassen und M3×6 nur leicht anziehen."
+  ],
+  "脱落防止ピンをつまみ、端から4番目の穴へ移す": [
+    "Squeeze the safety pin and move it to the fourth hole from the end",
+    "Lehce stiskněte pojistku a přesuňte ji do čtvrtého otvoru od konce",
+    "Sicherungsstift zusammendrücken und in die vierte Bohrung vom Ende versetzen"
+  ],
+  "両端から5番目の穴へM3×6を1本入れる": [
+    "Insert one M3×6 in the fifth holes from both ends",
+    "Vložte jeden šroub M3×6 do pátého otvoru od obou konců",
+    "Eine M3×6 in die fünfte Bohrung von beiden Enden einsetzen"
+  ],
+  "両端の1番目の穴へM3×6を1本入れる": [
+    "Insert one M3×6 in the first holes at both ends",
+    "Vložte jeden šroub M3×6 do prvního otvoru na obou koncích",
+    "Eine M3×6 in die erste Bohrung an beiden Enden einsetzen"
+  ],
+  "脱落防止ピンは外さず、仮止めしたM3×6も緩めたままにしてください。固定にはM3×8rTを使います。": [
+    "Keep the safety pins in place and leave the M3×6 screws loose. Use M3×8rT screws for mounting.",
+    "Pojistky ponechte na místě a šrouby M3×6 nechte povolené. K montáži použijte M3×8rT.",
+    "Sicherungsstifte eingesetzt und M3×6 locker lassen. Zur Montage M3×8rT verwenden."
+  ],
+  "レール一式を前側から合わせます。左右それぞれ3本のM3×8rTで後ろ側から固定してください。脱落防止ピンは次の手順まで残します。": [
+    "Fit the rail assembly from the front. Secure it from the back with three M3×8rT screws on each side. Leave the safety pins in place until the next step.",
+    "Sestavu kolejnice nasaďte zepředu. Zezadu ji upevněte třemi šrouby M3×8rT na každé straně. Pojistky vyjměte až v dalším kroku.",
+    "Schieneneinheit von vorne ansetzen. Von hinten mit je drei M3×8rT auf jeder Seite befestigen. Sicherungsstifte bis zum nächsten Schritt eingesetzt lassen."
+  ],
+  "後ろ側からM3×8rTを1本ずつ締める 1 / 6": [
+    "Tighten one M3×8rT from the back: 1 / 6",
+    "Zezadu utáhněte jeden M3×8rT: 1 / 6",
+    "M3×8rT einzeln von hinten festziehen: 1 / 6"
+  ],
+  "後ろ側からM3×8rTを1本ずつ締める 2 / 6": [
+    "Tighten one M3×8rT from the back: 2 / 6",
+    "Zezadu utáhněte jeden M3×8rT: 2 / 6",
+    "M3×8rT einzeln von hinten festziehen: 2 / 6"
+  ],
+  "後ろ側からM3×8rTを1本ずつ締める 3 / 6": [
+    "Tighten one M3×8rT from the back: 3 / 6",
+    "Zezadu utáhněte jeden M3×8rT: 3 / 6",
+    "M3×8rT einzeln von hinten festziehen: 3 / 6"
+  ],
+  "後ろ側からM3×8rTを1本ずつ締める 4 / 6": [
+    "Tighten one M3×8rT from the back: 4 / 6",
+    "Zezadu utáhněte jeden M3×8rT: 4 / 6",
+    "M3×8rT einzeln von hinten festziehen: 4 / 6"
+  ],
+  "後ろ側からM3×8rTを1本ずつ締める 5 / 6": [
+    "Tighten one M3×8rT from the back: 5 / 6",
+    "Zezadu utáhněte jeden M3×8rT: 5 / 6",
+    "M3×8rT einzeln von hinten festziehen: 5 / 6"
+  ],
+  "後ろ側からM3×8rTを1本ずつ締める 6 / 6": [
+    "Tighten one M3×8rT from the back: 6 / 6",
+    "Zezadu utáhněte jeden M3×8rT: 6 / 6",
+    "M3×8rT einzeln von hinten festziehen: 6 / 6"
+  ],
+  "ラジオペンチで軽くつまみ、ピンを1個ずつ抜いてください。外したピンは以後使いません。": [
+    "Use needle-nose pliers to squeeze and pull out each pin. The removed pins are no longer needed.",
+    "Každou pojistku lehce stiskněte úzkými kleštěmi a vytáhněte. Vyjmuté pojistky už nebudete potřebovat.",
+    "Jeden Stift mit einer Spitzzange leicht zusammendrücken und herausziehen. Die entfernten Stifte werden nicht mehr benötigt."
+  ],
+  "脱落防止ピンをつまんで1個ずつ外す": [
+    "Squeeze and remove the safety pins one at a time",
+    "Pojistky lehce stiskněte a jednu po druhé vyjměte",
+    "Sicherungsstifte einzeln zusammendrücken und herausziehen"
+  ],
+  "正面から見て左端、右端の順に始め、左右交互に中央へ進みます。レールを下へ押さえたまま、M3×6を1本ずつ本締めしてください。": [
+    "Face the front of the printer. Hold the rail down and tighten one M3×6 at a time, starting at the far left, then the far right. Alternate sides as you work toward the centre.",
+    "Postavte se před tiskárnu. Tlačte kolejnici dolů a postupně dotahujte šrouby M3×6. Začněte krajním levým a pak krajním pravým šroubem. Střídejte strany směrem ke středu.",
+    "Blicken Sie von vorn auf den Drucker. Drücken Sie die Schiene nach unten. Ziehen Sie zuerst die Schraube M3×6 ganz links und dann die ganz rechts fest. Arbeiten Sie abwechselnd von beiden Seiten zur Mitte."
+  ],
+  "キャリッジが中央にあることを確認する": [
+    "Check that the carriage is in the centre",
+    "Zkontrolujte, že je vozík uprostřed",
+    "Prüfen, ob der Schlitten in der Mitte steht"
+  ],
+  "左端のM3×6を本締めする": [
+    "Tighten the leftmost M3×6 screw",
+    "Dotáhněte šroub M3×6 zcela vlevo",
+    "Schraube M3×6 ganz links festziehen"
+  ],
+  "右端のM3×6を本締めする": [
+    "Tighten the rightmost M3×6 screw",
+    "Dotáhněte šroub M3×6 zcela vpravo",
+    "Schraube M3×6 ganz rechts festziehen"
+  ],
+  "左から2本目のM3×6を本締めする": [
+    "Tighten the second M3×6 screw from the left",
+    "Dotáhněte druhý šroub M3×6 zleva",
+    "Zweite Schraube M3×6 von links festziehen"
+  ],
+  "右から2本目のM3×6を本締めする": [
+    "Tighten the second M3×6 screw from the right",
+    "Dotáhněte druhý šroub M3×6 zprava",
+    "Zweite Schraube M3×6 von rechts festziehen"
+  ],
+  "左から3本目のM3×6を本締めする": [
+    "Tighten the third M3×6 screw from the left",
+    "Dotáhněte třetí šroub M3×6 zleva",
+    "Dritte Schraube M3×6 von links festziehen"
+  ],
+  "右から3本目のM3×6を本締めする": [
+    "Tighten the third M3×6 screw from the right",
+    "Dotáhněte třetí šroub M3×6 zprava",
+    "Dritte Schraube M3×6 von rechts festziehen"
+  ],
+  "カバーのM3x10を1本ずつ外す（1/2）": [
+    "Remove the M3x10 cover screws one at a time (1/2)",
+    "Postupně vyšroubujte šrouby M3x10 z krytu (1/2)",
+    "Die M3x10-Schrauben der Abdeckung einzeln herausdrehen (1/2)"
+  ],
+  "カバーのM3x10を1本ずつ外す（2/2）": [
+    "Remove the M3x10 cover screws one at a time (2/2)",
+    "Postupně vyšroubujte šrouby M3x10 z krytu (2/2)",
+    "Die M3x10-Schrauben der Abdeckung einzeln herausdrehen (2/2)"
   ]
 }

@@ -1,3 +1,4 @@
+import {advanceCamera,frameSuspended,installGraphicsRecovery,needsCameraFit} from './anim-viewer-frame.js';
 import {registerMotorGuideFrame,syncMotorGuideFrame} from './z-aperture-workview.js';
 import {retireXBuddyCompleteOwner,followXBuddyCompleteOwner} from './xbuddy-complete-owner.js';
 import {followMotorYLead} from './motor-y-lead.js';
@@ -77,7 +78,7 @@ import {createCoreXYParts} from './corexy-assembly.js?v=20261111-94';
 import {createOriginalTensionerParts} from './original-tensioner-model.js';
 import {createTensionerInstallationTools} from './tensioner-installation-model.js';
 import {createLinearRailSafetyPins} from './linear-rail-model.js';
-import {restoreCADSurfaces} from './cad-surfaces.js?v=20261111-94';
+import {restoreCADSurfaces} from './cad-surfaces.js';
 import {configurePrintheadCovers} from './printhead-covers.js?v=20261111-94';
 import {operationRegion} from './operation-region.js?v=20261111-94';
 import {createXlcdHardware} from './xlcd-hardware.js?v=20261111-94';
@@ -116,7 +117,7 @@ export class PrinterViewer{
   this.scene.add(new THREE.HemisphereLight(0xffffff,0xa1a397,2.1));
   const key=new THREE.DirectionalLight(0xffffff,3.2);key.position.set(250,850,550);key.castShadow=true;key.shadow.mapSize.setScalar(matchMedia('(pointer: coarse)').matches?1024:2048);Object.assign(key.shadow.camera,{left:-620,right:620,top:620,bottom:-620,near:50,far:1700});key.shadow.normalBias=.6;key.shadow.bias=-.00015;key.shadow.radius=5;this.scene.add(key);
   const fill=new THREE.DirectionalLight(0xe9f0ff,1.4);fill.position.set(-650,400,-250);this.scene.add(fill);
-  const pmrem=new THREE.PMREMGenerator(this.renderer);const room=new RoomEnvironment();try{this.environmentTarget=pmrem.fromScene(room,.04);this.scene.environment=this.environmentTarget.texture;}finally{room.dispose();pmrem.dispose();}
+  this.stopGraphicsRecovery=installGraphicsRecovery(this,RoomEnvironment);
   const floor=new THREE.Mesh(new THREE.PlaneGeometry(4000,4000),new THREE.ShadowMaterial({opacity:.16}));floor.rotation.x=-Math.PI/2;floor.position.y=-.65;floor.receiveShadow=true;this.scene.add(floor);
   const grid=new THREE.GridHelper(2400,80,0xd4d8cc,0xe2e5db);grid.position.y=-.5;grid.material.transparent=true;grid.material.opacity=.34;this.scene.add(grid);
   this.printer=new THREE.Group();this.printer.rotation.x=-Math.PI/2;this.printer.scale.setScalar(1000);this.scene.add(this.printer);
@@ -130,7 +131,6 @@ export class PrinterViewer{
   this.resizeObserver=new ResizeObserver(()=>this.resize());this.resizeObserver.observe(container);this.resize();
   this.pointerMode=matchMedia('(pointer: coarse)');this.setInteraction(true);
   this.pointerModeChanged=()=>this.setInteraction(this.interactionEnabled);this.pointerMode.addEventListener('change',this.pointerModeChanged);
-  this.visibility=()=>{this.dirty=true;};document.addEventListener('visibilitychange',this.visibility);
   this.fontsChanged=()=>{this.calloutLayout=null;this.dirty=true;};document.fonts?.addEventListener('loadingdone',this.fontsChanged);
   this.loop=this.loop.bind(this);this.raf=requestAnimationFrame(this.loop);
   this.load().catch(e=>{if(this.disposed)return;console.error(e);const report=this.onReady;this.dispose();report?.(false);});
@@ -146,6 +146,7 @@ export class PrinterViewer{
   for(const [type,handler]of [['pointerdown',this.pointerDownHandler],['pointerup',this.pointerUpHandler],['pointercancel',this.pointerCancelHandler]])if(handler)this.renderer?.domElement.removeEventListener(type,handler);
   if(this.pointerModeChanged)this.pointerMode?.removeEventListener('change',this.pointerModeChanged);
   if(this.visibility)document.removeEventListener('visibilitychange',this.visibility);
+  this.stopGraphicsRecovery?.();
   if(this.fontsChanged)document.fonts?.removeEventListener('loadingdone',this.fontsChanged);
   this.loadingUI?.remove();this.loadingUI=undefined;this.loadingElement?.remove();this.loadingElement=undefined;this.guideLabels?.forEach(label=>label.el.remove());
   this.surfacePreparationPool?.dispose();this.surfacePreparationPool=undefined;
@@ -170,8 +171,10 @@ export class PrinterViewer{
   const gltf=preparedCAD||await this.loadSourceCAD(loadingUI.transfer,loadingUI.stage);
   if(this.disposed){releaseUnadoptedCAD(gltf.scene,this.retiredResources??=new WeakSet());return;}this.pendingCAD=gltf.scene;
   loadingUI.stage('parts');
-  const subsets=await fetch('./assets/cad-subsets.json?v=20261106-96').then(r=>{if(!r.ok)throw Error('CAD部品を読み込めません');return r.json();});
+  const cadRequests={signal:controller.signal,onRetry:loadingUI.retry};
+  const subsets=await requestAssetJSON('./assets/cad-subsets.json?v=20261106-96',cadRequests);
   if(this.disposed)return;
+  loadingUI.stage('parts'); // Clear any transfer retry before counting parts.
   gltf.scene.updateMatrixWorld(true);
   const pending=[];
   const walk=(node,key='frame',name='',path=[],displayName='')=>{
@@ -214,7 +217,7 @@ export class PrinterViewer{
   this.pendingCAD=undefined;
   loadingUI.stage('surfaces');
   if(!await loadingUI.paint())return;
-  const surfacesReady=await restoreCADSurfaces(this.meshes,{onProgress:p=>loadingUI.items('surfaces',p.done,p.total),onActivity:s=>{this.surfacePreparationStats=s;loadingUI.workers(s.workerActive,s.workers);},onPool:pool=>{this.surfacePreparationPool=pool;},isCurrent:()=>!this.disposed});if(!surfacesReady||this.disposed)return;
+  const surfacesReady=await restoreCADSurfaces(this.meshes,{...cadRequests,onProgress:p=>loadingUI.items('surfaces',p.done,p.total),onActivity:s=>{this.surfacePreparationStats=s;loadingUI.workers(s.workerActive,s.workers);},onPool:pool=>{this.surfacePreparationPool=pool;},isCurrent:()=>!this.disposed});if(!surfacesReady||this.disposed)return;
   loadingUI.stage('hardware');
   if(!await loadingUI.paint())return;
   let hardwareDone=0;const hardwareTotal=Object.keys(upgradeFiles).length+12,hardwareProgress=()=>loadingUI.items('hardware',++hardwareDone,hardwareTotal);loadingUI.items('hardware',0,hardwareTotal);
@@ -324,7 +327,7 @@ export class PrinterViewer{
  group(key){if(!this.groups[key]){const g=new THREE.Group();g.name=key;g.userData.base=new THREE.Vector3();g.userData.target=new THREE.Vector3();this.groups[key]=g;this.printer.add(g);}return this.groups[key];}
  configureControls(){this.controls.target.set(0,260,0);this.controls.enableDamping=true;this.controls.dampingFactor=.09;this.controls.minDistance=140;this.controls.maxDistance=4000;this.controls.maxPolarAngle=Math.PI*.48;this.controls.addEventListener('change',()=>{this.dirty=true;});this.controls.addEventListener('start',()=>this.holdCamera());}
  holdCamera(){this.manualCamera=true;this.cameraTween=null;this.dirty=true;}
- resize(){this.calloutLayout=null;const w=this.container.clientWidth,h=this.container.clientHeight;if(!w||!h)return;const reframe=!this.lastWidth||Math.abs(w-this.lastWidth)>this.lastWidth*.2||Math.abs(h-(this.lastHeight||h))>(this.lastHeight||h)*.15;this.lastWidth=w;this.lastHeight=h;
+ resize(){if(this.graphicsPaused)return;this.calloutLayout=null;const w=this.container.clientWidth,h=this.container.clientHeight;if(!w||!h)return;const reframe=needsCameraFit(this,w,h);
   // Keep phone edges crisp, with a bounded framebuffer for large/fullscreen views.
   this.renderer.setPixelRatio?.(Math.min(globalThis.devicePixelRatio||1,2,Math.sqrt(2000000/(w*h))));
   this.renderer.setSize(w,h);this.camera.aspect=w/h;this.camera.updateProjectionMatrix();if(this.loaded&&reframe&&!this.manualCamera){const index=this.activeOperation||0;if(this.lastOperationFocus===index&&(this.sceneActors?.[index]?.flex||this.sceneActors?.[index]?.focusMotion))this.focusOperation(index,true);else this.setView(this.currentView||'perspective',true,true);}this.dirty=true;}
@@ -607,9 +610,9 @@ export class PrinterViewer{
   }
   for(const {el} of this.hotspots||[])el.hidden=true;
  }
- loop(now){if(this.disposed)return;this.raf=requestAnimationFrame(this.loop);if(document.hidden||!this.container.clientWidth||!this.container.clientHeight){if(this.playing&&this.playing.suspendedAt===undefined)this.playing.suspendedAt=now;return;}if(this.playing?.suspendedAt!==undefined){this.playing.start+=now-this.playing.suspendedAt;delete this.playing.suspendedAt;}let moving=false;this.controls.update();followTieWorkingView(this);followElectronicsTie(this);
+ loop(now){if(this.disposed)return;this.raf=requestAnimationFrame(this.loop);if(frameSuspended(this,now))return;let moving=false;this.controls.update();followTieWorkingView(this);followElectronicsTie(this);
   if(this.autoplayPending){this.playStep();}
-  if(this.cameraTween){const q=this.cameraTween;const p=THREE.MathUtils.clamp((now-q.start)/(reduced?1:600),0,1);const e=1-Math.pow(1-p,3);this.camera.position.lerpVectors(q.from,q.to,e);this.controls.target.lerpVectors(q.fromT,q.toT,e);this.camera.lookAt(this.controls.target);moving=true;if(p===1)this.cameraTween=null;}
+  if(this.cameraTween){advanceCamera(this,now);moving=true;}
   if(this.playing){const progress=Math.max(this.operationProgress,Math.min(1,(now-this.playing.start)/this.playing.duration));this.setProgress(progress);moving=true;if(progress===1){this.playing=false;this.updateOperationUI(true);}}
   if(this.operationScene?.full){const target=this.doorOpen?-Math.PI/2:0;if(this.doorAngle!==target){this.doorAngle=THREE.MathUtils.lerp(this.doorAngle??0,target,reduced?1:.1);if(Math.abs(this.doorAngle-target)<.0001)this.doorAngle=target;this.applyDoorPose(this.doorAngle);moving=true;}}
   if(this.dirty||moving){this.renderFrame();this.updateLabels();this.dirty=false;}
