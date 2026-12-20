@@ -1,4 +1,6 @@
 const words={
+ read:['読み込み中に手順を読む','Read instructions while loading','Při načítání si přečíst postup','Beim Laden die Anleitung lesen'],
+ ready:['3Dの準備ができました','3D ready','3D je připraveno','3D bereit'],
  title:['プリンターを準備しています','Preparing your printer','Příprava tiskárny','Drucker wird vorbereitet'],
  taskTitle:['この作業の3D部品を準備しています','Preparing 3D parts for this task','Příprava 3D dílů pro tento úkon','3D-Teile für diesen Arbeitsschritt werden vorbereitet'],
  preparation:['準備','Preparation','Příprava','Vorbereitung'],
@@ -26,6 +28,40 @@ const words={
 };
 const phases=[['code'],['network','decode','verify','parse'],['inputs','routes'],['parts'],['surfaces','hardware'],['electronics','axes'],['cables'],['finishing','motions']];
 const css='#canvas-container .model-loading .model-loading-progress{width:min(280px,70vw);height:8px;accent-color:#fd5000;margin:2px 0 0}#canvas-container .model-loading .model-loading-title{font-size:16px;line-height:1.5;color:#252823;text-align:center;max-width:90%}#canvas-container .model-loading .model-loading-amount,#canvas-container .model-loading .model-loading-detail,#canvas-container .model-loading .model-loading-count{display:block;font-size:13px;line-height:1.5;font-variant-numeric:tabular-nums;min-height:18px;color:#596052}#canvas-container .model-loading .model-loading-detail:empty{display:none}#canvas-container .model-loading .model-loading-stage{max-width:90%;font-size:14px;line-height:1.5;text-align:center}';
+
+// This control lives outside the canvas so it stays focusable across loader handoffs.
+export function setModelWait(state){
+ const stage=document.getElementById('stage'),tab=document.querySelector('button[data-mobile-view="model"]');
+ if(!stage||!tab)return;
+ const guide=document.querySelector('button[data-mobile-view="guide"]');
+ const notice=document.getElementById('model-wait-guide');
+ const indicator=document.getElementById('model-load-indicator');
+ stage.dataset.modelState=state;
+ if(state!=='loading'){
+  if(notice&&document.activeElement===notice)tab.focus({preventScroll:true});
+  notice?.remove();
+  if(state==='ready'&&indicator){
+   indicator.textContent='✓';
+   indicator.dataset.ready='true';
+   indicator.setAttribute('aria-label',words.ready[Math.max(0,['ja','en','cs','de'].indexOf(document.documentElement.lang))]);
+  }else indicator?.remove();
+  return;
+ }
+ if(!guide)return;
+ if(!indicator){
+  const badge=document.createElement('span');
+  badge.id='model-load-indicator';badge.setAttribute('data-no-translate','');
+  tab.append(badge);
+ }
+ if(notice)return;
+ const button=document.createElement('button');
+ button.type='button';button.id='model-wait-guide';button.setAttribute('data-no-translate','');
+ button.onclick=()=>{
+  guide.click();
+  guide.focus({preventScroll:true});
+ };
+ stage.append(button);
+}
 export function createModelLoading(container,{stage='code',language=()=>document.documentElement.lang,withCableInputs=false,overview=true}={}){
  if(!document.querySelector('[data-model-loading-style]')){const s=document.createElement('style');s.dataset.modelLoadingStyle='true';s.textContent=css;document.head.append(s);}
  const element=document.createElement('div');element.className='model-loading';element.setAttribute('aria-busy','true');element.setAttribute('data-no-translate','');
@@ -39,11 +75,13 @@ export function createModelLoading(container,{stage='code',language=()=>document
  const steps=phases.filter(group=>withCableInputs||group[0]!=='inputs');
  let current=stage,transfer=null,parts=null,files=null,workers=null,retry=null,closed=false,last='';
  const lang=()=>['ja','en','cs','de'].indexOf(language()),text=k=>(words[k]||words.code)[Math.max(0,lang())];
+ const badge=overview&&withCableInputs&&document.querySelector('#model-load-indicator');
+ const read=badge&&document.querySelector('#model-wait-guide');
  let formatter,formatterLocale;
  function render(){
   if(closed)return;const locale=['ja','en','cs','de'][Math.max(0,lang())];
   if(element.dataset.loadingStage!==current)element.dataset.loadingStage=current;
-  const label=text(current),titleText=text(overview?'title':'taskTitle');
+  const label=text(current),titleText=(badge&&container.dataset?.waitAction)||text(overview?'title':'taskTitle');
   if(title.textContent!==titleText)title.textContent=titleText;
   if(heading.textContent!==label){heading.textContent=label;progress.setAttribute('aria-label',label);}
   let total=null,value=null,message='';
@@ -54,11 +92,18 @@ export function createModelLoading(container,{stage='code',language=()=>document
   }
   if(parts){total=parts.total;value=parts.done;message=`${parts.done} / ${parts.total} ${text(parts.label||'partCount')}`;}
   const index=steps.findIndex(group=>group.includes(current));
+  if(badge&&index>=0){
+   const phase=(index+1)+'/'+steps.length;
+   if(badge.textContent!==phase)badge.textContent=phase;
+   if(read&&read.textContent!==text('read'))read.textContent=text('read');
+  }
   if(overview&&index>=0){const caption=`${text('preparation')} ${index+1} / ${steps.length}`,group=steps[index],fraction=total>0?value/total:0;if(count.textContent!==caption)count.textContent=caption;progress.max=steps.length;progress.value=index+(group.indexOf(current)+fraction)/group.length;progress.setAttribute('aria-valuetext',`${caption} · ${label}${message?' · '+message:''}`);}
   else {if(count.textContent)count.textContent='';progress.removeAttribute('aria-valuetext');if(total!==null){progress.max=total;progress.value=value;}else progress.removeAttribute('value');}
   if(amount.textContent!==message)amount.textContent=message;const extra=[retry?`${text('retry')} ${retry.attempt} / ${retry.maxAttempts}`:'',files===null?'':`${files} ${text('files')}`,workers?`${text('parallel')} ${workers.active} / ${workers.limit}`:''].filter(Boolean).join(' · ');if(detail.textContent!==extra)detail.textContent=extra;
  }
- const observer=typeof MutationObserver==='function'?new MutationObserver(render):null;observer?.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});render();
+ const observer=typeof MutationObserver==='function'?new MutationObserver(render):null;observer?.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ if(badge)observer?.observe(container,{attributes:true,attributeFilter:['data-wait-action']});
+ render();
  return{element,
   retry(state){if(closed||!Number.isInteger(state?.attempt)||!Number.isInteger(state?.maxAttempts)||state.attempt<2||state.attempt>state.maxAttempts)return;retry={attempt:state.attempt,maxAttempts:state.maxAttempts};render();},
   async paint(){if(closed)return false;await new Promise(resolve=>{if(document.hidden||document.visibilityState==='hidden'||typeof requestAnimationFrame!=='function'){setTimeout(resolve,0);return;}let frame,timer;const resume=()=>{clearTimeout(timer);if(frame!==undefined&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(frame);resolve();};timer=setTimeout(resume,50);frame=requestAnimationFrame(()=>{clearTimeout(timer);timer=setTimeout(resume,0);});});return !closed;},

@@ -9,7 +9,7 @@ import {originalLanguages,originalExitLanguage} from './original/authored-langua
 import {mountEditionSelector} from './edition-selector.js?v=20261116-172';
 import {readAssemblyStepLink,applyAssemblyStepLink,buildAssemblyStepURL,operationAnchor,resolveShareOperation,shareOperationPosition} from './step-share.js';
 import {createStepSharing} from './step-share-ui.js';
-import {createModelLoading} from './model-loading.js';
+import {createModelLoading,setModelWait} from './model-loading.js';
 import {encodeOriginalProgress} from './original-progress.js';
 import {FLOWS,PARTS} from './data.js?v=20261112-113';
 import {icon,renderIcons} from './icons.js?v=20261111-94';
@@ -40,7 +40,7 @@ const $=s=>document.querySelector(s);
 const cameraPresets=$('#camera-presets'),cameraPresetToggle=$('#compact-view-toggle');
 const closeCameraPresets=()=>{if(cameraPresets.hasAttribute('popover'))cameraPresets.hidePopover();};
 if(typeof cameraPresets.showPopover==='function'){
- const compactCamera=matchMedia('(min-width:480px) and (max-width:619px) and (max-height:400px) and (pointer:coarse)');
+ const compactCamera=matchMedia('(max-width:479px) and (max-height:640px) and (pointer:coarse), (min-width:480px) and (max-width:619px) and (max-height:400px) and (pointer:coarse)');
  const updateCameraPresets=()=>{closeCameraPresets();cameraPresets.toggleAttribute('popover',compactCamera.matches);document.body.classList.toggle('compact-camera-views',compactCamera.matches);};
  cameraPresets.addEventListener('toggle',event=>cameraPresetToggle.setAttribute('aria-expanded',String(event.newState==='open')));
  compactCamera.addEventListener('change',updateCameraPresets);updateCameraPresets();
@@ -106,13 +106,13 @@ function disableOperationUI(){
 }
 function modelFailed(graphics=false){
  moduleLoading?.remove();moduleLoading=undefined;
- viewerStatus='failed';viewer?.dispose();viewer=undefined;syncSceneControls(viewer);selectedMesh=undefined;$('#selected-card').hidden=true;disableOperationUI();
+ viewerStatus='failed';setModelWait(viewerStatus);viewer?.dispose();viewer=undefined;syncSceneControls(viewer);selectedMesh=undefined;$('#selected-card').hidden=true;disableOperationUI();
  const error=$('#webgl-error');error.querySelector('h3').textContent=graphics?'3D表示を開始できませんでした':'3Dモデルを読み込めませんでした';
  $('#viewer-error-message').textContent=graphics?'3Dに対応した別のブラウザーで開くか、もう一度お試しください。手順と進捗はそのまま使えます。':'接続を確認して、もう一度お試しください。手順と進捗はそのまま使えます。';
  $('#retry-model').disabled=false;translateDOM(error);error.hidden=false;
 }
 async function ensureViewer(retry=false){
- if(viewerStarted&&!retry||retry&&viewerStatus!=='failed')return;viewerStarted=true;viewerStatus='loading';const attempt=++viewerAttempt;
+ if(viewerStarted&&!retry||retry&&viewerStatus!=='failed')return;viewerStarted=true;viewerStatus='loading';setModelWait(viewerStatus);describeWaitingAction(sharedContext());const attempt=++viewerAttempt;
  $('#webgl-error').hidden=true;$('#retry-model').disabled=true;disableOperationUI();
  viewerModuleReload=false;$('#retry-model').textContent=t('3Dを再読み込み');
  moduleLoading=createModelLoading($('#canvas-container'),{stage:'code',withCableInputs:true});
@@ -122,8 +122,8 @@ async function ensureViewer(retry=false){
  try{const {PrinterViewer}=await loadViewer();if(attempt!==viewerAttempt)return;imported=true;moduleLoading?.remove();moduleLoading=undefined;viewer=new PrinterViewer($('#canvas-container'),(key,mesh)=>{if(attempt===viewerAttempt)selectPart(key,mesh);},ok=>{
   if(attempt!==viewerAttempt)return;
   if(!ok){modelFailed();return;}
-  viewerStatus='ready';$('#retry-model').disabled=false;sync();if($('#library-search'))refreshLibrary?.();
-  if(manualReference?.isOpen()||reviewIsCurrent()){pauseForReference();return;}
+  viewerStatus='ready';setModelWait(viewerStatus);$('#retry-model').disabled=false;sync();if($('#library-search'))refreshLibrary?.();
+  if(manualReference?.isOpen()||reviewIsCurrent()||(compact.matches&&mobileView==='guide')){pauseForReference();return;}
   if(pendingFocus){const focus=pendingFocus;pendingFocus=undefined;if(focus.context===operationContext())focusPart(focus.key);}
   if(pendingOperation!==undefined){const operation=pendingOperation;pendingOperation=undefined;if(operation.context===operationContext())playOperation(operation.index);}
  });sync();}
@@ -172,6 +172,11 @@ function setStepCheck(i,checked){
  updateStepReview();return revoked||refreshed;
 }
 function setMobileView(view,scroll=true){
+ // Pause at the exact frame the user left, including a play request still loading.
+ if(view==='guide'&&mobileView==='model'&&compact.matches){
+  if(pendingOperation?.context===operationContext())pendingSharedStep=sharedContext();
+  pauseForReference();
+ }
  mobileView=view;updateMobile();
  syncSharedLocation();
  finishMobileView(view,scroll);
@@ -254,9 +259,21 @@ function sharedContext(withOperation=true){
  }
  return context;
 }
+function describeWaitingAction(context){
+ const actors=ASSEMBLY_PLAN[state.flow][current().officialId]?.actors||[];
+ const action=(context.op||context.action)&&resolveShareOperation(context,actors);
+ const title=action&&actors[action.index]?.label;
+ const canvas=$('#canvas-container');
+ const caption=title?`${action.index+1} / ${actors.length}　${title}`:'';
+ if((canvas.dataset.waitAction||'')!==caption)canvas.dataset.waitAction=caption;
+}
 function syncSharedLocation(){
  refreshOperationNav();
- const context=sharedContext(mobileView==='model'||!compact.matches),canonical=new URL(buildAssemblyStepURL(location.href,context)),route=canonical.pathname.split('/').at(-1),local=new URL(route||'index.html',location.href);local.search=canonical.search;local.hash='';
+ // Keep a viewed operation in browser history while the instructions are open.
+ // A fresh guide and the explicit "share step" link stay independent of playback.
+ const retain=sharedTargetMatches(pendingSharedStep)&&(pendingSharedStep.action||pendingSharedStep.op)||viewer?.operationProgress>0;
+ const context=sharedContext(mobileView==='model'||!compact.matches||!!retain),canonical=new URL(buildAssemblyStepURL(location.href,context)),route=canonical.pathname.split('/').at(-1),local=new URL(route||'index.html',location.href);local.search=canonical.search;local.hash='';
+ if(viewerStatus==='loading')describeWaitingAction(context);
  syncStepHistory(local,nextHistoryMode,sharedPreview,retryFrom);nextHistoryMode='replace';
 }
 function shareSummary(){const s=current();return `${FLOWS[state.flow].title} · ${s.chapter+1}.${s.officialStep} ${s.title}`;}

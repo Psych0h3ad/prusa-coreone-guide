@@ -1,5 +1,15 @@
 export const CAD_TRANSPORT=Object.freeze({"original":"./assets/core-one.glb","compressed":"./assets/core-one.6751d7b3996e55f7.glb.gz","decodedBytes":12864536,"compressedBytes":9107093,"sha256":"6751d7b3996e55f7ff0e99b8ee8f44d9670208ce3c9346601ba03af3cbd9d528"});
 
+// The compressed filename changes with the model. Reuse a cached copy even
+// after its freshness timer expires, then run the same decode and integrity checks.
+function fetchModel(options={}){
+ const url=new URL(CAD_TRANSPORT.compressed,import.meta.url);
+ if(globalThis.crypto?.subtle&&url.pathname.endsWith('.'+CAD_TRANSPORT.sha256.slice(0,16)+'.glb.gz')){
+  options={...options,cache:'force-cache'};
+ }
+ return fetch(url,options);
+}
+
 async function readModel(response,onProgress,onPhase){
  if(!response.ok||!response.body)throw Error('CAD transport unavailable');
  const reader=response.body.getReader(),initial=[];let loaded=0,total=Number(response.headers.get('content-length'))||CAD_TRANSPORT.compressedBytes;
@@ -42,7 +52,7 @@ export function prepareCoreCAD(signal,loading){
   if(job.stage)phase?.(job.stage);
   return job.promise;
  };
- job.promise=fetch(new URL(CAD_TRANSPORT.compressed,import.meta.url),{signal:controller.signal,priority:'low'})
+ job.promise=fetchModel({signal:controller.signal,priority:'low'})
   .then(response=>readModel(response,event=>{job.latest=event;job.progress?.(event);},
    stage=>{job.stage=stage;job.phase?.(stage);}))
   .catch(()=>null);
@@ -56,7 +66,7 @@ export async function loadCoreCAD(loader,onProgress,onPhase){
  let buffer;
  try{
   buffer=early?await early.claim(onProgress,onPhase):
-   await readModel(await fetch(new URL(CAD_TRANSPORT.compressed,import.meta.url)),onProgress,onPhase);
+   await readModel(await fetchModel(),onProgress,onPhase);
   if(!buffer)return fallback();
  }
  catch{return fallback();}

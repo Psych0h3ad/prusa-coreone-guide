@@ -171,8 +171,8 @@ dialog{max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;
    back the toolbar's extra row on a phone held sideways. */
 @media(min-width:480px) and (max-width:1000px) and (max-height:600px) and (pointer:coarse){
  .cad-view .stage-column{position:relative}
- .cad-view .mobile-context-row{padding-left:env(safe-area-inset-left,0px);padding-right:calc(204px + env(safe-area-inset-right,0px));min-height:44px}
- .cad-view .stage-topbar{position:absolute;top:0;right:env(safe-area-inset-right,0px);width:204px;height:45px;min-height:45px;z-index:4;border-left:1px solid var(--line)}
+ .cad-view .mobile-context-row{padding-left:env(safe-area-inset-left,0px);padding-right:calc(244px + env(safe-area-inset-right,0px));min-height:44px}
+ .cad-view .stage-topbar{position:absolute;top:0;right:env(safe-area-inset-right,0px);width:244px;height:45px;min-height:45px;z-index:4;border-left:1px solid var(--line)}
  .cad-view .stage-actions .complete-view{display:flex;align-items:center;justify-content:center;width:44px;min-width:44px;padding:6px}
  .cad-view .complete-view span{display:none}
  .cad-view .complete-view svg{display:block}

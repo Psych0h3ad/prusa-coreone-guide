@@ -26,7 +26,7 @@ export async function restoreCADSurfaces(meshes,{onProgress=()=>{},isCurrent=()=
  const undo=[];const current=()=>{if(!isCurrent())throw new DOMException('Preparation stopped','AbortError');};
  try{
   onProgress({done:0,total:specs.length});await pause();current();
-  pool=createSurfacePool({onActivity,onRetry});onPool(pool);current();
+  pool=createSurfacePool({onActivity,onRetry,overlapSmall:true});onPool(pool);current();
   tasks=jobs.map(async job=>{
    current();const spec=job.spec,buffer=await pool.read(spec.preparedURL,{rawURL:spec.rawURL,decodedBytes:spec.decodedBytes,sha256:spec.sha256});current();
    const {positions,normals,solidRanges}=decodeSurfacePack(buffer,spec),g=new THREE.BufferGeometry();job.geometry=g;

@@ -43,8 +43,8 @@
     },
     {
       "path": "dist/app.js",
-      "bytes": 59375,
-      "sha256": "8b26d76de63a1a96433d045865697c3223f38e1e183f0134dc2bfd78d9ddff71"
+      "bytes": 60681,
+      "sha256": "a690fabe58c385059baa80006eb67979e31c89cd68704d2a69c1eb9e3c8c834e"
     },
     {
       "path": "dist/assembly-director.js",
@@ -4545,8 +4545,8 @@
     },
     {
       "path": "dist/cad-surfaces.js",
-      "bytes": 4114,
-      "sha256": "dd9e098a8c973f1667e1fa0c20958f524076727ca162309f468a8702a9bbbe81",
+      "bytes": 4132,
+      "sha256": "cfe20dd61c9653580efbc154cfbd43d9b4c7f13f09dcdbf915c683a50404a62b",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -4743,8 +4743,8 @@
     },
     {
       "path": "dist/core-cad-transfer.js",
-      "bytes": 4254,
-      "sha256": "bef387be48e40b39ae886cc4cb3aafc62159433dc1eef11b7fce3f894047540d"
+      "bytes": 4602,
+      "sha256": "640f4005940a356f895b5d97f8e36e75f89211e001882c323bf4e76dd7230395"
     },
     {
       "path": "dist/corexy-articulated-curve.js",
@@ -5316,8 +5316,8 @@
     },
     {
       "path": "dist/gen2-dist/app.js",
-      "bytes": 61376,
-      "sha256": "32d30cdb22abb7e941c9830984d9d8f49389d3c6b34ffc7fda5d7341be722d4d"
+      "bytes": 62682,
+      "sha256": "172eca2dc50dbdc65f1b321ca8e96dcf080c89bdf4d1d0d9d663304191a03ab3"
     },
     {
       "path": "dist/gen2-dist/assembly-director.js",
@@ -5447,7 +5447,7 @@
     {
       "path": "dist/gen2-dist/mobile.css",
       "bytes": 23113,
-      "sha256": "de0ee83a5db838a06cc2d37422a4d16649ecf8d8a4db65cd6802fd51e28eeb63"
+      "sha256": "e11d9418e7fa587628324929da6b850dedc31c4e09043e66539ac2ee374a0df6"
     },
     {
       "path": "dist/gen2-dist/nextruder.js",
@@ -5636,8 +5636,8 @@
     },
     {
       "path": "dist/gen2.html",
-      "bytes": 282066,
-      "sha256": "3cab650063a7440d5a29bda393987d4ec4963c4da3dde9fa66b4624cce6c4caf"
+      "bytes": 282114,
+      "sha256": "add9c2d304b68db11a90b783f94cbf137c90c9e6b8bdb3f00ef7eda899ce158d"
     },
     {
       "path": "dist/gen2/base-programs.js",
@@ -6575,8 +6575,8 @@
     },
     {
       "path": "dist/index.html",
-      "bytes": 74323,
-      "sha256": "2748278c23547d3bf8aa41f8606bad24dc1e37f59a0746a5b0394c5c2fb499b4"
+      "bytes": 74326,
+      "sha256": "f0f20c23f13bdb54e0d1f04ce38b3239e795a557f871e370716325a82c9572a7"
     },
     {
       "path": "dist/initial-setup-data.js",
@@ -7222,7 +7222,7 @@
     {
       "path": "dist/maintenance.html",
       "bytes": 67282,
-      "sha256": "02593723aca2d26b2ea92904bbec9b45f37412b0fda296a7c46c912e4790ed64"
+      "sha256": "a30f0d4c936215c885209dc7a081be16b39ef0d3f70db944b3d49f383277a5b8"
     },
     {
       "path": "dist/maintenance.js",
@@ -7260,8 +7260,8 @@
     },
     {
       "path": "dist/mobile.css",
-      "bytes": 23682,
-      "sha256": "36242d60b6f49f7d615248b537967b8785f0efcf80e20fe69d2704a54971d402"
+      "bytes": 21924,
+      "sha256": "3556dc630278f447596a2f842379783a4616000f438a1fcbd532ba14b1078341"
     },
     {
       "path": "dist/mobile.js",
@@ -7271,15 +7271,15 @@
     },
     {
       "path": "dist/model-loading.js",
-      "bytes": 9869,
-      "sha256": "45a29bfdeefde5780a99f58e817195905aa1df39a412e80d58cb35fd813f8adc",
+      "bytes": 11934,
+      "sha256": "d86e7a379811022aab53078b25cdf4d5d076a3624758fe02f12ce7029ba5cd5e",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
       "noticeScope": "SPDX:MIT",
       "path": "dist/model-reading.css",
-      "bytes": 1994,
-      "sha256": "007a839c5defe7dfde400a4533b1997c58ef4b9e10d680a4f20d7fd2940c6be3"
+      "bytes": 7901,
+      "sha256": "5a4c5bcc9b2818eed25163f29b32022fd8697cbf680b5f769e12fc11946fd188"
     },
     {
       "noticeScope": "SPDX:MIT",
@@ -7514,8 +7514,8 @@
     },
     {
       "path": "dist/original.html",
-      "bytes": 73579,
-      "sha256": "ed5d33b63054dc792248a5e351b4b95811e5047dc5372bd63ea5562fdf622cab"
+      "bytes": 73582,
+      "sha256": "08c9dd8c6731950cf2c70a2e89e82fbc05cfb9efbea6e02813a959f5a80d0994"
     },
     {
       "path": "dist/original/alignment.js",
@@ -8214,8 +8214,8 @@
     },
     {
       "path": "dist/surface-pool.js",
-      "bytes": 3181,
-      "sha256": "ceb523d1610a5b50ff7bb8184ecae15c2c967a715bb0db070ea96558eb1b0cd0",
+      "bytes": 3990,
+      "sha256": "a7790e1b72bb822d651290166598c232e699249f55c9528f2d9ec4bc70bad155",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -14878,7 +14878,7 @@
       "noticeScope": "SPDX:MIT",
       "path": "source/workbench-navigation/PREFERRED-SOURCE.json",
       "bytes": 4750,
-      "sha256": "7f415320944bf06e069cb2527f730f681f0517ac7aee80899798a161d4fad52e"
+      "sha256": "5a44b7faac6691dca456d85cd96669e01c5dfc8f48943ccca11bcb02a394ed86"
     },
     {
       "noticeScope": "SPDX:MIT",
@@ -14913,8 +14913,8 @@
     {
       "noticeScope": "SPDX:MIT",
       "path": "source/workbench-navigation/runtime/model-reading.css",
-      "bytes": 1994,
-      "sha256": "007a839c5defe7dfde400a4533b1997c58ef4b9e10d680a4f20d7fd2940c6be3"
+      "bytes": 7901,
+      "sha256": "5a4c5bcc9b2818eed25163f29b32022fd8697cbf680b5f769e12fc11946fd188"
     },
     {
       "noticeScope": "SPDX:MIT",
