@@ -1,4 +1,5 @@
 import {originalLanguages,originalExitLanguage} from './original/authored-languages.js';
+import {guideLanguage} from './guide-language.js?v=guide-1a7cb82942ff28';
 export const LANGUAGES={ja:'日本語',en:'English',cs:'Čeština',de:'Deutsch'};
 const storageKey='prusa-assembly-lab-language';
 let language='ja',messages={},patterns=[],binding,original,request=0;
@@ -88,8 +89,8 @@ export async function setLanguage(next,{persist=true}={}){
   let catalog,manual;
   const load=async path=>{const r=await fetch(path);if(!r.ok)throw Error('Language unavailable');return r.json();};
   try{[catalog,manual]=await Promise.all([
-   Object.keys(messages).length?messages:load('./locales/messages.json?v=guide-df59abe8318d3c'),
-   !Object.keys(original.flows).length?{}:manuals.get(manualKey)||(isOriginal?import("./original/authored.js").then(m=>m.loadOriginalPack(next,original.flows.build,load)):load(`./locales/manual-${next}.json?v=20261111-94`))
+   Object.keys(messages).length?messages:load('./locales/messages.json?v=guide-e3572f67ea2976'),
+   !Object.keys(original.flows).length?{}:manuals.get(manualKey)||(isOriginal?import("./original/authored.js").then(m=>m.loadOriginalPack(next,original.flows.build,load)):load(`./locales/manual-${next}.json?v=guide-c6236fc0aa5515`))
   ]);}catch(error){if(token!==request)return false;throw error;}
   if(token!==request)return false;
   if(!catalog||typeof catalog!=='object'||!Object.keys(catalog).length||Object.values(catalog).some(v=>!Array.isArray(v)||v.length!==3||v.some(s=>typeof s!=='string'||!s.trim())))throw Error('Invalid language');
@@ -116,7 +117,8 @@ export async function setLanguage(next,{persist=true}={}){
 export function languageControl(){return `<label class="language-control"><span>言語</span><select data-language aria-label="言語を選択">${Object.entries(LANGUAGES).map(([code,name])=>`<option value="${code}" ${code===language?'selected':''} ${binding?.flows.build?.manualID===2251&&!originalLanguages.includes(code)?'disabled':''} lang="${code}" data-no-translate>${name}</option>`).join('')}</select></label>`;}
 export async function initializeLocalization(refs,options={}){
  binding=refs;original=JSON.parse(JSON.stringify(refs));
- let preferred='ja';try{const value=new URL(location.href).searchParams.get('lang')||localStorage.getItem(storageKey);if(LANGUAGES[value])preferred=value;}catch{}
+ let saved;try{saved=localStorage.getItem(storageKey);}catch{}
+ let preferred=guideLanguage(new URL(location.href).searchParams.get('lang'),saved);
  editionWords={};
  if(refs.flows.build?.manualID===2251){
   if(!originalLanguages.includes(preferred)||originalExitLanguage(preferred)!==preferred)options={...options,persist:false};

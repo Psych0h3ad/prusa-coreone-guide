@@ -98,27 +98,50 @@ export function createManualReference({dialog,content,modal,context,pause,inline
  }
  function photoMarkup(list,selected,unmarked=false,enlarged=false){
   const photo=list[selected],url=unmarked&&photo.plain?photo.plain:photo.url;
-  return `<figure class="manual-figure ${enlarged?'manual-zoomed':''}"><div class="manual-image-viewport"><button type="button" class="manual-image-button" data-manual-zoom aria-label="${enlarged?'拡大を解除':'写真を拡大'}" aria-pressed="${enlarged}"><img data-manual-photo src="${esc(unmarked||enlarged?url:photo.preview)}" data-original="${esc(url)}" alt="${esc(t(`写真 ${selected+1} / ${list.length}`))}" width="${photo.width||800}" height="${photo.height||600}" decoding="async" referrerpolicy="no-referrer"></button></div><figcaption><span aria-live="polite">写真 ${selected+1} / ${list.length}</span><button type="button" data-manual-zoom>${enlarged?'拡大を解除':'写真を拡大'} ${icon('focus')}</button></figcaption><div class="manual-photo-error" hidden><p>写真を読み込めませんでした。もう一度お試しください。</p><button type="button" data-manual-photo-retry>写真を再読み込み</button></div></figure>${list.length>1||photo.plain?`<div class="manual-gallery-controls"><button type="button" data-manual-previous aria-label="前の写真" ${selected===0?'disabled':''}>${icon('arrow-left')}</button>${photo.plain?`<button type="button" data-manual-plain aria-pressed="${unmarked}">${unmarked?'注釈を表示':'注釈を隠す'}</button>`:'<span></span>'}<button type="button" data-manual-next aria-label="次の写真" ${selected===list.length-1?'disabled':''}>${icon('arrow-right')}</button></div>`:''}${list.length>1?`<div class="manual-thumbnails" aria-label="この手順の写真">${list.map((p,i)=>`<button type="button" data-manual-photo-index="${i}" aria-label="写真 ${i+1} / ${list.length}" aria-pressed="${i===selected}"><img src="${esc(p.thumbnail)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>${i+1}</span></button>`).join('')}</div>`:''}`;
+  return `<figure class="manual-figure ${enlarged?'manual-zoomed':''}"><div class="manual-image-viewport"><button type="button" class="manual-image-button" data-manual-zoom aria-label="${enlarged?'拡大を解除':'写真を拡大'}" aria-pressed="${enlarged}"><img data-manual-photo src="${esc(unmarked||enlarged?url:photo.preview)}" data-retry-source="${esc(unmarked||enlarged?url:photo.preview)}" data-original="${esc(url)}" alt="${esc(t(`写真 ${selected+1} / ${list.length}`))}" width="${photo.width||800}" height="${photo.height||600}" decoding="async" referrerpolicy="no-referrer"></button></div><figcaption><span aria-live="polite">写真 ${selected+1} / ${list.length}</span><button type="button" data-manual-zoom>${enlarged?'拡大を解除':'写真を拡大'} ${icon('focus')}</button></figcaption><div class="manual-photo-error" hidden><p role="status">写真を読み込めませんでした。もう一度お試しください。</p><button type="button" data-manual-photo-retry>写真を再読み込み</button></div></figure>${list.length>1||photo.plain?`<div class="manual-gallery-controls"><button type="button" data-manual-previous aria-label="前の写真" ${selected===0?'disabled':''}>${icon('arrow-left')}</button>${photo.plain?`<button type="button" data-manual-plain aria-pressed="${unmarked}">${unmarked?'注釈を表示':'注釈を隠す'}</button>`:'<span></span>'}<button type="button" data-manual-next aria-label="次の写真" ${selected===list.length-1?'disabled':''}>${icon('arrow-right')}</button></div>`:''}${list.length>1?`<div class="manual-thumbnails" aria-label="この手順の写真">${list.map((p,i)=>`<button type="button" data-manual-photo-index="${i}" aria-label="写真 ${i+1} / ${list.length}" aria-pressed="${i===selected}"><img src="${esc(p.thumbnail)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>${i+1}</span></button>`).join('')}</div>`:''}`;
  }
- async function mountInline(container=inlineContainer?.()){
+ // A chapter request can fail before any photo buttons exist. Keep its Retry
+ // in place through repeated outages, even inside the full reference dialog.
+ function beginListRetry(button){
+  if(button.getAttribute('aria-disabled')==='true')return false;
+  button.setAttribute('aria-disabled','true');
+  button.previousElementSibling.textContent=t('公式写真を読み込み中です。');
+  return true;
+ }
+ function listFailed(host,button,attribute){
+  if(button){
+   button.removeAttribute('aria-disabled');
+   button.previousElementSibling.textContent=t('公式写真の一覧を読み込めませんでした。説明と注意事項はこの画面で確認できます。');
+  }else{
+   host.innerHTML=`<div class="manual-load-error" role="status"><p>公式写真の一覧を読み込めませんでした。説明と注意事項はこの画面で確認できます。</p><button type="button" ${attribute}>もう一度読み込む</button></div>`;
+  }
+ }
+ function focusListResult(host){
+  const target=host.querySelector('figcaption [data-manual-zoom],.manual-empty');
+  if(target?.matches('.manual-empty'))target.tabIndex=-1;
+  target?.focus({preventScroll:true});
+ }
+ async function mountInline(container=inlineContainer?.(),retry){
   const host=container?.matches('[data-step-photos]')?container:container?.querySelector('[data-step-photos]'),current=context(),token={};
   if(!host)return;
   inlineViews.set(host,token);
-  host.setAttribute('aria-busy','true');host.innerHTML='<p role="status">公式写真を読み込み中です。</p>';
+  host.setAttribute('aria-busy','true');if(!retry)host.innerHTML='<p role="status">公式写真を読み込み中です。</p>';
   try{
    const list=await load(current.flowId,current.step.chapter,current.step.officialId);
    if(inlineViews.get(host)!==token||!host.isConnected)return;
    Object.assign(token,{host,photos:list,index:0,plain:false,zoom:false});
+   const restore=retry&&document.activeElement===retry;
    host.innerHTML=list.length?photoMarkup(list,0):'<p class="manual-empty">この手順には公式写真がありません。</p>';
+   if(restore)focusListResult(host);
   }catch{
    if(inlineViews.get(host)!==token||!host.isConnected)return;
-   host.innerHTML='<div class="manual-load-error" role="status"><p>公式写真の一覧を読み込めませんでした。説明と注意事項はこの画面で確認できます。</p><button type="button" data-inline-manual-retry>もう一度読み込む</button></div>';
+   listFailed(host,retry,'data-inline-manual-retry');
   }
   host.setAttribute('aria-busy','false');translateDOM(host);
  }
  function inlineClick(event){
   const button=event.target.closest('button'),host=button?.closest('[data-step-photos]'),v=inlineViews.get(host);if(!button||!host)return;
-  if(button.hasAttribute('data-inline-manual-retry')){mountInline(host);return;}
+  if(button.hasAttribute('data-inline-manual-retry')){if(beginListRetry(button))mountInline(host,button);return;}
   if(!v?.photos?.length)return;
   if(button.hasAttribute('data-manual-zoom')){
    if(!dialog.contains(host)){open(v.index,v.plain,true);return;}
@@ -128,43 +151,71 @@ export function createManualReference({dialog,content,modal,context,pause,inline
   else if(button.hasAttribute('data-manual-previous')&&v.index>0)v.index--;
   else if(button.hasAttribute('data-manual-photo-index'))v.index=Number(button.dataset.manualPhotoIndex);
   else if(button.hasAttribute('data-manual-plain')){v.plain=!v.plain;v.host.innerHTML=photoMarkup(v.photos,v.index,v.plain,v.zoom);translateDOM(v.host);v.host.querySelector('[data-manual-plain]')?.focus({preventScroll:true});return;}
-  else if(button.hasAttribute('data-manual-photo-retry')){v.host.innerHTML=photoMarkup(v.photos,v.index,v.plain,v.zoom);translateDOM(v.host);return;}
+  else if(button.hasAttribute('data-manual-photo-retry')){retryPhoto(button);return;}
   else return;
   v.plain=false;v.zoom=false;v.host.innerHTML=photoMarkup(v.photos,v.index);translateDOM(v.host);v.host.querySelector('.manual-thumbnails [aria-pressed="true"]')?.focus({preventScroll:true});
+ }
+ function retryPhoto(button){
+  if(button.getAttribute('aria-disabled')==='true')return;
+  const error=button.closest('.manual-photo-error'),old=error.closest('figure').querySelector('[data-manual-photo]');
+  // Replace only the image, not the focused Retry button or the gallery.
+  const img=document.createElement('img');
+  for(const {name,value} of old.attributes)if(name!=='src'&&name!=='hidden')img.setAttribute(name,value);
+  button.setAttribute('aria-disabled','true');
+  error.querySelector('p').textContent=t('公式写真を読み込み中です。');
+  old.replaceWith(img);img.src=img.dataset.retrySource;
+ }
+ function photoLoaded(event){
+  const img=event.target;if(!img.matches?.('[data-manual-photo]'))return;
+  const figure=img.closest('figure'),error=figure?.querySelector('.manual-photo-error'),retry=error?.querySelector('[data-manual-photo-retry]');
+  if(retry?.getAttribute('aria-disabled')!=='true')return;
+  if(document.activeElement===retry)figure.querySelector('figcaption [data-manual-zoom]')?.focus({preventScroll:true});
+  retry.removeAttribute('aria-disabled');error.hidden=true;
  }
  function photoError(event,root){
   const img=event.target;if(!img.matches?.('[data-manual-photo]'))return;
   if(img.src!==img.dataset.original){img.src=img.dataset.original;return;}
-  img.hidden=true;root.querySelector('.manual-photo-error').hidden=false;
+  const error=img.closest('figure')?.querySelector('.manual-photo-error');if(!error||!root.contains(error))return;
+  img.hidden=true;error.querySelector('[data-manual-photo-retry]').removeAttribute('aria-disabled');
+  error.querySelector('p').textContent=t('写真を読み込めませんでした。もう一度お試しください。');error.hidden=false;
  }
  inlineContainer?.()?.addEventListener('click',inlineClick);
  dialog.addEventListener('click',inlineClick);
  const inlineError=event=>{const host=event.target.closest?.('[data-step-photos]');if(inlineViews.has(host))photoError(event,host);};
  inlineContainer?.()?.addEventListener('error',inlineError,true);
  dialog.addEventListener('error',inlineError,true);
+ inlineContainer?.()?.addEventListener('load',photoLoaded,true);
+ dialog.addEventListener('load',photoLoaded,true);
  async function open(selected=0,unmarked=isOpen()&&plain,enlarged=isOpen()&&zoom,reference,selectedPhoto,photoFirst=false){
   if(!isOpen())opener=document.activeElement;
   const token=++serial;active=reference||context();photos=[];index=selected;plain=unmarked;zoom=enlarged;requestedPhoto=selectedPhoto;photosFirst=photoFirst;if(active.returnFocus?.isConnected)opener=active.returnFocus;pause();
   const {step:s,flow:f}=active,returnLabel=active.returnLabel||'3Dに戻る';
   modal(`<section class="manual-reference"><header class="manual-reference-header"><span class="eyebrow">手順と公式写真</span><h2 class="modal-title">${s.chapter+1}.${s.officialStep}　${esc(s.title)}</h2><div class="manual-source-meta">${s.authored?`<span>${authoredLabels[currentLanguage()][0]}</span>`:`<span>Prusa Research · <span>マニュアル ${esc(f.revision)}</span></span>`}${languageControl()}</div>${photosFirst?'':stepReading(s)}</header><div data-manual-gallery aria-busy="true"><p role="status">公式写真を読み込み中です。</p></div>${photosFirst?`<div class="manual-reference-header">${stepReading(s)}</div>`:''}<div class="manual-attribution"><span>${s.authored?authoredLabels[currentLanguage()][4]:'出典：Prusa Research'}</span><a href="${esc(s.source||f.manual)}" target="_blank" rel="noopener">公式ページ・コメント ${icon('arrow-up-right')}</a></div><footer class="manual-reference-footer"><button type="button" class="primary-button" data-close-modal>${esc(returnLabel)} ${icon('arrow-right')}</button></footer></section>`);
   dialog.classList.add('manual-dialog');dialog.scrollTop=0;
+  await loadGallery(token);
+ }
+ async function loadGallery(token,retry){
+  const {step:s,flowId}=active;
+  gallery().setAttribute('aria-busy','true');
   try{
-   const result=await load(active.flowId,s.chapter,s.officialId);
+   const result=await load(flowId,s.chapter,s.officialId);
    if(token!==serial||!isOpen())return;
-   photos=result;index=Math.max(0,Math.min(selected,photos.length-1));
+   const restore=retry&&document.activeElement===retry;
+   photos=result;index=Math.max(0,Math.min(index,photos.length-1));
    if(requestedPhoto){const selection=selectReferencePhoto(photos,requestedPhoto,index);index=selection.index;plain=selection.plain;requestedPhoto=undefined;}
    gallery().setAttribute('aria-busy','false');
    if(photos.length)renderPhoto(zoom);
    else{gallery().innerHTML='<p class="manual-empty">この手順には公式写真がありません。</p>';translate();}
+   if(restore)focusListResult(gallery());
   }catch{
    if(token!==serial||!isOpen())return;
-   gallery().setAttribute('aria-busy','false');gallery().innerHTML='<div class="manual-load-error" role="status"><p>公式写真の一覧を読み込めませんでした。説明と注意事項はこの画面で確認できます。</p><button type="button" data-manual-retry>もう一度読み込む</button></div>';translate();
+   gallery().setAttribute('aria-busy','false');listFailed(gallery(),retry,'data-manual-retry');translate();
   }
  }
  dialog.addEventListener('click',event=>{
   if(!isOpen())return;const button=event.target.closest('button');if(!button)return;
-  if(button.hasAttribute('data-manual-retry')){open(index,plain,zoom,active,requestedPhoto,photosFirst);return;}
-  if(button.hasAttribute('data-manual-photo-retry')){renderPhoto();return;}
+  if(button.hasAttribute('data-manual-retry')){if(beginListRetry(button))loadGallery(++serial,button);return;}
+  if(button.hasAttribute('data-manual-photo-retry')){retryPhoto(button);return;}
   if(button.hasAttribute('data-manual-zoom')){zoom=!zoom;renderPhoto();content.querySelector('.manual-figure figcaption [data-manual-zoom]')?.focus({preventScroll:true});return;}
   if(button.hasAttribute('data-manual-next')&&index<photos.length-1)index++;
   else if(button.hasAttribute('data-manual-previous')&&index>0)index--;

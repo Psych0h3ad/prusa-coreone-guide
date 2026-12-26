@@ -2201,7 +2201,7 @@
   ],
   "ケーブルを溝へ収め、布スリーブの端をマウントの端に揃えます。": [
     "Guide the cable into the channel. Align the textile sleeve end with the edge of the mount.",
-    "Veďte kabel kanálem. Konec textilního rukávu zarovnejte s okrajem držáku.",
+    "Veďte kabel kanálem. Konec textilního opletu zarovnejte s okrajem držáku.",
     "Führen Sie das Kabel durch den Kanal. Richten Sie das Ende des Textilschlauchs an der Kante der Halterung aus."
   ],
   "メンテナンス": [
@@ -2537,12 +2537,12 @@
   "コレットを押さえながらPTFEチューブを抜きます。コレットは新しいセンサーに移します。": [
     "Hold the collet down and remove the PTFE tube. Transfer the collet to the new sensor.",
     "Přidržte kleštinu stlačenou a vyjměte PTFE trubičku. Kleštinu přesuňte do nového senzoru.",
-    "Klemmring gedrückt halten und PTFE-Schlauch herausziehen. Klemmring in den neuen Sensor übernehmen."
+    "Spannzange gedrückt halten und PTFE-Schlauch herausziehen. Spannzange in den neuen Sensor übernehmen."
   ],
   "コレットを取り付け、センサーを本体側のPTFEチューブに差し込みます。チューブは奥まで入れてください。": [
     "Fit the collet and insert the printer-side PTFE tube into the sensor. Push the tube fully in.",
     "Vložte kleštinu a zasuňte PTFE trubičku od tiskárny do senzoru. Zasuňte ji až na doraz.",
-    "Klemmring einsetzen und den druckerseitigen PTFE-Schlauch in den Sensor schieben. Schlauch vollständig einführen."
+    "Spannzange einsetzen und den druckerseitigen PTFE-Schlauch in den Sensor schieben. Schlauch vollständig einführen."
   ],
   "ハンドルの短いPTFEチューブをいったん抜き、固定ネジ2本を準備します。": [
     "Temporarily remove the short handle PTFE tube and prepare two mounting screws.",
@@ -3342,7 +3342,7 @@
   "コレットを押したままPTFEから抜きます。コレットは再利用します。PTFEとコレットは公式写真で確認してください。": [
     "Keep the collet pressed while pulling the sensor off the PTFE tube. Save the collet for reuse. Check the PTFE tube and collet in the official photograph.",
     "Při stahování senzoru z PTFE trubičky držte kleštinu stisknutou. Kleštinu uschovejte pro další použití. PTFE trubičku a kleštinu zkontrolujte na oficiální fotografii.",
-    "Die Spannhülse gedrückt halten und den Sensor vom PTFE-Schlauch abziehen. Die Spannhülse zur Wiederverwendung aufbewahren. PTFE-Schlauch und Spannhülse anhand des offiziellen Fotos prüfen."
+    "Die Spannzange gedrückt halten und den Sensor vom PTFE-Schlauch abziehen. Die Spannzange zur Wiederverwendung aufbewahren. PTFE-Schlauch und Spannzange anhand des offiziellen Fotos prüfen."
   ],
   "ハウジングの磁石を抜いて保管する": [
     "Remove and save the housing magnet",
@@ -6530,14 +6530,14 @@
     "Acht Dehnungsausgleicher und acht M3x4r-Schrauben liegen bereit und sind von rT unterschieden"
   ],
   "四角い切り欠きが手前の右側に来るようベッドキャリアを置きます。周囲に六角レンチ用のM3x4rを8本入れ、約3 mmの隙間を残してください。ジョイントの穴にトルクスレンチは入らないため、M3x4rTを使わないでください。": [
-    "Place the carriage with its rectangular cutout at the near right. Insert eight Allen-key M3x4r screws around it and leave about 3 mm of clearance. Do not substitute Torx screws: the Torx key will not fit through the expansion-joint opening.",
-    "Nosník položte obdélníkovým výřezem vpravo k sobě. Po obvodu vložte osm imbusových M3x4r a ponechte mezeru asi 3 mm. Nepoužívejte torxové šrouby: klíč Torx neprojde otvorem v dilatační spojce.",
-    "Den Träger mit dem rechteckigen Ausschnitt vorne rechts ausrichten. Acht M3x4r für den Innensechskantschlüssel einsetzen und etwa 3 mm Abstand lassen. Keine Torx-Schrauben verwenden: Der Torx-Schlüssel passt nicht durch die Öffnung im Dehnungsausgleich."
+    "Place the heatbed carriage with the rectangular cutout on the right, closest to you. Insert eight M3x4r hex socket screws around the perimeter, leaving a gap of about 3 mm. Do not use M3x4rT screws. The Torx key will not fit through the opening in the expansion joint.",
+    "Položte nosník vyhřívané podložky tak, aby byl obdélníkový výřez vpravo u vás. Po obvodu vložte osm šroubů M3x4r s vnitřním šestihranem a ponechte mezeru asi 3 mm. Nepoužívejte šrouby M3x4rT. Klíč Torx neprojde otvorem v dilatační spojce.",
+    "Den Heizbettträger so hinlegen, dass der rechteckige Ausschnitt vorne rechts liegt. Am Rand acht M3x4r-Schrauben mit Innensechskant einsetzen und etwa 3 mm Abstand lassen. Keine M3x4rT-Schrauben verwenden. Der Torx-Schlüssel passt nicht durch die Öffnung im Dehnungsausgleich."
   ],
   "六角レンチ用M3x4rの8本を使い、約3 mmの隙間を残した": [
-    "Eight Allen-key M3x4r screws are fitted with about 3 mm clearance",
-    "Je vloženo osm imbusových M3x4r s mezerou asi 3 mm",
-    "Acht M3x4r für Innensechskant sind mit etwa 3 mm Abstand eingesetzt"
+    "All eight M3x4r hex socket screws are in place with a gap of about 3 mm",
+    "Všech osm šroubů M3x4r s vnitřním šestihranem je na místě a mezera je asi 3 mm",
+    "Alle acht M3x4r-Schrauben mit Innensechskant sind eingesetzt. Der Abstand beträgt etwa 3 mm"
   ],
   "伸縮ジョイントのU字溝をねじに向け、M3x4rへスライドして掛けます。ユニバーサルレンチの四角い切り欠きでジョイントを保持し、公式図の向きを保ったまま、ジョイントの穴から2 mm六角レンチを入れて締めてください。8か所とも、それぞれの向きを図で確認して取り付けます。": [
     "Slide each expansion joint onto an M3x4r with its U-shaped groove facing the screw. Hold it in the rectangular cutout of the universal wrench in the illustrated orientation, then tighten through the joint with a 2 mm Allen key. Fit all eight joints, checking each orientation against the diagram.",
@@ -8232,12 +8232,12 @@
   "金属プロファイルの下でケーブルを固定するため、指定の穴へ結束バンドを1本通します。センサーへコレットを入れ、プリンター側のPTFEチューブをセンサーへ奥まで差し込んでください。": [
     "Thread one tie through the marked holes for later cable attachment beneath the metal profile. Insert the collet in the sensor and push the printer's PTFE tube fully into the sensor assembly.",
     "Vyznačenými otvory provlékněte jeden pásek pro pozdější uchycení kabelu pod kovovým profilem. Do senzoru vložte kleštinu a PTFE trubičku tiskárny zasuňte do sestavy až na doraz.",
-    "Einen Binder für die spätere Kabelbefestigung unter dem Metallprofil durch die markierten Löcher führen. Die Spannhülse in den Sensor einsetzen und den PTFE-Schlauch des Druckers vollständig in die Sensorbaugruppe schieben."
+    "Einen Binder für die spätere Kabelbefestigung unter dem Metallprofil durch die markierten Löcher führen. Die Spannzange in den Sensor einsetzen und den PTFE-Schlauch des Druckers vollständig in die Sensorbaugruppe schieben."
   ],
   "結束バンドとコレットを入れ、PTFEチューブをセンサーの奥まで差し込んだ": [
     "Tie and collet are fitted; PTFE tube is fully inserted in the sensor",
     "Pásek i kleština jsou nasazené a PTFE trubička je v senzoru až na doraz",
-    "Binder und Spannhülse sind eingesetzt; der PTFE-Schlauch steckt vollständig im Sensor"
+    "Binder und Spannzange sind eingesetzt; der PTFE-Schlauch steckt vollständig im Sensor"
   ],
   "センサーをフレームの高さの中央付近へ移動して配線を合わせます。プロファイルの下で結束バンドを軽く締め、後で調整できる余裕を残して余りを切ってください。専用の開口から背面へケーブルを通し、xBuddyボックス内へ入れます。まだ接続はしません。": [
     "Raise the sensor to about mid-frame height to arrange the cable. Lightly tighten the tie beneath the profile, retaining room for adjustment, and trim it. Route the cable through its dedicated rear opening into the xBuddy box and leave it loose for now.",
@@ -8375,14 +8375,14 @@
     "Puck-universal mit den Schraubenlöchern nach oben auf einen Karton legen, das rechte Blech mittig darüber auflegen. Löcher ausrichten und mit vier M3x8rT befestigen. Widerstand beim Einschrauben ist zu erwarten, da die Schrauben ihr Gewinde im Kunststoff schneiden."
   ],
   "箱で支えながらPuck-universalと右パネルをM3x8rTの4本で固定した": [
-    "Box supports the panel and Puck-universal is secured with four M3x8rT screws",
-    "Panel je podepřený krabicí a Puck-universal drží čtyři M3x8rT",
-    "Das Blech ist auf dem Karton abgestützt und Puck-universal mit vier M3x8rT befestigt"
+    "The box supports the right panel, and four M3x8rT screws secure the Puck-universal to it",
+    "Pravý panel leží na krabici a díl Puck-universal je k němu připevněn čtyřmi šrouby M3x8rT",
+    "Das rechte Seitenblech liegt auf dem Karton. Der Puck-universal ist mit vier M3x8rT-Schrauben daran befestigt"
   ],
   "右ハンドル、コレット、45 mmの短いPTFEチューブを1個ずつ、M3x8rTを2本、ナイロンリベットを11個用意します。PTFEの寸法は4 × 2.5 × 45 mmで、CoreXY parts + Hinges setのヒンジ部品と一緒に入っています。": [
     "Prepare one right handle, one collet, one short 45 mm PTFE tube, two M3x8rT screws and 11 nylon rivets. The tube is 4 × 2.5 × 45 mm and is packed with the hinges in CoreXY parts + Hinges set.",
     "Připravte pravé madlo, kleštinu, krátkou 45mm PTFE trubičku, dva M3x8rT a 11 nylonových nýtů. Trubička má rozměry 4 × 2,5 × 45 mm a je u pantů v balení CoreXY parts + Hinges set.",
-    "Legen Sie einen rechten Griff, einen Klemmring, einen kurzen 45-mm-PTFE-Schlauch, zwei M3x8rT und 11 Nylonnieten bereit. Der Schlauch misst 4 × 2,5 × 45 mm und liegt bei den Scharnieren in CoreXY parts + Hinges set."
+    "Legen Sie einen rechten Griff, eine Spannzange, einen kurzen 45-mm-PTFE-Schlauch, zwei M3x8rT und 11 Nylonnieten bereit. Der Schlauch misst 4 × 2,5 × 45 mm und liegt bei den Scharnieren in CoreXY parts + Hinges set."
   ],
   "45 mmチューブを含む右ハンドル部品と、M3x8rTを2本用意した": [
     "The right-handle parts including the 45 mm tube and two M3x8rT screws are ready",
@@ -8392,12 +8392,12 @@
   "右ハンドルへコレットを奥まで押し込んでください。": [
     "Push the collet fully into the right handle.",
     "Kleštinu zatlačte do pravého madla až na doraz.",
-    "Die Spannhülse vollständig in den rechten Griff drücken."
+    "Die Spannzange vollständig in den rechten Griff drücken."
   ],
   "ハンドルのコレットが奥まで入っている": [
     "Handle collet is fully inserted",
     "Kleština v madle je zcela zasunutá",
-    "Die Spannhülse sitzt vollständig im Griff"
+    "Die Spannzange sitzt vollständig im Griff"
   ],
   "右側板のU字切り欠きを上にし、ハンドル後ろの穴からM3x8rTを通します。板とハンドルを支えたまま側面センサーをねじへ掛けてください。ケーブルを引っ張らないよう板をプリンターへ近づけます。ナットが動ける程度に軽く締め、センサーを前側の穴へ合わせます。": [
     "Keep the right panel's U-shaped cutouts up and pass an M3x8rT through the rear handle hole. Support the panel and handle while engaging the side sensor on the screw. Keep the panel close to the printer to avoid pulling the sensor. Tighten only lightly, leaving the nut movable, and align the front hole.",
@@ -8410,14 +8410,14 @@
     "Das Blech bleibt nah und ohne Sensorzug; die hintere Schraube erlaubt das Ausrichten des vorderen Lochs"
   ],
   "2本目のM3x8rTで、右ハンドルと側面センサーを側板へ固定します。側板はナイロンリベット11本でプリンターへ留めてください。短いPTFEチューブ4x2.5x45をハンドルのコレットへ奥まで入れます。チューブの一部は外へ残ります。": [
-    "Fit the second M3x8rT to secure the right handle and side sensor to the panel. Attach the panel to the printer with 11 nylon rivets. Push the short 4x2.5x45 PTFE tube fully into the handle collet; part of the tube will remain outside.",
-    "Druhým M3x8rT upevněte pravé madlo a boční senzor k panelu. Panel připevněte k tiskárně 11 nylonovými nýty. Krátkou PTFE trubičku 4x2.5x45 zasuňte do kleštiny madla až na doraz; část trubičky zůstane venku.",
-    "Mit der zweiten M3x8rT rechten Griff und Seitensensor am Blech befestigen. Das Blech mit 11 Nylonnieten am Drucker befestigen. Den kurzen PTFE-Schlauch 4x2.5x45 vollständig in die Griffspannhülse schieben; ein Teil bleibt außen sichtbar."
+    "Use the second M3x8rT screw to secure the right handle and side sensor to the panel. Attach the panel to the printer with 11 nylon rivets. Push the short PTFE tube (4 × 2.5 × 45 mm) fully into the handle collet. Part of the tube will still stick out.",
+    "Druhým šroubem M3x8rT upevněte pravé madlo a boční senzor k panelu. Panel připevněte k tiskárně 11 nylonovými nýty. Krátkou PTFE trubičku (4 × 2,5 × 45 mm) zasuňte až na doraz do kleštiny v madle. Část trubičky zůstane venku.",
+    "Den rechten Griff und den seitlichen Sensor mit der zweiten M3x8rT-Schraube am Seitenblech befestigen. Das Blech mit 11 Nylonnieten am Drucker befestigen. Den kurzen PTFE-Schlauch (4 × 2,5 × 45 mm) bis zum Anschlag in die Spannzange des Griffs schieben. Ein Teil des Schlauchs bleibt außen sichtbar."
   ],
   "2本目のM3x8rTとリベット11本を取り付け、短いPTFEをコレットの奥まで入れた": [
     "Second M3x8rT and 11 rivets are fitted; short PTFE tube is fully seated in the collet",
     "Druhý M3x8rT i 11 nýtů jsou namontované a krátká PTFE trubička je zcela zasunutá",
-    "Die zweite M3x8rT und 11 Niete sind eingesetzt; der kurze PTFE-Schlauch steckt vollständig in der Spannhülse"
+    "Die zweite M3x8rT und 11 Niete sind eingesetzt; der kurze PTFE-Schlauch steckt vollständig in der Spannzange"
   ],
   "左ハンドルを側板のねじ穴へ合わせ、M3x5rTの2本で固定します。左側板をナイロンリベット11本でプリンターへ留めてください。": [
     "Align the left handle with the panel's threaded holes and secure it with two M3x5rT screws. Attach the left panel to the printer with 11 nylon rivets.",
@@ -8740,9 +8740,9 @@
     "Tür, Metallgriff und vier M3x5rT liegen bereit"
   ],
   "ドア全面を覆う薄い透明フィルムを剥がします。反対側の中央を覆う白いフィルムは、今剥がしても、表面保護のため取り付け後まで残しても構いません。中央のフィルムはヒンジやハンドルの取り付けを妨げません。": [
-    "Remove the lightly transparent film covering the whole door. The white centre film on the other side can be removed now or left until after installation to protect the surface. It does not obstruct the hinges or handle.",
-    "Sejměte lehce průhlednou fólii pokrývající celé dveře. Bílou středovou fólii na druhé straně můžete odstranit nyní nebo ji ponechat jako ochranu do dokončení montáže. Závěsům ani madlu nepřekáží.",
-    "Die leicht transparente Folie über der gesamten Tür abziehen. Die weiße mittlere Folie der anderen Seite kann jetzt oder zum Oberflächenschutz erst nach der Montage entfernt werden. Sie behindert weder Scharniere noch Griff."
+    "Peel off the thin clear film covering the entire door. You can remove the white film in the centre of the other side now or leave it in place until after installation to protect the surface. It will not interfere with fitting the hinges or handle.",
+    "Z celé plochy dvířek stáhněte tenkou průhlednou fólii. Bílou fólii uprostřed druhé strany můžete sejmout hned nebo ji ponechat až do dokončení montáže jako ochranu povrchu. Při montáži pantů ani madla nepřekáží.",
+    "Die dünne, durchsichtige Folie von der gesamten Tür abziehen. Die weiße Folie in der Mitte der Rückseite kann jetzt entfernt werden oder bis nach der Montage als Schutz auf der Tür bleiben. Sie stört beim Anbringen der Scharniere und des Griffs nicht."
   ],
   "全面のフィルムを剥がし、中央の白いフィルムを残すか確認した": [
     "Full-surface film is removed and the centre white film is identified",
@@ -9147,12 +9147,12 @@
   "2.5mm六角レンチで、公式写真に示されたM3x10固定ねじを外します。旧型センサーの場合は側面のM3x10だけを外してください。続いて1.5mm六角レンチで基板を留めるM2x8を外します。静電気に弱いIR基板は端だけを持ち、ケーブルを接続したまま横へ抜いて、作業の邪魔にならない位置に置きます。": [
     "With a 2.5 mm Allen key, remove the M3x10 mounting screws marked in the official photo. On the older sensor version, remove only the M3x10 on the side. Then remove the board-retaining M2x8 with a 1.5 mm Allen key. Hold the ESD-sensitive IR board only by its edges, slide it sideways out of the assembly and set it clear of the work area with its cable still connected.",
     "Inbusovým klíčem 2,5 mm odstraňte upevňovací šrouby M3x10 označené na oficiální fotografii. U staršího senzoru odstraňte pouze boční M3x10. Poté klíčem 1,5 mm vyjměte M2x8 držící desku. IR desku citlivou na ESD držte jen za okraje, vysuňte ji do strany ze sestavy a odložte mimo pracovní prostor s připojeným kabelem.",
-    "Entfernen Sie mit einem 2,5-mm-Innensechskantschlüssel die auf dem offiziellen Foto markierte M3x10-Befestigung. Bei der älteren Sensorversion nur die seitliche M3x10 entfernen. Entfernen Sie anschließend die M2x8 der Platine mit einem 1,5-mm-Innensechskantschlüssel. Fassen Sie die ESD-empfindliche IR-Platine nur an den Kanten an, schieben Sie sie seitlich aus der Baugruppe und legen Sie sie mit angeschlossenem Kabel außerhalb des Arbeitsbereichs ab."
+    "Entfernen Sie mit einem 2,5-mm-Innensechskantschlüssel die auf dem offiziellen Foto markierten M3x10-Schrauben. Bei der älteren Sensorversion nur die seitliche M3x10-Schraube entfernen. Lösen und entfernen Sie dann die M2x8-Schraube der Platine mit einem 1,5-mm-Innensechskantschlüssel. Fassen Sie die elektrostatisch empfindliche IR-Platine nur an den Kanten an. Schieben Sie sie seitlich heraus und legen Sie sie mit angeschlossenem Kabel außerhalb des Arbeitsbereichs ab."
   ],
   "センサーの型に合わせ、公式写真で示されたM3x10固定ねじを外した": [
     "The M3x10 mounting screws indicated for this sensor version are removed",
-    "Upevňovací M3x10 označené pro tuto verzi senzoru jsou odstraněné",
-    "Die für diese Sensorversion markierte M3x10-Befestigung ist entfernt"
+    "Upevňovací šrouby M3x10 označené pro tuto verzi senzoru jsou vyjmuté",
+    "Die für diese Sensorversion markierten M3x10-Schrauben sind entfernt"
   ],
   "IR基板を配線につないだまま、作業部からよけた": [
     "IR board is clear of the work area with its cable still connected",
@@ -9162,12 +9162,12 @@
   "コレットを押し込んだままPTFEチューブを抜き、旧センサーをチューブから外します。コレットは抜き取って保管してください。初期型で入口側にも短いチューブとコレットがある場合は、その2点も外します。": [
     "Hold the collet pressed in while pulling out the PTFE tube to separate the old sensor from the tube. Remove and keep the collet. On early versions with another short tube and collet at the inlet, remove those too.",
     "Přidržte kleštinu zatlačenou a vytáhněte PTFE trubičku, aby se původní senzor oddělil od trubičky. Kleštinu vyjměte a uschovejte. U rané verze s další krátkou trubičkou a kleštinou na vstupu vyjměte i tyto dva díly.",
-    "Halten Sie den Klemmring eingedrückt und ziehen Sie den PTFE-Schlauch heraus, um den alten Sensor vom Schlauch zu trennen. Entnehmen und verwahren Sie den Klemmring. Bei frühen Ausführungen mit kurzem Schlauch und Klemmring am Eingang entfernen Sie auch diese beiden Teile."
+    "Halten Sie die Spannzange eingedrückt und ziehen Sie den PTFE-Schlauch heraus, um den alten Sensor vom Schlauch zu trennen. Entnehmen und verwahren Sie die Spannzange. Bei frühen Ausführungen mit kurzem Schlauch und Spannzange am Eingang entfernen Sie auch diese beiden Teile."
   ],
   "旧センサーからチューブを外し、コレットを保管した": [
     "The tube is detached from the old sensor and the collet is kept",
     "Trubička je odpojená od původního senzoru a kleština je uschovaná",
-    "Der Schlauch ist vom alten Sensor getrennt und der Klemmring aufbewahrt"
+    "Der Schlauch ist vom alten Sensor getrennt und die Spannzange aufbewahrt"
   ],
   "旧センサーボディに埋め込まれた磁石を、ラジオペンチで慎重に取り出します。この磁石は新しいセンサーで使うため、紛失しないように保管してください。": [
     "Carefully extract the embedded magnet from the old sensor body with needle-nose pliers. Keep it for the new sensor.",
@@ -9267,22 +9267,22 @@
   "保管しておいたコレットを新しいセンサーに取り付けます。プリンター側のPTFEチューブを、センサーのコレットに奥まで差し込んでください。": [
     "Fit the saved collet into the new sensor. Push the printer-side PTFE tube fully into the sensor collet.",
     "Vložte uschovanou kleštinu do nového senzoru. PTFE trubičku vedoucí z tiskárny zasuňte do kleštiny senzoru až na doraz.",
-    "Setzen Sie den aufbewahrten Klemmring in den neuen Sensor ein. Schieben Sie den vom Drucker kommenden PTFE-Schlauch vollständig in den Klemmring des Sensors."
+    "Setzen Sie die aufbewahrte Spannzange in den neuen Sensor ein. Schieben Sie den vom Drucker kommenden PTFE-Schlauch vollständig in die Spannzange des Sensors."
   ],
   "コレットが入り、PTFEチューブが奥まで差し込まれている": [
     "The collet is fitted and the PTFE tube is fully inserted",
     "Kleština je nasazená a PTFE trubička je zasunutá až na doraz",
-    "Der Klemmring sitzt und der PTFE-Schlauch ist vollständig eingeschoben"
+    "Die Spannzange sitzt und der PTFE-Schlauch ist vollständig eingeschoben"
   ],
   "ハンドルの短いPTFEチューブを、ハンドルとコレットの中へ押し通して抜きます。コレットのない初期型ハンドルの場合は、最新版のプリントパーツに交換してください。ハンドルにM3x10rTを2本入れます。": [
-    "Push the short PTFE tube all the way through the handle and collet to remove it. If your early handle has no collet, replace it with the latest printed revision. Insert two M3x10rT screws into the handle.",
-    "Krátkou PTFE trubičku protlačte skrz madlo a kleštinu a vyjměte ji. Pokud máte rané madlo bez kleštiny, nahraďte je nejnovější tištěnou verzí. Do madla vložte dva šrouby M3x10rT.",
-    "Schieben Sie den kurzen PTFE-Schlauch ganz durch Griff und Klemmring, um ihn zu entnehmen. Hat Ihr früher Griff keinen Klemmring, ersetzen Sie ihn durch die neueste gedruckte Ausführung. Setzen Sie zwei M3x10rT-Schrauben in den Griff ein."
+    "Push the short PTFE tube all the way through the handle and collet to remove it. If you have an older handle without a collet, replace it with the latest printed version. Insert two M3x10rT screws into the handle.",
+    "Krátkou PTFE trubičku protlačte skrz madlo a kleštinu a vyjměte ji. Pokud máte starší madlo bez kleštiny, nahraďte je nejnovější tištěnou verzí. Do madla vložte dva šrouby M3x10rT.",
+    "Schieben Sie den kurzen PTFE-Schlauch ganz durch Griff und Spannzange, um ihn zu entnehmen. Hat Ihr Griff der ersten Generation keine Spannzange, ersetzen Sie ihn durch die neueste gedruckte Ausführung. Setzen Sie zwei M3x10rT-Schrauben in den Griff ein."
   ],
   "コレット付きハンドルから短いチューブを外し、M3x10rTを2本入れた": [
     "The short tube is removed from the handle with a collet, and two M3x10rT screws are inserted",
     "Krátká trubička je vyjmutá z madla s kleštinou a jsou vložené dva šrouby M3x10rT",
-    "Der kurze Schlauch ist aus dem Griff mit Klemmring entfernt; zwei M3x10rT-Schrauben sind eingesetzt"
+    "Der kurze Schlauch ist aus dem Griff mit Spannzange entfernt; zwei M3x10rT-Schrauben sind eingesetzt"
   ],
   "サイドパネルをプリンターの横に置き、ハンドルのねじ穴とPTFE用の大きな穴を合わせます。内側からセンサーのナットとねじの軸をまっすぐ合わせ、M3x10rTを2本締めて固定してください。": [
     "Place the side panel next to the printer and align the handle screws and PTFE opening with the panel holes. From inside, keep each sensor nut straight on its screw axis, then tighten both M3x10rT screws to secure the assembly.",
@@ -9295,9 +9295,9 @@
     "Die PTFE-Öffnung fluchtet mit dem großen Loch und beide Schrauben sitzen gerade im Gewinde"
   ],
   "センサーとPTFEチューブを傷めないようにサイドパネルを戻し、ナイロンリベット11個で固定します。短いPTFEチューブをハンドルのコレットに奥まで差し込んでください。": [
-    "Refit the side panel without damaging the sensor or PTFE tube and secure it with the 11 nylon rivets. Insert the short PTFE tube fully through the handle collet.",
+    "Refit the side panel without damaging the sensor or PTFE tube and secure it with the 11 nylon rivets. Push the short PTFE tube into the handle collet until it stops.",
     "Vraťte boční panel tak, abyste nepoškodili senzor ani PTFE trubičku, a zajistěte jej 11 nylonovými nýty. Krátkou PTFE trubičku zasuňte do kleštiny madla až na doraz.",
-    "Setzen Sie das Seitenblech ohne Beschädigung von Sensor oder PTFE-Schlauch wieder ein und befestigen Sie es mit den 11 Nylonnieten. Schieben Sie den kurzen PTFE-Schlauch vollständig durch den Klemmring des Griffs."
+    "Setzen Sie das Seitenblech ohne Beschädigung von Sensor oder PTFE-Schlauch wieder ein und befestigen Sie es mit den 11 Nylonnieten. Schieben Sie den kurzen PTFE-Schlauch bis zum Anschlag in die Spannzange des Griffs."
   ],
   "パネルをリベット11個で固定し、短いPTFEチューブを奥まで差し込んだ": [
     "The panel is secured with 11 rivets and the short PTFE tube is fully inserted",
@@ -9360,9 +9360,9 @@
     "Der obere Deckel ist asymmetrisch. Behalten Sie seine ursprüngliche Einbaurichtung bei und richten Sie die Lagen an der Vertiefung aus. Prüfen Sie, dass die Schraubenköpfe an den Ecken in den Aussparungen liegen."
   ],
   "カバーの向きが合い、四隅のボルト頭が切り欠きに収まっている": [
-    "The cover orientation is correct and the corner bolt heads sit in the cutouts",
-    "Kryt je správně orientovaný a hlavy šroubů v rozích zapadají do výřezů",
-    "Der Deckel ist richtig ausgerichtet und die Schraubenköpfe liegen in den Aussparungen"
+    "The cover faces the right way and the bolt heads at all four corners fit in the cutouts",
+    "Kryt je správně natočený a hlavy šroubů ve všech čtyřech rozích zapadají do výřezů",
+    "Die Abdeckung ist richtig ausgerichtet. Die Schraubenköpfe sitzen an allen vier Ecken in den Aussparungen"
   ],
   "長いM3x12rTを2本用意し、絶縁インサートのつばをねじ頭に向けて通します。この2本はベントの中央と左の長穴へ入れ、右には取り外したM3x10rTを戻してください。公式写真と同じ向きで、ねじ穴が長方形の開口の左側にそろうようベントカバーを合わせます。": [
     "Pass the two longer M3x12rT screws through the insulating inserts with the flanges facing the screw heads. Fit these screws in the centre and left vent slots; reuse an original M3x10rT on the right. Orient the vent cover as in the official photo so its screw holes align with the left side of the rectangular openings.",
@@ -9431,7 +9431,7 @@
   ],
   "側面のフィラメントセンサースイッチをONにします。「X」の窓からオレンジ色が見えている状態はOFFです。": [
     "Set the side filament-sensor switch to ON. Orange showing through the X window means OFF.",
-    "Přepněte boční senzor filamentu do polohy ON. Pokud je v okénku X vidět oranžová barva, je senzor vypnutý.",
+    "Nastavte přepínač bočního senzoru filamentu do polohy ON. Pokud v okénku se symbolem X vidíte oranžovou barvu, je přepínač v poloze OFF.",
     "Stellen Sie den seitlichen Filamentsensorschalter auf ON. Ist im X-Fenster Orange sichtbar, steht er auf OFF."
   ],
   "センサースイッチがONで、Xの窓にオレンジ色が見えていない": [
@@ -9732,7 +9732,7 @@
   "モーターマウントを取り付ける": [
     "Installing the motor mounts",
     "Instalace držáků motorů",
-    "Installieren der Motor-mounts"
+    "Motorhalterungen montieren"
   ],
   "後方のモーターを取り付ける": [
     "Installing the rear motor",
@@ -9745,14 +9745,14 @@
     "Befestigen des hinteren Motors"
   ],
   "右前のモーターを取り付ける": [
-    "Installing the front motor right",
+    "Installing the front right motor",
     "Instalace předního pravého motoru",
-    "Installieren des vorderen Motors rechts"
+    "Motor vorne rechts einbauen"
   ],
   "左前のモーターを取り付ける": [
-    "Installing the front motor left",
+    "Installing the front left motor",
     "Instalace předního levého motoru",
-    "Installieren des vorderen Motors links"
+    "Motor vorne links einbauen"
   ],
   "底面フレームの部品を準備する": [
     "Bottom frame: parts preparation",
@@ -9825,9 +9825,9 @@
     "Vorbereiten des Netzteils"
   ],
   "電源ケーブルの注意点": [
-    "Power cables info",
-    "Informace o napájecích kabelech",
-    "Stromkabel Info"
+    "Notes on the power cables",
+    "Pokyny k napájecím kabelům",
+    "Hinweise zu den Stromkabeln"
   ],
   "電源ユニットに配線する": [
     "Connecting the PSU",
@@ -10015,9 +10015,9 @@
     "Führen des LCD-Kabels"
   ],
   "FEケーブルの注意点": [
-    "Main FE cable INFO",
-    "Informace o hlavním kabelu FE",
-    "Haupt FE Kabel INFO"
+    "Notes on the Main FE cable",
+    "Pokyny k hlavnímu kabelu FE",
+    "Hinweise zum FE-Hauptkabel"
   ],
   "FEケーブル③を接続する": [
     "Connecting the FE cable (no 3.)",
@@ -10160,14 +10160,14 @@
     "Zusammenbau der CORE-One-bed-spacer-rear"
   ],
   "右ベッドマウントを取り付ける": [
-    "Installing the bed-mount-right",
-    "Montáž dílu bed-mount-right",
-    "Installieren des Bed-mount-right"
+    "Installing the right heatbed mount",
+    "Montáž pravého držáku vyhřívané podložky",
+    "Rechten Heizbetthalter montieren"
   ],
   "左ベッドマウントを取り付ける": [
-    "Installing the bed-mount-left",
-    "Montáž dílu bed-mount-left",
-    "Installieren des Bed-mount-left"
+    "Installing the left heatbed mount",
+    "Montáž levého držáku vyhřívané podložky",
+    "Linken Heizbetthalter montieren"
   ],
   "ベッド固定用の部品を準備する": [
     "Mounting the heatbed: parts preparation",
@@ -10215,14 +10215,14 @@
     "Montage der Heizbett-Baugruppe: hinterer Motor"
   ],
   "左前モーター側を固定する": [
-    "Mounting the heatbed assembly: front motor left",
-    "Montáž sestavy vyhřívané podložky: přední motor vlevo",
-    "Montage der Heizbett-Baugruppe: Frontmotor links"
+    "Mounting the heatbed assembly on the front left motor",
+    "Upevnění sestavy vyhřívané podložky k levému přednímu motoru",
+    "Heizbettbaugruppe am Motor vorne links befestigen"
   ],
   "右前モーター側を固定する": [
-    "Mounting the heatbed assembly: front motor right",
-    "Montáž sestavy vyhřívané podložky: přední motor vpravo",
-    "Montage der Heizbett-Baugruppe: Frontmotor rechts"
+    "Mounting the heatbed assembly on the front right motor",
+    "Upevnění sestavy vyhřívané podložky k pravému přednímu motoru",
+    "Heizbettbaugruppe am Motor vorne rechts befestigen"
   ],
   "ベッドのケーブルを取り付ける①": [
     "Attaching the heatbed cables I.",
@@ -10241,8 +10241,8 @@
   ],
   "布スリーブを固定する": [
     "Securing the textile sleeve",
-    "Zajištění textilního rukávu",
-    "Befestigen der Textilhülle"
+    "Upevnění textilního opletu",
+    "Textilschlauch befestigen"
   ],
   "ベッドユニットのケーブルを通す": [
     "Guiding the heatbed assembly cables",
@@ -10290,14 +10290,14 @@
     "Zusammenbau der XY-carriages"
   ],
   "左リニアホルダーを組み立てる": [
-    "Assembling the linear holder left",
-    "Složení levého držáku lineárního vedení",
-    "Zusammenbau des Linear-Halters links"
+    "Assembling the left linear holder",
+    "Sestavení levého držáku lineárního vedení",
+    "Linken Halter der Linearführung zusammenbauen"
   ],
   "右リニアホルダーを組み立てる": [
-    "Assembling the linear holder right",
-    "Složení pravého držáku lineárního vedení",
-    "Zusammenbau des Linear-Halters rechts"
+    "Assembling the right linear holder",
+    "Sestavení pravého držáku lineárního vedení",
+    "Rechten Halter der Linearführung zusammenbauen"
   ],
   "リニアホルダーを取り付ける": [
     "Attaching the linear holder assemblies",
@@ -10305,9 +10305,9 @@
     "Anbringen der Linear-holder-Baugruppen"
   ],
   "スムースロッドの注意点": [
-    "Smooth rods INFO",
-    "Hlazené tyče INFO",
-    "Glatte Stangen INFO"
+    "Notes on the smooth rods",
+    "Pokyny k hlazeným tyčím",
+    "Hinweise zu den glatten Stangen"
   ],
   "スムースロッドを取り付ける": [
     "Mounting the smooth rods",
@@ -10325,34 +10325,34 @@
     "Befestigen der vorderen Stangenhalter"
   ],
   "モーターマウントの部品を準備する①": [
-    "Motor mounts: parts preparation",
-    "Motor mounts (držáky motoru): příprava dílů",
-    "Motorhalterungen: Vorbereitung der Teile"
+    "Preparing the motor mount parts (1/2)",
+    "Příprava dílů pro držáky motorů (1/2)",
+    "Teile für die Motorhalterungen vorbereiten (1/2)"
   ],
   "モーターマウントの部品を準備する②": [
-    "Motor mounts: part preparation",
-    "Motor mounts (držáky motoru): příprava dílů",
-    "Motorhalterungen: Vorbereitung der Teile"
+    "Preparing the motor mount parts (2/2)",
+    "Příprava dílů pro držáky motorů (2/2)",
+    "Teile für die Motorhalterungen vorbereiten (2/2)"
   ],
   "右XYモーターマウントを組む①": [
-    "Assembling the XY-motor-mount-right I.",
-    "Sestavení XY-motor-mount-right I.",
-    "Zusammenbau des XY-Motor-mount-right I."
+    "Assembling the right XY motor mount (1/2)",
+    "Sestavení pravého držáku motoru XY (1/2)",
+    "Rechte XY-Motorhalterung zusammenbauen (1/2)"
   ],
   "右XYモーターマウントを組む②": [
-    "Assembling the XY-motor-mount-right II.",
-    "Sestavení dílu XY-motor-mount-right II.",
-    "Zusammenbau des XY-Motor-mount-right II."
+    "Assembling the right XY motor mount (2/2)",
+    "Sestavení pravého držáku motoru XY (2/2)",
+    "Rechte XY-Motorhalterung zusammenbauen (2/2)"
   ],
   "左XYモーターマウントを組む①": [
-    "Assembling the XY-motor-mount-left I.",
-    "Sestavení dílu XY-motor-mount-left I.",
-    "Zusammenbau des XY-Motors-mount-left I."
+    "Assembling the left XY motor mount (1/2)",
+    "Sestavení levého držáku motoru XY (1/2)",
+    "Linke XY-Motorhalterung zusammenbauen (1/2)"
   ],
   "左XYモーターマウントを組む②": [
-    "Assembling the XY-motor-mount-left II.",
-    "Sestavení dílu XY-motor-mount-left II.",
-    "Zusammenbau des XY-Motors-mount-left II."
+    "Assembling the left XY motor mount (2/2)",
+    "Sestavení levého držáku motoru XY (2/2)",
+    "Linke XY-Motorhalterung zusammenbauen (2/2)"
   ],
   "ベルトテンショナーの部品を準備する①": [
     "Belt tensioners: parts preparation I.",
@@ -10370,19 +10370,19 @@
     "Vorbereiten der Spann-Riemenscheiben"
   ],
   "左ベルトテンショナーを組む①": [
-    "Assembling the belt tensioner left I.",
-    "Sestavení levého napínáku řemene I.",
-    "Zusammenbau des Riemenspanners links I."
+    "Assembling the left belt tensioner (1/2)",
+    "Sestavení levého napínáku řemene (1/2)",
+    "Linken Riemenspanner zusammenbauen (1/2)"
   ],
   "左ベルトテンショナーを組む②": [
-    "Assembling the belt tensioner left II.",
-    "Sestavení levého napínáku řemene II.",
-    "Zusammenbau des Riemenspanners links II."
+    "Assembling the left belt tensioner (2/2)",
+    "Sestavení levého napínáku řemene (2/2)",
+    "Linken Riemenspanner zusammenbauen (2/2)"
   ],
   "右ベルトテンショナーを組む": [
-    "Assembling the belt tensioner right",
+    "Assembling the right belt tensioner",
     "Sestavení pravého napínáku řemene",
-    "Zusammenbau des Riemenspanners rechts"
+    "Rechten Riemenspanner zusammenbauen"
   ],
   "テンショナー取り付け部品を準備する": [
     "Installing the belt tensioners: parts preparation",
@@ -10390,24 +10390,24 @@
     "Einbau der Riemenspanner: Vorbereitung der Teile"
   ],
   "左モーターマウントを取り付ける": [
-    "Installing the motor mount left",
+    "Installing the left motor mount",
     "Instalace levého držáku motoru",
-    "Installieren der Motor-mount-left"
+    "Linke Motorhalterung montieren"
   ],
   "右モーターマウントを取り付ける": [
-    "Installing the motor mount right",
+    "Installing the right motor mount",
     "Instalace pravého držáku motoru",
-    "Installieren der Motor-mount-right"
+    "Rechte Motorhalterung montieren"
   ],
   "左ベルトテンショナーを取り付ける": [
-    "Installing the belt-tensioner-left",
-    "Osazení levého napínáku řemenu",
-    "Installieren des Belt-tensioner-left"
+    "Installing the left belt tensioner",
+    "Montáž levého napínáku řemene",
+    "Linken Riemenspanner montieren"
   ],
   "右ベルトテンショナーを取り付ける": [
-    "Installing the belt-tensioner-right",
-    "Osazení pravého napínáku řemenu",
-    "Installieren des Belt-tensioner-right"
+    "Installing the right belt tensioner",
+    "Montáž pravého napínáku řemene",
+    "Rechten Riemenspanner montieren"
   ],
   "リニアレールの部品を準備する": [
     "Linear rail: parts preparation",
@@ -10475,64 +10475,64 @@
     "XY Riemen: Vorbereitung der Teile"
   ],
   "XYベルトの注意点": [
-    "XY belts INFO",
-    "Řemeny osy XY INFO",
-    "XY Riemen INFO"
+    "Notes on the X and Y belts",
+    "Pokyny k řemenům os X a Y",
+    "Hinweise zum X- und Y-Riemen"
   ],
   "YベルトをYモータープーリーに通す": [
-    "Y belt guiding: Y motor pulley",
-    "Vedení řemenu osy Y: řemenička motoru osy Y",
-    "Y-Riemenführung: Y-Motor-Riemenscheibe"
+    "Routing the Y belt around the Y motor pulley",
+    "Vedení řemene osy Y kolem řemeničky motoru osy Y",
+    "Y-Riemen um die Riemenscheibe des Y-Motors führen"
   ],
   "Y軸モーターを固定する": [
     "Securing the Y-axis motor",
-    "Zajištění motorů osy Y",
-    "Befestigen des Y-Achsen-Motors"
+    "Upevnění motoru osy Y",
+    "Y-Motor befestigen"
   ],
   "YベルトをYモーターマウントに通す": [
-    "Y belt guiding: Y motor mount",
-    "Vedení řemenu osy Y: Y motor mount (držák motoru osy Y)",
-    "Y-Riemenführung: Y-Motorhalterung"
+    "Routing the Y belt through the Y motor mount",
+    "Vedení řemene osy Y držákem motoru osy Y",
+    "Y-Riemen durch die Y-Motorhalterung führen"
   ],
   "Yベルトをテンショナーに通す": [
-    "Y belt guiding: belt tensioner",
-    "Vedení řemene osy Y: napínák řemene",
-    "Y-Riemenführung: Riemenspanner"
+    "Routing the Y belt through the tensioner",
+    "Vedení řemene osy Y napínákem",
+    "Y-Riemen durch den Spanner führen"
   ],
   "YベルトをXモーターマウントに通す": [
-    "Y belt guiding: X motor mount",
-    "Vedení řemenu osy Y: X motor mount (držák motoru osy X)",
-    "Y-Riemenführung: X Motorhalterung"
+    "Routing the Y belt through the X motor mount",
+    "Vedení řemene osy Y držákem motoru osy X",
+    "Y-Riemen durch die X-Motorhalterung führen"
   ],
   "Yベルトを固定する": [
-    "Y belt guiding: securing the belt",
-    "Vedení řemenu osy Y: zajištění řemene",
-    "Y-Riemenführung: Befestigen des Riemens"
+    "Securing the Y belt",
+    "Upevnění řemene osy Y",
+    "Y-Riemen befestigen"
   ],
   "XベルトをXモータープーリーに通す": [
-    "X belt guiding: X motor pulley",
-    "Vedení řemenu osy X: řemenička motoru osy X",
-    "X Riemenführung: X Motor-Riemenscheibe"
+    "Routing the X belt around the X motor pulley",
+    "Vedení řemene osy X kolem řemeničky motoru osy X",
+    "X-Riemen um die Riemenscheibe des X-Motors führen"
   ],
   "X軸モーターを固定する": [
     "Securing the X-axis motor",
-    "Zajištění motorů osy X",
-    "Befestigen des X-Achsen-Motors"
+    "Upevnění motoru osy X",
+    "X-Motor befestigen"
   ],
   "Xベルトをテンショナーに通す": [
-    "X belt guiding: belt tensioner",
-    "Vedení řemene osy X: napínák řemene",
-    "X-Riemenführung: Riemenspanner"
+    "Routing the X belt through the tensioner",
+    "Vedení řemene osy X napínákem",
+    "X-Riemen durch den Spanner führen"
   ],
   "XベルトをYモーターマウントに通す": [
-    "X belt guiding: Y motor mount",
-    "Vedení řemenu osy X: Y motor mount (držák motoru osy Y)",
-    "X-Riemenführung: Y Motorhalterung"
+    "Routing the X belt through the Y motor mount",
+    "Vedení řemene osy X držákem motoru osy Y",
+    "X-Riemen durch die Y-Motorhalterung führen"
   ],
   "Xベルトを固定する": [
-    "X belt guiding: securing the belt",
-    "Vedení řemenu osy X: zajištění řemene",
-    "X-Riemenführung: Befestigen des Riemens"
+    "Securing the X belt",
+    "Upevnění řemene osy X",
+    "X-Riemen befestigen"
   ],
   "ベルトの通り道を確認する": [
     "Checking the belt guidance",
@@ -10931,13 +10931,13 @@
   ],
   "右前プロファイルを取り付ける": [
     "Installing the front right profile",
-    "Instalace předních pravých profilů",
-    "Installieren des rechten vorderen Profils"
+    "Instalace pravého předního profilu",
+    "Vorderes rechtes Profil montieren"
   ],
   "左前プロファイルを取り付ける": [
     "Installing the front left profile",
-    "Instalace předních levých profilů",
-    "Installieren des linken vorderen Profils"
+    "Instalace levého předního profilu",
+    "Vorderes linkes Profil montieren"
   ],
   "上部プロファイルの部品を準備する": [
     "Top profiles: parts preparation",
@@ -11095,19 +11095,19 @@
     "Installieren des Puck-universal"
   ],
   "右ハンドルの部品を準備する": [
-    "Right handle: parts preparation",
-    "Úchyt na pravé straně: příprava dílů",
-    "Rechter Griff: Vorbereitung der Teile"
+    "Preparing the right handle parts",
+    "Příprava dílů pravého madla",
+    "Teile für den rechten Griff vorbereiten"
   ],
   "コレットを取り付ける": [
     "Installing the collet",
-    "Montáž objímky",
-    "Einbau der Spannzange"
+    "Montáž kleštiny",
+    "Spannzange einsetzen"
   ],
   "右ハンドルを取り付ける": [
-    "Mounting the handle",
-    "Montáž úchytu",
-    "Montieren des Griffs"
+    "Installing the right handle",
+    "Montáž pravého madla",
+    "Rechten Griff montieren"
   ],
   "右側面を固定する": [
     "Fixing the right side",
@@ -11466,18 +11466,18 @@
   ],
   "アップグレードキットを準備する": [
     "Preparing the upgrade kit",
-    "Příprava upgrade kitu",
-    "Vorbereiten des Upgrade-Bausatzes"
+    "Příprava sady pro upgrade",
+    "Upgrade-Bausatz vorbereiten"
   ],
   "交換する箇所を確認する": [
-    "What will be upgraded?",
-    "Co bude upgradováno?",
-    "Was wird aktualisiert?"
+    "What will change?",
+    "Co se změní?",
+    "Was ändert sich beim Upgrade?"
   ],
   "工具を準備する": [
-    "Tools Required",
+    "Tools required",
     "Potřebné nástroje",
-    "Erforderliche Werkzeuge"
+    "Benötigte Werkzeuge"
   ],
   "フィラメントとスプールを外す": [
     "Unload filament and remove the spool",
@@ -11490,49 +11490,49 @@
     "Heizbett absenken"
   ],
   "冷却して電源を切る": [
-    "Let the printer cool down and switch it off",
-    "Nechte tiskárnu vychladnout a vypněte ji",
-    "Drucker abkühlen lassen und ausschalten"
+    "Let the printer cool down, switch it off and unplug it",
+    "Nechte tiskárnu vychladnout, vypněte ji a odpojte od sítě",
+    "Drucker abkühlen lassen, ausschalten und Netzstecker ziehen"
   ],
   "トップカバーを外す": [
-    "Top Cover Removal",
-    "Odstranění horního krytu",
+    "Remove the top cover",
+    "Sejměte horní kryt",
     "Obere Abdeckung entfernen"
   ],
   "右ハンドルを外す": [
-    "Handle Removal",
-    "Odstranění rukojeti",
-    "Griff entfernen"
+    "Remove the right handle",
+    "Demontujte pravé madlo",
+    "Rechten Griff abnehmen"
   ],
   "右サイドパネルを外す": [
-    "Side Panel Removal",
-    "Odstranění bočnice",
-    "Seitenwand entfernen"
+    "Remove the right side panel",
+    "Sejměte pravý boční panel",
+    "Rechte Seitenwand abnehmen"
   ],
   "旧スプールホルダーを外す": [
-    "Spool Holder Removal",
-    "Odstranění držáku cívky",
-    "Entfernen des Spulenhalters"
+    "Remove the old spool holder",
+    "Demontujte původní držák cívky",
+    "Alten Spulenhalter abnehmen"
   ],
   "新ホルダーの部品を準備する": [
-    "Spool Holder Preparation",
-    "Příprava držáku cívky",
-    "Vorbereitung des Spulenhalters"
+    "Prepare the parts for the new spool holder",
+    "Připravte díly nového držáku cívky",
+    "Teile für den neuen Spulenhalter vorbereiten"
   ],
   "新スプールホルダーを取り付ける": [
-    "Spool Holder Installation",
-    "Instalace držáku cívky",
-    "Spulenhalter Installation"
+    "Install the new spool holder",
+    "Namontujte nový držák cívky",
+    "Neuen Spulenhalter montieren"
   ],
   "旧センサーとIR基板を取り外す": [
-    "Filament Sensor Removal",
-    "Odstranění senzoru filamentu",
-    "Filament Sensor entfernen"
+    "Remove the old sensor and slide out the IR board with its cable connected",
+    "Demontujte původní senzor a vysuňte IR desku bez odpojení kabelu",
+    "Alten Sensor ausbauen und IR-Platine mit angeschlossenem Kabel herausziehen"
   ],
   "チューブ・コレットを外す": [
-    "Remove the tube and collet",
-    "Vyjměte trubičku a objímku",
-    "Schlauch und Spannzange entfernen"
+    "Remove the PTFE tube and collet",
+    "Vyjměte PTFE trubičku a kleštinu",
+    "PTFE-Schlauch und Spannzange entfernen"
   ],
   "ボディから磁石を取り出す": [
     "Remove the magnet from the sensor body",
@@ -11545,104 +11545,104 @@
     "Hebel, Kugel und Magnet entfernen"
   ],
   "新センサーの部品を準備する": [
-    "Sensor Preparation",
-    "Příprava senzoru",
-    "Sensor Vorbereitung"
+    "Prepare the new sensor parts",
+    "Připravte díly nového senzoru",
+    "Teile für den neuen Sensor vorbereiten"
   ],
   "センサーベースを組み立てる": [
-    "Sensor Base Assembly",
-    "Sestavení základny senzoru",
-    "Sensor Basis Montage"
+    "Assemble the sensor base",
+    "Sestavte základnu senzoru",
+    "Sensorbasis zusammenbauen"
   ],
   "スイッチを組み付ける": [
-    "Switch Assembly",
-    "Sestavení přepínače",
-    "Schalter Montage"
+    "Fit the switch",
+    "Namontujte přepínač",
+    "Schieber einsetzen"
   ],
   "センサーの接続を確認する": [
-    "Sensor Connection Check",
-    "Kontrola připojení senzoru",
-    "Sensor Verbindung überprüfen"
+    "Check the sensor wiring",
+    "Zkontrolujte zapojení senzoru",
+    "Sensoranschluss prüfen"
   ],
   "センサーカバーを取り付ける": [
-    "Sensor Cover Installation",
-    "Instalace krytu senzoru",
-    "Sensorabdeckung Installation"
+    "Install the sensor cover",
+    "Namontujte kryt senzoru",
+    "Sensorabdeckung anbringen"
   ],
   "センサーを取り付ける": [
-    "Sensor Installation",
-    "Instalace senzoru",
-    "Sensor Installation"
+    "Install the sensor",
+    "Namontujte senzor",
+    "Sensor einbauen"
   ],
   "側面ハンドルを準備する": [
-    "Side Handle Preparation",
-    "Příprava boční rukojeti",
-    "Seitengriff Vorbereitung"
+    "Prepare the side handle",
+    "Připravte boční madlo",
+    "Seitengriff vorbereiten"
   ],
   "センサーとハンドルを固定する": [
-    "Sensor / Handle Attachment",
-    "Uchycení senzoru/rukojeti",
-    "Sensor / Griffbefestigung"
+    "Secure the sensor and handle",
+    "Upevněte senzor a madlo",
+    "Sensor und Griff befestigen"
   ],
   "サイドパネルを戻す": [
-    "Side Panel Attachment",
-    "Uchycení bočnice",
-    "Seitenwand anbringen"
+    "Refit the right side panel",
+    "Nasaďte zpět pravý boční panel",
+    "Rechte Seitenwand wieder anbringen"
   ],
   "ベントレバーの部品を準備する": [
-    "Vent Lever Preparation",
-    "Příprava páčky ventilace",
-    "Vorbereitung des Lüftungshebels"
+    "Prepare the vent lever parts",
+    "Připravte díly páčky ventilace",
+    "Teile für den Lüftungshebel vorbereiten"
   ],
   "ベントレバーを取り付ける": [
-    "Vent Lever Installation",
-    "Instalace páčky ventilace",
-    "Installation des Lüftungshebels"
+    "Install the vent lever",
+    "Namontujte páčku ventilace",
+    "Lüftungshebel einbauen"
   ],
   "トップカバーを分解する": [
-    "Top Cover Disassembly",
-    "Rozebrání horního krytu",
-    "Obere Abdeckung Demontage"
+    "Disassemble the top cover",
+    "Rozeberte horní kryt",
+    "Obere Abdeckung zerlegen"
   ],
   "ベントブロックの部品を準備する": [
-    "Vent Block Preparation",
-    "Příprava bloku ventilace",
-    "Vent-block Vorbereitung"
+    "Prepare the vent block parts",
+    "Připravte díly bloku ventilace",
+    "Teile für den Lüftungsblock vorbereiten"
   ],
   "プラスのステッカーを貼る": [
-    "Plus Sticker Installation",
-    "Nalepení samolepky „Plus“",
-    "Plus Aufkleber Installation"
+    "Apply the plus sign sticker",
+    "Nalepte samolepku se znaménkem plus",
+    "Plus-Aufkleber anbringen"
   ],
   "S/Nラベルを更新する": [
-    "S/N Sticker",
-    "Štítek se sériovým číslem",
-    "S/N Aufkleber"
+    "Replace the serial number label",
+    "Vyměňte štítek se sériovým číslem",
+    "Seriennummernetikett ersetzen"
   ],
   "プリントシートを確認する": [
-    "Print Sheet",
-    "Tiskový plát",
-    "Druckblech"
+    "Check the print sheet",
+    "Zkontrolujte tiskový plát",
+    "Druckblech prüfen"
   ],
   "センサースイッチを確認する": [
-    "Filament Sensor Switch",
-    "Přepínač senzoru filamentu",
-    "Filament Sensor Schalter"
+    "Check the filament sensor switch",
+    "Zkontrolujte přepínač senzoru filamentu",
+    "Schalter des Filamentsensors prüfen"
   ],
   "ファームウェアを入手する": [
-    "Firmware Download",
-    "Stažení firmwaru",
-    "Firmware Download"
+    "Download the firmware",
+    "Stáhněte firmware",
+    "Firmware herunterladen"
   ],
   "ファームウェアを適用する": [
-    "Firmware Flash",
-    "Flashování firmwaru",
-    "Firmware flashen"
+    "Install the firmware",
+    "Nainstalujte firmware",
+    "Firmware installieren"
   ],
   "セルフテストを行う": [
-    "Selftest",
-    "Selftest",
-    "Selbsttest"
+    "Run the selftest",
+    "Spusťte selftest",
+    "Selbsttest starten"
   ],
   "チャンバーベントを設定する": [
     "Set the chamber vent control",
@@ -12375,14 +12375,14 @@
     "X-Motor: Stecker unter CoreXY vor die ovale Öffnung führen"
   ],
   "Xモーター：端子を横向きに揃えて楕円穴へ通す": [
-    "X motor: orient the plug along the opening and feed it through",
-    "Motor X: vyrovnejte konektor s otvorem a protáhněte jej",
-    "X-Motor: Stecker zur Öffnung ausrichten und hindurchführen"
+    "X motor: hold the plug horizontally and pass it through the oval opening",
+    "Motor X: natočte konektor vodorovně a protáhněte ho oválným otvorem",
+    "X-Motor: Stecker waagerecht ausrichten und durch die ovale Öffnung führen"
   ],
   "Xモーター：通し終えた端子を背面側へ下ろす": [
-    "X motor: lower the fully threaded plug at the rear",
+    "X motor: once the plug is through, lower it at the back",
     "Motor X: po protažení spusťte konektor vzadu dolů",
-    "X-Motor: vollständig durchgeführten Stecker hinten absenken"
+    "X-Motor: Stecker nach dem Durchführen hinten absenken"
   ],
   "白色LED：端子をCoreXY下面から楕円穴の手前へ案内する": [
     "White LED: guide the plug under CoreXY to the oval opening",
@@ -12390,14 +12390,14 @@
     "Weiße LED: Stecker unter CoreXY vor die ovale Öffnung führen"
   ],
   "白色LED：端子を横向きに揃えて楕円穴へ通す": [
-    "White LED: orient the plug along the opening and feed it through",
-    "Bílá LED: vyrovnejte konektor s otvorem a protáhněte jej",
-    "Weiße LED: Stecker zur Öffnung ausrichten und hindurchführen"
+    "White LED: hold the plug horizontally and pass it through the oval opening",
+    "Bílá LED: natočte konektor vodorovně a protáhněte ho oválným otvorem",
+    "Weiße LED: Stecker waagerecht ausrichten und durch die ovale Öffnung führen"
   ],
   "白色LED：通し終えた端子を背面側へ下ろす": [
-    "White LED: lower the fully threaded plug at the rear",
+    "White LED: once the plug is through, lower it at the back",
     "Bílá LED: po protažení spusťte konektor vzadu dolů",
-    "Weiße LED: vollständig durchgeführten Stecker hinten absenken"
+    "Weiße LED: Stecker nach dem Durchführen hinten absenken"
   ],
   "ドアセンサー：端子をCoreXY下面から楕円穴の手前へ案内する": [
     "Door sensor: guide the plug under CoreXY to the oval opening",
@@ -12405,14 +12405,14 @@
     "Türsensor: Stecker unter CoreXY vor die ovale Öffnung führen"
   ],
   "ドアセンサー：端子を横向きに揃えて楕円穴へ通す": [
-    "Door sensor: orient the plug along the opening and feed it through",
-    "Senzor dvířek: vyrovnejte konektor s otvorem a protáhněte jej",
-    "Türsensor: Stecker zur Öffnung ausrichten und hindurchführen"
+    "Door sensor: hold the plug horizontally and pass it through the oval opening",
+    "Senzor dvířek: natočte konektor vodorovně a protáhněte ho oválným otvorem",
+    "Türsensor: Stecker waagerecht ausrichten und durch die ovale Öffnung führen"
   ],
   "ドアセンサー：通し終えた端子を背面側へ下ろす": [
-    "Door sensor: lower the fully threaded plug at the rear",
+    "Door sensor: once the plug is through, lower it at the back",
     "Senzor dvířek: po protažení spusťte konektor vzadu dolů",
-    "Türsensor: vollständig durchgeführten Stecker hinten absenken"
+    "Türsensor: Stecker nach dem Durchführen hinten absenken"
   ],
   "Xモーター・白色LED・ドアセンサーを1本ずつ同じ楕円穴へ通します。端子は後の配線まで背面側に残します。": [
     "Feed the X-motor, white-LED and door-sensor leads through the same oval opening one at a time. Leave the plugs at the rear for later wiring.",
@@ -12420,14 +12420,14 @@
     "X-Motor-, weiße LED- und Türsensorleitung einzeln durch dieselbe ovale Öffnung führen. Stecker für die spätere Verdrahtung hinten lassen."
   ],
   "通過完了：全体位置を見て内側から確認": [
-    "Plug passed: locate the work, then check from inside",
-    "Konektor protažen: ověřte polohu a zkontrolujte zevnitř",
-    "Stecker durchgeführt: Position ansehen, dann von innen prüfen"
+    "Check the plug position in the overview, then from inside",
+    "Zkontrolujte polohu protaženého konektoru nejprve v celkovém pohledu a pak zevnitř",
+    "Position des durchgeführten Steckers erst in der Gesamtansicht und dann von innen prüfen"
   ],
   "次のケーブルへ視点を戻す": [
-    "Return the view to the next lead",
-    "Vraťte pohled k dalšímu kabelu",
-    "Ansicht zur nächsten Leitung zurückführen"
+    "Return to the next cable",
+    "Vraťte se k dalšímu kabelu",
+    "Ansicht zurück zum nächsten Kabel wechseln"
   ],
   "Xモーター · 楕円穴を通す端子": [
     "X motor · plug through the oval opening",
@@ -12555,9 +12555,9 @@
     "Nach Abschluss der Kalibrierung am Drucker das Filament entfernen"
   ],
   "側面入力PTFEチューブ 45mm": [
-    "Side input PTFE tube — 45mm",
-    "Boční vstupní PTFE trubička — 45mm",
-    "Seitlicher PTFE-Einlassschlauch — 45mm"
+    "Side inlet PTFE tube (45 mm)",
+    "PTFE trubička bočního vstupu (45 mm)",
+    "PTFE-Schlauch am seitlichen Einlass (45 mm)"
   ],
   "右ハンドル下からフィラメントを案内する短いチューブ。": [
     "A short tube that guides filament below the right handle.",
@@ -12566,17 +12566,17 @@
   ],
   "右ハンドルのPTFEコレット": [
     "Right handle PTFE collet",
-    "PTFE kleština pravé rukojeti",
+    "Kleština pro PTFE trubičku v pravém madle",
     "PTFE-Spannzange am rechten Griff"
   ],
   "側面センサーのPTFEコレット": [
     "Side sensor PTFE collet",
-    "PTFE kleština bočního senzoru",
+    "Kleština pro PTFE trubičku v bočním senzoru",
     "PTFE-Spannzange am seitlichen Sensor"
   ],
   "コレットをハンドルの奥まで押し込む": [
     "Push the collet fully into the handle",
-    "Zatlačte kleštinu zcela do rukojeti",
+    "Zatlačte kleštinu do madla až na doraz",
     "Spannzange vollständig in den Griff drücken"
   ],
   "コレットをセンサーへ押し込む": [
@@ -12963,9 +12963,9 @@
 "指定の小ステップは変更されています。手順の最初を表示します。":["This action has changed. Showing the start of the step.","Tato dílčí operace se změnila. Zobrazuje se začátek kroku.","Dieser Einzelschritt wurde geändert. Der Anfang des Schritts wird angezeigt."],
 "WIPなので、何かあればXでコメントちょうだいね。":["Work in progress. If you spot anything, leave a comment on X.","Pracovní verze. Pokud si něčeho všimnete, napište komentář na X.","Noch in Arbeit. Wenn euch etwas auffällt, schreibt einen Kommentar auf X."],
   "FE④を底板の左端の穴へ通し、接続せずに残す": [
-    "Pass FE④ through the leftmost bottom opening; leave it disconnected",
-    "Protáhněte FE④ nejlevějším otvorem ve dně; zatím jej nepřipojujte",
-    "FE④ durch die linke Bodenöffnung führen und noch nicht anschließen"
+    "Pass FE④ through the leftmost hole in the bottom panel and leave it disconnected",
+    "Protáhněte FE④ otvorem zcela vlevo ve spodním panelu a zatím jej nepřipojujte",
+    "FE④ durch die Öffnung ganz links im Bodenblech führen und noch nicht anschließen"
   ],
   "FE⑤を同じ穴へ通し、接続せずに残す": [
     "Pass FE⑤ through the same opening; leave it disconnected",
@@ -13081,22 +13081,22 @@
   ],
   "先端はカバー内に約10mm残します。M3x10の2本を順番に締め、残りのスリーブを束に巻き付けます。": [
     "Leave about 10 mm of sleeving inside the cover. Tighten both M3x10 screws in sequence and wrap the rest of the sleeving around the bundle.",
-    "Uvnitř krytu ponechte asi 10 mm textilního rukávu. Postupně utáhněte oba šrouby M3x10 a zbytek rukávu omotejte kolem svazku.",
+    "Uvnitř krytu ponechte asi 10 mm textilního opletu. Postupně utáhněte oba šrouby M3x10 a zbytek opletu omotejte kolem svazku.",
     "Lassen Sie etwa 10 mm des Textilschlauchs in der Abdeckung. Ziehen Sie beide M3x10-Schrauben nacheinander an und wickeln Sie den restlichen Schlauch um das Kabelbündel."
   ],
   "スリーブの先端約50mmをケーブル束に通す": [
     "Put about 50 mm of sleeving onto the cable bundle",
-    "Navlékněte na svazek kabelů asi 50 mm textilního rukávu",
+    "Navlékněte na svazek kabelů asi 50 mm textilního opletu",
     "Etwa 50 mm des Textilschlauchs über das Kabelbündel ziehen"
   ],
   "スリーブの先端をカバー内へ約10mm差し込む": [
     "Insert about 10 mm of sleeving into the cover",
-    "Zasuňte přibližně 10 mm rukávu do krytu",
+    "Zasuňte přibližně 10 mm opletu do krytu",
     "Etwa 10 mm des Schlauchs in die Abdeckung schieben"
   ],
   "スリーブを引き抜かずに上カバーを合わせる": [
     "Align the upper cover while keeping the sleeving in place",
-    "Přidržte rukáv na místě a vyrovnejte horní kryt",
+    "Přidržte oplet na místě a vyrovnejte horní kryt",
     "Textilschlauch festhalten und obere Abdeckung ausrichten"
   ],
   "1本目のM3x10ねじで上カバーを固定する": [
@@ -13111,7 +13111,7 @@
   ],
   "残りのスリーブをケーブル束へ巻き付ける": [
     "Wrap the rest of the sleeving around the cable bundle",
-    "Omotejte zbývající rukáv kolem kabelového svazku",
+    "Omotejte zbývající oplet kolem kabelového svazku",
     "Restlichen Textilschlauch um das Kabelbündel wickeln"
   ],
   "RGBを先に接続し、電源とサーミスターは未接続で残す": [
@@ -13323,5 +13323,65 @@
     "Remove the M3x10 cover screws one at a time (2/2)",
     "Postupně vyšroubujte šrouby M3x10 z krytu (2/2)",
     "Die M3x10-Schrauben der Abdeckung einzeln herausdrehen (2/2)"
+  ],
+  "本体での作業": [
+    "Work on the printer",
+    "Práce na tiskárně",
+    "Arbeiten am Drucker"
+  ],
+  "Gen2 部品の参考表示（組立動作は一部）": [
+    "Gen 2 reference model · Selected assembly steps are animated",
+    "Referenční model Gen 2 · Animace jen u vybraných kroků",
+    "Gen 2 Referenzmodell · Ausgewählte Schritte sind animiert"
+  ],
+  "CORE One+ 変更前の参考表示": [
+    "CORE One+ before the upgrade",
+    "CORE One+ před upgradem",
+    "CORE One+ vor dem Upgrade"
+  ],
+  "配線を見る": [
+    "Show wiring",
+    "Zobrazit kabeláž",
+    "Verkabelung anzeigen"
+  ],
+  "端子に戻る": [
+    "Back to connectors",
+    "Zpět ke konektorům",
+    "Zurück zu den Anschlüssen"
+  ],
+  "カバーやねじを選んで確認": [
+    "Select a cover or screw to inspect it",
+    "Vyberte kryt nebo šroub, který chcete zkontrolovat",
+    "Abdeckung oder Schraube zum Prüfen auswählen"
+  ],
+  "配線を隠して端子の位置を表示": [
+    "Wires hidden to show the connectors",
+    "Kabely jsou skryté, aby byly vidět konektory",
+    "Kabel ausgeblendet, damit die Anschlüsse sichtbar sind"
+  ],
+  "カバーを付ける前の配線": [
+    "Wiring before fitting the cover",
+    "Kabeláž před nasazením krytu",
+    "Verkabelung vor der Montage der Abdeckung"
+  ],
+  "Nextruderの完成形": [
+    "Assembled Nextruder",
+    "Sestavený Nextruder",
+    "Zusammengebauter Nextruder"
+  ],
+  "ベアリングとピンは公式写真で確認": [
+    "Check the bearings and pin in the official photos",
+    "Ložiska a čep zkontrolujte podle oficiálních fotografií",
+    "Lager und Stift anhand der offiziellen Fotos prüfen"
+  ],
+  "アイドラーのベアリングとピン": [
+    "Idler bearings and pin",
+    "Ložiska a čep přítlačné kladky",
+    "Lager und Stift des Idlers"
+  ],
+  "言語を読み込めませんでした。もう一度お試しください。": [
+    "Couldn’t load this language. Please try again.",
+    "Jazyk se nepodařilo načíst. Zkuste to znovu.",
+    "Die Sprache konnte nicht geladen werden. Bitte erneut versuchen."
   ]
 }

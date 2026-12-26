@@ -4,7 +4,7 @@ const books = new Map();
 const loading = new Map();
 
 export async function prepare(lang) {
-  if (!languages.has(lang) || books.has(lang)) return;
+  if (!languages.has(lang) || books.has(lang)) return books.get(lang);
   if (!loading.has(lang)) {
     const url = new URL('../locales/gen2-community-' + lang + '.json', import.meta.url);
     url.searchParams.set('v', integrity[lang]);
@@ -19,6 +19,7 @@ export async function prepare(lang) {
     loading.set(lang, request);
   }
   await loading.get(lang);
+  return books.get(lang);
 }
 
 export function project(step, lang) {

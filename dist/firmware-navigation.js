@@ -79,10 +79,26 @@ export function createFirmwareNavigation(host,{language=()=> 'en'}={}){
   const b=e.target.closest('button');if(!b||b.closest('form')&&b.type==='submit')return;let focus='[data-fw-press]';message='';
   if(b.hasAttribute('data-fw-operation-next')){state.advanceOperation();focus=state.operation?'[data-fw-operation-next]':'[data-fw-reset]';}else if(b.hasAttribute('data-fw-operation-back')){state.advanceOperation(-1);focus='[data-fw-operation-next]';}else if(b.hasAttribute('data-fw-next'))state.next();else if(b.hasAttribute('data-fw-press')){if(state.editing)state.key(state.editing.focus);else acted(state.activate());}else if(b.hasAttribute('data-fw-turn')){state.rotate(Number(b.dataset.fwTurn));focus=`[data-fw-turn="${b.dataset.fwTurn}"]`;}else if(b.hasAttribute('data-fw-back'))state.back();else if(b.hasAttribute('data-fw-reset'))state.resetPractice();else if(b.hasAttribute('data-fw-depth'))state.goto(Number(b.dataset.fwDepth));else if(b.hasAttribute('data-fw-enlarge')){enlarged=!enlarged;focus='[data-fw-enlarge]';}else return;after(focus,!wasOperating&&!!state.operation);
  });
- host.addEventListener('keydown',e=>{if(e.target.tagName!=='CANVAS')return;let handled=true;if(state.editing&&/^[0-9.]$/.test(e.key))state.key(e.key);else if(e.key==='ArrowUp'||e.key==='ArrowLeft')state.rotate(-1);else if(e.key==='ArrowDown'||e.key==='ArrowRight')state.rotate(1);else if(e.key==='Enter'||e.key===' '){if(state.editing)state.key(state.editing.focus);else acted(state.activate());}else if(e.key==='Escape')state.back();else if(state.editing&&e.key==='Backspace')state.key('backspace');else handled=false;if(handled){e.preventDefault();after('canvas');}});
+ host.addEventListener('keydown',e=>{
+  // Only plain keys operate the simulated knob. Leave browser shortcuts,
+  // composition and events already owned by another handler untouched.
+  if(e.target.tagName!=='CANVAS'||e.defaultPrevented||e.isComposing||e.keyCode===229||
+     e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  let handled=true;if(state.editing&&/^[0-9.]$/.test(e.key))state.key(e.key);else if(e.key==='ArrowUp'||e.key==='ArrowLeft')state.rotate(-1);else if(e.key==='ArrowDown'||e.key==='ArrowRight')state.rotate(1);else if(e.key==='Enter'||e.key===' '){if(state.editing)state.key(state.editing.focus);else acted(state.activate());}else if(e.key==='Escape')state.back();else if(state.editing&&e.key==='Backspace')state.key('backspace');else handled=false;if(handled){e.preventDefault();after('canvas');}});
  host.addEventListener('submit',e=>{if(!e.target.matches('.firmware-number'))return;e.preventDefault();state.editing.text=host.querySelector('[data-fw-number]').value;state.editing.special=false;state.editing.initial=false;state.key('ok');after('[data-fw-press]');});
  host.addEventListener('input',e=>{if(e.target.hasAttribute('data-fw-progress')&&state.operation){state.operation.setProgress(e.target.value);host.querySelector('[data-fw-progress-label]').textContent=state.operation.progress+'%';paintLCD(host.querySelector('canvas'));}});
- host.addEventListener('change',e=>{if(e.target.hasAttribute('data-fw-version')){version=e.target.value;reset();save();}else if(e.target.hasAttribute('data-fw-language')){displayLanguage=e.target.value;save();}else if(e.target.hasAttribute('data-fw-action')){action=e.target.value;reset();}else if(e.target.hasAttribute('data-fw-unload-profile')||e.target.hasAttribute('data-fw-coldpull-profile')){const active=!!state.operation;state[e.target.hasAttribute('data-fw-coldpull-profile')?'coldpullProfile':'unloadProfile']=e.target.value;if(active){state.operation=null;state.activate();}}else return;render();});
+ host.addEventListener('change',e=>{
+  // Rendering replaces the select. Keep keyboard navigation on that setting,
+  // without moving focus when a change was initiated elsewhere.
+  const setting=['data-fw-version','data-fw-language','data-fw-action','data-fw-unload-profile','data-fw-coldpull-profile'].find(key=>e.target.matches('select['+key+']'));
+  if(!setting)return;
+  const focused=e.target===document.activeElement;
+  if(setting==='data-fw-version'){version=e.target.value;reset();save();}
+  else if(setting==='data-fw-language'){displayLanguage=e.target.value;save();}
+  else if(setting==='data-fw-action'){action=e.target.value;reset();}
+  else{const active=!!state.operation;state[setting==='data-fw-coldpull-profile'?'coldpullProfile':'unloadProfile']=e.target.value;if(active){state.operation=null;state.activate();}}
+  after(focused?'['+setting+']':null);
+ });
  function refreshPreferences(){try{const p=JSON.parse(localStorage.getItem(KEY))||{};if(FIRMWARE_UI.versions[p.version]&&p.version!==version){version=p.version;if(action)reset();}if(['ja','en','cs','de'].includes(p.language))displayLanguage=p.language;}catch{}}
  return {update(task,step){refreshPreferences();const next=task.id+':'+task.steps.indexOf(step);actions=firmwareActions(task,step);if(next!==identity){identity=next;action=actions[0];if(action)reset();}render();},refresh(){refreshPreferences();render();},get available(){return actions.length>0;}};
 }

@@ -3,6 +3,7 @@ const transient = new Set([408, 500, 502, 503, 504]);
 // Generated from the two assembly import maps. Match complete, versioned URLs.
 // Keeping this as text avoids allocating a module registry on the guide-only path.
 const staticGraph = `
+part-pick-gesture.js?v=pick-c4f683dc48f513
 assembly-director.js?v=20261118-223
 assembly-plan-compiled.js?v=20261116-173
 assembly-plan-runtime.js?v=20261118-214
@@ -380,11 +381,13 @@ anim-viewer-frame.js?v=guide-cc28ea382d85ae
 cad-surfaces.js?v=guide-dd9e098a8c973f
 surface-pool.js?v=guide-ceb523d1610a5b
 surface-transfer.js?v=guide-2c8c81011ccd75
-viewer.js?v=guide-9de9cefb333acd
-classic-idler-viewer.js?v=guide-dd9a5f7c0d0c4f
-gen2-dist/viewer.js?v=guide-eb5f8d146fe3bc
+viewer.js?v=guide-bc2fb1606b3b8f
+classic-idler-viewer.js?v=guide-f22abedae7aa60
+gen2-dist/viewer.js?v=guide-bac4e4b76a36e2
 gen2-dist/manual-reference.js?v=guide-156388721062cb
 gen2-dist/manual-reference.js?v=guide-224b0e04fe826a
+anim-viewer-frame.js?v=guide-2794f3b5c5cade
+gen2-dist/manual-reference.js?v=guide-7824d12ef5b121
 `;
 const networkImport = /Failed to fetch dynamically imported module|error loading dynamically imported module|Importing a module script failed|Failed to load module script/i;
 

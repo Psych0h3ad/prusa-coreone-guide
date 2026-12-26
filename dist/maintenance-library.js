@@ -7,12 +7,35 @@ import {LIBRARY_COPY,guideText,groupText,libraryCount,equipmentText} from './mai
 export {LIBRARY_COPY} from './maintenance-library-locales.js?v=20261113-125';
 import {ALERT_COPY} from './maintenance-alert-data.js?v=20261113-127';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const normalize=(s,language='ja')=>{const normalized=String(s).normalize('NFKC').toLocaleLowerCase(language);return language==='ja'?normalized:normalized.normalize('NFD').replace(/\p{M}/gu,'');};
+const normalize=(s,language='ja')=>{const normalized=String(s).normalize('NFKC').toLocaleLowerCase(language);return language==='ja'?normalized.replace(/[ァ-ヶ]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0x60)):normalized.normalize('NFD').replace(/\p{M}/gu,'');};
+// Use a pasted official reference only to look up a bundled guide, never as a link target.
+const sourceById=new Map(catalog.guides.map(guide=>[guide.id,guide]));
+function sourceReference(input){
+ const value=input.trim().normalize('NFKC');
+ if(sourceById.has(value))return sourceById.get(value);
+ if(!/^https:\/\//i.test(value))return null;
+ try{
+  const url=new URL(value);
+  if(url.origin!=='https://help.prusa3d.com'||url.username||url.password)return null;
+  const match=url.pathname.match(/^\/(?:[a-z]{2}\/)?(guide|article)\/[^/]+_(\d+)\/?$/);
+  const guide=match&&sourceById.get(match[2]);
+  return guide&&new URL(guide.url).pathname.startsWith('/'+match[1]+'/')?guide:null;
+ }catch{return null;}
+}
 export function findOfficialGuides({query='',group='all',extras=false,language='ja'}={}){
  const locale=['ja','en','cs','de'].includes(language)?language:'ja',words=normalize(query,locale).trim().split(/\s+/).filter(Boolean);
- return catalog.guides.filter(g=>{const translated=guideText(g,locale),original=`${g.title} ${g.search} ${g.equipment||''}`,haystack=locale==='ja'?original:`${original} ${translated.title} ${translated.note||''} ${translated.equipment||''}`;return(extras||!g.equipment)&&(group==='all'||g.group===group)&&words.every(word=>normalize(haystack,locale).includes(word));});
+ const source=sourceReference(String(query));
+ return catalog.guides.filter(g=>{
+  if((!extras&&g.equipment)||(group!=='all'&&g.group!==group))return false;
+  if(source)return g===source;
+  const translated=guideText(g,locale),original=`${g.title} ${g.search} ${g.equipment||''}`,haystack=locale==='ja'?original:`${original} ${translated.title} ${translated.note||''} ${translated.equipment||''}`;
+  return words.every(word=>normalize(haystack,locale).includes(word));
+ });
 }
 export function createMaintenanceLibrary({dialog,body,title,language,tasks,onTask,onAlert=()=>{}}){
+ // Only a selector opened from the library has a results list to return to.
+ let libraryReturn=null;
+ const backToResults=['検索結果に戻る','Back to results','Zpět na výsledky','Zurück zu den Ergebnissen'];
  let query='',group='all',extras=false,hotendSelector=false,hotendModel='core-one';
  const text=a=>a[({ja:0,en:1,cs:2,de:3})[language()]??0];
  function results(){
@@ -28,10 +51,10 @@ export function createMaintenanceLibrary({dialog,body,title,language,tasks,onTas
  function renderHotendSelector(){
   title.textContent=text(HOTEND_SELECTOR_COPY.title);
   dialog.setAttribute('aria-labelledby',title.id);
-  body.innerHTML=`<div class="maintenance-library" data-hotend-selector-panel><p class="library-intro">${esc(text(HOTEND_SELECTOR_COPY.intro))}</p><label class="library-group">${esc(text(HOTEND_SELECTOR_COPY.model))}<select data-hotend-model>${HOTEND_MODELS.map(m=>`<option value="${m.id}"${m.id===hotendModel?' selected':''}>${esc(text(m.label))}</option>`).join('')}</select></label><p class="library-note" data-hotend-compatibility>${esc(text(HOTEND_SELECTOR_COPY.compatibility))}</p><p class="library-note" data-hotend-warning>${esc(text(HOTEND_SELECTOR_COPY.warning))}</p><div data-hotend-selection></div><nav class="library-links"><a data-hotend-source href="${HOTEND_SELECTOR_SOURCE}" target="_blank" rel="noopener">${esc(text(HOTEND_SELECTOR_COPY.selectorSource))} ↗</a></nav><details><summary>${esc(text(HOTEND_SELECTOR_COPY.otherMethods))}</summary><nav class="library-links">${HOTEND_ALTERNATIVES.map(m=>`<a href="${esc(m.source)}" target="_blank" rel="noopener">${esc(text(m.label))} ↗</a>`).join('')}</nav></details></div>`;
+  body.innerHTML=`<div class="maintenance-library" data-hotend-selector-panel>${libraryReturn?`<nav class="library-links"><button type="button" data-library-back>${esc(text(backToResults))}</button></nav>`:''}<p class="library-intro">${esc(text(HOTEND_SELECTOR_COPY.intro))}</p><label class="library-group">${esc(text(HOTEND_SELECTOR_COPY.model))}<select data-hotend-model>${HOTEND_MODELS.map(m=>`<option value="${m.id}"${m.id===hotendModel?' selected':''}>${esc(text(m.label))}</option>`).join('')}</select></label><p class="library-note" data-hotend-compatibility>${esc(text(HOTEND_SELECTOR_COPY.compatibility))}</p><p class="library-note" data-hotend-warning>${esc(text(HOTEND_SELECTOR_COPY.warning))}</p><div data-hotend-selection></div><nav class="library-links"><a data-hotend-source href="${HOTEND_SELECTOR_SOURCE}" target="_blank" rel="noopener">${esc(text(HOTEND_SELECTOR_COPY.selectorSource))} ↗</a></nav><details><summary>${esc(text(HOTEND_SELECTOR_COPY.otherMethods))}</summary><nav class="library-links">${HOTEND_ALTERNATIVES.map(m=>`<a href="${esc(m.source)}" target="_blank" rel="noopener">${esc(text(m.label))} ↗</a>`).join('')}</nav></details></div>`;
   hotendSelection();
  }
- function openHotendSelector(){hotendSelector=true;dialog.dataset.mode='library';render();if(!dialog.open)dialog.showModal();body.scrollTop=0;body.querySelector('[data-hotend-model]').focus({preventScroll:true});}
+ function openHotendSelector(fromLibrary=false){libraryReturn=fromLibrary?{scroll:dialog.scrollTop,bodyScroll:body.scrollTop}:null;hotendSelector=true;dialog.dataset.mode='library';render();if(!dialog.open)dialog.showModal();dialog.scrollTop=0;body.scrollTop=0;body.querySelector('[data-hotend-model]').focus({preventScroll:true});}
  function render(){
   if(dialog.dataset.mode!=='library')return;
   if(hotendSelector){renderHotendSelector();return;}
@@ -50,11 +73,22 @@ export function createMaintenanceLibrary({dialog,body,title,language,tasks,onTas
   if(dialog.dataset.mode!=='library')return;
   const b=e.target.closest('button');if(!b)return;
   if(b.hasAttribute('data-library-alert')){onAlert(b.dataset.libraryAlert);return;}
-  if(b.hasAttribute('data-library-hotend-selector')){openHotendSelector();return;}
+  if(b.hasAttribute('data-library-hotend-selector')){openHotendSelector(true);return;}
+  if(hotendSelector&&libraryReturn&&b.hasAttribute('data-library-back')){
+   const {scroll,bodyScroll}=libraryReturn;libraryReturn=null;hotendSelector=false;render();
+   dialog.scrollTop=scroll;body.scrollTop=bodyScroll;
+   (body.querySelector('[data-library-hotend-selector]')??body.querySelector('[data-library-query]')).focus({preventScroll:true});return;
+  }
   if(hotendSelector){if(b.hasAttribute('data-hotend-start')&&hotendModel==='core-one'&&catalog.guides.find(g=>g.id==='768975').tasks?.includes('hotend')){dialog.close();onTask('hotend');}return;}
-  if(b.hasAttribute('data-library-extras')){extras=true;body.querySelector('[data-library-include-extras]').checked=true;results();}
+  if(b.hasAttribute('data-library-extras')){
+   const toggle=body.querySelector('[data-library-include-extras]'), restoreFocus=document.activeElement===b;
+   extras=true;toggle.checked=true;results();
+   // The empty-state action is gone; Tab from the filter proceeds to the new results.
+   if(restoreFocus)toggle.focus({preventScroll:true});
+   return;
+  }
   const id=b.dataset.libraryTask;
   if(id&&findOfficialGuides({query,group,extras,language:language()}).some(g=>g.tasks?.includes(id))){dialog.close();onTask(id);}
  });
- return {open(){hotendSelector=false;dialog.dataset.mode='library';render();if(!dialog.open)dialog.showModal();body.scrollTop=0;body.querySelector('h2').focus({preventScroll:true});},openHotendSelector,render};
+ return {open(){libraryReturn=null;hotendSelector=false;dialog.dataset.mode='library';render();if(!dialog.open)dialog.showModal();body.scrollTop=0;body.querySelector('h2').focus({preventScroll:true});},openHotendSelector,render};
 }

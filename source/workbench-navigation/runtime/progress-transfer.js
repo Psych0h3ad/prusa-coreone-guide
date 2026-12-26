@@ -83,7 +83,9 @@ const labels = {
     wrongGuide: '別のガイドのファイルです。機種と組み立て・アップグレードの区分を確認してください。',
     outdated: '確認項目がすべて変更されています。現在の進捗は変更しません。',
     skipped: '確認項目が変わったため、次の件数の手順を未確認に戻します：',
+    resetStorage: 'リセット内容を保存できませんでした。ブラウザーの空き容量や保存設定を確認して、もう一度リセットしてください。',
     resetConflict: 'リセットしませんでした。別のタブでの変更やブラウザーの保存設定を確認してから、この画面を開き直してください。',
+    retryStorage: 'ブラウザーに保存できませんでした。空き容量や保存設定を確認してから、もう一度「この進捗に置き換える」を押してください。',
     conflict: '復元できませんでした。別タブの変更やブラウザーの保存設定を確認して、開き直してください。'
   },
   en: {
@@ -101,7 +103,9 @@ const labels = {
     wrongGuide: 'This file belongs to a different guide. Check the model and whether this is assembly or an upgrade.',
     outdated: 'All saved checks have changed. Current progress is unchanged.',
     skipped: 'Steps to check again because the checklist changed: ',
+    resetStorage: 'The reset could not be saved. Check available storage or browser permissions, then try the reset again.',
     resetConflict: 'Nothing was reset. Check for changes in another tab or blocked storage, then reopen this dialog.',
+    retryStorage: 'The browser could not save this progress. Check available storage or permissions, then choose Replace progress again.',
     conflict: 'Could not restore. Check for changes in another tab or blocked storage, then reopen this dialog.'
   },
   cs: {
@@ -119,7 +123,9 @@ const labels = {
     wrongGuide: 'Soubor patří k jinému návodu. Zkontrolujte model a zda jde o sestavení, nebo upgrade.',
     outdated: 'Všechny uložené kontroly se změnily. Aktuální postup zůstává beze změny.',
     skipped: 'Počet kroků k nové kontrole kvůli změně seznamu: ',
+    resetStorage: 'Změny se nepodařilo uložit. Zkontrolujte volné místo nebo oprávnění prohlížeče a zkuste vymazání postupu znovu.',
     resetConflict: 'Postup nebyl vymazán. Zkontrolujte změny na jiné kartě a nastavení úložiště a znovu otevřete toto okno.',
+    retryStorage: 'Prohlížeč nemohl uložit postup. Zkontrolujte volné místo nebo oprávnění a znovu zvolte „Nahradit postup“.',
     conflict: 'Obnovení se nezdařilo. Zkontrolujte změny na jiné kartě a nastavení úložiště a znovu otevřete toto okno.'
   },
   de: {
@@ -137,7 +143,9 @@ const labels = {
     wrongGuide: 'Diese Datei gehört zu einer anderen Anleitung. Prüfe das Modell und ob es sich um Montage oder Upgrade handelt.',
     outdated: 'Alle gespeicherten Prüfpunkte wurden geändert. Der aktuelle Stand bleibt erhalten.',
     skipped: 'Anzahl der Schritte, die wegen geänderter Prüfpunkte erneut zu prüfen sind: ',
+    resetStorage: 'Das Zurücksetzen konnte nicht gespeichert werden. Prüfe den freien Speicherplatz oder die Browserberechtigungen und versuche es erneut.',
     resetConflict: 'Der Fortschritt wurde nicht zurückgesetzt. Prüfe Änderungen in anderen Tabs und die Speichereinstellungen und öffne den Dialog erneut.',
+    retryStorage: 'Der Browser konnte den Fortschritt nicht speichern. Prüfe Speicherkapazität oder Berechtigungen und wähle erneut „Fortschritt ersetzen“.',
     conflict: 'Laden fehlgeschlagen. Prüfe Änderungen in anderen Tabs und die Speichereinstellungen und öffne den Dialog erneut.'
   }
 };
@@ -225,9 +233,9 @@ const checklistStyle = `
 }
 `;
 
-function openChecklist(book, local, w, root) {
-  const dialog = root.closest('dialog'), groups = pendingChapters(book, local);
-  const total = groups.reduce((sum, group) => sum + group.rows.length, 0);
+function openChecklist(book, readLocal, w, root) {
+  const dialog = root.closest('dialog');
+  let groups, total, signature;
   const panel = document.createElement('section');
   panel.id = 'progress-checklist';
   panel.dataset.noTranslate = '';
@@ -246,13 +254,40 @@ function openChecklist(book, local, w, root) {
   dialog.setAttribute('aria-labelledby', 'pending-heading');
   const find = selector => panel.querySelector(selector);
   const picker = find('select'), list = find('[data-groups]'), back = find('[data-back]');
-  const handle = book.steps.some(s => s.chooseVariant) ? w[local.variant] : '';
-  find('[data-guide]').textContent = [book.title, handle].filter(Boolean).join(' · ');
-  picker.add(new Option(w.all + ' (' + total + ')', 'all'));
-  for (const group of groups) picker.add(new Option(group.title + ' (' + group.rows.length + ')', group.chapter));
-  const current = book.steps[local.index].chapter;
-  if (groups.length) picker.value = String((groups.find(group => group.chapter >= current) || groups[0]).chapter);
-  else picker.hidden = find('[data-print]').hidden = find('[data-hint]').hidden = true;
+  // The checklist is a read-only view. A peer may check off a row after
+  // this dialog opens; both what the reader sees and what prints must agree.
+  const events = new AbortController();
+  function refresh() {
+    if (!panel.isConnected || !dialog.open) { events.abort(); return; }
+    const local = readLocal();
+    const next = JSON.stringify([local.variant, local.done, local.checks]);
+    if (next === signature) return;
+    signature = next;
+    const oldSelection = picker.value, oldChapter = groups?.find(g => String(g.chapter) === oldSelection);
+    const active = document.activeElement, href = list.contains(active) ? active.getAttribute('href') : null;
+    const scroll = dialog.scrollTop;
+    groups = pendingChapters(book, local);
+    total = groups.reduce((sum, group) => sum + group.rows.length, 0);
+    const handle = book.steps.some(s => s.chooseVariant) ? w[local.variant] : '';
+    find('[data-guide]').textContent = [book.title, handle].filter(Boolean).join(' · ');
+    // Keep a selected chapter when its last row is checked. Its zero-count
+    // option and printed heading must not silently become another chapter.
+    if (oldChapter && !groups.some(g => g.chapter === oldChapter.chapter)) {
+      groups.push({chapter:oldChapter.chapter, title:oldChapter.title, rows:[]});
+      groups.sort((a,b) => a.chapter - b.chapter);
+    }
+    picker.replaceChildren(new Option(w.all + ' (' + total + ')', 'all'));
+    for (const group of groups) picker.add(new Option(group.title + ' (' + group.rows.length + ')', group.chapter));
+    const current = book.steps[local.index].chapter;
+    picker.value = oldSelection || String((groups.find(g => g.chapter >= current) || groups[0])?.chapter ?? 'all');
+    picker.hidden = find('[data-print]').hidden = find('[data-hint]').hidden = total === 0;
+    render();
+    if (href) {
+      const same = [...list.querySelectorAll('a')].find(a => a.getAttribute('href') === href);
+      (same || (total ? picker : back)).focus({preventScroll:true});
+    } else if (!total && (active === picker || active === find('[data-print]'))) back.focus({preventScroll:true});
+    dialog.scrollTop = scroll;
+  }
 
   function append(parent, tag, text) {
     const node = document.createElement(tag);
@@ -262,9 +297,9 @@ function openChecklist(book, local, w, root) {
   }
 
   function render() {
-    const selected = groups.filter(group => picker.value === 'all' || group.chapter === Number(picker.value));
+    const selected = groups.filter(group => picker.value === 'all' ? group.rows.length : group.chapter === Number(picker.value));
     const count = selected.reduce((sum, group) => sum + group.rows.length, 0);
-    find('[role=status]').textContent = count ? w.count(count, total) : w.complete;
+    find('[role=status]').textContent = total ? w.count(count, total) : w.complete;
     list.replaceChildren();
     for (const group of selected) {
       append(list, 'h3', group.title);
@@ -286,20 +321,48 @@ function openChecklist(book, local, w, root) {
   }
   picker.onchange = render;
   back.onclick = () => {
+    events.abort();
     panel.remove();
     root.hidden = false;
     dialog.setAttribute('aria-labelledby', 'modal-heading');
     dialog.scrollTop = 0;
     root.querySelector('[data-pending]').focus();
   };
-  find('[data-print]').onclick = () => window.print();
-  render();
+  const options = {signal: events.signal};
+  window.addEventListener('storage', event => {
+    if (event.key === null || event.key.startsWith('prusa-assembly-lab-')) refresh();
+  }, options);
+  window.addEventListener('beforeprint', refresh, options);
+  dialog.addEventListener('close', () => events.abort(), {...options, once:true});
+  find('[data-print]').onclick = () => { refresh(); if (total) window.print(); };
+  refresh();
   (groups.length ? picker : back).focus({preventScroll:true});
+}
+
+// When a breakpoint hides a dialog's opener, return keyboard users to the
+// corresponding navigation control. A completed action owns its own focus.
+function returnOnDismiss(content, opener, alternate) {
+  const dialog = content.closest('dialog');
+  function recover() {
+    if (!content.isConnected || dialog.open || opener?.getClientRects().length) return;
+    const active = document.activeElement;
+    // Chrome can still report the hidden dialog control during the close event.
+    if ((active === document.body || dialog.contains(active)) && alternate?.getClientRects().length)
+      alternate.focus({preventScroll: true});
+  }
+  dialog.addEventListener('close', recover, {once: true});
+  return () => dialog.removeEventListener('close', recover);
 }
 
 export function createProgressTransfer({flows, language, icon, modal, read, commit, toast}) {
   const words = () => labels[language()] || labels.ja;
-  function open() {
+  function showCurrent(node, book, local, w) {
+    const text = w.current + ': ' + summary(book, local, w);
+    if (node.textContent !== text) node.textContent = text;
+  }
+  function open(event) {
+    // The compact launcher lives inside the chapter picker, not in the sidebar.
+    const fromSidebar = event.currentTarget === sidebar;
     const transfer = read(), {state} = transfer, flow = state.flow;
     const book = flows[flow], local = state[flow], w = words();
     modal(`<section data-no-translate id="progress-transfer">
@@ -318,6 +381,7 @@ export function createProgressTransfer({flows, language, icon, modal, read, comm
         <strong data-incoming></strong>
         <p class="modal-intro" data-skipped></p>
         <p class="modal-intro tip">${w.caution}</p>
+        <p class="modal-intro" data-retry-storage role="status" hidden></p>
         <div class="reset-dialog-actions">
           <button type="button" class="subtle-button" data-close-modal>${w.cancel}</button>
           <button type="button" class="primary-button" data-restore>${w.replace}</button>
@@ -325,16 +389,27 @@ export function createProgressTransfer({flows, language, icon, modal, read, comm
       </section>
     </section>`);
     const root = document.getElementById('progress-transfer'), dialog = root.closest('dialog');
+    const compactLauncher = document.getElementById('mobile-chapters');
+    const stopFocusReturn = returnOnDismiss(root, fromSidebar ? sidebar : compactLauncher,
+      fromSidebar ? compactLauncher : sidebar);
     const find = selector => root.querySelector(selector);
-    const input = find('input'), confirm = find('[data-confirm]'), status = find('[role=status]');
+    const input = find('input'), confirm = find('[data-confirm]'), status = find('[role=status]:not([data-retry-storage])');
     const save = find('[data-download]'), choose = find('[data-choose]'), restore = find('[data-restore]');
+    const retryStorage = find('[data-retry-storage]');
     find('[data-book]').textContent = book.title;
-    find('[data-current]').textContent = w.current + ': ' + summary(book, local, w);
+    showCurrent(find('[data-current]'), book, local, w);
     dialog.scrollTop = 0;
     save.focus({preventScroll: true});
-    save.onclick = () => download(book, flow, local);
+    // Another tab may have saved since this dialog opened. Read at the
+    // point of export without rebasing the original restore confirmation.
+    const currentOutput = () => {
+      const value = read().state[flow];
+      showCurrent(find('[data-current]'), book, value, w);
+      return value;
+    };
+    save.onclick = () => download(book, flow, currentOutput());
     choose.onclick = () => input.click();
-    find('[data-pending]').onclick = () => openChecklist(book, local, w, root);
+    find('[data-pending]').onclick = () => openChecklist(book, currentOutput, w, root);
     let request = 0;
     input.onchange = async () => {
       const file = input.files[0];
@@ -343,6 +418,8 @@ export function createProgressTransfer({flows, language, icon, modal, read, comm
       const id = ++request;
       const active = () => root.isConnected && dialog.open && id === request;
       status.textContent = '';
+      retryStorage.hidden = true;
+      retryStorage.textContent = '';
       confirm.hidden = true;
       restore.onclick = null;
       try {
@@ -352,12 +429,18 @@ export function createProgressTransfer({flows, language, icon, modal, read, comm
         find('[data-incoming]').textContent = w.incoming + ': ' + summary(book, incoming.local, w);
         find('[data-skipped]').textContent = incoming.skipped ? w.skipped + incoming.skipped : '';
         confirm.hidden = false;
-        // Never put initial focus on a destructive action.
-        find('[data-close-modal]').focus();
+        // A slow read must not redirect the next keystroke after the user moves on.
+        if (document.activeElement === choose) find('[data-close-modal]').focus();
         restore.onclick = () => {
           if (!active()) return;
-          if (commit(transfer, incoming.local)) toast(w.restored);
-          else {
+          const outcome = commit(transfer, incoming.local);
+          if (outcome === true) { stopFocusReturn(); toast(w.restored); }
+          else if (outcome === 'storage') {
+            // Keep the file and the original checked-against snapshot. A
+            // later click still rejects any save made by another tab.
+            retryStorage.hidden = false;
+            retryStorage.textContent = w.retryStorage;
+          } else {
             confirm.hidden = true;
             status.textContent = w.conflict;
             choose.focus();
@@ -392,6 +475,11 @@ export function createProgressTransfer({flows, language, icon, modal, read, comm
       sidebar.lastElementChild.textContent = words().action;
       sidebar.title = words().title + ' / ' + words().pending;
     },
+    refreshSummary(flow, local) {
+      // Display the live peer value without changing the snapshot used to restore.
+      const node = document.querySelector('dialog[open] #progress-transfer:not([hidden]) [data-current]');
+      if (node) showCurrent(node, flows[flow], local, words());
+    },
     bindReset(confirm, onSuccess) {
       // Reset is also a replacement. Only erase the snapshot shown when
       // this dialog opened, never edits another tab saved in the meantime.
@@ -402,10 +490,16 @@ export function createProgressTransfer({flows, language, icon, modal, read, comm
       status.setAttribute('role', 'status');
       status.textContent = w.current + ': ' + summary(flows[flow], local, w);
       confirm.parentElement.before(status);
+      const stopFocusReturn = returnOnDismiss(confirm, reset, document.getElementById('mobile-chapters'));
       confirm.onclick = () => {
         if (!confirm.closest('dialog[open]')) return;
-        if (commit(view, {...local, index: 0, done: [], checks: {}})) {
+        const outcome = commit(view, {...local, index: 0, done: [], checks: {}});
+        if (outcome === true) {
+          stopFocusReturn();
           onSuccess();
+        } else if (outcome === 'storage') {
+          // Retry only on another explicit confirmation, against the same snapshot.
+          status.textContent = w.resetStorage;
         } else {
           status.textContent = w.resetConflict;
           confirm.disabled = true;

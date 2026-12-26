@@ -43,8 +43,8 @@
     },
     {
       "path": "dist/app.js",
-      "bytes": 60681,
-      "sha256": "a690fabe58c385059baa80006eb67979e31c89cd68704d2a69c1eb9e3c8c834e"
+      "bytes": 68383,
+      "sha256": "9affb2c9b0e23bead3f991bbddc3cde884b643455490aa7423b1ccd0c29aca19"
     },
     {
       "path": "dist/assembly-director.js",
@@ -4708,14 +4708,14 @@
     {
       "path": "dist/classic-idler-viewer-loader.js",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
-      "bytes": 16717,
-      "sha256": "f3d737c92286da86ee9af9ce0920a8da2a93b6fc3a6d6eee630da1782bf60c0e"
+      "bytes": 16857,
+      "sha256": "df4c1707e66882019422bd7d795abef28d4ed3e7ecacd9d8728ffb118bbf838e"
     },
     {
       "path": "dist/classic-idler-viewer.js",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
-      "bytes": 76728,
-      "sha256": "dd9a5f7c0d0c4fec2e3311ad640f7ca52f063667ba6f8cf37f1c950f6e4c4d80"
+      "bytes": 76142,
+      "sha256": "f22abedae7aa60b10355b2d32e8e58c8e6d49a1ee281176a4474465fae8d669e"
     },
     {
       "path": "dist/classic-idler-words.js",
@@ -4813,13 +4813,13 @@
     },
     {
       "path": "dist/credits.html",
-      "bytes": 105448,
-      "sha256": "5b6967c07acee6ed5aad83f40e228661ab96a30da34b2728cefe7e5736dde6b1"
+      "bytes": 102050,
+      "sha256": "d6ae8a13af988af7a312d40fb9836a0d79bb3f5b1d38063ce67fe430f64d95ba"
     },
     {
       "path": "dist/credits.js",
-      "bytes": 26748,
-      "sha256": "65c47f1964219e27e5a0cc7a66a3f4c0bac359c3305e523cd8c71762ee026041"
+      "bytes": 28797,
+      "sha256": "52f2ca26ba9fbff95cd1466cffb3ef75d00eb4f91648fdee0943d39d010cdb34"
     },
     {
       "path": "dist/data.js",
@@ -4835,8 +4835,8 @@
     },
     {
       "path": "dist/diagnostic-guide.js",
-      "bytes": 5921,
-      "sha256": "d9cb2d64a67d8ff3b9ca094935bdbcd8f1da8a6acf749e102bcb18e015656e80",
+      "bytes": 10142,
+      "sha256": "1242b6c3d823cfbd9c00d9c9d2d2bc4936985d2d9b94edcf95b7cf81322b4204",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -4920,8 +4920,8 @@
     },
     {
       "path": "dist/edition-selector.js",
-      "bytes": 2934,
-      "sha256": "69b873ad679b2d59a55e3cbd5f5358609111ee60c7419d0bf8d90ce49e938994"
+      "bytes": 3586,
+      "sha256": "9ed740498f70434c78247898af4a2395dd0d1bb2fd0dfa8ec88da80de4a86316"
     },
     {
       "path": "dist/electronics-tie-view.js",
@@ -5203,8 +5203,8 @@
     },
     {
       "path": "dist/firmware-display-viewer.js",
-      "bytes": 3845,
-      "sha256": "14d570401ee4c16666fb615b5e264de1014f7e2821f6b2d7f6ddfd6cfb06b5ae",
+      "bytes": 3962,
+      "sha256": "0463f086de031d745d75ae08ae141fef92c0d2f0375ab185bb1b4f98eb509541",
       "noticeScope": "SPDX:GPL-3.0-only"
     },
     {
@@ -5269,8 +5269,8 @@
     },
     {
       "path": "dist/firmware-navigation.js",
-      "bytes": 17924,
-      "sha256": "f76af779c28b1b1167faaff435049f3a71b2b822f0b07e0b820d98327e80f85d",
+      "bytes": 18443,
+      "sha256": "fd8508c98f32cfdce2f90cf90784dc57da10aee763ed69a6cfb64c0c6a667955",
       "noticeScope": "SPDX:GPL-3.0-only"
     },
     {
@@ -5316,8 +5316,8 @@
     },
     {
       "path": "dist/gen2-dist/app.js",
-      "bytes": 62682,
-      "sha256": "172eca2dc50dbdc65f1b321ca8e96dcf080c89bdf4d1d0d9d663304191a03ab3"
+      "bytes": 69464,
+      "sha256": "cdee7c6b666746da66ab9c134412e759aa2d70996adfae425af3817caac84326"
     },
     {
       "path": "dist/gen2-dist/assembly-director.js",
@@ -5406,8 +5406,8 @@
     },
     {
       "path": "dist/gen2-dist/i18n.js",
-      "bytes": 9912,
-      "sha256": "0f2bd80a7acca44f77644bdf3a4f24b1fc2dc562c4d2b233c91a9f311307b7e2"
+      "bytes": 10056,
+      "sha256": "128a770af6510b172a226b7379d7024ed8590078a2cbcad42e5473b2284452bc"
     },
     {
       "path": "dist/gen2-dist/linear-rail-data.js",
@@ -5441,8 +5441,8 @@
     },
     {
       "path": "dist/gen2-dist/manual-reference.js",
-      "bytes": 21591,
-      "sha256": "224b0e04fe826a3839bec3cae26dd3093ff3aa7e01e276df4a5e6b6cf74e07c3"
+      "bytes": 23124,
+      "sha256": "7824d12ef5b1216a8bd12406e282cee4c5f81c3f8d08ea3cf431821bf27014e3"
     },
     {
       "path": "dist/gen2-dist/mobile.css",
@@ -5561,8 +5561,8 @@
     },
     {
       "path": "dist/gen2-dist/viewer.js",
-      "bytes": 84252,
-      "sha256": "eb5f8d146fe3bcadbef6f4b70ce3c1d5502631e8308a8dc4c545eee7e68cc6bc"
+      "bytes": 83667,
+      "sha256": "bac4e4b76a36e24943523e15339189e667faac226b3567260c1b0ab2aad27622"
     },
     {
       "path": "dist/gen2-dist/work-detail.js",
@@ -5636,8 +5636,8 @@
     },
     {
       "path": "dist/gen2.html",
-      "bytes": 282114,
-      "sha256": "add9c2d304b68db11a90b783f94cbf137c90c9e6b8bdb3f00ef7eda899ce158d"
+      "bytes": 284057,
+      "sha256": "03cf6cbfbd028f22343dc4db85659a5057a059b9525714a4e5337fa578172495"
     },
     {
       "path": "dist/gen2/base-programs.js",
@@ -5669,8 +5669,8 @@
     },
     {
       "path": "dist/gen2/community-reading.js",
-      "bytes": 1363,
-      "sha256": "95fc2f76dab418350b74c2931556a4ac3f53b371840308c202f83b8ff87d3fda"
+      "bytes": 1405,
+      "sha256": "75a8ef3fa1ea09a81148dc90ae793ec142604030183f4dc68fb5f5eb5b31b9a0"
     },
     {
       "path": "dist/gen2/core-bed-programs.js",
@@ -5859,8 +5859,8 @@
     },
     {
       "path": "dist/gen2/localization.js",
-      "bytes": 1710,
-      "sha256": "740154e8b02cceee3617463c5a8525ca5ac87c0c59c67526564ad15a6d907b1b"
+      "bytes": 1660,
+      "sha256": "ae3c07ed533c773a83a4aef6808d4d4a9789db929530d0eb785552500a6a5ba5"
     },
     {
       "path": "dist/gen2/lower-profile.js",
@@ -5920,7 +5920,7 @@
     {
       "path": "dist/gen2/public-integrity.js",
       "bytes": 262,
-      "sha256": "af728c4e757deccdeddb80c6f5a2323eee8ff45bdedbb1fa7a2384dda9f2ce5f"
+      "sha256": "bc43def1ff11a69c55f1bea5ddc1ddce25924a6db91b0ecf933e0389651121b7"
     },
     {
       "path": "dist/gen2/public-primary.js",
@@ -6305,37 +6305,37 @@
     {
       "path": "dist/guide-access.css",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
-      "bytes": 12432,
-      "sha256": "104bd0f18215b8fab8d4ae6a4bbeecf598475a0ab25b8cb454df56d267ee0eac"
+      "bytes": 15308,
+      "sha256": "09cbb925ca99e391525193906e233d2ad0a1d012866a422f943d7cb7350dd0cd"
     },
     {
       "path": "dist/guide-access.js",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
-      "bytes": 15984,
-      "sha256": "825ffdb95217dd117434edaf3afc61b30470ee690ebcefad04324f508708b838"
+      "bytes": 26529,
+      "sha256": "4db7b3bcf523a74eab9023d8dbc5da74f0e9f43acde7e209a2b0b3da5bc85583"
     },
     {
       "path": "dist/guide-directory.css",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
-      "bytes": 9056,
-      "sha256": "e9d6bd8ff44ac8ba24dceb32b689699a07142debfbb53addc37515dffce09685"
+      "bytes": 9764,
+      "sha256": "8ee361f4d9e9185d2896e308e7f4606883d939feeeb505c2141eb051aadbb504"
     },
     {
       "path": "dist/guide-directory.js",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
-      "bytes": 7054,
-      "sha256": "58350ac8fb049697cc3ac2309654a8c1babc09ac405568f0e8f894789b03cd58"
+      "bytes": 9768,
+      "sha256": "efd187a34987d66311a253e9319f34fa671f931edcf0c3bf679de385c413eac0"
     },
     {
       "path": "dist/guide-startup.js",
-      "bytes": 5595,
-      "sha256": "b919751b339689ca287a19413f3db8b9d63fa645d4927f0728190200a078f0f7"
+      "bytes": 5987,
+      "sha256": "5ff9917a1cfd7c6be44c976d8b6fc539dcf5a530cd0d862f446ef512a34a72bb"
     },
     {
       "path": "dist/guides.html",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
-      "bytes": 5167,
-      "sha256": "4b84ed927133ca32d5da8df5b676c6febbedad50fed188ba970f791fbcbb9d31"
+      "bytes": 6312,
+      "sha256": "6c0519e7a8d084df32c3687446e1976c21a91be1f7c544ded2706db52bd6c091"
     },
     {
       "path": "dist/hall-sensor-layout.js",
@@ -6552,8 +6552,8 @@
     },
     {
       "path": "dist/i18n.js",
-      "bytes": 9586,
-      "sha256": "e1054eadb093168b0d9cf6dcf77429f10886de1499f800a94d50cac1d08fedaf"
+      "bytes": 9654,
+      "sha256": "d015257d6919310cf3b010655bc7369f1c1a5224d5d95b3d80c1ed3f6e962aa3"
     },
     {
       "path": "dist/icons.js",
@@ -6575,13 +6575,13 @@
     },
     {
       "path": "dist/index.html",
-      "bytes": 74326,
-      "sha256": "f0f20c23f13bdb54e0d1f04ce38b3239e795a557f871e370716325a82c9572a7"
+      "bytes": 75624,
+      "sha256": "8a37013e949af0d0b2aa0af7394453942c15cb8064b12022ba64cb9ecea43582"
     },
     {
       "path": "dist/initial-setup-data.js",
-      "bytes": 41747,
-      "sha256": "90189223d115ebc2a3cf61501b2e1104d00d35d9a5b4366401ad63de98d51bf5",
+      "bytes": 43440,
+      "sha256": "ce3ce32d00cf431ca4c318e5117c0b2e053f6ce85963f5358c86c54394c26a63",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -6830,61 +6830,61 @@
     },
     {
       "path": "dist/locales/gen2-community-cs.json",
-      "bytes": 209062,
-      "sha256": "53c9f466c8d1dd81c60c1a3d1de3c68aa2015eb98ab950c4e1a25343ed69125c"
+      "bytes": 209325,
+      "sha256": "90729e49875b38204c4655a1c6f91842ed9a8ab22e43c49e819d21fc931e66f9"
     },
     {
       "path": "dist/locales/gen2-community-de.json",
-      "bytes": 220962,
-      "sha256": "21fdd56839ca2420f3a61d4e0a8b6f9de22f52b60591759057e216bd76ec57bc"
+      "bytes": 221256,
+      "sha256": "c84c9a55be109044dcd39c2f442a51f2e7b589eb94a4b5b17379020d5fef72fa"
     },
     {
       "path": "dist/locales/gen2-community-en.json",
-      "bytes": 202610,
-      "sha256": "705b8d2c577220278a4587888cb02b38d228addb9d45de0f4e6791a56d51116f"
+      "bytes": 202812,
+      "sha256": "f4b679ffa8926f51a68239ac853305bb14df8c92f1f1c8f5086808e25aae3e6c"
     },
     {
       "path": "dist/locales/gen2-community-ja.json",
-      "bytes": 227587,
-      "sha256": "77c16966a180015d5bd8bfcd65ce29a9fcbf841d707be414d85d87fa53319d33"
+      "bytes": 227947,
+      "sha256": "b5c1a6342bf6346a51612a41c49e8a9c37c4467ace28fa4587a3dec6fc997b9d"
     },
     {
       "path": "dist/locales/manual-cs.json",
-      "bytes": 80112,
-      "sha256": "a1277e6d6d1e992e1a8c1d287b576c4b8fdb99af990667d9da681f208cc3b62c",
+      "bytes": 80290,
+      "sha256": "4d79b439bf3740dd386e794092f2cdec78717a9103497ac8a1d77425b6872663",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
       "path": "dist/locales/manual-de.json",
-      "bytes": 79528,
-      "sha256": "d101d5680944c6bf294119c069f385643b3cd9c5ce3747bec508764a25252468",
+      "bytes": 79935,
+      "sha256": "48a7f779e5ed9fc6137c704c5e8068616a2e7fb86ea5dae245a8e8707e4f785b",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
       "path": "dist/locales/manual-en.json",
-      "bytes": 74030,
-      "sha256": "dc9d04755614612a7300f65370f38897639ea6af12ce79bbfde4535834e7c3b6",
+      "bytes": 74386,
+      "sha256": "56dc6415845e24ae0889ae14ca26b9ac246ae72e043fc8a37a72fe92e5f4c997",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
       "path": "dist/locales/messages.json",
-      "bytes": 1054717,
-      "sha256": "df59abe8318d3c4154ec94d76e195cd7e9cb3c8615773dc9624f723f835c7ae8"
+      "bytes": 1058375,
+      "sha256": "e3572f67ea29766debd0fe9d4e42695b51f6abdd839407b8f94b862ce317e6bd"
     },
     {
       "path": "dist/locales/original2251-authored-cs.json",
-      "bytes": 300301,
-      "sha256": "d0f530e5751d478a61f6c5b4ca343ace4425011044fd61f9ebe9ce8fe8b54dac"
+      "bytes": 300334,
+      "sha256": "c167f736be8ae4e187843addb2a89f323e6931325a8173ab56ce4688f7eae9d8"
     },
     {
       "path": "dist/locales/original2251-authored-de.json",
-      "bytes": 307404,
-      "sha256": "1ced9f6df29ab1b2825c722c718e361303bc96abb969b7b7d07b74c4bb428522"
+      "bytes": 307442,
+      "sha256": "71a9f383b2a48a067378020c8f02b1fc68f47cb004bff966c876b5a22edd8fab"
     },
     {
       "path": "dist/locales/original2251-authored-en.json",
-      "bytes": 292928,
-      "sha256": "0e14163f04bc6e1692187bdb250e7d41d3089dd4e93d7d5b2c23ffe84cac686f"
+      "bytes": 292962,
+      "sha256": "ada8c131d20011cbe1bc5e7a63b07c41e53092f86d8b0894a4e64afa9e00d27e"
     },
     {
       "path": "dist/loveboard-connectors.js",
@@ -7109,8 +7109,8 @@
     },
     {
       "path": "dist/maintenance-alert-guide.js",
-      "bytes": 8116,
-      "sha256": "4cd2de00fd20446c5733578f5caa00051965c2827e9294cff2b68f44e4d61df0",
+      "bytes": 9397,
+      "sha256": "61c5681a1eb1f96a8845743b8413c024a704dfed0f8b0bf29065b7e789d14e1e",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -7174,8 +7174,8 @@
     },
     {
       "path": "dist/maintenance-library.js",
-      "bytes": 13592,
-      "sha256": "6ed90714df92aa833dedc077b67441abbc36b1dad8f4c0861e85f39f3026efd6",
+      "bytes": 15550,
+      "sha256": "13adad0cec52fc70bd640546ab9e5be51ef90d7418cdb3d0483f40ae3629b1b8",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -7191,8 +7191,8 @@
     },
     {
       "path": "dist/maintenance-reference.js",
-      "bytes": 2272,
-      "sha256": "f03bb9a01f11f8dd753a3e1cb953db14599812d8e0e02963c05c2aeb18e054e5"
+      "bytes": 2667,
+      "sha256": "f40fe67f979156f4f23ddcab1f1bfdb758a59fc02a688af9798b81b9f5f21ba7"
     },
     {
       "path": "dist/maintenance-share-catalog.js",
@@ -7211,8 +7211,8 @@
     },
     {
       "path": "dist/maintenance-step-share.js",
-      "bytes": 10158,
-      "sha256": "499a5f073d1b5f8873c168ff6d42da90a94babc523c87bc77466c6ca1e4640a9"
+      "bytes": 10207,
+      "sha256": "f5e9682fa220080f7fa043fc354c46e72754cee2207d9b1a1437f65c469d46f6"
     },
     {
       "path": "dist/maintenance.css",
@@ -7221,13 +7221,13 @@
     },
     {
       "path": "dist/maintenance.html",
-      "bytes": 67282,
-      "sha256": "a30f0d4c936215c885209dc7a081be16b39ef0d3f70db944b3d49f383277a5b8"
+      "bytes": 67796,
+      "sha256": "1e8fe6f54b4572310625608b088e6579efb703c678446966842cc87507b6c7a1"
     },
     {
       "path": "dist/maintenance.js",
-      "bytes": 44826,
-      "sha256": "11b68dcd4d6f833ef9fa9346d2006a0c25f95858cb417b2486e6e5b5ea407047",
+      "bytes": 50800,
+      "sha256": "358e4dcf74188e37b22a3e4e4bcb0f3ddd0e7c5e1099d5771946caa0b200e9e9",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -7250,8 +7250,8 @@
     },
     {
       "path": "dist/manual-reference.js",
-      "bytes": 16393,
-      "sha256": "2e689ff55413402c00606a5180d824a9783e57d9617884a90815c7c48ca0e40c"
+      "bytes": 19037,
+      "sha256": "8abc82cfda2f25f985d6c146ed6dd771591ae38409f3b3a9f3846e04f7e366f8"
     },
     {
       "path": "dist/micro-fit-plug.js",
@@ -7514,8 +7514,8 @@
     },
     {
       "path": "dist/original.html",
-      "bytes": 73582,
-      "sha256": "08c9dd8c6731950cf2c70a2e89e82fbc05cfb9efbea6e02813a959f5a80d0994"
+      "bytes": 74503,
+      "sha256": "da16d2ee9c5f3549f8115f29d98173f259542dcf445c05885b2329c882ef5f1a"
     },
     {
       "path": "dist/original/alignment.js",
@@ -7525,7 +7525,7 @@
     {
       "path": "dist/original/authored-languages.js",
       "bytes": 711,
-      "sha256": "0efc33f179e92f0444180845ba46be657e0fd7703ae7a59758a800250001c7a2"
+      "sha256": "0e922cc3b52cdeaed6e74bf0b4d2bcd4b15dffd6166f8343ae4d0b5fc7e3bfcc"
     },
     {
       "path": "dist/original/authored.js",
@@ -7625,14 +7625,14 @@
     {
       "path": "dist/progress-session.js",
       "noticeScope": "SPDX:MIT",
-      "bytes": 6603,
-      "sha256": "1de26966735d18fab10f3ba8e162c8e3efe1cb18d3253bbf104ed194de385c96"
+      "bytes": 8144,
+      "sha256": "b8f4fec89bfaa4618b70b1c367900c9d4d8235783c8ca53aff7f413f26685b5b"
     },
     {
       "path": "dist/progress-transfer.js",
       "noticeScope": "SPDX:MIT",
-      "bytes": 23906,
-      "sha256": "54acf8b363cc6e747bdc897bd43e2fa41c37656d08bd8c8a2547cce252205b5e"
+      "bytes": 29923,
+      "sha256": "db1dd72a49c45e8dbcf37bed353a8b2a8cac8e1c2e514eba9d30e8b4e8338dc7"
     },
     {
       "path": "dist/progress.js",
@@ -7960,8 +7960,8 @@
     {
       "noticeScope": "SPDX:MIT",
       "path": "dist/service-task-finder.js",
-      "bytes": 7036,
-      "sha256": "52650d491ab7b8ac8cbe01dd0622ed7b6e59c04a2d333cce1eba82f58daf147f"
+      "bytes": 8467,
+      "sha256": "42d2966dd11abd67354abe771402c44045d4fdd191911290dac393bb03cdc3bb"
     },
     {
       "path": "dist/service-wire-owner50.js",
@@ -8151,13 +8151,13 @@
     {
       "noticeScope": "SPDX:MIT",
       "path": "dist/step-finder.js",
-      "bytes": 17308,
-      "sha256": "4dc61b19ea4211e5e493e29e59b7989b573afec46c8d26cc6d7dcf805910e195"
+      "bytes": 26797,
+      "sha256": "d37b50f0f5cefdf37159f182b8a25cdc871c76ed7f43a9a3ef210d5034355671"
     },
     {
       "path": "dist/step-share-ui.js",
-      "bytes": 8714,
-      "sha256": "bbe3ad021f14f18d3d3bd168fcb31422b32d835d4dbd7b3f32bb3a4f47a413b9"
+      "bytes": 9978,
+      "sha256": "edec9d4cc0470a88dd7474589820b756dd574e168d1f91a730141292a9182cf8"
     },
     {
       "path": "dist/step-share.js",
@@ -8396,14 +8396,14 @@
     },
     {
       "path": "dist/viewer-loader.js",
-      "bytes": 16447,
-      "sha256": "62d3d13104ed670a549631f33b5294b7be9a2f4429c98de4eaaac6ef6b856a73",
+      "bytes": 16587,
+      "sha256": "f1cd8f4bf61ce41ded4255869bcbb20884e82f63ce5aeaf063a7abe6e101ebe6",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
       "path": "dist/viewer.js",
-      "bytes": 75355,
-      "sha256": "9de9cefb333acda3a57510e1ba127beac30bddf1bdb23d82760fde0535d67f02"
+      "bytes": 74769,
+      "sha256": "bc2fb1606b3b8f7e25d6a52bab1134bb07d6f7fa82ec743ceb672c96fd03a076"
     },
     {
       "path": "dist/whole-earth-service.js",
@@ -10260,7 +10260,7 @@
       "path": "source/classic-idler-assembly/PREFERRED-SOURCE.json",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
       "bytes": 1934,
-      "sha256": "a785d8b3e41d31c416167bc790fe3b2dfb99ff36be34c210627721c4e8f4ea65"
+      "sha256": "5bcaba61d2dd21bc40a14dab380c75f113101abeb97fafb56854c69d60e644b7"
     },
     {
       "path": "source/classic-idler-assembly/SOURCES.json",
@@ -10289,14 +10289,14 @@
     {
       "path": "source/classic-idler-assembly/runtime/classic-idler-viewer-loader.js",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
-      "bytes": 16717,
-      "sha256": "f3d737c92286da86ee9af9ce0920a8da2a93b6fc3a6d6eee630da1782bf60c0e"
+      "bytes": 16857,
+      "sha256": "df4c1707e66882019422bd7d795abef28d4ed3e7ecacd9d8728ffb118bbf838e"
     },
     {
       "path": "source/classic-idler-assembly/runtime/classic-idler-viewer.js",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
-      "bytes": 76728,
-      "sha256": "dd9a5f7c0d0c4fec2e3311ad640f7ca52f063667ba6f8cf37f1c950f6e4c4d80"
+      "bytes": 76142,
+      "sha256": "f22abedae7aa60b10355b2d32e8e58c8e6d49a1ee281176a4474465fae8d669e"
     },
     {
       "path": "source/classic-idler-assembly/runtime/classic-idler-words.js",
@@ -10313,8 +10313,8 @@
     {
       "path": "source/classic-idler-assembly/runtime/gen2-dist/viewer.js",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
-      "bytes": 84252,
-      "sha256": "eb5f8d146fe3bcadbef6f4b70ce3c1d5502631e8308a8dc4c545eee7e68cc6bc"
+      "bytes": 83667,
+      "sha256": "bac4e4b76a36e24943523e15339189e667faac226b3567260c1b0ab2aad27622"
     },
     {
       "path": "source/connector-loaded-curved/CC-BY-SA-4.0.txt",
@@ -11259,7 +11259,7 @@
       "path": "source/guide-directory/PREFERRED-SOURCE.json",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
       "bytes": 839,
-      "sha256": "aaf1987aae4df8d70c222c04c037b76e01db810a71e1ada5dba369a126849ca3"
+      "sha256": "8b00c774e7f7298412b2e23ae2a793bdf58b644c1e7090362aa40e798357def4"
     },
     {
       "path": "source/guide-directory/README.md",
@@ -11270,26 +11270,26 @@
     {
       "path": "source/guide-directory/root-route.html",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
-      "bytes": 569,
-      "sha256": "9eb8dd03844164def1f711f13e5d2b4925e31b67b0a3d4cc1c9e9cb6f06801ad"
+      "bytes": 946,
+      "sha256": "3591796e001da10c635c4669d2d727287245f3132e04cc365e93e2f63dc1b0f4"
     },
     {
       "path": "source/guide-directory/runtime/guide-directory.css",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
-      "bytes": 9056,
-      "sha256": "e9d6bd8ff44ac8ba24dceb32b689699a07142debfbb53addc37515dffce09685"
+      "bytes": 9764,
+      "sha256": "8ee361f4d9e9185d2896e308e7f4606883d939feeeb505c2141eb051aadbb504"
     },
     {
       "path": "source/guide-directory/runtime/guide-directory.js",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
-      "bytes": 7054,
-      "sha256": "58350ac8fb049697cc3ac2309654a8c1babc09ac405568f0e8f894789b03cd58"
+      "bytes": 9768,
+      "sha256": "efd187a34987d66311a253e9319f34fa671f931edcf0c3bf679de385c413eac0"
     },
     {
       "path": "source/guide-directory/runtime/guides.html",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
-      "bytes": 5167,
-      "sha256": "4b84ed927133ca32d5da8df5b676c6febbedad50fed188ba970f791fbcbb9d31"
+      "bytes": 6312,
+      "sha256": "6c0519e7a8d084df32c3687446e1976c21a91be1f7c544ded2706db52bd6c091"
     },
     {
       "path": "source/hotend-rebuild/README.txt",
@@ -11469,7 +11469,7 @@
     {
       "path": "source/lcd-maintenance-route/runtime-manifest.json",
       "bytes": 27091,
-      "sha256": "06e690f4bd9a017a882429a3f39b5f4bce655449d35ec7dccdd9770dbcd05eb3",
+      "sha256": "53a59a30af6bcaecdb56a1dac8a3ea1a18d3fd222241000956219d875044199c",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -11516,8 +11516,8 @@
     },
     {
       "path": "source/lcd-maintenance-route/runtime/maintenance-step-share.js",
-      "bytes": 10158,
-      "sha256": "499a5f073d1b5f8873c168ff6d42da90a94babc523c87bc77466c6ca1e4640a9",
+      "bytes": 10207,
+      "sha256": "f5e9682fa220080f7fa043fc354c46e72754cee2207d9b1a1437f65c469d46f6",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -14877,8 +14877,8 @@
     {
       "noticeScope": "SPDX:MIT",
       "path": "source/workbench-navigation/PREFERRED-SOURCE.json",
-      "bytes": 4750,
-      "sha256": "5a44b7faac6691dca456d85cd96669e01c5dfc8f48943ccca11bcb02a394ed86"
+      "bytes": 5419,
+      "sha256": "5d1c18815b1e7e9755c025bacae38ff587ea47cb182f62fce6e05fe45eb201e4"
     },
     {
       "noticeScope": "SPDX:MIT",
@@ -14895,14 +14895,14 @@
     {
       "path": "source/workbench-navigation/runtime/guide-access.css",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
-      "bytes": 12432,
-      "sha256": "104bd0f18215b8fab8d4ae6a4bbeecf598475a0ab25b8cb454df56d267ee0eac"
+      "bytes": 15308,
+      "sha256": "09cbb925ca99e391525193906e233d2ad0a1d012866a422f943d7cb7350dd0cd"
     },
     {
       "path": "source/workbench-navigation/runtime/guide-access.js",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
-      "bytes": 15984,
-      "sha256": "825ffdb95217dd117434edaf3afc61b30470ee690ebcefad04324f508708b838"
+      "bytes": 26529,
+      "sha256": "4db7b3bcf523a74eab9023d8dbc5da74f0e9f43acde7e209a2b0b3da5bc85583"
     },
     {
       "path": "source/workbench-navigation/runtime/maintenance-assembly-return.js",
@@ -14937,14 +14937,14 @@
     {
       "path": "source/workbench-navigation/runtime/progress-session.js",
       "noticeScope": "SPDX:MIT",
-      "bytes": 6603,
-      "sha256": "1de26966735d18fab10f3ba8e162c8e3efe1cb18d3253bbf104ed194de385c96"
+      "bytes": 8144,
+      "sha256": "b8f4fec89bfaa4618b70b1c367900c9d4d8235783c8ca53aff7f413f26685b5b"
     },
     {
       "path": "source/workbench-navigation/runtime/progress-transfer.js",
       "noticeScope": "SPDX:MIT",
-      "bytes": 23906,
-      "sha256": "54acf8b363cc6e747bdc897bd43e2fa41c37656d08bd8c8a2547cce252205b5e"
+      "bytes": 29923,
+      "sha256": "db1dd72a49c45e8dbcf37bed353a8b2a8cac8e1c2e514eba9d30e8b4e8338dc7"
     },
     {
       "noticeScope": "SPDX:MIT",
@@ -14955,8 +14955,8 @@
     {
       "noticeScope": "SPDX:MIT",
       "path": "source/workbench-navigation/runtime/service-task-finder.js",
-      "bytes": 7036,
-      "sha256": "52650d491ab7b8ac8cbe01dd0622ed7b6e59c04a2d333cce1eba82f58daf147f"
+      "bytes": 8467,
+      "sha256": "42d2966dd11abd67354abe771402c44045d4fdd191911290dac393bb03cdc3bb"
     },
     {
       "noticeScope": "SPDX:MIT",
@@ -14967,8 +14967,8 @@
     {
       "noticeScope": "SPDX:MIT",
       "path": "source/workbench-navigation/runtime/step-finder.js",
-      "bytes": 17308,
-      "sha256": "4dc61b19ea4211e5e493e29e59b7989b573afec46c8d26cc6d7dcf805910e195"
+      "bytes": 26797,
+      "sha256": "d37b50f0f5cefdf37159f182b8a25cdc871c76ed7f43a9a3ef210d5034355671"
     },
     {
       "noticeScope": "SPDX:MIT",
@@ -15254,13 +15254,43 @@
     },
     {
       "path": "dist/anim-viewer-frame.js",
-      "bytes": 8570,
-      "sha256": "cc28ea382d85aea783442810370590fe845885314127fcd7a3a61c21f68989d9"
+      "bytes": 9095,
+      "sha256": "2794f3b5c5cadec805a9239d489941b8aa1fd1eee441c5863d041da695a89bf6"
     },
     {
       "path": "dist/nav-chapters.js",
-      "bytes": 2134,
-      "sha256": "619e62aad205b8821e4abd44e63ae6b5e99b8b95f148a355d19201bd277f384a"
+      "bytes": 2981,
+      "sha256": "38b3bdebbd835eab82c862cfaa40d4b783d55b3024487e0a3ab1ae420f7cf1cc"
+    },
+    {
+      "path": "dist/guide-language.js",
+      "bytes": 626,
+      "sha256": "1a7cb82942ff28c366b367115bdc9c5e0bba698c452ddbdc40b1cd9a78fabc6c"
+    },
+    {
+      "path": "dist/maintenance-progress.js",
+      "bytes": 6303,
+      "sha256": "74e6742edada2d34f45899ab38b65db1465ea31933c1259ae63097ac742c4c28"
+    },
+    {
+      "path": "dist/part-pick-gesture.js",
+      "bytes": 897,
+      "sha256": "c4f683dc48f513b16b04870689d10c21b2a75c535d5c3f38d0311cf7a4ebb406"
+    },
+    {
+      "path": "source/workbench-navigation/runtime/guide-language.js",
+      "bytes": 626,
+      "sha256": "1a7cb82942ff28c366b367115bdc9c5e0bba698c452ddbdc40b1cd9a78fabc6c"
+    },
+    {
+      "path": "source/workbench-navigation/runtime/maintenance-progress.js",
+      "bytes": 6303,
+      "sha256": "74e6742edada2d34f45899ab38b65db1465ea31933c1259ae63097ac742c4c28"
+    },
+    {
+      "path": "source/workbench-navigation/runtime/part-pick-gesture.js",
+      "bytes": 897,
+      "sha256": "c4f683dc48f513b16b04870689d10c21b2a75c535d5c3f38d0311cf7a4ebb406"
     }
   ]
 }

@@ -60,9 +60,9 @@ export function maintenanceStepURL(href,context){
  const url=new URL(raw);url.searchParams.set('view','screen');return url.href;
 }
 
-export function createMaintenanceSharing({tasks,sources={},language,current,href=()=>location.href}){
+export function createMaintenanceSharing({tasks,sources={},language,current,workingEntry=false,href=()=>location.href}){
  const index=maintenanceShareIndex(tasks,sources),route=readMaintenanceStepLink(href(),index);
- let preview=route.requested,pending=route.valid&&route.hasOperation,initialPausePending=route.requested,destroyed=false,operationInvalid=false;
+ let preview=route.requested&&!(workingEntry&&route.valid),pending=route.valid&&route.hasOperation,initialPausePending=route.requested,destroyed=false,operationInvalid=false;
  let beltDirectionPending=route.valid&&route.beltDirection!==undefined;
  const buttons=new Set();
  const note=document.createElement('p');note.className='service-share-preview';note.setAttribute('role','status');

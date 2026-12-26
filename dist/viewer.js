@@ -1,3 +1,4 @@
+import {installPartPicking} from './part-pick-gesture.js?v=pick-c4f683dc48f513';
 import {advanceCamera,frameSuspended,installGraphicsRecovery,needsCameraFit} from './anim-viewer-frame.js';
 import {registerMotorGuideFrame,syncMotorGuideFrame} from './z-aperture-workview.js';
 import {retireXBuddyCompleteOwner,followXBuddyCompleteOwner} from './xbuddy-complete-owner.js';
@@ -123,11 +124,8 @@ export class PrinterViewer{
   this.printer=new THREE.Group();this.printer.rotation.x=-Math.PI/2;this.printer.scale.setScalar(1000);this.scene.add(this.printer);
   this.arrowLayer=new THREE.Group();this.scene.add(this.arrowLayer);
   this.workDetail=new WorkDetail(container);
-  this.raycaster=new THREE.Raycaster();this.pointer=new THREE.Vector2();let start;
-  this.pointerDownHandler=e=>{start=e.isPrimary?[e.clientX,e.clientY,e.pointerId]:undefined;};
-  this.pointerUpHandler=e=>{if(!start||start[2]!==e.pointerId||Math.hypot(e.clientX-start[0],e.clientY-start[1])>5)return;this.pick(e);start=undefined;};
-  this.pointerCancelHandler=()=>{start=undefined;};
-  this.renderer.domElement.addEventListener('pointerdown',this.pointerDownHandler);this.renderer.domElement.addEventListener('pointerup',this.pointerUpHandler);this.renderer.domElement.addEventListener('pointercancel',this.pointerCancelHandler);
+  this.raycaster=new THREE.Raycaster();this.pointer=new THREE.Vector2();
+  this.stopPartPicking=installPartPicking(this.renderer.domElement,e=>this.pick(e));
   this.resizeObserver=new ResizeObserver(()=>this.resize());this.resizeObserver.observe(container);this.resize();
   this.pointerMode=matchMedia('(pointer: coarse)');this.setInteraction(true);
   this.pointerModeChanged=()=>this.setInteraction(this.interactionEnabled);this.pointerMode.addEventListener('change',this.pointerModeChanged);
@@ -143,7 +141,7 @@ export class PrinterViewer{
   if(this.disposed)return;this.yCarriageStock?.restoreBundle();this.yCarriageStock=undefined;this.sharedFE?.retire();retireZMotorShafts(this);retireXBuddyCompleteOwner(this);retirePairedPowerOwner(this);retireChamberFanAnatomy(this);retireMainService615(this);retireMainLoomNative615(this);clearAssemblyTeachingCamera(this);this.disposed=true;this.loadController?.abort();this.loadController=undefined;this.loaded=false;retirePgMechanism(this);this.sidePtfeCompletion?.retire();this.playing=false;this.autoplayPending=false;this.cameraTween=null;
   if(this.raf!==undefined)cancelAnimationFrame(this.raf);this.raf=undefined;
   this.resizeObserver?.disconnect();this.controls?.dispose();this.workDetail?.dispose();
-  for(const [type,handler]of [['pointerdown',this.pointerDownHandler],['pointerup',this.pointerUpHandler],['pointercancel',this.pointerCancelHandler]])if(handler)this.renderer?.domElement.removeEventListener(type,handler);
+  this.stopPartPicking?.();
   if(this.pointerModeChanged)this.pointerMode?.removeEventListener('change',this.pointerModeChanged);
   if(this.visibility)document.removeEventListener('visibilitychange',this.visibility);
   this.stopGraphicsRecovery?.();

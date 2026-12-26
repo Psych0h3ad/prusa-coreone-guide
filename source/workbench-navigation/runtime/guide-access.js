@@ -12,6 +12,37 @@ export function guideLink(lang) {
   return `<a class="guide-access-link" data-no-translate href="./guides.html?lang=${lang}">${names[lang]}</a>`;
 }
 
+// Keep all of the assembly guide's language controls usable while a catalog
+// is loading. A delayed request must not undo a more recent choice.
+export function bindGuideLanguageControls({load, current, render, failed}) {
+  const controls = () => document.querySelectorAll('[data-language]');
+  let attempt = 0, lastError = '';
+  document.addEventListener('change', async event => {
+    if (!event.target.matches?.('[data-language]')) return;
+    const next = event.target.value, token = ++attempt;
+    const status = document.querySelector('#toast');
+    if (lastError && status.textContent === lastError) status.classList.remove('visible');
+    lastError = '';
+    for (const select of controls()) {
+      select.value = next;
+      select.setAttribute('aria-busy', 'true');
+    }
+    try {
+      if (await load(next) && token === attempt) render();
+    } catch {
+      if (token === attempt) {
+        failed(next);
+        lastError = status.textContent;
+      }
+    } finally {
+      if (token === attempt) for (const select of controls()) {
+        select.value = current();
+        select.removeAttribute('aria-busy');
+      }
+    }
+  });
+}
+
 export function rememberGuide(route) {
   const key = 'prusa-assembly-lab-last-guide-v1';
   try {
@@ -55,6 +86,61 @@ export function syncModelBackground(stage, expanded) {
   }
 }
 
+// A tablet can hide the opener while the library stays open. If native
+// dialog focus restoration had no visible target, hand focus to its alternate.
+export function createPartsLibraryReturn(dialog, desktop, mobile) {
+  let opener, generation = 0;
+  const usable = button => button.isConnected && !button.disabled &&
+    button.getClientRects().length > 0 && getComputedStyle(button).visibility === 'visible' &&
+    !button.closest('[inert]');
+  return {
+    opened(event) { generation++; opener = event.currentTarget === desktop ? desktop : mobile; },
+    forget() { generation++; opener = undefined; },
+    closed() {
+      const original = opener, closing = ++generation;
+      opener = undefined;
+      if (!original || !dialog.querySelector('#library-search')) return;
+      // Native close can fire before focus finishes leaving the dialog.
+      requestAnimationFrame(() => {
+        const focused = document.activeElement;
+        if (generation !== closing || dialog.open || document.querySelector('dialog[open]') ||
+            (focused !== document.body && !dialog.contains(focused))) return;
+        const alternative = original === desktop ? mobile : desktop;
+        const target = usable(original) ? original : alternative;
+        if (usable(target)) target.focus({preventScroll: true});
+      });
+    }
+  };
+}
+
+// History rebuilds the old step and usually closes its dialog. Rehome
+// lost keyboard focus without moving focus from a surviving control.
+export function createHistoryStepFocus(targets) {
+  let pending = false, generation = 0;
+  const root = node => node === document.body || node === document.documentElement;
+  const usable = node => node?.isConnected && !root(node) && !node.matches(':disabled') &&
+    !node.closest('[inert]') && node.getClientRects().length > 0 &&
+    getComputedStyle(node).visibility === 'visible';
+  return () => {
+    const active = document.activeElement, ticket = ++generation;
+    pending ||= Boolean(active && !root(active));
+    return (navigated = true) => {
+      if (ticket !== generation) return;
+      if (!navigated) { pending = false; return; }
+      if (!pending) return;
+      requestAnimationFrame(() => {
+        if (ticket !== generation) return;
+        pending = false;
+        if (document.querySelector('dialog[open]') || usable(document.activeElement)) return;
+        const target = targets().find(usable);
+        if (!target) return;
+        if (target.tabIndex < 0) target.tabIndex = -1;
+        target.focus({preventScroll: true});
+      });
+    };
+  };
+}
+
 // Re-evaluate the boundary controls: loading the model, rotating the screen
 // or changing steps can all add, hide or disable controls while expanded.
 function wrapModelTab(stage, event) {
@@ -66,6 +152,45 @@ function wrapModelTab(stage, event) {
       document.activeElement !== (event.shiftKey ? first : last))) return;
   event.preventDefault();
   (event.shiftKey ? last : first).focus({preventScroll: true});
+}
+
+// A Gen 2 reading-only step hides the model controls, including the
+// direction buttons that remain connected. Do not move surviving focus.
+export function restoreStepNavigationFocus(previous) {
+  const visible = node => node?.isConnected && !node.matches(':disabled') && !node.closest('[inert]') &&
+    node.getClientRects().length > 0 && getComputedStyle(node).visibility === 'visible';
+  if (visible(previous)) return;
+  // The browser can still report focus on the hidden button until layout.
+  const focused = document.activeElement;
+  if (focused !== previous && focused !== document.body && focused !== document.documentElement) return;
+  const current = document.querySelector('#step-dots .step-dot[aria-current="step"]');
+  const footer = previous.matches('#mobile-previous, #mobile-next');
+  if (!footer && visible(current)) {
+    current.focus({preventScroll: true});
+    return;
+  }
+  const heading = document.querySelector('#instructions h2');
+  if (!visible(heading)) {
+    // In compact 3D view the reading pane is hidden; keep focus in the toolbar.
+    if (footer) {
+      const other = document.getElementById(previous.id === 'mobile-next' ? 'mobile-previous' : 'mobile-next');
+      if (visible(other)) other.focus({preventScroll: true});
+    }
+    return;
+  }
+  heading.tabIndex = -1;
+  heading.classList.add('step-focus-fallback');
+  heading.focus({preventScroll: true});
+}
+
+// A boundary disables the button used to get there. Only transfer keyboard
+// focus: a tap or mouse click should not redirect the user's reading position.
+export function bindStepDirection(button, navigate) {
+  button.onclick = event => {
+    const keyboard = event.detail === 0 && !event.pointerType && document.activeElement === button;
+    navigate();
+    if (keyboard) restoreStepNavigationFocus(button);
+  };
 }
 
 // Plain arrows belong to the guide. Leave browser history, text selection,
@@ -83,9 +208,24 @@ export function installGuideShortcuts(move, closeModelFullscreen) {
     if (key !== 'ArrowLeft' && key !== 'ArrowRight' && key !== 'Escape') return;
     if (event.defaultPrevented || event.isComposing || event.keyCode === 229 ||
         event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    // A photo owns its horizontal arrows, including a single image and both
+    // ends of a gallery. The enlarged image itself keeps native viewport pan.
+    const openDialog = document.querySelector('dialog[open]');
+    if (key !== 'Escape' && (!openDialog || target.closest?.('dialog[open]')) &&
+        !target.isContentEditable && !target.closest?.('input, textarea, select, [popover]') &&
+        target.closest?.('.manual-figure, .manual-gallery-controls, .manual-thumbnails')) {
+      const gallery = target.closest('#instructions [data-step-photos], dialog[open] [data-step-photos], dialog[open] [data-manual-gallery]');
+      if (gallery) {
+        if (target.closest('.manual-zoomed .manual-image-viewport')) return;
+        event.preventDefault();
+        const arrow = gallery.querySelector(key === 'ArrowRight' ? '[data-manual-next]' : '[data-manual-previous]');
+        if (arrow && !arrow.disabled) arrow.click();
+        return;
+      }
+    }
     // The link-sharing dialog lives outside the main guide dialog. Its link
     // is a snapshot and must not diverge from the step behind the dialog.
-    if (document.querySelector('dialog[open]') || target.closest?.('dialog, [popover]')) return;
+    if (openDialog || target.closest?.('dialog, [popover]')) return;
     if (key === 'Escape' && fullscreen) {
       if (stage.querySelector('[popover]') && stage.querySelector(':popover-open')) return;
       event.preventDefault();
@@ -98,7 +238,20 @@ export function installGuideShortcuts(move, closeModelFullscreen) {
       return;
     }
     event.preventDefault();
+    // Keep the keyboard reader at the new step, even through a series of
+    // reading-only steps, without moving focus from surviving controls.
+    const restoreFocus = target === document.activeElement &&
+      target.matches?.('#step-dots .step-dot, #model-panel .step-navigation :is(#previous, #next), #mobile-previous, #mobile-next, #instructions h2.step-focus-fallback');
+    // Sidebar rows survive within a chapter but are replaced at its boundary.
+    // Follow the reading cursor only when the shortcut began on its current row.
+    const sidebarRow = '#chapters .chapter-step[aria-current="step"]';
+    const followSidebar = target === document.activeElement && target.matches?.(sidebarRow);
     move(key === 'ArrowRight' ? 1 : -1);
+    if (followSidebar && (document.activeElement === target || document.activeElement === document.body)) {
+      const next = document.querySelector(sidebarRow);
+      if (next && next !== target) next.focus({preventScroll: true});
+    }
+    if (restoreFocus) restoreStepNavigationFocus(target);
   });
 }
 
@@ -162,12 +315,33 @@ function stepNumberForButton(button) {
   return number;
 }
 
-export function updateGuideResume(book, record, active, lang, project = step => step) {
+function finishText(finished, total) {
+  const all = finished === total;
+  return {
+    heading: all ? 'すべての手順を確認しました' : '未確認の手順があります',
+    detail: all ? 'すべてのステップを確認しました。' : `${finished} / ${total} 手順を確認済みです。未確認の工程にも戻って練習できます。`
+  };
+}
+
+export function guideFinishContent(icon, finished, total) {
+  const {heading, detail} = finishText(finished, total);
+  return `<div class="complete-icon">${icon('shield-check')}</div>
+    <h2 class="modal-title" data-finish-heading style="text-align:center">${heading}</h2>
+    <p class="modal-intro" style="text-align:center"><span data-finish-detail role="status">${detail}</span><br>実機では校正とセルフテストの結果を確認してください。</p>
+    <button type="button" class="primary-button finish-resume" data-first-unfinished data-no-translate${finished === total ? ' hidden disabled' : ''}></button>
+    <button class="primary-button" data-close-modal>ガイドに戻る ${icon('arrow-right')}</button>`;
+}
+
+// Repaint peer progress without replacing a focused chapter button or closing its index.
+const chapterRefresh = new WeakMap();
+export function updateGuideResume(book, record, active, lang, project = step => step, peer = false, translate = String) {
   const words = actions[lang] ?? actions.en;
   const {steps} = book;
   const done = new Set(record.done);
   const host = document.querySelector('#modal[open] #chapter-menu') ?? document.getElementById('chapters');
-  mountChapterIndex(host, book, record, active, done, lang);
+  if (peer) {
+    for (const index of document.querySelectorAll('.chapter-index')) chapterRefresh.get(index)?.(done);
+  } else mountChapterIndex(host, book, record, active, done, lang);
   const first = active.find(i => !done.has(i));
   const target = steps[first];
   const block = document.querySelector('.progress-block');
@@ -176,7 +350,8 @@ export function updateGuideResume(book, record, active, lang, project = step => 
   track.setAttribute('aria-labelledby', 'progress-label');
   track.setAttribute('aria-valuemin', '0');
   track.setAttribute('aria-valuemax', String(active.length));
-  track.setAttribute('aria-valuenow', String(active.filter(i => done.has(i)).length));
+  const finished = active.filter(i => done.has(i)).length;
+  track.setAttribute('aria-valuenow', String(finished));
 
   let shortcut = block.querySelector('[data-first-unfinished]');
   if (!shortcut) {
@@ -186,11 +361,23 @@ export function updateGuideResume(book, record, active, lang, project = step => 
     shortcut.dataset.firstUnfinished = '';
     block.append(shortcut);
   }
+  // A peer can resolve the unfinished step without navigating this reader.
+  const focused = peer ? document.activeElement : null;
   shortcut.hidden = !target || first === record.index;
   const label = target ? words.resume + ' ' + stepNumber(target) + (lang === 'ja' ? ' へ' : '') : words.done;
   const title = target ? project(target).title : '';
   const description = target ? words.first + ' · ' + stepNumber(target) + ' ' + title : words.done;
   const modalButton = document.querySelector('#modal[open] [data-first-unfinished]');
+  // Keep the existing dialog and focused controls; replace only its progress text.
+  if (modalButton?.classList.contains('finish-resume')) {
+    const dialog = modalButton.closest('dialog');
+    const summary = finishText(finished, active.length);
+    for (const [selector, source] of [['[data-finish-heading]', summary.heading], ['[data-finish-detail]', summary.detail]]) {
+      const field = dialog.querySelector(selector), value = translate(source);
+      if (field.textContent !== value) field.textContent = value;
+    }
+    modalButton.hidden = !target;
+  }
   for (const button of [shortcut, modalButton]) {
     if (!button) continue;
     button.dataset.noTranslate = '';
@@ -198,6 +385,17 @@ export function updateGuideResume(book, record, active, lang, project = step => 
     button.textContent = label;
     button.title = description;
     button.setAttribute('aria-label', target ? label + ' · ' + title : label);
+  }
+  if (focused === shortcut && shortcut.hidden) {
+    const heading = document.querySelector('#instructions h2');
+    const destination = heading?.getClientRects().length ? heading : track;
+    if (destination === heading) heading.classList.add('step-focus-fallback');
+    destination.tabIndex = -1;
+    destination.focus({preventScroll: true});
+  } else if (focused && focused === modalButton && modalButton.disabled) {
+    const dialog = modalButton.closest('dialog[open]');
+    const destination = dialog?.querySelector('.chapter-here') ?? dialog?.querySelector('[data-close-modal]');
+    destination?.focus({preventScroll: true});
   }
 }
 
@@ -237,6 +435,11 @@ function mountChapterIndex(host, book, record, active, done, lang) {
   const groups = book.chapters.map(() => []);
   for (const i of active) groups[book.steps[i].chapter].push(i);
   const count = group => group.filter(i => done.has(i)).length + ' / ' + group.length;
+  const targetText = group => {
+    const pending = group.find(i => !done.has(i));
+    const label = pending === undefined ? words.review : words.next;
+    return words.checked + ' ' + count(group) + ' · ' + label + ' ' + stepNumber(book.steps[pending ?? group[0]]);
+  };
   const title = chapter => (chapter + 1) + '. ' + book.chapters[chapter];
 
   host.querySelector(':scope > .chapter-locator')?.remove();
@@ -251,8 +454,17 @@ function mountChapterIndex(host, book, record, active, done, lang) {
   toggle.setAttribute('aria-controls', index.id);
   toggle.setAttribute('aria-expanded', 'false');
   toggle.title = words.list + ' · ' + title(current.chapter);
-  toggle.setAttribute('aria-label', toggle.title + ' · ' + words.checked + ' ' + count(groups[current.chapter]));
-  toggle.append(chapterElement('span', '', title(current.chapter)), chapterElement('small', '', words.list + ' · ' + count(groups[current.chapter])));
+  const tally = chapterElement('small', '');
+  toggle.append(chapterElement('span', '', title(current.chapter)), tally);
+  const refresh = latest => {
+    done = latest;
+    const chapterCount = count(groups[current.chapter]);
+    toggle.setAttribute('aria-label', toggle.title + ' · ' + words.checked + ' ' + chapterCount);
+    tally.textContent = words.list + ' · ' + chapterCount;
+    for (const item of index.children) item.lastElementChild.textContent = targetText(groups[Number(item.dataset.resumeChapter)]);
+  };
+  refresh(done);
+  chapterRefresh.set(index, refresh);
   here.title = words.here + ' · ' + here.textContent;
   here.setAttribute('aria-label', words.now + ' · ' + here.title);
   here.prepend(chapterElement('small', '', words.now));
@@ -278,13 +490,10 @@ function mountChapterIndex(host, book, record, active, done, lang) {
     if (!index.childElementCount) {
       groups.forEach((group, chapter) => {
         if (!group.length) return;
-        const target = group.find(i => !done.has(i));
         const item = chapterElement('button', 'chapter-target');
         item.dataset.resumeChapter = String(chapter);
         if (chapter === current.chapter) item.setAttribute('aria-current', 'location');
-        const label = target === undefined ? words.review : words.next;
-        const number = stepNumber(book.steps[target ?? group[0]]);
-        item.append(chapterElement('span', '', title(chapter)), chapterElement('small', '', words.checked + ' ' + count(group) + ' · ' + label + ' ' + number));
+        item.append(chapterElement('span', '', title(chapter)), chapterElement('small', '', targetText(group)));
         index.append(item);
       });
     }

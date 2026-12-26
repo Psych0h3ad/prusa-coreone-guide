@@ -3,22 +3,22 @@
     {
       "source": "source/guide-directory/runtime/guide-directory.css",
       "distribution": "dist/guide-directory.css",
-      "sha256": "e9d6bd8ff44ac8ba24dceb32b689699a07142debfbb53addc37515dffce09685"
+      "sha256": "8ee361f4d9e9185d2896e308e7f4606883d939feeeb505c2141eb051aadbb504"
     },
     {
       "source": "source/guide-directory/runtime/guide-directory.js",
       "distribution": "dist/guide-directory.js",
-      "sha256": "58350ac8fb049697cc3ac2309654a8c1babc09ac405568f0e8f894789b03cd58"
+      "sha256": "efd187a34987d66311a253e9319f34fa671f931edcf0c3bf679de385c413eac0"
     },
     {
       "source": "source/guide-directory/runtime/guides.html",
       "distribution": "dist/guides.html",
-      "sha256": "4b84ed927133ca32d5da8df5b676c6febbedad50fed188ba970f791fbcbb9d31"
+      "sha256": "6c0519e7a8d084df32c3687446e1976c21a91be1f7c544ded2706db52bd6c091"
     }
   ],
   "root": {
     "source": "source/guide-directory/root-route.html",
     "target": "dist/index.html",
-    "sha256": "9eb8dd03844164def1f711f13e5d2b4925e31b67b0a3d4cc1c9e9cb6f06801ad"
+    "sha256": "3591796e001da10c635c4669d2d727287245f3132e04cc365e93e2f63dc1b0f4"
   }
 }

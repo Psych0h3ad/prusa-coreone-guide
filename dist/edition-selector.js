@@ -28,6 +28,17 @@ export function mountEditionSelector({mount, current, editions, baseURL = docume
     select.append(option);
   }
   select.value = current;
+  // Use the model names printed on the kit boxes on small screens. Keep
+  // full localized descriptions available at wider widths.
+  const narrow = window.matchMedia?.('(max-width: 520px)');
+  const shortNames = {original2251:'CORE One', plus:'CORE One+', 'core-one-plus-gen2':'CORE One+ Gen2'};
+  const fitNames = () => {
+    for(const option of select.options) {
+      if(narrow?.matches && Object.hasOwn(shortNames,option.value)) option.label=shortNames[option.value];
+      else option.removeAttribute('label');
+    }
+  };
+  if(narrow){fitNames();narrow.addEventListener('change',fitNames);}
   const change = () => {
     const route = routes.get(select.value);
     if (!route || select.value === current) return;
@@ -54,6 +65,7 @@ export function mountEditionSelector({mount, current, editions, baseURL = docume
     dispose() {
       select.removeEventListener('change', change);
       window.removeEventListener('pageshow', restore);
+      narrow?.removeEventListener('change',fitNames);
       label.remove();
       if (!header?.querySelector('[data-edition-selector]')) header?.classList.remove('has-edition-selector', 'edition-single-language');
     }

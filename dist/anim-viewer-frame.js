@@ -41,8 +41,13 @@ export function installGraphicsRecovery(viewer,RoomEnvironment){
  // before letting the page offer the same in-place retry as a failed load.
  function failed(){
   if(viewer.disposed||!viewer.graphicsPaused)return;
-  const report=viewer.onReady;
-  viewer.dispose();report?.(false);
+  const report=viewer.onReady,index=viewer.activeOperation??0,actors=viewer.sceneActors;
+  const sourceIndex=actors?.[index]?.sourceIndex;
+  // Some viewer adapters only forward the boolean ready flag. Keep the
+  // snapshot on the retiring viewer for the synchronous failure callback.
+  viewer.retryOperationFrame=viewer.loaded&&Number.isInteger(sourceIndex)&&Number.isFinite(viewer.operationProgress)?
+   {state:viewer.state,sourceIndex,fraction:viewer.operationProgress*actors.length-index}:undefined;
+  try{viewer.dispose();report?.(false);}finally{viewer.retryOperationFrame=undefined;}
  }
  function visibility(){
   viewer.dirty=true;

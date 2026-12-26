@@ -14,9 +14,9 @@
   <meta property="og:locale" content="ja_JP">
   <meta property="og:site_name" content="Prusa組み立てガイド">
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./guide-directory.css?v=guide-e9d6bd8ff44ac8">
+  <link rel="stylesheet" href="./guide-directory.css?v=guide-8ee361f4d9e918">
   <style>.ja-only:not(:lang(ja)){display:none}</style>
-  <script type="module" src="./guide-directory.js?v=guide-58350ac8fb0496"></script>
+  <script type="module" src="./guide-directory.js?v=guide-efd187a34987d6"></script>
 </head>
 <body>
   <a class="skip" href="#guides" data-copy="skip">ガイド一覧へ</a>
@@ -32,7 +32,15 @@
       <div>
         <div class="series" aria-hidden="true">CORE One <span>Series</span></div>
         <h1 data-copy="title">Prusa組み立てガイド</h1>
-        <p data-copy="choose">組み立ては、キットの箱に記載された機種を選んでください。</p>
+        <p data-copy="choose">キットの箱に書かれた機種を選んでください。</p>
+        <details class="combined-kit">
+          <summary data-copy="combinedTitle">CORE Oneキットとアップグレードパックの併用</summary>
+          <div>
+          <p data-copy="combinedKit">両方を使って最初からCORE One+を組み立てる場合は、「キットの組み立て」でCORE One+を選びます。作業には次の2つの公式手順を使います。</p>
+          <a href="https://help.prusa3d.com/ja/manual/prusa-core-one-キットの組み立て_2321" data-copy="combinedManual">CORE One+公式組み立て手順</a>
+          <a href="https://help.prusa3d.com/ja/article/assembling-core-one-from-a-combined-kit-c1-upgrade-pack_1044704" data-copy="combinedSupplement">組み合わせキット用の公式補足（英語）</a>
+          </div>
+        </details>
         <a class="resume" id="resume" hidden><span data-copy="resume">前回の続き</span><strong id="resume-name"></strong></a>
       </div>
       <img class="printer" fetchpriority="high" decoding="async" src="./assets/guide-directory/core-one-plus.webp" width="720" height="720" alt="">
@@ -45,6 +53,8 @@
           <li><a data-route="plus-build" href="./index.html?flow=build&amp;lang=ja">CORE One+</a></li>
           <li><a data-route="gen2-build" href="./gen2.html?flow=build&amp;lang=ja"><span>CORE One+ <span class="generation">(Gen 2)</span></span></a></li>
         </ul>
+        <p class="note" data-copy="indxKit">CORE One+ (Gen 2) INDX キットは3Dシミュレーションの対象外です。</p>
+        <a class="source" href="https://help.prusa3d.com/manual/prusa-core-one-gen-2-indx-assembly-kit_2675" target="_blank" rel="noopener noreferrer" data-copy="indxManual">Prusa公式のINDXキット組み立て手順</a>
       </section>
       <section aria-labelledby="upgrade">
         <h2 id="upgrade" data-copy="upgrade">アップグレード</h2>
@@ -61,8 +71,8 @@
         <ul>
           <li><a data-route="setup" href="./maintenance.html?task=initial-setup&amp;view=guide&amp;lang=ja"><span data-copy="setup">初期設定</span></a></li>
           <li><a data-route="tasks" href="./maintenance.html?choose=task&amp;lang=ja"><span data-copy="tasks">症状・作業から探す</span></a></li>
-          <li class="ja-only"><a data-local-link href="./maintenance.html?task=nozzle&amp;view=guide&amp;lang=ja">Prusa Nozzleを交換する</a></li>
-          <li class="ja-only"><a data-local-link href="./maintenance.html?task=clog&amp;view=guide&amp;lang=ja">フィラメント詰まりの確認</a></li>
+          <li><a data-local-link data-copy="nozzle" href="./maintenance.html?task=nozzle&amp;view=guide&amp;lang=ja">Prusa Nozzleを交換する</a></li>
+          <li><a data-local-link data-copy="clog" href="./maintenance.html?task=clog&amp;view=guide&amp;lang=ja">フィラメント詰まりの確認</a></li>
         </ul>
       </section>
     </div>

@@ -1,5 +1,37 @@
 import {initializeLocalization,setLanguage,currentLanguage,languageControl,translateDOM,languageLoadError,t} from './i18n.js?v=20261112-113';
 const host=document.getElementById('credit-language'),error=document.getElementById('language-error');
+// Use a verified same-tab history entry: reloading its step URL as a new
+// document would turn an editable guide into a read-only shared preview.
+function bindGuideReturn(){
+ const link=document.querySelector('header a[data-language-link]'),nav=window.navigation;
+ if(!link||!nav?.currentEntry||!document.referrer)return;
+ const entries=nav.entries();
+ let i=nav.currentEntry.index-1;
+ // A fragment link in Credits creates another entry in this document. After
+ // a reload it is still not the guide that opened Credits.
+ while(i>=0&&entries[i].sameDocument){
+  if(!entries[i].url)return;
+  const prior=new URL(entries[i].url);
+  if(prior.origin!==location.origin||prior.pathname!==location.pathname)return;
+  --i;
+ }
+ const before=entries[i];
+ if(!before?.url)return;
+ const destination=new URL(before.url),referrer=new URL(document.referrer);
+ const routes=['./','index.html','original.html','gen2.html','maintenance.html','guides.html'];
+ const match=new URL(destination);match.hash='';
+ if(match.href!==referrer.href||!routes.some(route=>new URL(route,location.href).pathname===destination.pathname)||destination.origin!==location.origin)return;
+ link.removeAttribute('data-language-link');
+ link.href=destination.href;
+ link.addEventListener('click',event=>{
+  if(event.defaultPrevented||event.button!==0||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
+  const target=nav.entries().find(entry=>entry.key===before.key&&entry.url===destination.href);
+  if(!target||target.index>=nav.currentEntry.index)return;
+  event.preventDefault();
+  history.go(target.index-nav.currentEntry.index);
+ });
+}
+bindGuideReturn();
 // Page-specific attribution stays localized without changing the shared catalog.
 const creditCopy={
  nativeGroundHeading:{"ja":"FEアース線の取り回し","en":"FE ground-lead routing","cs":"Vedení zemnicího vodiče FE","de":"Führung der FE-Erdungsleitung"},
@@ -53,14 +85,18 @@ const localizeCredits=()=>{
  }
 };
 const showError=reason=>{error.hidden=false;error.textContent=languageLoadError(reason?.requestedLanguage||currentLanguage());};
-await initializeLocalization({flows:{},parts:{},plan:{}}).catch(showError);
+// A link carries its display language, not a change to the reader's preference.
+await initializeLocalization({flows:{},parts:{},plan:{}},{persist:false}).catch(showError);
 host.innerHTML=languageControl();translateDOM(document.documentElement);localizeCredits();
 // Keep the count coupled to the same task exports used by the maintenance UI.
 // If this optional data cannot load, omit the count instead of showing stale totals.
 import('./maintenance-data.js?v=20261113-118').then(({SERVICE_TASKS})=>{maintenanceTasks=SERVICE_TASKS;localizeCredits();}).catch(()=>{});
+// Keep the native picker usable while translations load. A later choice owns its feedback.
+let creditLanguageRequest=0;
 host.addEventListener('change',async event=>{
- const select=event.target;if(!select.matches('[data-language]'))return;select.disabled=true;
- try{if(await setLanguage(select.value)){error.hidden=true;translateDOM(document.documentElement);localizeCredits();}}
- catch{showError();}
- finally{select.disabled=false;select.value=currentLanguage();}
+ const select=event.target;if(!select.matches('[data-language]'))return;
+ const request=++creditLanguageRequest;select.setAttribute('aria-busy','true');
+ try{if(await setLanguage(select.value)&&request===creditLanguageRequest){error.hidden=true;translateDOM(document.documentElement);localizeCredits();}}
+ catch(reason){if(request===creditLanguageRequest)showError(reason);}
+ finally{if(request===creditLanguageRequest){select.removeAttribute('aria-busy');select.value=currentLanguage();}}
 });

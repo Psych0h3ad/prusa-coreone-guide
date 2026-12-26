@@ -3,7 +3,7 @@
     {
       "source": "source/workbench-navigation/runtime/step-finder.js",
       "distribution": "dist/step-finder.js",
-      "sha256": "4dc61b19ea4211e5e493e29e59b7989b573afec46c8d26cc6d7dcf805910e195"
+      "sha256": "d37b50f0f5cefdf37159f182b8a25cdc871c76ed7f43a9a3ef210d5034355671"
     },
     {
       "source": "source/workbench-navigation/runtime/step-finder.css",
@@ -33,7 +33,7 @@
     {
       "source": "source/workbench-navigation/runtime/service-task-finder.js",
       "distribution": "dist/service-task-finder.js",
-      "sha256": "52650d491ab7b8ac8cbe01dd0622ed7b6e59c04a2d333cce1eba82f58daf147f"
+      "sha256": "42d2966dd11abd67354abe771402c44045d4fdd191911290dac393bb03cdc3bb"
     },
     {
       "source": "source/workbench-navigation/runtime/service-task-finder.css",
@@ -48,12 +48,12 @@
     {
       "source": "source/workbench-navigation/runtime/guide-access.js",
       "distribution": "dist/guide-access.js",
-      "sha256": "825ffdb95217dd117434edaf3afc61b30470ee690ebcefad04324f508708b838"
+      "sha256": "4db7b3bcf523a74eab9023d8dbc5da74f0e9f43acde7e209a2b0b3da5bc85583"
     },
     {
       "source": "source/workbench-navigation/runtime/guide-access.css",
       "distribution": "dist/guide-access.css",
-      "sha256": "104bd0f18215b8fab8d4ae6a4bbeecf598475a0ab25b8cb454df56d267ee0eac"
+      "sha256": "09cbb925ca99e391525193906e233d2ad0a1d012866a422f943d7cb7350dd0cd"
     },
     {
       "source": "source/workbench-navigation/runtime/maintenance-assembly-return.js",
@@ -63,42 +63,57 @@
     {
       "source": "source/workbench-navigation/runtime/progress-session.js",
       "distribution": "dist/progress-session.js",
-      "sha256": "1de26966735d18fab10f3ba8e162c8e3efe1cb18d3253bbf104ed194de385c96"
+      "sha256": "b8f4fec89bfaa4618b70b1c367900c9d4d8235783c8ca53aff7f413f26685b5b"
     },
     {
       "source": "source/workbench-navigation/runtime/progress-transfer.js",
       "distribution": "dist/progress-transfer.js",
-      "sha256": "54acf8b363cc6e747bdc897bd43e2fa41c37656d08bd8c8a2547cce252205b5e"
+      "sha256": "db1dd72a49c45e8dbcf37bed353a8b2a8cac8e1c2e514eba9d30e8b4e8338dc7"
+    },
+    {
+      "source": "source/workbench-navigation/runtime/part-pick-gesture.js",
+      "distribution": "dist/part-pick-gesture.js",
+      "sha256": "c4f683dc48f513b16b04870689d10c21b2a75c535d5c3f38d0311cf7a4ebb406"
+    },
+    {
+      "source": "source/workbench-navigation/runtime/maintenance-progress.js",
+      "distribution": "dist/maintenance-progress.js",
+      "sha256": "74e6742edada2d34f45899ab38b65db1465ea31933c1259ae63097ac742c4c28"
+    },
+    {
+      "source": "source/workbench-navigation/runtime/guide-language.js",
+      "distribution": "dist/guide-language.js",
+      "sha256": "1a7cb82942ff28c366b367115bdc9c5e0bba698c452ddbdc40b1cd9a78fabc6c"
     }
   ],
   "hosts": [
     {
       "path": "dist/index.html",
-      "sha256": "f0f20c23f13bdb54e0d1f04ce38b3239e795a557f871e370716325a82c9572a7"
+      "sha256": "8a37013e949af0d0b2aa0af7394453942c15cb8064b12022ba64cb9ecea43582"
     },
     {
       "path": "dist/original.html",
-      "sha256": "08c9dd8c6731950cf2c70a2e89e82fbc05cfb9efbea6e02813a959f5a80d0994"
+      "sha256": "da16d2ee9c5f3549f8115f29d98173f259542dcf445c05885b2329c882ef5f1a"
     },
     {
       "path": "dist/gen2.html",
-      "sha256": "add9c2d304b68db11a90b783f94cbf137c90c9e6b8bdb3f00ef7eda899ce158d"
+      "sha256": "03cf6cbfbd028f22343dc4db85659a5057a059b9525714a4e5337fa578172495"
     },
     {
       "path": "dist/maintenance.html",
-      "sha256": "a30f0d4c936215c885209dc7a081be16b39ef0d3f70db944b3d49f383277a5b8"
+      "sha256": "1e8fe6f54b4572310625608b088e6579efb703c678446966842cc87507b6c7a1"
     },
     {
       "path": "dist/app.js",
-      "sha256": "a690fabe58c385059baa80006eb67979e31c89cd68704d2a69c1eb9e3c8c834e"
+      "sha256": "9affb2c9b0e23bead3f991bbddc3cde884b643455490aa7423b1ccd0c29aca19"
     },
     {
       "path": "dist/gen2-dist/app.js",
-      "sha256": "172eca2dc50dbdc65f1b321ca8e96dcf080c89bdf4d1d0d9d663304191a03ab3"
+      "sha256": "cdee7c6b666746da66ab9c134412e759aa2d70996adfae425af3817caac84326"
     },
     {
       "path": "dist/maintenance.js",
-      "sha256": "11b68dcd4d6f833ef9fa9346d2006a0c25f95858cb417b2486e6e5b5ea407047"
+      "sha256": "358e4dcf74188e37b22a3e4e4bcb0f3ddd0e7c5e1099d5771946caa0b200e9e9"
     },
     {
       "path": "dist/maintenance.css",
@@ -114,11 +129,11 @@
     },
     {
       "path": "dist/i18n.js",
-      "sha256": "e1054eadb093168b0d9cf6dcf77429f10886de1499f800a94d50cac1d08fedaf"
+      "sha256": "d015257d6919310cf3b010655bc7369f1c1a5224d5d95b3d80c1ed3f6e962aa3"
     },
     {
       "path": "dist/gen2-dist/i18n.js",
-      "sha256": "0f2bd80a7acca44f77644bdf3a4f24b1fc2dc562c4d2b233c91a9f311307b7e2"
+      "sha256": "128a770af6510b172a226b7379d7024ed8590078a2cbcad42e5473b2284452bc"
     }
   ]
 }

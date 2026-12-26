@@ -15,7 +15,14 @@
  };
  const retryKey='prusa-guide-module-retry:'+new URL(script.dataset.guideEntry,script.src).href;
  const languages=['ja','en','cs','de'];let selected;
- try{selected=new URL(location.href).searchParams.get('lang')||localStorage.getItem('prusa-assembly-lab-language');}catch{}
+ // The loading and recovery screen must work even when modules fail.
+ selected=new URL(location.href).searchParams.get('lang');
+ if(!languages.includes(selected))try{selected=localStorage.getItem('prusa-assembly-lab-language');}catch{}
+ if(!languages.includes(selected)){
+  const browser=globalThis.window?.navigator;
+  const tags=browser?.languages?.length?browser.languages:[browser?.language];
+  selected=Array.from(tags,tag=>String(tag||'').split('-')[0].toLowerCase()).find(code=>languages.includes(code));
+ }
  if(script.dataset.guideLanguages&&!script.dataset.guideLanguages.split(',').includes(selected))selected='ja';
  if(script.dataset.guideLanguage)selected=script.dataset.guideLanguage;
  const language=Math.max(0,languages.indexOf(selected||doc.documentElement.lang)),word=k=>words[k][language];

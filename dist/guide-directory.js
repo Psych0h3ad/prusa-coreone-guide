@@ -1,36 +1,69 @@
 // SPDX-License-Identifier: MIT
+import {guideLanguage} from './guide-language.js?v=guide-1a7cb82942ff28';
 const translations = {
   en: {
     skip: 'Skip to guides', language: 'Language', title: 'Prusa Assembly Guide',
-    choose: 'For kit assembly, choose the model printed on the box.',
+    choose: 'Choose the printer model shown on the kit box.',
+    combinedTitle: 'CORE One kit with a CORE One+ upgrade pack',
+    combinedKit: 'Choose CORE One+ under Kit assembly. Follow both Prusa guides.',
+    combinedManual: 'CORE One+ assembly manual', combinedSupplement: 'Combined-kit supplement',
     resume: 'Continue where you left off', assembly: 'Kit assembly', upgrade: 'Upgrades',
+    indxKit: 'The CORE One+ (Gen 2) INDX kit isn’t simulated here.',
+    indxManual: 'Prusa’s INDX kit assembly manual',
     sequence: 'To upgrade an original CORE One to Gen 2, first upgrade it to CORE One+.',
     source: 'Prusa’s upgrade paths', service: 'CORE One+ setup and maintenance',
     setup: 'Initial setup', tasks: 'Find a symptom or service task',
+    nozzle: 'Replace the Prusa Nozzle', clog: 'Check for a filament blockage',
     feedback: 'Work in progress. Send us your feedback on X.', credits: 'Sources and licenses'
   },
   cs: {
     skip: 'Přejít na příručky', language: 'Jazyk', title: 'Návod k sestavení tiskáren Prusa',
     choose: 'Při sestavování stavebnice vyberte model uvedený na krabici.',
+    combinedTitle: 'Stavebnice CORE One se sadou pro upgrade na CORE One+',
+    combinedKit: 'V části „Sestavení stavebnice“ vyberte CORE One+. Postupujte podle obou návodů Prusa.',
+    combinedManual: 'Návod k sestavení CORE One+', combinedSupplement: 'Doplněk pro kombinovanou sadu',
     resume: 'Pokračovat v práci', assembly: 'Sestavení stavebnice', upgrade: 'Upgrady',
+    indxKit: 'Pro stavebnici CORE One+ (Gen 2) INDX zde není k dispozici 3D simulace.',
+    indxManual: 'Oficiální návod Prusa pro stavebnici INDX',
     sequence: 'Pokud chcete původní CORE One upgradovat na Gen 2, nejprve proveďte upgrade na CORE One+.',
     source: 'Možnosti upgradu podle Prusa Research', service: 'Nastavení a údržba CORE One+',
     setup: 'První nastavení', tasks: 'Vyhledat problém nebo servisní úkon',
+    nozzle: 'Výměna Prusa Nozzle', clog: 'Kontrola ucpání filamentu',
     feedback: 'Na příručkách pracujeme. Připomínky nám napište na X.', credits: 'Zdroje a licence'
   },
   de: {
     skip: 'Zu den Anleitungen', language: 'Sprache', title: 'Montageanleitung für Prusa-Drucker',
-    choose: 'Wähle für den Zusammenbau das Modell, das auf dem Karton steht.',
+    choose: 'Wählen Sie das Modell, das auf dem Karton steht.',
+    combinedTitle: 'CORE One-Bausatz mit Upgrade-Paket auf CORE One+',
+    combinedKit: 'Wählen Sie unter „Bausatz zusammenbauen“ den CORE One+. Folgen Sie beiden Prusa-Anleitungen.',
+    combinedManual: 'CORE One+ Montageanleitung', combinedSupplement: 'Ergänzung für das kombinierte Kit',
     resume: 'Hier weitermachen', assembly: 'Bausatz zusammenbauen', upgrade: 'Upgrades',
+    indxKit: 'Für den Bausatz CORE One+ (Gen 2) INDX gibt es hier keine 3D-Simulation.',
+    indxManual: 'Prusa-Montageanleitung für den INDX-Bausatz',
     sequence: 'Für den Umbau eines ursprünglichen CORE One auf Gen 2 ist zuerst das Upgrade auf CORE One+ erforderlich.',
     source: 'Upgrade-Möglichkeiten bei Prusa', service: 'CORE One+ einrichten und warten',
     setup: 'Ersteinrichtung', tasks: 'Problem oder Wartungsaufgabe suchen',
-    feedback: 'Die Anleitungen sind in Arbeit. Schreib uns dein Feedback auf X.', credits: 'Quellen und Lizenzen'
+    nozzle: 'Prusa Nozzle austauschen', clog: 'Auf Filamentverstopfung prüfen',
+    feedback: 'Die Anleitungen sind in Arbeit. Schreiben Sie uns auf X.', credits: 'Quellen und Lizenzen'
   }
 };
 
 const elements = [...document.querySelectorAll('[data-copy]')];
 translations.ja = Object.fromEntries(elements.map(el => [el.dataset.copy, el.textContent]));
+const combinedManual = document.querySelector('[data-copy="combinedManual"]');
+const combinedSupplement = document.querySelector('[data-copy="combinedSupplement"]');
+const manualPaths = {
+  ja: new URL(combinedManual.href).pathname,
+  en: '/manual/prusa-core-one-kit-assembly_2321',
+  cs: '/cs/manual/sestaveni-stavebnice-prusa-core-one_2321',
+  de: '/de/manual/prusa-core-one-kit-montage_2321'
+};
+const supplementPaths = {
+  ja: new URL(combinedSupplement.href).pathname,
+  en: '/article/assembling-core-one-from-a-combined-kit-c1-upgrade-pack_1044704',
+  cs: '/cs/article/sestaveni-core-one-z-kombinovane-sady-c1-upgrade-balicek_1044704',
+  de: '/de/article/zusammenbau-des-core-one-aus-einem-kombinierten-kit-c1-upgrade-pack_1044704'
+};
 const languageSelect = document.querySelector('#language');
 const routeLinks = [...document.querySelectorAll('[data-route]')];
 const resume = document.querySelector('#resume');
@@ -88,6 +121,7 @@ function savedGuides() {
   return found;
 }
 
+let resumeRoute;
 function updateResume(language, words) {
   const guides = savedGuides();
   let id = stored(lastGuideKey);
@@ -95,9 +129,18 @@ function updateResume(language, words) {
     const active = [...guides].filter(([, state]) => state.current && state.used);
     id = active.length === 1 ? active[0][0] : null;
   }
-  resume.hidden = !id;
-  if (!id) { resume.removeAttribute('href'); return; }
+  if (!id) {
+    // A peer can clear progress while the shortcut has keyboard focus.
+    const restore = document.activeElement === resume ? resumeRoute : null;
+    resume.hidden = true;
+    resume.removeAttribute('href');
+    resumeRoute = null;
+    restore?.focus();
+    return;
+  }
+  resume.hidden = false;
   const target = routeLinks.find(a => a.dataset.route === id);
+  resumeRoute = target ?? routeLinks.find(a => a.dataset.route === (guides.get(id).setup ? 'setup' : 'tasks'));
   const url = new URL(target?.href ?? './maintenance.html', document.baseURI);
   url.searchParams.set('lang', language);
   resume.href = url.href;
@@ -109,7 +152,7 @@ function updateResume(language, words) {
 
 function render() {
   const query = new URL(location.href).searchParams.get('lang');
-  const language = [query, stored(languageKey)].find(value => Object.hasOwn(translations, value)) ?? 'ja';
+  const language = guideLanguage(query, stored(languageKey));
   const words = translations[language];
   document.documentElement.lang = language;
   document.title = language === 'ja' ? words.title + '｜CORE Oneシリーズ' : words.title;
@@ -121,6 +164,8 @@ function render() {
     url.searchParams.set('lang', language);
     link.href = url.href;
   }
+  combinedManual.pathname = manualPaths[language];
+  combinedSupplement.pathname = supplementPaths[language];
   updateResume(language, words);
 }
 

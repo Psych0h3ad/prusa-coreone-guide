@@ -2,6 +2,7 @@ import {railLabels} from './gen2/rail-labels.js';
 import {jigTranslations} from './gen2/jig-labels.js';
 import {upgradeWiperTranslations} from './gen2/upgrade-wiper-labels.js';
 import {wiperTranslations} from './gen2/wiper-labels.js';
+import {guideLanguage} from '../guide-language.js?v=guide-1a7cb82942ff28';
 export const LANGUAGES={ja:'日本語',en:'English',cs:'Čeština',de:'Deutsch'};
 const storageKey='prusa-assembly-lab-language';
 let language='ja',messages={},patterns=[],binding,original,request=0;
@@ -83,7 +84,7 @@ function applyData(pack){
   }
  }
 }
-export async function setLanguage(next,{persist=true}={}){
+export async function setLanguage(next,{persist=true,readingReady}={}){
  if(!isLanguageAvailable(next))throw Error('Unsupported language for this manual');
  const manualAdapter=adapterFor(next),manualKey=manualAdapter?.cacheKey??next;
  const token=++request;
@@ -92,8 +93,8 @@ export async function setLanguage(next,{persist=true}={}){
   let catalog,manual;
   const load=async (path,integrity)=>{const r=await fetch(path,integrity?{integrity}:undefined);if(!r.ok)throw Error('Language unavailable');return r.json();};
   try{[catalog,manual]=await Promise.all([
-   Object.keys(messages).length?messages:load('./locales/messages.json?v=guide-df59abe8318d3c'),
-   !Object.keys(original.flows).length?{}:manuals.get(manualKey)||load(manualAdapter?.url??`./locales/manual-${next}.json?v=20261111-94`,manualAdapter?.integrity)
+   Object.keys(messages).length?messages:load('./locales/messages.json?v=guide-e3572f67ea2976'),
+   !Object.keys(original.flows).length?{}:manuals.get(manualKey)||manualAdapter?.load?.()||load(manualAdapter?.url??`./locales/manual-${next}.json?v=guide-c6236fc0aa5515`,manualAdapter?.integrity)
   ]);}catch(error){if(token!==request)return false;throw error;}
   if(token!==request)return false;
   if(!catalog||typeof catalog!=='object'||!Object.keys(catalog).length||Object.values(catalog).some(v=>!Array.isArray(v)||v.length!==3||v.some(s=>typeof s!=='string'||!s.trim())))throw Error('Invalid language');
@@ -107,6 +108,7 @@ export async function setLanguage(next,{persist=true}={}){
   }
   messages=catalog;compilePatterns();manuals.set(manualKey,manual);if(!manualAdapter)pack=manual;
  }
+ if(readingReady)await readingReady;
  if(token!==request)return false;
  language=next;untranslated.clear();applyData(pack);document.documentElement.lang=next;
  if(persist)try{localStorage.setItem(storageKey,next);}catch{}
@@ -119,7 +121,8 @@ export async function setLanguage(next,{persist=true}={}){
 export function languageControl(){return `<label class="language-control"><span>言語</span><select data-language aria-label="言語を選択">${Object.entries(LANGUAGES).map(([code,name])=>`<option value="${code}" ${code===language?'selected':''} ${!isLanguageAvailable(code)?'disabled':''} lang="${code}" data-no-translate>${name}</option>`).join('')}</select></label>`;}
 export async function initializeLocalization(refs,options={}){
  binding=refs;original=JSON.parse(JSON.stringify(refs));
- let preferred='ja';try{const value=new URL(location.href).searchParams.get('lang')||localStorage.getItem(storageKey);if(LANGUAGES[value])preferred=value;}catch{}
+ let saved;try{saved=localStorage.getItem(storageKey);}catch{}
+ let preferred=guideLanguage(new URL(location.href).searchParams.get('lang'),saved);
  if(!isLanguageAvailable(preferred)){
   preferred='ja';
   if(gen2Manual())options={...options,persist:false};

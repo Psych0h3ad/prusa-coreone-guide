@@ -4281,7 +4281,7 @@
    },
    "instruction": {
     "id": "original2251/846172/instruction",
-    "text": "Route the X belt around the tensioner pulley, then the front upper pulley of the linear assembly. Feed the end through the middle opening into the right hole of the Nextruder holder, leaving four to five teeth protruding."
+    "text": "Route the X belt around the tensioner pulley, then the front upper pulley of the linear assembly. Feed the end through the middle opening in the upper row and out through the upper-right hole of the Nextruder holder, leaving four to five teeth protruding."
    },
    "supplies": [],
    "references": []

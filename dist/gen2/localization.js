@@ -1,4 +1,4 @@
-import {integrity} from './public-integrity.js';
+import {prepare} from './community-reading.js';
 import {displayLabel} from './public-display.js';
 import {supplyText,checkLabel} from './public-primary.js';
 import {headers} from './public-headers.js';
@@ -21,7 +21,7 @@ function validate(pack, flows, lang) {
   return result;
 }
 const adapters=new Map(['ja','en','cs','de'].map(lang=>[lang,{
-  cacheKey:'gen2-public-'+lang, url:'./locales/gen2-community-'+lang+'.json', integrity:integrity[lang],
+  cacheKey:'gen2-public-'+lang, load:()=>prepare(lang),
   validate:(pack,flows)=>validate(pack,flows,lang), translateDisplay:key=>displayLabel(key,lang),
   projectStep(step, original, translated) {
     const row=lang==='ja'?original.communityReading:translated;

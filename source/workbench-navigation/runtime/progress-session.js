@@ -2,23 +2,36 @@
 // The address bar always contains a shareable step URL. Only the local
 // history entry carries the working flag; pasting the URL starts a preview.
 const stepAddress = url => url.pathname + url.search;
+const maxDraftLength = 128 * 1024;
 
 export function isWorkingStep(href) {
   return history.state?.assemblyWorkingStep === stepAddress(new URL(href));
 }
 
-export function syncStepHistory(url, mode, preview, retryFrom) {
+export function syncStepHistory(url, mode, preview, retryFrom, retryDraft) {
   if (preview) retryFrom = undefined;
+  if (!retryFrom) retryDraft = undefined;
   const changed = location.href !== url.href;
   const marker = preview ? null : stepAddress(url);
   if (!changed && history.state?.assemblyWorkingStep === marker &&
-      history.state?.assemblyRetryFrom === retryFrom) return;
+      history.state?.assemblyRetryFrom === retryFrom &&
+      history.state?.assemblyRetryDraft === retryDraft) return;
   const push = changed && mode === 'push';
   const entry = push ? {} : {...history.state};
   entry.assemblyWorkingStep = marker;
   if (retryFrom) entry.assemblyRetryFrom = retryFrom;
   else delete entry.assemblyRetryFrom;
-  history[push ? 'pushState' : 'replaceState'](entry, '', url);
+  if (retryDraft) entry.assemblyRetryDraft = retryDraft;
+  else delete entry.assemblyRetryDraft;
+  const method = push ? 'pushState' : 'replaceState';
+  try {
+    history[method](entry, '', url);
+  } catch (error) {
+    // Keep the existing cursor retry if the browser refuses the larger draft.
+    if (!retryDraft) throw error;
+    delete entry.assemblyRetryDraft;
+    history[method](entry, '', url);
+  }
 }
 
 export function progressPercent(verified, total) {
@@ -45,15 +58,37 @@ export function createProgressSession(key, flows, restore, encode) {
   try { snapshot = localStorage.getItem(key); } catch { /* Session only. */ }
   const initial = parse(snapshot);
 
-  // Only a failed save needs a fingerprint. Keep it in the local history
-  // entry, never the share URL. A change to checks alone also cancels retry.
+  // Keep a failed-save draft with its readable baseline, only in local
+  // history. Even a checklist-only write in another tab cancels a retry.
   function retryToken() {
-    if (!snapshot) return undefined;
+    if (snapshot === undefined) return undefined;
+    if (snapshot === null) return 'empty';
     let hash = 0xcbf29ce484222325n;
     for (let i = 0; i < snapshot.length; i++) {
       hash = BigInt.asUintN(64, (hash ^ BigInt(snapshot.charCodeAt(i))) * 0x100000001b3n);
     }
     return snapshot.length + ':' + hash.toString(16);
+  }
+
+  function retryRecord(state) {
+    const from = retryToken();
+    if (!from) return;
+    const draft = JSON.stringify(encode(state, flows));
+    return {from, draft: draft.length <= maxDraftLength ? draft : undefined};
+  }
+
+  function recoverRetry(href, target) {
+    if (!target.valid || !isWorkingStep(href) ||
+        performance.getEntriesByType('navigation')[0]?.type !== 'reload') return;
+    const {assemblyRetryFrom, assemblyRetryDraft} = history.state;
+    if (!assemblyRetryFrom || assemblyRetryFrom !== retryToken() ||
+        typeof assemblyRetryDraft !== 'string' || assemblyRetryDraft.length > maxDraftLength) return;
+    const saved = parse(assemblyRetryDraft);
+    if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return;
+    const draft = restore(saved, flows);
+    if (draft.flow !== target.flow || draft[target.flow].index !== target.index ||
+        (target.variant != null && target.variant !== draft.build.variant)) return;
+    return draft;
   }
 
   // Reopening a working tab restores what it was reading, not a new edit.
@@ -149,5 +184,5 @@ export function createProgressSession(key, flows, restore, encode) {
     snapshot = text;
   }
 
-  return {initial, isOlderWorkingReload, retryToken, refresh, changeFlow, save, transfer};
+  return {initial, isOlderWorkingReload, retryRecord, recoverRetry, refresh, changeFlow, save, transfer};
 }

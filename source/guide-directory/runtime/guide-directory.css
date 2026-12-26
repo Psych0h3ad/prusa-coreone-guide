@@ -115,6 +115,7 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; text-und
  .intro h1 { font-size:clamp(19px,5.4vw,28px); margin:0; grid-column:1; white-space:normal; }
  .intro p { font-size:13px; margin:0; grid-column:1; }
  .intro { gap:5px 6px; }
+ .intro .combined-kit { grid-column:1/-1; }
  .intro .printer { height:auto; padding:0; grid-column:2; grid-row:1/4; }
  .intro .resume { grid-column:1/-1; display:flex; margin:6px 0 0; font-size:13px; gap:4px 8px; }
  .resume strong { flex:1; }
@@ -123,4 +124,15 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; text-und
  .groups li a { min-height:47px; font-size:15px; }
  .groups section:last-child .model { margin:7px 16px 0; }
  .groups section:last-child li a { min-height:46px; }
+}
+/* Keep the combined-kit instructions within reach without displacing the model list. */
+.intro .combined-kit {margin-top:6px;font-size:.93rem;max-width:66ch}
+.combined-kit summary {cursor:pointer;text-wrap:balance;display:list-item;list-style:revert;padding:11px 0;min-height:44px;font-weight:600;color:var(--accent)}
+.combined-kit>div {padding-bottom:12px}
+.intro .combined-kit p {margin:0 0 4px}
+.combined-kit a {display:block;min-height:44px;padding:11px 0;color:var(--accent);text-underline-offset:3px}
+.intro .resume {margin-top:4px}
+@media(max-width:600px) {
+ .intro .combined-kit {margin:0;font-size:.84rem}
+ .intro .combined-kit summary {padding:9px 0}
 }

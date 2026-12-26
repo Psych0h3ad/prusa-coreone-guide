@@ -13,16 +13,39 @@ export function createStepSharing({language=()=> 'ja',beforeOpen=()=>{},getLinks
  const strings=()=>copy[language()]||copy.ja;
  function button(){const b=document.createElement('button');b.type='button';b.className='icon-button step-share-button';b.innerHTML=svg;b.setAttribute('aria-label',strings().share);b.title=strings().share;b.addEventListener('click',()=>open(b));buttons.add(b);return b;}
  function refresh(){for(const b of buttons){if(!b.isConnected){buttons.delete(b);continue;}b.setAttribute('aria-label',strings().share);b.title=strings().share;}}
- function open(trigger){beforeOpen();const links=(getLinks()||[]).filter(l=>l?.url);if(!links.length)return;const s=strings();returnFocus=trigger||document.activeElement;dialog.replaceChildren();
+ function open(trigger){beforeOpen();const links=(getLinks()||[]).filter(l=>l?.url);if(!links.length)return;const s=strings();returnFocus=trigger||document.activeElement;dialog.returnValue='';dialog.replaceChildren();
   const head=document.createElement('div');head.className='step-share-header';const heading=document.createElement('h2');heading.id=titleID;heading.textContent=s.share;const close=document.createElement('button');close.type='button';close.className='step-share-close';close.setAttribute('aria-label',s.close);close.textContent='×';close.onclick=()=>dialog.close();head.append(heading,close);dialog.append(head);
   const desc=document.createElement('p');desc.className='step-share-summary';desc.textContent=summary();dialog.append(desc);const options=document.createElement('div');options.className='step-share-options';options.setAttribute('role','group');options.setAttribute('aria-label',s.link);dialog.append(options);
   const selected=links.findIndex(l=>l.kind==='operation');let active=selected>=0?selected:0;const detail=document.createElement('p');detail.className='step-share-summary';const label=document.createElement('label');label.className='step-share-link-label';label.htmlFor=titleID+'-url';label.textContent=s.link;const input=document.createElement('input');input.id=label.htmlFor;input.className='step-share-input';input.type='url';input.readOnly=true;dialog.append(detail,label,input);
-  const choose=i=>{active=i;input.value=links[i].url;detail.textContent=links[i].title||'';detail.hidden=!detail.textContent;[...options.children].forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));};
+  const status=document.createElement('p');status.className='step-share-status';status.setAttribute('role','status');
+  // Feedback belongs to one request for one link, never the next selection or dialog.
+  let revision=0;
+  const current=token=>token===revision&&dialog.open&&dialog.contains(input);
+  function manualCopy(token,focusAtStart){
+   if(!current(token))return;
+   status.textContent=s.manual;
+   // A permission prompt may settle after the reader has moved on or selected part of the URL.
+   if(document.activeElement===focusAtStart&&dialog.contains(focusAtStart)&&focusAtStart!==input){
+    input.focus();input.select();
+   }
+  }
+  const choose=i=>{if(i!==active){revision++;status.textContent='';}active=i;input.value=links[i].url;detail.textContent=links[i].title||'';detail.hidden=!detail.textContent;[...options.children].forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));};
   links.forEach((l,i)=>{const b=document.createElement('button');b.type='button';b.className='step-share-option';b.textContent=l.kind==='operation'?s.operation:s.step;b.onclick=()=>choose(i);options.append(b);});options.hidden=links.length<2;choose(active);
-  const actions=document.createElement('div');actions.className='step-share-actions';const copyButton=document.createElement('button');copyButton.type='button';copyButton.className='step-share-copy';copyButton.textContent=s.copy;const status=document.createElement('p');status.className='step-share-status';status.setAttribute('role','status');copyButton.onclick=async()=>{try{if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(input.value);status.textContent=s.copied;}catch{input.focus();input.select();status.textContent=s.manual;}};actions.append(copyButton);
-  if(typeof navigator.share==='function'){const share=document.createElement('button');share.type='button';share.textContent=s.native;share.onclick=async()=>{try{await navigator.share({title:summary(),url:input.value});}catch(error){if(error?.name!=='AbortError'){input.focus();input.select();status.textContent=s.manual;}}};actions.append(share);}
+  const actions=document.createElement('div');actions.className='step-share-actions';const copyButton=document.createElement('button');copyButton.type='button';copyButton.className='step-share-copy';copyButton.textContent=s.copy;copyButton.onclick=async()=>{const token=++revision,focusAtStart=document.activeElement;try{if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(input.value);if(current(token))status.textContent=s.copied;}catch{manualCopy(token,focusAtStart);}};actions.append(copyButton);
+  if(typeof navigator.share==='function'){const share=document.createElement('button');share.type='button';share.textContent=s.native;share.onclick=async()=>{const token=++revision,focusAtStart=document.activeElement;try{await navigator.share({title:summary(),url:input.value});}catch(error){if(error?.name!=='AbortError')manualCopy(token,focusAtStart);}};actions.append(share);}
   const note=document.createElement('p');note.className='step-share-note';note.textContent=s.privacy;dialog.append(actions,status,note);dialog.showModal();document.body.classList.add('step-share-open');copyButton.focus();
  }
- dialog.addEventListener('close',()=>{document.body.classList.remove('step-share-open');if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});});dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();});
+ dialog.addEventListener('close',()=>{
+  if(dialog.open)return;
+  document.body.classList.remove('step-share-open');
+  // History navigation handles focus after the new step replaces the trigger.
+  if(dialog.returnValue==='navigate'||document.querySelector('dialog[open]'))return;
+  const active=document.activeElement;
+  if(active&&active!==document.body&&active!==document.documentElement&&active!==returnFocus&&!dialog.contains(active))return;
+  // A layout change can hide the model toolbar while its share dialog is open.
+  const usable=el=>el?.isConnected&&!el.closest('[inert]')&&!el.matches(':disabled')&&el.getClientRects().length>0;
+  (usable(returnFocus)?returnFocus:[...buttons].find(usable))?.focus({preventScroll:true});
+ });
+ dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();});
  return{button,refresh,open,destroy(){dialog.close();dialog.remove();for(const b of buttons)b.remove();buttons.clear();}};
 }

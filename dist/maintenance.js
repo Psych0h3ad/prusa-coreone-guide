@@ -1,8 +1,9 @@
 import {assemblyReturnLink} from './maintenance-assembly-return.js?v=return-a42ab06e4458fc';
-import {guideLink, localizeGuideLinks, rememberGuide} from './guide-access.js?v=guide-825ffdb95217dd';
+import {guideLink, localizeGuideLinks, rememberGuide} from './guide-access.js?v=guide-4db7b3bcf523a7';
 import {attachResourceMonitor} from './resource-monitor.js';
 import {filamentOutcomeHTML,filamentOutcome} from './filament-maintenance-controls.js';
-import {createMaintenanceSharing} from './maintenance-step-share.js?v=guide251-499a5f073d1b5f';
+import {createMaintenanceProgress} from './maintenance-progress.js?v=guide-74e6742edada2d';
+import {createMaintenanceSharing} from './maintenance-step-share.js?v=guide251-f5e9682fa22008';
 import {createTaskFinder} from './service-task-finder.js?v=finder01';
 import {isZMotorChoice,zMotorPickerTasks} from './z-motor-choice.js';
 import {createZMotorChoiceUI} from './z-motor-choice-ui.js';
@@ -31,29 +32,43 @@ Object.assign(UI,{display:'プリンターの表示|Printer display|Displej tisk
 Object.assign(UI,{nextScreen:'次の画面|Next screen|Další obrazovka|Nächste Anzeige'});
 Object.assign(UI,{photoCount:'写真|Photo|Fotografie|Foto',previousPhoto:'前の写真|Previous photo|Předchozí fotografie|Vorheriges Foto',nextPhoto:'次の写真|Next photo|Další fotografie|Nächstes Foto',enlargePhoto:'写真を拡大|Enlarge photo|Zvětšit fotografii|Foto vergrößern',reducePhoto:'拡大を解除|Reduce photo|Zmenšit fotografii|Foto verkleinern',photoError:'写真を読み込めませんでした。|The photo could not load.|Fotografii se nepodařilo načíst.|Das Foto konnte nicht geladen werden.',retryPhoto:'写真を再読み込み|Retry photo|Znovu načíst fotografii|Foto erneut laden',returnToTask:'作業に戻る|Return to task|Zpět k úkonu|Zurück zur Aufgabe',sources:'公式原文・出典|Original guide & sources|Původní návod a zdroje|Originalanleitung und Quellen'});
 Object.assign(UI,{photoLoading:'写真を読み込んでいます…|Loading photo…|Načítání fotografie…|Foto wird geladen…'});
+UI.views='表示の切替|Task views|Zobrazení úkonu|Aufgabenansichten';
 for(const k in UI)UI[k]=UI[k].split('|');
 const updateAssemblyReturn=assemblyReturnLink();
 const u=k=>text(UI[k]),KEY='prusa-assembly-lab-maintenance-v1';
 function openFirmwarePractice(){openDialog(text(['プリンターの画面操作','Printer screen controls','Ovládání displeje tiskárny','Bedienung des Druckerdisplays']),'<div id="firmware-dialog-content"></div>');createFirmwareNavigation($('#firmware-dialog-content'),{language:currentLanguage}).update(task(),task().steps[record().index]);}
 const firmwareGuide=createFirmwareStepGuide($('#firmware-step-guide'),{language:currentLanguage,onPractice:openFirmwarePractice,onChange:event=>{syncInitialSetupFrame(event);updateBottom();}});
-let saved={};try{saved=JSON.parse(localStorage.getItem(KEY))||{};}catch{}
-let state={task:'debris',symptom:CLOG_SYMPTOMS.some(s=>s.id===saved.symptom)?saved.symptom:'all',records:{}};
-for(const task of tasks){const raw=saved.records?.[task.id];state.records[task.id]={index:Number.isInteger(raw?.index)?Math.max(0,Math.min(task.steps.length-1,raw.index)):0,revision:task.revision||1,checked:(raw?.revision||1)===(task.revision||1)&&Array.isArray(raw?.checked)?[...new Set(raw.checked.filter(n=>Number.isInteger(n)&&n>=0&&n<task.steps.length))]:[],last:typeof raw?.last==='string'&&Number.isFinite(Date.parse(raw.last))?raw.last:null};}
-const params=new URL(location.href).searchParams;if(CLOG_SYMPTOMS.some(s=>s.id===params.get('symptom')))state.symptom=params.get('symptom');state.task=tasks.some(t=>t.id===params.get('task'))?params.get('task'):tasks.some(t=>t.id===saved.task)?saved.task:'debris';
+const progress=createMaintenanceProgress({key:KEY,tasks,symptoms:CLOG_SYMPTOMS}),state=progress.initial;
+const params=new URL(location.href).searchParams;if(CLOG_SYMPTOMS.some(s=>s.id===params.get('symptom')))state.symptom=params.get('symptom');if(tasks.some(t=>t.id===params.get('task')))state.task=params.get('task');
 if(!params.has('sid')&&(!params.has('task')||tasks.some(t=>t.id===params.get('task')))&&/^\d+$/.test(params.get('step')||''))state.records[state.task].index=Math.max(0,Math.min(tasks.find(t=>t.id===state.task).steps.length-1,Number(params.get('step'))-1));
-let viewer,modelBinding,loading=false,failed=false,view=['guide','model','screen'].includes(params.get('view')||saved.view)?(params.get('view')||saved.view):'guide',ghost=false,pendingPart;
+// Unlike a copied URL, an owner navigation entry keeps local history state.
+const workingEntry = history.state?.maintenanceWorkingURL === location.href;
+let discoveringTask = params.get('choose') === 'task' || (workingEntry && history.state?.maintenanceDiscovering === true), taskSelected = false;
+function syncWorkingURL(url) {
+ const next = {...history.state};
+ if (maintenanceSharing.preview) {
+   delete next.maintenanceWorkingURL;
+   delete next.maintenanceDiscovering;
+ } else {
+   next.maintenanceWorkingURL = url.href;
+   next.maintenanceDiscovering = discoveringTask;
+ }
+ history.replaceState(next, '', url);
+}
+let viewer,modelBinding,loading=false,failed=false,view=['guide','model','screen'].includes(params.get('view')||state.view)?(params.get('view')||state.view):'guide',ghost=false,pendingPart;
 const resourceMonitor=attachResourceMonitor({container:$('#canvas-container'),getViewer:()=>viewer});
 const compact=matchMedia('(max-width: 960px), (max-height: 600px)'),task=()=>tasks.find(t=>t.id===state.task),record=()=>state.records[state.task];
 const zMotorChoiceUI=createZMotorChoiceUI($('#z-motor-choice'),{language:currentLanguage,onChoose:id=>{const next=tasks.find(t=>t.id===id);if(!isZMotorChoice(task())||!isZMotorChoice(next)||id===state.task)return;state.task=id;ghost=false;render();$('.service-guide').scrollTop=0;}});
-const maintenanceSharing=createMaintenanceSharing({tasks,sources:MAINTENANCE_SOURCES,language:currentLanguage,current:()=>{const a=task(),r=record();return{task:a,index:r.index,view,symptom:state.symptom,taskTitle:text(a.title),stepTitle:text(a.steps[r.index].title),viewer:viewer?.loaded&&!viewer.disposed&&modelBinding&&viewer.state?.flow==='service'&&viewer.state.index===modelBinding.indexOf(a.id,r.index)?viewer:null};}});
+const maintenanceSharing=createMaintenanceSharing({tasks,workingEntry,sources:MAINTENANCE_SOURCES,language:currentLanguage,current:()=>{const a=task(),r=record();return{task:a,index:r.index,view,symptom:state.symptom,taskTitle:text(a.title),stepTitle:text(a.steps[r.index].title),viewer:viewer?.loaded&&!viewer.disposed&&modelBinding&&viewer.state?.flow==='service'&&viewer.state.index===modelBinding.indexOf(a.id,r.index)?viewer:null};}});
 if(maintenanceSharing.route.valid){const incoming=maintenanceSharing.route;state.task=incoming.taskId;record().index=incoming.index;view=incoming.view;if(state.task==='clog'){const filter=CLOG_SYMPTOMS.find(s=>s.id===incoming.symptom);state.symptom=filter?.indices.includes(incoming.index)?filter.id:'all';}}
+if (workingEntry && maintenanceSharing.route.valid) progress.restoreWorkingView({...state, view});
 $('#service-step-share').append(maintenanceSharing.button());$('#service-model-share').append(maintenanceSharing.button());$('.service-reference').before(maintenanceSharing.notice());
 const alerts=createMaintenanceAlertGuide({dialog:$('#service-dialog'),body:$('#service-dialog-body'),title:$('#service-dialog-title'),language:currentLanguage,tasks,getOrigin:()=>({taskId:task().id,index:record().index,view,symptom:state.symptom}),onTask:(id,index)=>{if(!tasks.some(t=>t.id===id))return;state.task=id;if(id==='clog')state.symptom='all';record().index=Math.max(0,Math.min(task().steps.length-1,index));ghost=false;view='guide';render();setView('guide');$('.service-guide').scrollTop=0;},returnFocus:origin=>{const target=origin?.view==='screen'?$('#firmware-open'):origin?.view==='model'?document.querySelector('[data-service-view="model"]'):$('#official-open');if(target?.isConnected&&target.getClientRects().length)target.focus({preventScroll:true});else document.querySelector('[data-service-view="guide"]')?.focus({preventScroll:true});}});
 const diagnostics=createDiagnosticGuide({dialog:$('#service-dialog'),body:$('#service-dialog-body'),title:$('#service-dialog-title'),language:currentLanguage,tasks,onAlert:id=>alerts.open(id),
  onInspect:({task:id,step})=>{state.task=id;state.symptom='all';record().index=step;ghost=false;render();setView('model');},
  onTask:(id,step=0)=>{state.task=id;state.symptom='all';record().index=Number.isInteger(step)?Math.max(0,Math.min(task().steps.length-1,step)):0;ghost=false;view='guide';render();setView('guide');$('.service-guide').scrollTop=0;}
 });
-const library=createMaintenanceLibrary({dialog:$('#service-dialog'),body:$('#service-dialog-body'),title:$('#service-dialog-title'),language:currentLanguage,tasks,onAlert:id=>alerts.open(id),onTask:id=>{state.task=id;record().index=0;ghost=false;view='guide';render();setView('guide');$('.service-guide').scrollTop=0;}});
+const library=createMaintenanceLibrary({dialog:$('#service-dialog'),body:$('#service-dialog-body'),title:$('#service-dialog-title'),language:currentLanguage,tasks,onAlert:id=>alerts.open(id),onTask:id=>{startProcedure(id);ghost=false;view='guide';render();setView('guide');$('.service-guide').scrollTop=0;}});
 const eligible=()=>task().id==='clog'?CLOG_SYMPTOMS.find(s=>s.id===state.symptom).indices:task().steps.map((_,i)=>i);
 const moveStep=delta=>{if(delta>0&&task().steps[record().index].filamentChoices){$('#service-related').querySelector('[data-filament-choice]')?.focus();return;}const indices=eligible(),p=indices.indexOf(record().index);goto(indices[Math.max(0,Math.min(indices.length-1,p+delta))]);};
 let toastTimer;function toast(value){clearTimeout(toastTimer);$('.service-toast').textContent=value;$('.service-toast').hidden=false;toastTimer=setTimeout(()=>$('.service-toast').hidden=true,4500);}
@@ -61,11 +76,15 @@ function save(){
  state.view=view;
  if(!maintenanceSharing.preview){
    try{
-     localStorage.setItem(KEY,JSON.stringify(state));
-     rememberGuide('service');
+     if(progress.save(state,{discovering:discoveringTask,selected:taskSelected})){
+       rememberGuide('service');
+       discoveringTask=false;
+       taskSelected=false;
+     }
+     paintProgress();
    }catch{toast(u('storageError'));}
  }
- const url=new URL(location.href);url.searchParams.set('task',state.task);url.searchParams.set('step',record().index+1);url.searchParams.set('view',view);if(state.task==='clog')url.searchParams.set('symptom',state.symptom);else url.searchParams.delete('symptom');maintenanceSharing.updateURL(url);history.replaceState(history.state,'',url);}
+ const url=new URL(location.href);url.searchParams.set('task',state.task);url.searchParams.set('step',record().index+1);url.searchParams.set('view',view);if(state.task==='clog')url.searchParams.set('symptom',state.symptom);else url.searchParams.delete('symptom');maintenanceSharing.updateURL(url);syncWorkingURL(url);}
 import {renderSideIRControls} from './side-ir-service-controls.js';
 import {renderTensionerControls} from './tensioner-service-controls.js';
 import {tensionerServicePrepared,waitForTensionerService,cancelTensionerServiceWait} from './tensioner-service-runtime.js';
@@ -154,17 +173,57 @@ async function ensureViewer(){
 }
 function setView(next){view=next==='screen'&&!firmwareGuide.available?'guide':next;$('.service-workspace').dataset.serviceView=view;updateAssemblyReturn?.(currentLanguage(),view);document.querySelectorAll('button[data-service-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.serviceView===view)));$('#firmware-open').setAttribute('aria-pressed',String(view==='screen'));if(view==='model'||!compact.matches&&!firmwareGuide.available&&view!=='screen')ensureViewer();else if(viewer){viewer.playing=false;viewer.autoplayPending=false;}requestAnimationFrame(()=>viewer?.resize());save();updateBottom();}
 function updateBottom(){const a=task(),r=record(),indices=eligible(),last=r.index===indices.at(-1),all=r.checked.length===a.steps.length;const nativeModel=initialModelNativeFrame();$('#service-previous').disabled=r.index===indices[0]&&!(nativeModel&&firmwareGuide.hasPrevious);$('#service-next-preview').disabled=last;$('#service-next').disabled=view==='guide'&&!r.checked.includes(r.index);$('#service-next').textContent=(view==='screen'||nativeModel)&&firmwareGuide.hasNext?u('nextScreen'):view!=='guide'?(last?u('review'):a.id==='clog'?u('nextArea'):u('previewNext')):last?(all?u('finish'):u('remaining')):u('next');updateInitialPhaseCaption();}
-const taskFinder=createTaskFinder({dialog:$('#service-finder'),triggers:[...document.querySelectorAll('[data-task-finder-open]')],tasks,categories,symptoms:CLOG_SYMPTOMS,language:currentLanguage,current:()=>state.task});
+const taskFinder=createTaskFinder({dialog:$('#service-finder'),fallback:$('#service-content'),triggers:[...document.querySelectorAll('[data-task-finder-open]')],tasks,categories,symptoms:CLOG_SYMPTOMS,language:currentLanguage,current:()=>state.task});
+function paintProgress(){
+ const r=record();
+ $('#service-check').checked=r.checked.includes(r.index);$('#service-history').textContent=r.last?u('history')+new Intl.DateTimeFormat(currentLanguage(),{dateStyle:'medium',timeStyle:'short'}).format(new Date(r.last)):u('localNote');
+}
+function syncPeerMarks() {
+ if (maintenanceSharing.preview) return;
+ const next = $('#service-next'), wasOnNext = document.activeElement === next;
+ progress.refreshMarks(state);
+ paintProgress();
+ updateBottom();
+ // Patch only the mark: replacing an open list would discard keyboard focus.
+ function mark(button, selector, tag, className, checked) {
+  const existing = button.querySelector(selector);
+  if (!checked) { existing?.remove(); return; }
+  if (existing) return;
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  el.textContent = '✓';
+  button.append(el);
+ }
+ for (const button of document.querySelectorAll('#service-dialog[open] .step-menu [data-service-step]')) {
+  mark(button, 'small', 'small', '', record().checked.includes(Number(button.dataset.serviceStep)));
+ }
+ for (const button of document.querySelectorAll('#service-tasks [data-service-task]')) {
+  const id = button.dataset.serviceTask;
+  mark(button, '.done-mark', 'span', 'done-mark', state.records[id].checked.length === tasks.find(t => t.id === id).steps.length);
+ }
+ if (wasOnNext && next.disabled) $('#service-check').focus({preventScroll:true});
+}
+function commitProgress(){
+ if(maintenanceSharing.preview)progress.discardOtherPreviewPositions(state);
+ maintenanceSharing.commit();
+}
 function render(){
  localizeGuideLinks(currentLanguage());
+ const nav=$('.service-header nav');
+ nav.setAttribute('aria-label',t('Prusa組み立てガイド'));
+ const maintenanceLink=nav.querySelector('a[data-ui="maintenance"]');
+ const destination=new URL(maintenanceLink.href);
+ destination.searchParams.set('lang',currentLanguage());
+ maintenanceLink.href=destination.href;
  taskFinder.refresh();
  const a=task(),r=record();if(!eligible().includes(r.index))r.index=eligible()[0];const s=a.steps[r.index];
  document.title=`${text(a.title)} — CORE One+ · ${t('Prusa組み立てガイド')}`;
  document.querySelectorAll('[data-ui]').forEach(el=>el.textContent=u(el.dataset.ui));
  for(const item of document.querySelectorAll('.service-header [data-ui=initialSetup],.service-header [data-ui=maintenance]')){if((item.dataset.ui==='initialSetup')===(a.id==='initial-setup'))item.setAttribute('aria-current','page');else item.removeAttribute('aria-current');}
- $('#service-language').value=currentLanguage();$('#service-language').setAttribute('aria-label',u('language'));
+ if(!$('#service-language').hasAttribute('aria-busy'))$('#service-language').value=currentLanguage();
+ $('#service-language').setAttribute('aria-label',u('language'));
  for(const [id,k]of [['service-previous','previous'],['service-next-preview','withoutCheck'],['service-camera','camera'],['service-zoom-in','zoomIn'],['service-zoom-out','zoomOut'],['service-dialog-close','close']])$('#'+id).setAttribute('aria-label',u(k));
- $('#service-tasks').setAttribute('aria-label',u('maintenance'));$('.service-tabs').setAttribute('aria-label',u('model'));$('.service-bottom').setAttribute('aria-label',u('steps'));
+ $('#service-tasks').setAttribute('aria-label',u('maintenance'));$('.service-tabs').setAttribute('aria-label',u('views'));$('.service-bottom').setAttribute('aria-label',u('steps'));
  $('#service-model-error').querySelector('button').setAttribute('aria-label',u('retry'));
  $('#service-task').innerHTML=categories.map((c,n)=>`<optgroup label="${esc(text(c))}">${zMotorPickerTasks(tasks,state.task).filter(a=>a.category===n).map(a=>`<option value="${a.id}" ${a.id===state.task?'selected':''}>${esc(text(a.title))}</option>`).join('')}</optgroup>`).join('');
  $('#service-tasks').innerHTML=categories.map((c,n)=>`<section class="task-group"><h2>${esc(text(c))}</h2>${zMotorPickerTasks(tasks,state.task).filter(a=>a.category===n).map(a=>`<button data-service-task="${a.id}" ${a.id===state.task?'aria-current="page"':''}><span>${esc(text(a.title))}</span>${state.records[a.id].checked.length===a.steps.length?'<span class="done-mark">✓</span>':''}</button>`).join('')}</section>`).join('');
@@ -174,7 +233,7 @@ function render(){
  $('#service-position').textContent=`${eligible().indexOf(r.index)+1} / ${eligible().length}  ${text(s.title)}`;$('#service-step-label').textContent=a.id==='clog'?u('inspection'):`${u('step')} ${r.index+1} / ${a.steps.length}`;$('#service-step-title').textContent=text(s.title);$('#service-step-body').textContent=text(s.body);
  renderTensionerControls(a,currentLanguage(),()=>{if(viewer){viewer.sceneSignature=undefined;renderModel();}});
  renderSideIRControls(a,currentLanguage(),()=>{if(viewer)viewer.sceneSignature=undefined;render();});
- $('#service-check').checked=r.checked.includes(r.index);$('#service-history').textContent=r.last?u('history')+new Intl.DateTimeFormat(currentLanguage(),{dateStyle:'medium',timeStyle:'short'}).format(new Date(r.last)):u('localNote');
+ paintProgress();
  firmwareGuide.update(a,s);if(view==='screen'&&!firmwareGuide.available)view='guide';$('.service-workspace').dataset.hasScreen=String(firmwareGuide.available);$('#firmware-open').hidden=!firmwareGuide.available;$('#firmware-open').textContent=u('display');$('#firmware-open').setAttribute('aria-pressed',String(view==='screen'));$('#service-display-tab').hidden=!firmwareGuide.available&&view!=='screen';$('#service-screen').setAttribute('aria-label',u('display'));$('.service-workspace').dataset.serviceView=view;
  const ref=officialReference();renderOfficialPhoto(ref,s);$('#service-numbering-note').hidden=!(ref.official&&a.pdf&&Number.isInteger(s.number)&&((ref.numbering?.format==='pdf'?ref.numbering.instructionStep:ref.numbering?.webStep)??ref.official.number)!==s.number);$('#service-guide-link').href=ref.url;$('#service-guide-link').textContent=u('read')+(ref.official?` · ${u(ref.numbering?.format==='pdf'?'pdfStep':'webStep')} ${(ref.numbering?.format==='pdf'?ref.numbering.instructionStep:ref.numbering?.webStep)??ref.official.number}`:'')+(ref.english?` · ${u('englishSource')}`:'');$('#service-pdf-link').hidden=!a.pdf;if(a.pdf){$('#service-pdf-link').href=`${a.pdf}#page=${s.page}`;$('#service-pdf-link').textContent=`${u('pdf')} · ${u('step')} ${s.number} · ${u('page')} ${s.page} ↗`;}
  const related=s.filamentChoices?[]:(s.related||(a.id==='clog'?['nozzle','coldpull']:[]));$('#service-related').hidden=!related.length&&!s.filamentChoices;$('#service-related').setAttribute('aria-label',u('related'));$('#service-related').innerHTML=related.map(id=>{
@@ -191,37 +250,96 @@ function render(){
 }
 function goto(index){record().index=Math.max(0,Math.min(task().steps.length-1,index));render();$('.service-guide').scrollTop=0;}
 $('.service-reference').addEventListener('change',event=>{if(event.target.matches('select[data-belt-adjustment-direction]'))save();});
-$('#service-task').onchange=e=>{state.task=e.target.value;ghost=false;if(state.task==='initial-setup')view='screen';render();setView(view);$('.service-guide').scrollTop=0;};
-document.querySelectorAll('[data-diagnostic-open]').forEach(b=>b.onclick=()=>diagnostics.open());
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.filamentChoice!==undefined){const choice=filamentOutcome(task().steps[record().index],Number(b.dataset.filamentChoice));if(choice?.step!==undefined)goto(choice.step);else if(choice?.task)diagnostics.open();return;}if(b.hasAttribute('data-hotend-selector')){library.openHotendSelector();return;}if(b.hasAttribute('data-library-open')){library.open();return;}if(b.dataset.serviceTask||b.dataset.serviceStart){state.task=b.dataset.serviceTask||b.dataset.serviceStart;ghost=false;if(state.task==='initial-setup')view='screen';if(b.dataset.serviceStart){
- const ordinal=Number(b.dataset.officialTarget);
- record().index=ordinal?Math.max(0,task().steps.findIndex(s=>s.officialStep===ordinal)):0;
- }render();$('.service-guide').scrollTop=0;}if(b.dataset.serviceView)setView(b.dataset.serviceView);if(b.dataset.serviceStep!==undefined){$('#service-dialog').close();goto(Number(b.dataset.serviceStep));}if(b.dataset.serviceRepair!==undefined){pendingPart=repairs[Number(b.dataset.serviceRepair)].refs;setView('model');renderModel();}});
-$('#service-check').onchange=e=>{maintenanceSharing.commit();const r=record(),i=r.index;r.checked=e.target.checked?[...new Set([...r.checked,i])]:r.checked.filter(n=>n!==i);render();};
+// Explicit procedure links start the whole guide; task selection resumes a saved filter.
+function startProcedure(id,officialStep){
+ state.task=id;
+ if(id==='clog')state.symptom='all';
+ record().index=officialStep?Math.max(0,task().steps.findIndex(s=>s.officialStep===officialStep)):0;
+}
+function selectTask(id){
+ taskSelected=discoveringTask;
+ if((id!==state.task||taskSelected)&&!maintenanceSharing.preview)progress.refreshTask(state,id,true);
+ state.task=id;
+}
+function openTaskButton(button,event){
+ const keyboardChoice=event.detail===0&&!event.pointerType&&button.hasAttribute('data-service-task')&&button.closest('#service-tasks,#service-finder');
+ if(button.dataset.serviceStart)startProcedure(button.dataset.serviceStart,Number(button.dataset.officialTarget));
+ else selectTask(button.dataset.serviceTask);
+ ghost=false;if(state.task==='initial-setup')view='screen';
+ render();$('.service-guide').scrollTop=0;
+ if(!keyboardChoice||document.querySelector('dialog[open]'))return;
+ // Render replaces the task list. A keyboard choice is navigation, not a finder dismissal.
+ // On compact screens the task heading is hidden; follow the visible reading surface instead.
+ const destination=[$('#task-title'),$('#service-step-title'),$('#firmware-step-guide .display-step-heading strong'),$('#service-position')].find(el=>el?.getClientRects().length&&!el.closest('[inert]'));
+ if(destination){destination.tabIndex=-1;destination.focus();}
+}
+$('#service-task').onchange=e=>{selectTask(e.target.value);ghost=false;if(state.task==='initial-setup')view='screen';render();setView(view);$('.service-guide').scrollTop=0;};
+// Native dialog focus restoration cannot return to a launcher hidden by a breakpoint.
+const discoveryDialog=$('#service-dialog');
+let discoveryLauncher=null, dismissSelector=null;
+function openDiscovery(button,open){
+ discoveryLauncher=discoveryDialog.open?null:button;
+ dismissSelector=null;
+ open();
+}
+function markDiscoveryDismissal(){
+ const mode=discoveryDialog.dataset.mode,selector=mode==='diagnostics'?'[data-diagnostic-open]':mode==='library'?'[data-library-open]':null;
+ // The mobile step list has no desktop twin; its current step's reader does.
+ const stepList=discoveryLauncher?.id==='step-list-open'&&mode==='reference'&&discoveryDialog.querySelector('.step-menu');
+ dismissSelector=stepList?'#official-open':selector&&discoveryLauncher?.matches(selector)?selector:null;
+}
+function dismissServiceDialog(){markDiscoveryDismissal();discoveryDialog.close();}
+discoveryDialog.addEventListener('cancel',markDiscoveryDismissal);
+discoveryDialog.addEventListener('close',()=>{
+ if(discoveryDialog.open)return;
+ const selector=dismissSelector,launcher=discoveryLauncher;
+ discoveryLauncher=null;dismissSelector=null;
+ // Task selection and nested alert returns own their destinations. Never move
+ // focus after a newer dialog or another control has taken over.
+ if(!selector||launcher?.getClientRects().length||document.querySelector('dialog[open]')||
+    (!discoveryDialog.contains(document.activeElement)&&![document.body,document.documentElement,launcher].includes(document.activeElement)))return;
+ const target=[...document.querySelectorAll(selector)].find(b=>b.getClientRects().length);
+ target?.focus();
+});
+document.querySelectorAll('[data-diagnostic-open]').forEach(b=>b.onclick=()=>openDiscovery(b,()=>diagnostics.open()));
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.filamentChoice!==undefined){const choice=filamentOutcome(task().steps[record().index],Number(b.dataset.filamentChoice));if(choice?.step!==undefined)goto(choice.step);else if(choice?.task)diagnostics.open();return;}if(b.hasAttribute('data-hotend-selector')){library.openHotendSelector();return;}if(b.hasAttribute('data-library-open')){openDiscovery(b,()=>library.open());return;}if(b.dataset.serviceTask||b.dataset.serviceStart)openTaskButton(b,e);if(b.dataset.serviceView)setView(b.dataset.serviceView);if(b.dataset.serviceStep!==undefined){$('#service-dialog').close();goto(Number(b.dataset.serviceStep));}if(b.dataset.serviceRepair!==undefined){pendingPart=repairs[Number(b.dataset.serviceRepair)].refs;setView('model');renderModel();}});
+$('#service-check').onchange=e=>{commitProgress();const r=record(),i=r.index;r.checked=e.target.checked?[...new Set([...r.checked,i])]:r.checked.filter(n=>n!==i);render();};
 $('#service-previous').onclick=()=>{if(initialModelNativeFrame()&&firmwareGuide.previous?.())return;moveStep(-1);};$('#service-next-preview').onclick=()=>{if(initialModelNativeFrame()&&firmwareGuide.next())return;moveStep(1);};
 $('#service-symptom').onchange=e=>{state.symptom=e.target.value;record().index=eligible()[0];render();setView('model');};
-$('#service-next').onclick=()=>{if((view==='screen'||initialModelNativeFrame())&&firmwareGuide.next())return;if(view!=='guide'){if(record().index===eligible().at(-1))setView('guide');else moveStep(1);return;}if(!record().checked.includes(record().index))return;if(record().index!==eligible().at(-1)){moveStep(1);return;}if(record().checked.length!==task().steps.length){state.symptom='all';goto(task().steps.findIndex((_,i)=>!record().checked.includes(i)));return;}maintenanceSharing.commit();record().last=new Date().toISOString();render();toast(u('recorded'));};
-$('#step-list-open').onclick=listSteps;$('#official-open').onclick=()=>openStepReference();$('#service-dialog-close').onclick=()=>$('#service-dialog').close();$('#service-dialog').addEventListener('click',e=>{if(e.target===$('#service-dialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();}});
+$('#service-next').onclick=()=>{if((view==='screen'||initialModelNativeFrame())&&firmwareGuide.next())return;if(view!=='guide'){if(record().index===eligible().at(-1))setView('guide');else moveStep(1);return;}progress.refreshTask(state,state.task);paintProgress();updateBottom();if(!record().checked.includes(record().index))return;if(record().index!==eligible().at(-1)){moveStep(1);return;}if(record().checked.length!==task().steps.length){state.symptom='all';goto(task().steps.findIndex((_,i)=>!record().checked.includes(i)));return;}commitProgress();record().last=new Date().toISOString();render();toast(u('recorded'));};
+$('#step-list-open').onclick=e=>openDiscovery(e.currentTarget,listSteps);$('#official-open').onclick=()=>openStepReference();$('#service-dialog-close').onclick=dismissServiceDialog;$('#service-dialog').addEventListener('click',e=>{if(e.target===$('#service-dialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dismissServiceDialog();}});
 $('#firmware-open').onclick=()=>setView('screen');
 $('#service-ghost').onclick=()=>{ghost=!ghost;$('#service-ghost').setAttribute('aria-pressed',String(ghost));viewer?.setGhost(ghost);};$('#service-zoom-in').onclick=()=>viewer?.zoom(.83);$('#service-zoom-out').onclick=()=>viewer?.zoom(1.2);$('#service-camera').onclick=()=>viewer?.resetCamera();$('#touch-model-toggle').onclick=()=>viewer?.setInteraction(!viewer.interactionEnabled);
 $('#operation-start').onclick=()=>viewer?.seek(0);$('#operation-end').onclick=()=>viewer?.seek(1);$('#operation-play').onclick=()=>viewer?.togglePlayback();$('#operation-progress').oninput=e=>viewer?.seek(Number(e.target.value)/1000);
 $('#service-retry').onclick=()=>{xBuddyReady.cancel();cancelChamberFanWait(viewer);cancelChamberThermistorWait(viewer);cancelTensionerServiceWait(viewer);viewer?.dispose();viewer=undefined;optionalFailedViewer=undefined;failed=false;$('#service-model-error').hidden=true;ensureViewer();};
-$('#service-language').onchange=async e=>{const control=e.target;control.disabled=true;try{await setLanguage(control.value,{persist:!maintenanceSharing.preview});render();}catch{toast(u('languageError'));control.value=currentLanguage();}finally{control.disabled=false;}};
+// Keep native focus and allow the user to correct a choice while its catalog loads.
+let serviceLanguageRequest=0;
+$('#service-language').onchange=async e=>{
+ const control=e.target,request=++serviceLanguageRequest,status=$('.service-toast');
+ if(status.textContent===u('languageError'))status.hidden=true;
+ control.setAttribute('aria-busy','true');
+ try{if(await setLanguage(control.value,{persist:!maintenanceSharing.preview})&&request===serviceLanguageRequest)render();}
+ catch{if(request===serviceLanguageRequest)toast(u('languageError'));}
+ finally{if(request===serviceLanguageRequest){control.removeAttribute('aria-busy');control.value=currentLanguage();}}
+};
 compact.addEventListener('change',()=>setView(view));
-window.addEventListener('pagehide',()=>{maintenanceSharing.destroy();xBuddyReady.dispose();firmwareGuide.dispose();viewer?.dispose();},{once:true});
+window.addEventListener('pagehide', event => {
+ // A history-cached page resumes this same document, including its share and LCD controls.
+ if (event.persisted) return;
+ maintenanceSharing.destroy();xBuddyReady.dispose();firmwareGuide.dispose();viewer?.dispose();
+});
 try{await initializeLocalization({flows:{},parts:PARTS,plan:{}},{persist:!maintenanceSharing.preview});}catch{toast(u('languageError'));}
 mountServiceCoverUI(tasks,text,{translate:t});
 render();setView(view);
+window.addEventListener('storage', e => {
+ if ((e.key === KEY || e.key === null) && e.storageArea === localStorage) syncPeerMarks();
+});
 if (params.get('choose') === 'task') {
  const url = new URL(location.href);
  url.searchParams.delete('choose');
- history.replaceState(history.state, '', url);
+ syncWorkingURL(url);
  const triggers = [...document.querySelectorAll('[data-task-finder-open]')];
  const visible = triggers.find(button => button.getClientRects().length);
- // Focus the workspace on return when the saved model or LCD layout hides both triggers.
- if (!visible) $('#service-finder').addEventListener('close', () => {
-   $('#service-content').focus({preventScroll:true});
- }, {once:true});
  (visible || triggers[0]).click();
 }
 document.addEventListener('click',event=>{
@@ -231,13 +349,21 @@ document.addEventListener('click',event=>{
  if(button.hasAttribute('data-service-photo-zoom')){photoZoom=!photoZoom;renderStepReference();return;}
  const move=button.dataset.servicePhotoMove,index=button.dataset.servicePhotoIndex;
  if(move!==undefined||index!==undefined){photoIndex=Math.max(0,Math.min(officialReference().images.length-1,index!==undefined?Number(index):photoIndex+Number(move)));photoZoom=false;renderOfficialPhoto(officialReference());return;}
- if(button.hasAttribute('data-service-photo-retry')){const container=button.closest('.service-photo'),image=container.querySelector('img');photoLoadState(image,'loading');image.src=image.src;}
+ if(button.hasAttribute('data-service-photo-retry')&&button.getAttribute('aria-disabled')!=='true'){const container=button.closest('.service-photo'),image=container.querySelector('img');photoLoadState(image,'loading');image.src=image.src;}
 });
 function photoLoadState(image,state){
  const figure=image.closest('.service-photo'),button=image.closest('button');if(!figure||!button)return;
+ const error=figure.querySelector('.service-photo-error'),retry=error.querySelector('[data-service-photo-retry]'),status=error.querySelector('p');
  button.dataset.photoState=state;button.setAttribute('aria-busy',String(state==='loading'));
- button.querySelector('.service-photo-loading').hidden=state!=='loading';
- figure.querySelector('.service-photo-error').hidden=state!=='failed';image.hidden=state==='failed';
+ // Leave the focused Retry in place while the request is pending.
+ button.querySelector('.service-photo-loading').hidden=true;
+ if(state==='loading'){
+  retry.setAttribute('aria-disabled','true');status.textContent=u('photoLoading');
+  return;
+ }
+ image.hidden=state==='failed';
+ if(state==='ready'&&document.activeElement===retry)figure.querySelector('figcaption button')?.focus({preventScroll:true});
+ retry.removeAttribute('aria-disabled');status.textContent=u('photoError');error.hidden=state!=='failed';
 }
 document.addEventListener('load',event=>{const image=event.target;if(image.matches?.('.service-photo-viewport img'))photoLoadState(image,'ready');},true);
 document.addEventListener('error',event=>{const image=event.target;if(image.matches?.('.service-photo-viewport img'))photoLoadState(image,'failed');},true);
