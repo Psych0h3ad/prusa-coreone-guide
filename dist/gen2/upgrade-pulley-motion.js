@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {parts} from './upgrade-pulley-program.js';
+import {buildDriveScene,followBuildDriveShaft} from '../gen2-drive-programs.js';
 const Z=new T.Vector3(0,0,1),mem=new WeakMap();
 const eased=v=>{const t=Math.max(0,Math.min(1,v));return t*t*(3-2*t);};
 function motorLeaf(v,id){return v.director.resolve([id])[0];}
@@ -57,6 +58,7 @@ function printerHandoff(plan,s){
 }
 export function pulleyScene(v,scene){
  resetRotors(v);closeDetail(v);
+ if(scene.plan.gen2DriveProgram)return buildDriveScene(scene);
  if(!v.gen2Runtime||scene.full||scene.plan.gen2Source?.manualID!==2435)return scene;
  const plan=scene.plan,seen=new Set(scene.visible),mounted=[];
  for(const side of ['Y','X']){
@@ -116,7 +118,9 @@ function draw(v,s,p,mode,clock){
  p.motor.visible=true;
 }
 export function followPulleyMotion(v){
- const scene=v.operationScene;if(!v.gen2Runtime||!scene||scene.full||scene.plan.gen2Source?.manualID!==2435)return;
+ const scene=v.operationScene;if(!v.gen2Runtime||!scene||scene.full)return;
+ if(scene.plan.gen2DriveProgram){followBuildDriveShaft(v,turnShaft);return;}
+ if(scene.plan.gen2Source?.manualID!==2435)return;
  const plan=scene.plan;
  if(plan.gen2Pulley){
   const {side,stage}=plan.gen2Pulley;draw(v,parts(side),scene.pulleyDetail,stage,v.operationProgress*v.sceneActors.length);return;

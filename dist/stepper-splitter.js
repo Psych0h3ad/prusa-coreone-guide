@@ -104,26 +104,49 @@ export function followStepperSplitter(viewer){
   if(c.id==='J6'){if(hardware.j6ServiceTailOffsetMM){for(const p of prefix)p.z=-.0105;prefix.splice(5,3,...[[-181.3,-135,-30],[-167,-140,-30],[-130,-140,-30],[-130,-185,-30]].map(p=>new T.Vector3(...p).multiplyScalar(.001)));}prefix[prefix.length-1].add(new T.Vector3(...j6Tail).multiplyScalar(.001));}
   if(c.id==='J6'){
    const plug=hardware.zrPlug,free=new T.Vector3(...SPLITTER_ZR.end).multiplyScalar(.001).applyQuaternion(plug.quaternion).add(plug.position),back=new T.Vector3(0,1,0).applyQuaternion(plug.quaternion);
+   const service=!!hardware.j6ServiceTailOffsetMM;
    // Shape depends on the physical end pose, never on a chapter number.
    // This also keeps arbitrary seeks and adjacent manual steps continuous.
    const through=Math.max(0,Math.min(1,(free.z+.014)/.022))*Math.max(0,Math.min(1,(free.x+.151)/.021));
    // Offset the normal build route within the oval to give the FE leads
    // their own lane. Keep the service fixture on its existing lane.
-   const hole=new T.Vector3(hardware.j6ServiceTailOffsetMM?-.139:-.128,hardware.j6ServiceTailOffsetMM?.1665:.173,-.008),lead=free.clone().addScaledVector(back,.005);
-   const under=new T.Vector3(-.151,.157,hardware.j6ServiceTailOffsetMM?-.0105:-.005);
+   const hole=new T.Vector3(service?-.139:-.128,service?.1665:.173,-.008),lead=free.clone().addScaledVector(back,service?.005:.006);
+   const under=new T.Vector3(-.151,.157,service?-.0105:-.005);
    if(free.z>=.008-1e-12){
     // Once the tail is above the plate, the through-hole stays fixed. Form
     // the loose bend above that hole, then carry it around the PE lead.
     const gate=new T.Vector3(hole.x,hole.y,.006);
     const formed=Math.min(1,(Math.hypot(free.x+.130,free.y-.170)+Math.max(0,free.z-.008))/.015);
-    const straight=back.z<0?Math.min(.005,Math.max(0,(free.z-.006)/-back.z)):.005;
-    const exit=free.clone().addScaledVector(back,straight);
+    const exit=service&&back.z<0?free.clone().addScaledVector(back,Math.min(.005,Math.max(0,(free.z-.006)/-back.z))):lead;
     // Form the bend on the case side of the PE loop. Keep a short return
     // while carrying the low end, then retain the seated service route.
     const shortReturn=.008*(1-Math.max(0,Math.min(1,(free.z-.060)/.020)));
     const side=new T.Vector3(-.145,.168+Math.max(shortReturn,free.y-SPLITTER_ZR.end[1]*.001),Math.max(.018,free.z)).lerp(gate,1-formed);
-    const foot=new T.Vector3(-.145,hardware.j6ServiceTailOffsetMM?.174:.168,.018).lerp(gate,1-formed);
-    prefix=hardware.j6ServiceTailOffsetMM?[free,exit,new T.Vector3(-.146,.180,free.z),new T.Vector3(-.146,.180,.035),new T.Vector3(-.146,.1855,.026),new T.Vector3(-.146,.1855,.008),new T.Vector3(-.138,.1855,.011),new T.Vector3(-.138,.173,.011),new T.Vector3(-.138,.173,.002),new T.Vector3(-.139,.1665,.002),hole,under,...prefix.slice(1)]:[free,exit,side,foot,gate,hole,under,...prefix.slice(1)];
+    const foot=new T.Vector3(-.145,service?.174:.168,.018).lerp(gate,1-formed);
+    if(service)prefix=[free,exit,new T.Vector3(-.146,.180,free.z),new T.Vector3(-.146,.180,.035),new T.Vector3(-.146,.1855,.026),new T.Vector3(-.146,.1855,.008),new T.Vector3(-.138,.1855,.011),new T.Vector3(-.138,.173,.011),new T.Vector3(-.138,.173,.002),new T.Vector3(-.139,.1665,.002),hole,under,...prefix.slice(1)];
+    else {
+     // Keep the falling lead below the plug's rear face while turning back
+     // towards the oval. A high loop is only available after lifting the plug.
+     const lifted=T.MathUtils.smoothstep(free.z,.009,.028);
+     const returnLane=new T.Vector3(foot.x,foot.y,Math.min(gate.z,exit.z));
+     const lowSide=exit.clone().lerp(returnLane,.5);
+     side.lerp(lowSide,1-lifted);
+     foot.lerp(returnLane,1-lifted);
+     gate.z=Math.min(gate.z,T.MathUtils.lerp(exit.z,gate.z,lifted));
+     const detour=T.MathUtils.smoothstep(Math.hypot(free.x+.130,free.y-.170),.003,.012);
+     side.lerp(exit,1-detour);
+     foot.lerp(hole,1-detour);
+     gate.lerp(hole,1-detour);
+     // While turning the loose housing, keep the return on its cable side
+     // until it has cleared the 7.4 mm body laterally.
+     const clearance=lifted*detour;
+     const safeX=Math.min(side.x,free.x-.009);
+     side.x=T.MathUtils.lerp(side.x,safeX,clearance);
+     side.addScaledVector(back,clearance*Math.max(0,.004-side.clone().sub(free).dot(back)));
+     const release=side.clone().lerp(foot,.14*clearance);
+     release.x=side.x;
+     prefix=[free,exit,side,release,foot,gate,hole,under,...prefix.slice(1)];
+    }
    }else if(through>0)prefix=[free,lead,hole.clone().lerp(lead,1-through),under,...prefix.slice(1)];
    else prefix=[free,lead,under,...prefix.slice(1)];
   }
@@ -147,19 +170,30 @@ export function followStepperSplitter(viewer){
    let lo=0,hi=1;for(let i=0;i<15;i++){const mid=(lo+hi)/2;if(roundedLength(withSlack(mid).map(p=>p.toArray()),1,j6Trim)<730)lo=mid;else hi=mid;}
    const mm=withSlack((lo+hi)/2);hardware.j6Length=roundedLength(mm.map(p=>p.toArray()),1,j6Trim);hardware.j6Slack=(lo+hi)/2;if(hardware.j6ServiceTailOffsetMM&&Math.abs(hardware.j6Length-730)>.05)throw Error('Actual retained J6 stock infeasible: '+hardware.j6Length+'mm >/<730mm; tail '+j6Tail); points=mm.map(p=>p.multiplyScalar(.001));
   }
-  const millimetres=['J6','J7'].includes(c.id);
+  const millimetres=['J6','J7','J5'].includes(c.id);
   const curve=millimetres?roundedCablePath(points.map(p=>p.clone().multiplyScalar(1000)),c.id==='J6'?j6Trim:.24):new T.CatmullRomCurve3(points,false,'centripetal');
   if(c.id==='J6'){hardware.j6Curve=curve;hardware.j6Trim=j6Trim;}
   const frames=curve.computeFrenetFrames(128,false);
+  // Keep the terminal ring in the rear face of the housing. The numerical
+  // tangent at the end of a composite curve can lean into the housing.
+  if(c.id==='J5')alignTerminalRing(frames,128,out.clone().negate());
+  if(c.id==='J6'&&!hardware.j6ServiceTailOffsetMM)alignTerminalRing(frames,0,new T.Vector3(0,1,0).applyQuaternion(hardware.zrPlug.quaternion));
   for(let wire=0;wire<4;wire++){
    const g=hardware.wireGroups[wire].geometry,p=g.attributes.position;
    for(let j=0;j<=128;j++){
     const centre=curve.getPointAt(j/128).multiplyScalar(millimetres?.001:1),angle=j/128*12*Math.PI+wire*Math.PI/2;
-    const normal=frames.normals[j],binormal=frames.binormals[j];centre.addScaledVector(normal,.00072*Math.cos(angle)).addScaledVector(binormal,.00072*Math.sin(angle));
+    const normal=frames.normals[j],binormal=frames.binormals[j];
+    centre.addScaledVector(normal,.00072*Math.cos(angle)).addScaledVector(binormal,.00072*Math.sin(angle));
     for(let k=0;k<=6;k++){const a=k/6*2*Math.PI,q=centre.clone().addScaledVector(normal,.00037*Math.cos(a)).addScaledVector(binormal,.00037*Math.sin(a));p.setXYZ(index*129*7+j*7+k,q.x,q.y,q.z);}
    }
    p.needsUpdate=true;
   }
  });
  for(const m of hardware.wireGroups){m.geometry.computeVertexNormals();m.geometry.computeBoundingBox();m.geometry.computeBoundingSphere();}
+}
+
+function alignTerminalRing(frames,index,tangent){
+ const normal=frames.normals[index];
+ normal.addScaledVector(tangent,-normal.dot(tangent)).normalize();
+ frames.binormals[index].crossVectors(tangent,normal);
 }

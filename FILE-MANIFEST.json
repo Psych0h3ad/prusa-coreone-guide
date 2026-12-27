@@ -48,8 +48,8 @@
     },
     {
       "path": "dist/assembly-director.js",
-      "bytes": 10714,
-      "sha256": "733777b8ea7b2fea1c499a63fc8a9601872527b3267439561c40d548cde9a701"
+      "bytes": 10887,
+      "sha256": "3aec10fdb002b3d1d006c7758a04b403be5e6c2deb8e1086c9d5f1bf11cac6a2"
     },
     {
       "path": "dist/assembly-plan-compiled.js",
@@ -4814,7 +4814,7 @@
     {
       "path": "dist/credits.html",
       "bytes": 102438,
-      "sha256": "13caf9636af360944e0b5021bac57f272c79f671dea684509dbc88e77f7bbaef"
+      "sha256": "32efd7915e4f890ae51601c8737791066c851ec2c6fcad9f7e4504d858b45e5c"
     },
     {
       "path": "dist/credits.js",
@@ -5101,8 +5101,8 @@
     },
     {
       "path": "dist/fe-source-carry-curves.js",
-      "bytes": 7107,
-      "sha256": "cf61830cfbb9f3ccf1798511d207958b0ceab988a921cdfb80523700e4d1a70d",
+      "bytes": 7242,
+      "sha256": "57a50291c2cd88417eb0fc5f22ecd2daeba6cc47518ddab845c87d86af955164",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -5113,8 +5113,8 @@
     },
     {
       "path": "dist/fe-source-carry.js",
-      "bytes": 10466,
-      "sha256": "193977394210649f95ef90ad4ad89addabc0aaade0fec3f865879bd7635f92e1",
+      "bytes": 11442,
+      "sha256": "7eae69aa558460eacd69ad39a9a703c36cc3548b626d65522287c47ddbf9dae0",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -5586,8 +5586,8 @@
     },
     {
       "path": "dist/gen2-drive-programs.js",
-      "bytes": 3469,
-      "sha256": "f9c832fea9bef63675e8e5eb300e10850e054ede6137491239d617729f793835"
+      "bytes": 6530,
+      "sha256": "ec07213d00fe6400243c71f6732595acabc270f408dabbf8625e463264bd4d2e"
     },
     {
       "path": "dist/gen2-installed-core.json",
@@ -5636,8 +5636,8 @@
     },
     {
       "path": "dist/gen2.html",
-      "bytes": 285257,
-      "sha256": "6eef7d5e89f6d2f3a87c1c9e116e7edab817b70b78167c0542a28ef5737f30e3"
+      "bytes": 286211,
+      "sha256": "4b08a1aab92371ced9d6a959dd4bc8d67c666458495b441b7822dbe590d582e9"
     },
     {
       "path": "dist/gen2/base-programs.js",
@@ -5909,8 +5909,8 @@
     },
     {
       "path": "dist/gen2/public-display.js",
-      "bytes": 97162,
-      "sha256": "40e89b71dbe044c254de483855b915385f47d3f14204103a0c93fe5e4917d2ca"
+      "bytes": 97322,
+      "sha256": "cc2be55504c6098444d26d8b5285aea4cfbbaa3eccf8d668ff02b885c992bf0f"
     },
     {
       "path": "dist/gen2/public-headers.js",
@@ -6129,8 +6129,8 @@
     },
     {
       "path": "dist/gen2/upgrade-pulley-motion.js",
-      "bytes": 6753,
-      "sha256": "b7f6a927879c9cad846c2665a3d25a574032ebfeafefb674ba58e06f17bd3b10"
+      "bytes": 6985,
+      "sha256": "3eb30918cb6fb99265d9db5912115fcdcbda52e29149b1f533377bbaa7855136"
     },
     {
       "path": "dist/gen2/upgrade-pulley-program.js",
@@ -6575,8 +6575,8 @@
     },
     {
       "path": "dist/index.html",
-      "bytes": 76124,
-      "sha256": "c3a99b9ef69774233d1f6012df3c6eba68f3e9ea46c4539dcfc8fd4b068bbaf7"
+      "bytes": 76499,
+      "sha256": "16ad1ce4e79600df7e55557b1c84ea7bba6941e7ddb3a6914732b719d90512b1"
     },
     {
       "path": "dist/initial-setup-data.js",
@@ -7222,7 +7222,7 @@
     {
       "path": "dist/maintenance.html",
       "bytes": 68002,
-      "sha256": "02682a6e81812f69f61baf97cc807f57ddb28a7397931a517a6984313cbf0c6b"
+      "sha256": "7782f9fbdff1e97afb2bab9165d3313ac36dee7ae6a1e118c5167cebd58f8c14"
     },
     {
       "path": "dist/maintenance.js",
@@ -7514,8 +7514,8 @@
     },
     {
       "path": "dist/original.html",
-      "bytes": 75003,
-      "sha256": "a074c6d2cf4d6ecfd9fb609044a3a8e672022a5f2d820ca619eadf87c467c9ac"
+      "bytes": 75378,
+      "sha256": "1fbdcb3dd6fa6ecab5d57595129e66e5ac3edc75da2e1d56f421c01da8d8ba5c"
     },
     {
       "path": "dist/original/alignment.js",
@@ -8166,8 +8166,8 @@
     },
     {
       "path": "dist/stepper-splitter.js",
-      "bytes": 15319,
-      "sha256": "77969e358162c8b2d05639275522d90cdc5b3b893acd73eab9da4bd4fe6dbff6",
+      "bytes": 17014,
+      "sha256": "eedbc43273e4500aa8511ce35f120b235087c8f516b936bf7301d0cd04b81f17",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -10914,7 +10914,7 @@
     {
       "path": "source/fe-harness-runtime/PREFERRED-SOURCE.json",
       "bytes": 10209,
-      "sha256": "40016f0695791058bec61b99bf02f0622368d21f366087656c28274e2e7cd35e",
+      "sha256": "2ba842af345d6cb933cc9328918faefb3fcd2b6d0703209e22e82e6379712194",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -11888,7 +11888,7 @@
     {
       "path": "source/original-bed-mount-assembly/PREFERRED-SOURCE.json",
       "bytes": 4614,
-      "sha256": "8d00dcfcd2bf0b02ce56b06038369731a36dce37f2b61042a8a756ee0917c803"
+      "sha256": "416470e400bd5efd8fa5e8bbb6410d790d94264c0792997fed3c3f9f25ff283a"
     },
     {
       "path": "source/original-bed-mount-assembly/README.txt",
@@ -14878,7 +14878,7 @@
       "noticeScope": "SPDX:MIT",
       "path": "source/workbench-navigation/PREFERRED-SOURCE.json",
       "bytes": 5419,
-      "sha256": "43106a8083588fb68aa68c8b52f6a51a7d584e77e771d710dabacb72be969fb8"
+      "sha256": "7a5766a5fdf7bde3924de25085ce0f00c822a4c74db00c4fd6cbd8a5a3116195"
     },
     {
       "noticeScope": "SPDX:MIT",
@@ -15321,6 +15321,16 @@
       "path": "scripts/guide-bundle/package.json",
       "bytes": 114,
       "sha256": "b40b6f3ea0a3f701c452d0f627a175011d6e79b3a6e64a627d2ae48e45da784d"
+    },
+    {
+      "path": "dist/fe-right-base-feed.js",
+      "bytes": 5720,
+      "sha256": "80b0b5d8b268025d21176c0eddc354350fb9a269c91b5332f335662156018555"
+    },
+    {
+      "path": "dist/splitter-zr-lift.js",
+      "bytes": 442,
+      "sha256": "a261a20e9de8608cf1f27842c82d42294853596694306041d9f559827f0e532a"
     }
   ]
 }
