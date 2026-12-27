@@ -26,7 +26,8 @@ export function gen2CoreBedProgram(id,{heatbedTransferPrimitive}={}){
   const actors=[];
   for(const j of core.joints){const p=jointID(j);actors.push(
    act(id,1122707,[p+'WasherUpper'],gen2JointLabel(j.name)+'：上側ワッシャーを持ち上げて溝を入れる隙間を作る',{distance:0,handling:true,showBefore:true,motionPivot:[0,0,0],posePath:[{offset:[0,0,-1.2],rotation:[0,0,0]},{offset:[0,0,0],rotation:[0,0,0]}]}),
-   act(id,1122707,[p],gen2JointLabel(j.name)+'：溝を外へ向け、ワッシャーの間へ滑り込ませる',{axis:j.slotMouthDirectionCAD,distance:20})
+   // axis offsets the starting pose from the seat. Advance mouth-first toward the fixed shoulder.
+   act(id,1122707,[p],gen2JointLabel(j.name)+'：溝を外へ向け、ワッシャーの間へ滑り込ませる',{axis:j.slotMouthDirectionCAD.map(component=>-component),distance:20})
   );}
   return plan(id,9,actors,{gen2BedBuilt:false,washerHandlingQualification:'Rigid authored1.2mm upper-washer lift separates the source stacked-washer phase from the source joint-between-washers phase. All eight previously installed upper washers stay shown before their own handling; the final offset is exactly zero against their authored rest, avoiding a subtract/add return. No factory compliance/loaded-contact certification.'});
  }

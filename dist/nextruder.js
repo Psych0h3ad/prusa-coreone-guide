@@ -1,4 +1,4 @@
-import {loadPackedSTL} from './packed-binary.js';
+import {loadPackedSTL,readCadJSON} from './packed-binary.js';
 import {createPgPlanetGeometry,createPgCarrierGeometry,createPgRingGeometry} from './pg-gear-reference.js';
 import {createNativeMainPacket615}from './native-main-packet.js';
 import {canonical as mainCanonical615}from './loveboard-main-canonical.js';
@@ -15,7 +15,7 @@ import {LoveBoardServiceCable,LOVEBOARD_CABLE_DEFINITIONS} from './loveboard-ser
 // No dimensions or gear tooth profile in the illustrations are manufacturing data.
 export async function createNextruder(){
  await Promise.all([loadMolexCad(),prepareNativeJ13()]);
- const result=[],stl=new STLLoader(),rows=await fetch('./assets/nextruder/official-meshes.json').then(r=>r.json());
+ const result=[],stl=new STLLoader(),rows=await readCadJSON('./assets/nextruder/official-meshes.json');
  const materials={dark:new T.MeshStandardMaterial({color:'#303332',roughness:.72}),metal:new T.MeshStandardMaterial({color:'#b8babe',metalness:.7,roughness:.35}),gold:new T.MeshStandardMaterial({color:'#bd9c51',metalness:.65,roughness:.4}),seal:new T.MeshStandardMaterial({color:'#202322',roughness:.85}),ivory:new T.MeshStandardMaterial({color:'#ede6d1',roughness:.68}),board:new T.MeshStandardMaterial({color:'#292c2e',roughness:.84})};
  materials.copper=new T.MeshStandardMaterial({color:'#a66336',metalness:.7,roughness:.38});
  materials.tin=new T.MeshStandardMaterial({color:'#bec3c5',metalness:.8,roughness:.32});
@@ -41,7 +41,7 @@ export async function createNextruder(){
   const m=new T.Matrix4().set(...row.matrix.flat());m.elements[12]/=1000;m.elements[13]/=1000;m.elements[14]/=1000;g.applyMatrix4(m);
   collect(g,row.key,'dark',false,{toolOnly:!!row.toolOnly,officialSource:'https://www.printables.com/model/1167816-core-one-printable-parts'});
  }
- const hotendRows=await fetch('./assets/hotend/meshes.json').then(r=>r.json());
+ const hotendRows=await readCadJSON('./assets/hotend/meshes.json');
  for(const row of hotendRows){
   const g=await loadPackedSTL(stl,'./assets/hotend/'+row.file);g.translate(...row.offset);g.scale(.001,.001,.001);smoothCreases(g);
   const maintenanceComponent=['nozzle-tube.stl','heatbreak.stl','nozzle-tip.stl'].includes(row.file)?'serviceNozzle':row.file==='silicone-sock.stl'?'serviceSock':'serviceBlock';
@@ -70,7 +70,7 @@ export async function createNextruder(){
  }
  // PG ring: integrated126-tooth reference; source outer wall and four mounting holes retained.
  collect(createPgRingGeometry(cx,cz),'pgRing','gold');
- const b=await fetch('./assets/nextruder/loveboard.json?v=20261105-52').then(r=>r.json()),[px,py]=b.datumPixel,[ox,oy,oz]=b.datumCAD;
+ const b=await readCadJSON('./assets/nextruder/loveboard.json?v=20261105-52'),[px,py]=b.datumPixel,[ox,oy,oz]=b.datumCAD;
  if(b.scale!==LOVEBOARD.scale)throw new Error('LoveBoard illustration and connector frames use different calibration');
  const X=x=>ox+(x-px)*b.scale,Z=y=>oz-(y-py)*b.scale;
  const shape=new T.Shape(b.outline.map(([x,y])=>new T.Vector2(X(x),Z(y))));

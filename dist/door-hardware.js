@@ -1,12 +1,11 @@
-import {loadPackedSTL} from './packed-binary.js';
+import {loadPackedSTL,readCadJSON} from './packed-binary.js';
 import * as THREE from 'three';
 import {STLLoader} from './vendor/STLLoader.js';
 import {smoothCreases} from './surface-geometry.js?v=20261111-94';
 import {FINISHES} from './cad-finishes.js?v=20261111-94';
 
 export async function createDoorHardware(sourceMeshes,records){
- const response=await fetch('./assets/door/manifest.json');if(!response.ok)throw Error('Door hardware could not be loaded');
- const spec=await response.json(),loader=new STLLoader(),meshes=[];
+ const spec=await readCadJSON('./assets/door/manifest.json'),loader=new STLLoader(),meshes=[];
  const placement=rows=>{const m=new THREE.Matrix4().set(...rows.flat());for(const i of [12,13,14])m.elements[i]*=.001;return m;};
  const geometry=async file=>{const g=await loadPackedSTL(loader,'./assets/door/'+file);g.scale(.001,.001,.001);return smoothCreases(g);};
  const nut=sourceMeshes.find(m=>m.userData.cadIndex===spec.nutAdjustment.cadIndex),targets=spec.screws.instances.map(item=>sourceMeshes.find(m=>m.userData.cadIndex===item.cadIndex));

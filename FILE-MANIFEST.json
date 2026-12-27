@@ -4754,8 +4754,8 @@
     },
     {
       "path": "dist/corexy-assembly.js",
-      "bytes": 3091,
-      "sha256": "4f13a549a253bc48054a8de999da5b50bbcbc4d6e8ba7f1fb785775dd9a593aa"
+      "bytes": 3006,
+      "sha256": "214500a5aea089131f52673b3a086868ecd9155d14c4d90b5d17d4a0293cceab"
     },
     {
       "path": "dist/corexy-maintenance-owner.js",
@@ -4813,8 +4813,8 @@
     },
     {
       "path": "dist/credits.html",
-      "bytes": 102050,
-      "sha256": "d6ae8a13af988af7a312d40fb9836a0d79bb3f5b1d38063ce67fe430f64d95ba"
+      "bytes": 102122,
+      "sha256": "b1b26f272a3e94f708ec1cd5087b778989236120c749d033045d7645bfb55e72"
     },
     {
       "path": "dist/credits.js",
@@ -4871,8 +4871,8 @@
     },
     {
       "path": "dist/door-hardware.js",
-      "bytes": 3021,
-      "sha256": "6d8b5bb491afd027762f7db516bec596da83840965965b075a2be32450499349",
+      "bytes": 2935,
+      "sha256": "2de029780ae63c9fb7a7bf2def75c4bdcac3b48727e7ce920b01282af34de087",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -5451,8 +5451,8 @@
     },
     {
       "path": "dist/gen2-dist/nextruder.js",
-      "bytes": 14265,
-      "sha256": "f35a777222bb99fa9f552cb94b350e697a20dd24187546f7bd272c0a2db2029f"
+      "bytes": 14241,
+      "sha256": "162358c043097e1baca58e2b29a16a47c0e085d677d7a08a1a194805fac65b9d"
     },
     {
       "path": "dist/gen2-dist/part-markings.js",
@@ -5636,8 +5636,8 @@
     },
     {
       "path": "dist/gen2.html",
-      "bytes": 284057,
-      "sha256": "03cf6cbfbd028f22343dc4db85659a5057a059b9525714a4e5337fa578172495"
+      "bytes": 284379,
+      "sha256": "241c18f255ca02bbf0c007ae63516e1c7a07fdd8620ce40fde450ef50dfa6dd5"
     },
     {
       "path": "dist/gen2/base-programs.js",
@@ -5674,8 +5674,8 @@
     },
     {
       "path": "dist/gen2/core-bed-programs.js",
-      "bytes": 7607,
-      "sha256": "0caab10cbeed6b2b2276f11bb342fef3db26ceca0a6438c8b43cab7973cc55ba"
+      "bytes": 7733,
+      "sha256": "c0889a2ff10c001bd7284a12a2aec7c824a027ec3b5895ea08f5434418a69f4c"
     },
     {
       "path": "dist/gen2/core-labels.js",
@@ -6575,8 +6575,8 @@
     },
     {
       "path": "dist/index.html",
-      "bytes": 75624,
-      "sha256": "8a37013e949af0d0b2aa0af7394453942c15cb8064b12022ba64cb9ecea43582"
+      "bytes": 75713,
+      "sha256": "c8853c6c7a55877bd6776e3d8d542ed5f5df5394486811e376acbe7375834a11"
     },
     {
       "path": "dist/initial-setup-data.js",
@@ -6788,8 +6788,8 @@
     },
     {
       "path": "dist/loaded-curved-assets.js",
-      "bytes": 1251,
-      "sha256": "5e8840ab7045e2335e0f176c2d821c20834c3ba6aba98d5b3c5c405046a8aa07"
+      "bytes": 1110,
+      "sha256": "9220284a430df545079ba27c2b725ff3f7e61b2916c0a37c9c5dd6859a708f0a"
     },
     {
       "path": "dist/loaded-curved-port.js",
@@ -7221,8 +7221,8 @@
     },
     {
       "path": "dist/maintenance.html",
-      "bytes": 67796,
-      "sha256": "1e8fe6f54b4572310625608b088e6579efb703c678446966842cc87507b6c7a1"
+      "bytes": 67885,
+      "sha256": "9c870d3101a4e00232c06a7a09f1f8120d8371f8c68e112d53c777811ee31d68"
     },
     {
       "path": "dist/maintenance.js",
@@ -7289,8 +7289,8 @@
     },
     {
       "path": "dist/molex-cad.js",
-      "bytes": 1750,
-      "sha256": "b03659df931b261e3e1eabc5fa95c519d1ee6f2cd15a291afb025dd5cb7cba4a"
+      "bytes": 1685,
+      "sha256": "d877bb04638d995335e1c6ca985a3f865350f625c0425d4b8871b3f1b8c5a574"
     },
     {
       "path": "dist/molex-frames.js",
@@ -7342,8 +7342,8 @@
     },
     {
       "path": "dist/native-j13.js",
-      "bytes": 13329,
-      "sha256": "f9368c8aab6a8b2fe457032b3ecf54966e16d10fb1cd87fdf67567efa1356f60",
+      "bytes": 13227,
+      "sha256": "f87923937ef009e5b93aec151f6b6bd628861a52283e3f0003067be8814acfd1",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -7372,8 +7372,8 @@
     },
     {
       "path": "dist/nextruder.js",
-      "bytes": 14196,
-      "sha256": "f4e00e72c4d093dfddb03bce0ec2ecd7412beaade7103080dee94e1909ff3603",
+      "bytes": 14172,
+      "sha256": "be5b5b4d5fe360b5b4013e62c0e4c99fb211c776146e73f0024ccabdb016047a",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -7514,8 +7514,8 @@
     },
     {
       "path": "dist/original.html",
-      "bytes": 74503,
-      "sha256": "da16d2ee9c5f3549f8115f29d98173f259542dcf445c05885b2329c882ef5f1a"
+      "bytes": 74592,
+      "sha256": "962c7577ea3c47fd3f0ce10cf000783c172a2d88d3142e863e435f2d005c2f19"
     },
     {
       "path": "dist/original/alignment.js",
@@ -7618,8 +7618,8 @@
     },
     {
       "path": "dist/printhead-covers.js",
-      "bytes": 3949,
-      "sha256": "5909d7b1c19b7c467bdc76525da2db8f1654f1f5323e15e6bd306215f08eae5e",
+      "bytes": 3786,
+      "sha256": "5ab97d1c88a89b3daf4ca897c02ffe170306a84133a7921fce457803b529c250",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -8642,8 +8642,8 @@
     },
     {
       "path": "dist/xlcd-hardware.js",
-      "bytes": 1611,
-      "sha256": "45bb1ae5b046145b84f3f2e3e330a63503d1860755f69e76c97972b08ece40bd",
+      "bytes": 1561,
+      "sha256": "72cd3b96c1fb74bd03e499ba607804c907ffa0311565523a7da383cf60ce66fd",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -8916,8 +8916,8 @@
     },
     {
       "path": "scripts/build-pages.py",
-      "bytes": 9458,
-      "sha256": "f22846137365afcc366e245a21b0ea3baedecd137e57b4a01b5f50c10bc8cea1"
+      "bytes": 10408,
+      "sha256": "797eeb6feb3f3b2c936b8c8d09729763f8ccf3210ffef71d4bd65b4a1f57c823"
     },
     {
       "path": "scripts/build-print-fan-fixing.py",
@@ -11888,7 +11888,7 @@
     {
       "path": "source/original-bed-mount-assembly/PREFERRED-SOURCE.json",
       "bytes": 4614,
-      "sha256": "64eec8a69b67604a9379c7cf7ec46aa571c27c5ef253966c5bab3642294485c4"
+      "sha256": "6f187ec4950b540922c8390dad3c4e1d2b644555f2a7d9f1cc4e58bb8298f0b7"
     },
     {
       "path": "source/original-bed-mount-assembly/README.txt",
@@ -14878,7 +14878,7 @@
       "noticeScope": "SPDX:MIT",
       "path": "source/workbench-navigation/PREFERRED-SOURCE.json",
       "bytes": 5419,
-      "sha256": "5d1c18815b1e7e9755c025bacae38ff587ea47cb182f62fce6e05fe45eb201e4"
+      "sha256": "4245a5fb844020a9471d522aec8dc68a0773a5fd4c93491902b8254749db42cf"
     },
     {
       "noticeScope": "SPDX:MIT",
@@ -15239,8 +15239,8 @@
     },
     {
       "path": "dist/packed-binary.js",
-      "bytes": 4411,
-      "sha256": "47d2166e93d47434d5d0de861a377e9df7149ec36e08dd1e558ccdd40f4c964f"
+      "bytes": 5560,
+      "sha256": "f3b3f062540483df55d05b230f3b64cf6cf0a7daedc6c3d9f5b9a373d0555a84"
     },
     {
       "path": "dist/heatbed-free-span.js",

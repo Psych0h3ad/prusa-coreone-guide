@@ -3,11 +3,15 @@
 // A source checkout and browsers without streaming gzip use the original URLs.
 const packs={};
 const base=new URL('.',import.meta.url);
-function lookup(url){
- if(typeof DecompressionStream!=='function'||!globalThis.crypto?.subtle)return;
+function localPath(url){
  const target=new URL(url,globalThis.document?.baseURI??base);
  if(target.origin!==base.origin||!target.pathname.startsWith(base.pathname))return;
- const path=decodeURIComponent(target.pathname.slice(base.pathname.length));
+ return decodeURIComponent(target.pathname.slice(base.pathname.length));
+}
+function lookup(url){
+ if(typeof DecompressionStream!=='function'||!globalThis.crypto?.subtle)return;
+ const path=localPath(url);
+ if(!path||path==='metadata')return;
  return Object.hasOwn(packs,path)?packs[path]:undefined;
 }
 async function unpack([digest,size],signal){
@@ -77,6 +81,34 @@ export function prepareHardware(){
   current=undefined;queue.length=0;pending.clear();owner.abort();
  };
 }
+// One extra attempt for transient transport errors. Requests already using a
+// custom loader retain its own retry policy and cancellation.
+async function readAsset(url,type,signal){
+ for(let attempt=0;attempt<2;attempt++){
+  signal?.throwIfAborted();
+  let response;
+  try{
+   response=await fetch(url,{signal,cache:attempt?'reload':'default'});
+   if(!response.ok)throw Error('HTTP '+response.status);
+   return await response[type]();
+  }catch(error){
+   signal?.throwIfAborted();
+   const status=response?.status;
+   const transient=!response||response.ok||status===408||status===429||status>=500;
+   if(attempt||!transient||error.name==='AbortError'){
+    throw new Error('CAD asset unavailable: '+url,{cause:error});
+   }
+   await new Promise(resolve=>setTimeout(resolve,180));
+  }
+ }
+}
+export async function readCadJSON(url){
+ const path=localPath(url);
+ // Source checkouts keep individual JSON files. On Pages the catalogue
+ // holds their original text, so every caller receives its own mutable copy.
+ if(path&&packs.metadata&&Object.hasOwn(packs.metadata,path))return JSON.parse(packs.metadata[path]);
+ return readAsset(url,'json');
+}
 export async function readBinary(url,original,signal){
  const entry=lookup(url);
  signal?.throwIfAborted();
@@ -89,9 +121,7 @@ export async function readBinary(url,original,signal){
  }
  // Preserve caller retry, cancellation and status handling on fallback.
  if(original)return original();
- const response=await fetch(url,{signal});
- if(!response.ok)throw Error('File unavailable: '+url);
- return response.arrayBuffer();
+ return readAsset(url,'arrayBuffer',signal);
 }
 export async function loadPackedSTL(loader,url){
  if(!lookup(url))return loader.loadAsync(url);

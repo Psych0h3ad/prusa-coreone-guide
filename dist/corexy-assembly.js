@@ -1,4 +1,4 @@
-import {loadPackedSTL} from './packed-binary.js';
+import {loadPackedSTL,readCadJSON} from './packed-binary.js';
 import {createOriginalBedMountParts} from './original-bed-mount-model.js';
 import {createXYMountParts} from './xy-mount-model.js';
 import * as THREE from 'three';
@@ -7,8 +7,7 @@ import {smoothCreases} from './surface-geometry.js?v=20261111-94';
 import {FINISHES} from './cad-finishes.js?v=20261111-94';
 
 export async function createCoreXYParts(sourceMeshes,{isCurrent=()=>true}={}){
- const response=await fetch('./assets/corexy/manifest.json');if(!response.ok)throw Error('CoreXY parts could not be loaded');
- const data=await response.json(),meshes=[],geometries=new Set(),loader=new STLLoader();
+ const data=await readCadJSON('./assets/corexy/manifest.json'),meshes=[],geometries=new Set(),loader=new STLLoader();
  try{
   for(const spec of data.meshes){
    let geometry=await loadPackedSTL(loader,'./assets/corexy/'+spec.file);geometry.scale(.001,.001,.001);const source=geometry;geometry=smoothCreases(source);if(geometry!==source)source.dispose();

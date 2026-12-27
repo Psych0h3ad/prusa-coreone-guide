@@ -89,19 +89,19 @@
   "hosts": [
     {
       "path": "dist/index.html",
-      "sha256": "8a37013e949af0d0b2aa0af7394453942c15cb8064b12022ba64cb9ecea43582"
+      "sha256": "c8853c6c7a55877bd6776e3d8d542ed5f5df5394486811e376acbe7375834a11"
     },
     {
       "path": "dist/original.html",
-      "sha256": "da16d2ee9c5f3549f8115f29d98173f259542dcf445c05885b2329c882ef5f1a"
+      "sha256": "962c7577ea3c47fd3f0ce10cf000783c172a2d88d3142e863e435f2d005c2f19"
     },
     {
       "path": "dist/gen2.html",
-      "sha256": "03cf6cbfbd028f22343dc4db85659a5057a059b9525714a4e5337fa578172495"
+      "sha256": "241c18f255ca02bbf0c007ae63516e1c7a07fdd8620ce40fde450ef50dfa6dd5"
     },
     {
       "path": "dist/maintenance.html",
-      "sha256": "1e8fe6f54b4572310625608b088e6579efb703c678446966842cc87507b6c7a1"
+      "sha256": "9c870d3101a4e00232c06a7a09f1f8120d8371f8c68e112d53c777811ee31d68"
     },
     {
       "path": "dist/app.js",

@@ -94,9 +94,31 @@ def add_transfer_copies(web):
     marker = b'const packs={};'
     if web[entry].count(marker) != 1:
         raise ValueError('Missing asset catalogue marker')
-    packs = {}
+    # These small component descriptors are needed before geometry can be
+    # assembled. Read only manifest-verified, public assets, keeping their
+    # original URL available for source checkouts and older viewers.
+    metadata = {}
+    for path in (
+        'assets/corexy/manifest.json',
+        'assets/door/manifest.json',
+        'assets/hotend/meshes.json',
+        'assets/j13/cad.json',
+        'assets/loaded-curved/contact-parameters.json',
+        'assets/loaded-curved/manifest.json',
+        'assets/loaded-curved/stock.json',
+        'assets/molex/cad.json',
+        'assets/nextruder/loveboard.json',
+        'assets/nextruder/official-meshes.json',
+        'assets/nextruder/print-fan-fixing.json',
+        'assets/nextruder/printhead-covers.json',
+        'assets/xlcd/manifest.json',
+    ):
+        raw = web[path].decode('utf-8')
+        json.loads(raw)
+        metadata[path] = raw
+    packs = {'metadata': metadata}
     prefixes = ('assets/nextruder/', 'assets/sensor/', 'assets/molex/', 'assets/corexy/',
-                'assets/hotend/', 'cable-assembly/native/models/', 'assets/door/',
+                'assets/hotend/', 'assets/loaded-curved/', 'cable-assembly/native/models/', 'assets/door/',
                 'assets/xy-mount/', 'assets/upgrade/', 'assets/hardware/', 'assets/j13/',
                 'cable-assembly/boundary/frozen-boundary-v1/')
     for path, raw in sorted(web.items()):

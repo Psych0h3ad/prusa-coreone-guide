@@ -1,3 +1,4 @@
+import {readCadJSON} from './packed-binary.js';
 import * as T from 'three';
 import {STLLoader} from './vendor/STLLoader.js';
 import {smoothCreases} from './surface-geometry.js?v=20261111-94';
@@ -8,8 +9,7 @@ import {loadReusableSTL} from './stl-geometry-cache.js?v=20261113-128';
 // Match the kit guide's R1 left cover, R2 rear cover and single M3x10 fixing.
 // The reference assembly also contains the older two-post left-cover fixing.
 export async function configurePrintheadCovers(meshes,records){
- const response=await fetch('./assets/nextruder/printhead-covers.json');if(!response.ok)throw Error('Printhead covers could not be loaded');
- const spec=await response.json(),loader=new STLLoader(),added=[];
+ const spec=await readCadJSON('./assets/nextruder/printhead-covers.json'),loader=new STLLoader(),added=[];
  const placement=rows=>{const m=new T.Matrix4().set(...rows.flat());for(const i of [12,13,14])m.elements[i]*=.001;return m;};
  const geometry=async(file,matrix)=>{const g=await loadReusableSTL(loader,file);g.scale(.001,.001,.001);g.applyMatrix4(matrix);return smoothCreases(g);};
  const replace=async(item,file,source)=>{
@@ -28,8 +28,7 @@ export async function configurePrintheadCovers(meshes,records){
   const record=records.find(r=>r.mesh===mesh);if(record)record.name=item.name;
  }
  await replace(spec.screw,spec.screw.file,'https://www.printables.com/model/1520471');
- const fanResponse=await fetch('./assets/nextruder/print-fan-fixing.json');if(!fanResponse.ok)throw Error('Print fan fixing could not be loaded');
- const fanScrew=await fanResponse.json(),fanMesh=meshes.find(m=>m.userData.cadIndex===fanScrew.cadIndex),fanName=fanMesh.userData.cadName;
+ const fanScrew=await readCadJSON('./assets/nextruder/print-fan-fixing.json'),fanMesh=meshes.find(m=>m.userData.cadIndex===fanScrew.cadIndex),fanName=fanMesh.userData.cadName;
  await replace(fanScrew,fanScrew.file,fanScrew.source);fanMesh.userData.guideGeometry20=fanMesh.geometry;fanMesh.geometry=fanMesh.userData.referenceGeometry;fanMesh.userData.cadName=fanName;fanMesh.userData.referenceName=fanName;
  const screw=meshes.find(m=>m.userData.cadIndex===spec.screw.cadIndex);for(const m of(Array.isArray(screw.material)?screw.material:[screw.material])){m.color.set(FINISHES.blackSteel.color);m.roughness=FINISHES.blackSteel.roughness;m.metalness=FINISHES.blackSteel.metalness;m.userData.originalColor=m.color.clone();m.userData.finish='blackSteel';}
  for(const item of[{...spec.nut,component:'leftCoverNut'},...(spec.mountNuts||[])]){

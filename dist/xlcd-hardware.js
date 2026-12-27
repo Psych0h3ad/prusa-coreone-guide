@@ -1,3 +1,4 @@
+import {readCadJSON} from './packed-binary.js';
 import * as THREE from 'three';
 import {STLLoader} from './vendor/STLLoader.js';
 import {smoothCreases} from './surface-geometry.js?v=20261111-94';
@@ -6,8 +7,7 @@ import {FINISHES} from './cad-finishes.js?v=20261111-94';
 // The Faston plate is between the printed mount and the fourth screw head.
 // Its mounting hole is registered to that screw, with its blade facing inward.
 export async function createXlcdHardware(sourceMeshes){
- const response=await fetch('./assets/xlcd/manifest.json');if(!response.ok)throw Error('xLCD hardware could not be loaded');
- const spec=await response.json(),screw=sourceMeshes.find(m=>m.userData.cadIndex===607);
+ const spec=await readCadJSON('./assets/xlcd/manifest.json'),screw=sourceMeshes.find(m=>m.userData.cadIndex===607);
  if(!screw)throw Error('Missing xLCD ground screw in source CAD');
  let geometry=await new STLLoader().loadAsync('./assets/xlcd/'+spec.file);
  geometry.scale(.001,.001,.001);const original=geometry;geometry=smoothCreases(original);if(geometry!==original)original.dispose();

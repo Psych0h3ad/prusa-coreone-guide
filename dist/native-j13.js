@@ -1,4 +1,4 @@
-import {readBinary} from './packed-binary.js';
+import {readBinary,readCadJSON} from './packed-binary.js';
 import * as T from 'three';
 import {LOVEBOARD,SOCKETS,boardPoint} from './loveboard-layout.js?v=20261111-94';
 import {clikMateMotion,clikMatePress} from './clik-mate-plug.js?v=20261111-94';
@@ -14,9 +14,8 @@ export function prepareNativeJ13(){
  return pending??=load().catch(error=>{pending=undefined;throw error;});
 }
 async function load(){
- const root=new URL('./assets/j13/',import.meta.url),manifestResponse=await fetch(new URL('cad.json?v=20261114-136',root));
- if(!manifestResponse.ok)throw Error('J13 native manifest unavailable');
- const manifest=await manifestResponse.json(),entries=await Promise.all([J13_DATUM.header,J13_DATUM.plug].map(async id=>{
+ const root=new URL('./assets/j13/',import.meta.url),manifest=await readCadJSON(new URL('cad.json?v=20261114-136',root));
+ const entries=await Promise.all([J13_DATUM.header,J13_DATUM.plug].map(async id=>{
   const meta=manifest.parts[id],buffer=await readBinary(new URL(id+'.bin?v=20261114-136',root)),n=meta.vertices*3;
   if(buffer.byteLength!==n*8)throw Error('Invalid J13 native buffer: '+id);
   return [id,{meta,positions:new Float32Array(buffer,0,n),normals:new Float32Array(buffer,n*4,n)}];
