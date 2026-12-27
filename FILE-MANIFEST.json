@@ -10,8 +10,8 @@
     },
     {
       "path": ".github/workflows/pages.yml",
-      "bytes": 1110,
-      "sha256": "149e48369d1752f9c39fab5870630303ce6971f92e9cbef2cc42296609cf79c5",
+      "bytes": 1335,
+      "sha256": "c740a75d47f1a95ef1790f8ea7fcfd8427e66589652303790544c49d2a64ed84",
       "noticeScope": "SPDX:MIT"
     },
     {
@@ -5637,7 +5637,7 @@
     {
       "path": "dist/gen2.html",
       "bytes": 285257,
-      "sha256": "0c650305b40bcca5a08f8262472971d8eec9f64f49a81e7ee90091cd16ff9fac"
+      "sha256": "6eef7d5e89f6d2f3a87c1c9e116e7edab817b70b78167c0542a28ef5737f30e3"
     },
     {
       "path": "dist/gen2/base-programs.js",
@@ -6328,8 +6328,8 @@
     },
     {
       "path": "dist/guide-startup.js",
-      "bytes": 5987,
-      "sha256": "5ff9917a1cfd7c6be44c976d8b6fc539dcf5a530cd0d862f446ef512a34a72bb"
+      "bytes": 6319,
+      "sha256": "2c83589f259d9d5f7620e1ab7085c5d898333262962fe1a51f7e6e84f11e57a7"
     },
     {
       "path": "dist/guides.html",
@@ -6576,7 +6576,7 @@
     {
       "path": "dist/index.html",
       "bytes": 76124,
-      "sha256": "bd8f580a5fac222923cf43301d1a3c72237e88cb16bffa40eab8fd80bbf136da"
+      "sha256": "c3a99b9ef69774233d1f6012df3c6eba68f3e9ea46c4539dcfc8fd4b068bbaf7"
     },
     {
       "path": "dist/initial-setup-data.js",
@@ -7222,7 +7222,7 @@
     {
       "path": "dist/maintenance.html",
       "bytes": 68002,
-      "sha256": "2ff74f37f573ee11217f5c74aebbb0dbbdcdbc71c874c7a625e9d7cdd4ceefc9"
+      "sha256": "02682a6e81812f69f61baf97cc807f57ddb28a7397931a517a6984313cbf0c6b"
     },
     {
       "path": "dist/maintenance.js",
@@ -7515,7 +7515,7 @@
     {
       "path": "dist/original.html",
       "bytes": 75003,
-      "sha256": "8e5be4a7b03b8439cc2019b37a38aed0bcd4ad3c50b1b4a7a8e50f538c955c6f"
+      "sha256": "a074c6d2cf4d6ecfd9fb609044a3a8e672022a5f2d820ca619eadf87c467c9ac"
     },
     {
       "path": "dist/original/alignment.js",
@@ -14878,7 +14878,7 @@
       "noticeScope": "SPDX:MIT",
       "path": "source/workbench-navigation/PREFERRED-SOURCE.json",
       "bytes": 5419,
-      "sha256": "f3560dc03497298ff973fce66d6cfc5e822096bf3c0e65b0ea4b493914fcf476"
+      "sha256": "43106a8083588fb68aa68c8b52f6a51a7d584e77e771d710dabacb72be969fb8"
     },
     {
       "noticeScope": "SPDX:MIT",
@@ -15306,6 +15306,21 @@
       "path": "dist/original/grid-lead.js",
       "bytes": 1815,
       "sha256": "0dc3a35c2c52e9beedc28cc8d61a41d1d1a64ff960c94f2fc102094ef92d0825"
+    },
+    {
+      "path": "scripts/guide-bundle/bundle.mjs",
+      "bytes": 3393,
+      "sha256": "c9513fe4f5d51f7ed7284d0ba458b91d44699843e363f231f2e16c6e4f4789e6"
+    },
+    {
+      "path": "scripts/guide-bundle/package-lock.json",
+      "bytes": 2206,
+      "sha256": "e75ba4639915da9227a0d27a3f3cd3c359dc03e0d2b874a41cfa11fd51323342"
+    },
+    {
+      "path": "scripts/guide-bundle/package.json",
+      "bytes": 114,
+      "sha256": "b40b6f3ea0a3f701c452d0f627a175011d6e79b3a6e64a627d2ae48e45da784d"
     }
   ]
 }

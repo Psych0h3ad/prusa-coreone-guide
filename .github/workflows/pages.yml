@@ -29,6 +29,10 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Package static guide and matching source
         run: python3 scripts/build-pages.py --output "$RUNNER_TEMP/guide-pages"
+      - name: Bundle guide modules
+        run: |
+          npm ci --prefix scripts/guide-bundle --ignore-scripts --omit=optional --no-fund --no-audit
+          node scripts/guide-bundle/bundle.mjs "$RUNNER_TEMP/guide-pages"
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:

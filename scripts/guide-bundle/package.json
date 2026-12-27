@@ -1,0 +1,7 @@
+{
+  "name": "guide-bundle",
+  "private": true,
+  "dependencies": {
+    "@rollup/wasm-node": "4.71.1"
+  }
+}

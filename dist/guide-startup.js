@@ -45,7 +45,14 @@
  function release(){stop();doc.removeEventListener('visibilitychange',visibility);removeEventListener('pagehide',hide);removeEventListener('pageshow',show);}
  doc.addEventListener('visibilitychange',visibility);addEventListener('pagehide',hide);addEventListener('pageshow',show);tick();
  // Keep a single module graph. A timeout leaves this same import running.
- Promise.resolve().then(()=>import(new URL(script.dataset.guideEntry,script.src).href)).then(()=>{
+ let entry=script.dataset.guideEntry;
+ // A transient chunk failure gets one fresh document using the original
+ // modules. Never start a second copy of a partially initialized application.
+ if(script.dataset.guideBundle){
+  try{if(sessionStorage.getItem(retryKey)!=='1')entry=script.dataset.guideBundle;}
+  catch{entry=script.dataset.guideBundle;}
+ }
+ Promise.resolve().then(()=>import(new URL(entry,script.src).href)).then(()=>{
   if(settled)return;settled=true;release();doc.documentElement.dataset.guideStartup='ready';try{sessionStorage.removeItem(retryKey);}catch{}
   for(const item of blocked)if(!item.inert)item.element.removeAttribute('inert');
   panel.remove();doc.getElementById('guide-startup-style')?.remove();
