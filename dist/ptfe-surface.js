@@ -16,15 +16,23 @@ export class TubeSurface{
   }
   g.setIndex(ix);this.tangent=new T.Vector3();this.previous=new T.Vector3();this.side=new T.Vector3();this.binormal=new T.Vector3();this.rotation=new T.Quaternion();this.normal=new T.Vector3();
  }
- update(points){
+ update(points,terminalSection){
   const n=this.segments,r=this.radial,stride=r+1,rings=n+1,body=rings*stride*2,p=this.geometry.attributes.position,normal=this.geometry.attributes.normal;
+  const pitch=Math.PI*2/r,frameStart=n-46,frameEnd=n-32;
+  let phase=0;
   for(let i=0;i<=n;i++){
    const a=Math.max(0,i-1)*3,b=Math.min(n,i+1)*3;this.tangent.set(points[b]-points[a],points[b+1]-points[a+1],points[b+2]-points[a+2]).normalize();
    if(i===0){this.side.set(Math.abs(this.tangent.x)<.8?1:0,Math.abs(this.tangent.x)<.8?0:1,0);}
    else{this.rotation.setFromUnitVectors(this.previous,this.tangent);this.side.applyQuaternion(this.rotation);}
    this.side.addScaledVector(this.tangent,-this.side.dot(this.tangent)).normalize();this.binormal.crossVectors(this.tangent,this.side).normalize();this.previous.copy(this.tangent);
+   let shift=0;
+   if(terminalSection&&i>frameStart){
+    const angle=Math.atan2(terminalSection.dot(this.binormal),terminalSection.dot(this.side));
+    phase=angle-pitch*Math.round((angle-phase)/pitch);
+    shift=phase*T.MathUtils.smoothstep(i,frameStart,frameEnd);
+   }
    for(let j=0;j<=r;j++){
-    const angle=j/r*Math.PI*2;this.normal.copy(this.side).multiplyScalar(Math.cos(angle)).addScaledVector(this.binormal,Math.sin(angle));
+    const angle=j*pitch+shift;this.normal.copy(this.side).multiplyScalar(Math.cos(angle)).addScaledVector(this.binormal,Math.sin(angle));
     for(let inner=0;inner<2;inner++){
      const k=inner*rings*stride+i*stride+j,radius=inner?1.25:2;
      p.setXYZ(k,(points[i*3]+radius*this.normal.x)*.001,(points[i*3+1]+radius*this.normal.y)*.001,(points[i*3+2]+radius*this.normal.z)*.001);

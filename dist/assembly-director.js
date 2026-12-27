@@ -69,7 +69,7 @@ export function poseOnPath(points,t){
 export function rigidMotion(actor,t){
  const u=actor.remove?1-t:t,tilt=actor.tilt;
  if(actor.rigidPose)return actor.rigidPose(u);
- if(actor.gluedPhase)return gluedHandlePose(actor.gluedPhase,u);
+ if(actor.gluedPhase)return gluedHandlePose(actor.gluedPhase,u,actor.gluedDoorOpen);
  if(actor.posePath&&(u<=0||u>=1)){
   const pose=u<=0?actor.posePath[0]:actor.posePath.at(-1),axis=vec(pose.rotation),angle=axis.length(),rotation=new THREE.Quaternion();
   if(angle)rotation.setFromAxisAngle(axis.multiplyScalar(1/angle),THREE.MathUtils.degToRad(angle));

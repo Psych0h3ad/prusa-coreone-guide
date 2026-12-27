@@ -441,7 +441,7 @@ export class PrinterViewer{
    b.expandByScalar(plan.inspectionPadding??3);
    const size=b.getSize(new THREE.Vector3()),center=b.getCenter(new THREE.Vector3()),boxGeometry=new THREE.BoxGeometry(...size.toArray()),edges=new THREE.EdgesGeometry(boxGeometry);boxGeometry.dispose();
    const outline=new THREE.LineSegments(edges,new THREE.LineDashedMaterial({color:0xfd5000,dashSize:3,gapSize:2,transparent:true,depthTest:false,depthWrite:false}));outline.position.copy(center);outline.computeLineDistances();outline.renderOrder=22;outline.userData.ownedGeometry=true;outline.userData.inspection=true;this.arrowLayer.add(outline);
-   const el=document.createElement('div');el.className='operation-callout';el.textContent=this.operationScene.plan.inspectionLabel;document.getElementById('hotspots').append(el);const avoidWorldPoints=[];for(const x of[b.min.x,b.max.x])for(const y of[b.min.y,b.max.y])for(const z of[b.min.z,b.max.z])avoidWorldPoints.push(vec([x,y,z]));this.guideLabels.push({el,point:center,index:-1,inspection:true,avoidWorldPoints});
+   const el=document.createElement('div');el.className='operation-callout';el.textContent=tr(this.operationScene.plan.inspectionLabel);document.getElementById('hotspots').append(el);const avoidWorldPoints=[];for(const x of[b.min.x,b.max.x])for(const y of[b.min.y,b.max.y])for(const z of[b.min.z,b.max.z])avoidWorldPoints.push(vec([x,y,z]));this.guideLabels.push({el,point:center,index:-1,inspection:true,avoidWorldPoints});
   }
   this.sceneActors.forEach((actor,i)=>{
    const guide=new THREE.Group();this.arrowLayer.add(guide);this.guideGroups.push(guide);
@@ -456,14 +456,14 @@ export class PrinterViewer{
      const end=world.at(-1),dir=end.clone().sub(world.at(-2)).normalize(),arrow=actor.guideArrowLength??(bayLock?3:9);guide.add(overlayArrow(new THREE.ArrowHelper(dir,end.clone().addScaledVector(dir,-arrow),arrow,0xfd5000,Math.min(4,arrow*.45),Math.min(2,arrow*.23))));
      const ring=new THREE.Mesh(new THREE.TorusGeometry(actor.guideRadius??(bayLock?1:4),actor.guideTube??(bayLock?.12:.6),6,24),new THREE.MeshBasicMaterial({color:0xfd5000,transparent:true,depthTest:false,depthWrite:false}));ring.position.copy(world[points.targetIndex??1]);ring.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),dir);ring.renderOrder=21;ring.userData.ownedGeometry=true;guide.add(ring);
     }
-    const el=document.createElement('div');el.className='operation-callout';el.textContent=`${sourceIndex(actor,i)+1}  ${actor.label}`;document.getElementById('hotspots').append(el);const labelPoint=actor.cableApproach?this.fasteners.entities.get(actor.cableApproach).attachmentReference.clone():actor.anchors?.length?vec(actor.anchors[0]).multiplyScalar(.001):(actor.focusBox||actor.box).getCenter(new THREE.Vector3());this.guideLabels.push({el,point:labelPoint.applyMatrix4(this.printer.matrixWorld),index:i});return;
+    const el=document.createElement('div');el.className='operation-callout';el.textContent=`${sourceIndex(actor,i)+1}  ${tr(actor.label)}`;document.getElementById('hotspots').append(el);const labelPoint=actor.cableApproach?this.fasteners.entities.get(actor.cableApproach).attachmentReference.clone():actor.anchors?.length?vec(actor.anchors[0]).multiplyScalar(.001):(actor.focusBox||actor.box).getCenter(new THREE.Vector3());this.guideLabels.push({el,point:labelPoint.applyMatrix4(this.printer.matrixWorld),index:i});return;
    }
    if(actor.inspection&&actor.attentionBounds){
     // A check identifies a connector; an insertion arrow would imply movement.
     // Keep the actual socket and its cavity visible inside a light dashed frame.
     const b=actor.attentionBounds,y=b[4]+.3,points=[[b[0],y,b[2]],[b[3],y,b[2]],[b[3],y,b[5]],[b[0],y,b[5]],[b[0],y,b[2]]].map(p=>vec(p).multiplyScalar(.001).applyMatrix4(this.printer.matrixWorld));
     const outline=new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),new THREE.LineDashedMaterial({color:0xfd5000,dashSize:1.4,gapSize:.8,depthTest:false,depthWrite:false}));outline.computeLineDistances();outline.userData.ownedGeometry=true;outline.renderOrder=22;guide.add(outline);
-    const el=document.createElement('div');el.className='operation-callout';el.textContent=`${sourceIndex(actor,i)+1}  ${actor.label}`;document.getElementById('hotspots').append(el);this.guideLabels.push({el,point:vec(actor.anchors[0]).multiplyScalar(.001).applyMatrix4(this.printer.matrixWorld),index:i});return;
+    const el=document.createElement('div');el.className='operation-callout';el.textContent=`${sourceIndex(actor,i)+1}  ${tr(actor.label)}`;document.getElementById('hotspots').append(el);this.guideLabels.push({el,point:vec(actor.anchors[0]).multiplyScalar(.001).applyMatrix4(this.printer.matrixWorld),index:i});return;
    }
    const center=actor.box.getCenter(new THREE.Vector3()),size=actor.box.getSize(new THREE.Vector3());
    const axes=['x','y','z'],normal=axes.reduce((a,k)=>Math.abs(actor.axis[axes.indexOf(k)])>Math.abs(actor.axis[axes.indexOf(a)])?k:a,'x');
@@ -485,7 +485,7 @@ export class PrinterViewer{
     const ring=new THREE.Mesh(new THREE.TorusGeometry(actor.guideRadius??Math.min(radius,Math.max(4,travel*.45)),actor.guideTube??(actor.anchors ? .55 : 1.1),6,32),new THREE.MeshBasicMaterial({color:0xfd5000,transparent:true,depthTest:false,depthWrite:false}));ring.position.copy(point);ring.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),dir.lengthSq()?dir:new THREE.Vector3(0,1,0));ring.renderOrder=21;ring.userData.ownedGeometry=true;guide.add(ring);
    }
    if(actor.guideGhost!==false&&!actor.remove&&!actor.spin&&!actor.handling)for(const mesh of actor.nodes){const ghost=new THREE.Mesh(mesh.geometry,new THREE.MeshBasicMaterial({color:0xfd5000,transparent:true,opacity:.12,depthWrite:false,depthTest:false}));ghost.matrixAutoUpdate=false;const endPose=rigidMotion(actor,1),transform=new THREE.Matrix4().makeTranslation(...endPose.pivot.clone().add(endPose.offset).toArray()).multiply(new THREE.Matrix4().makeRotationFromQuaternion(endPose.rotation)).multiply(new THREE.Matrix4().makeTranslation(...endPose.pivot.clone().negate().toArray()));ghost.matrix.copy(this.printer.matrixWorld).multiply(transform).multiply(this.printer.matrixWorld.clone().invert()).multiply(mesh.matrixWorld);ghost.userData.targetGhost=true;ghost.renderOrder=8;addBearingGhost(this,mesh,ghost);guide.add(ghost);}
-   const el=document.createElement('div');el.className='operation-callout';el.textContent=`${sourceIndex(actor,i)+1}  ${actor.label}`;document.getElementById('hotspots').append(el);this.guideLabels.push({el,point:end,index:i});
+   const el=document.createElement('div');el.className='operation-callout';el.textContent=`${sourceIndex(actor,i)+1}  ${tr(actor.label)}`;document.getElementById('hotspots').append(el);this.guideLabels.push({el,point:end,index:i});
   });
   if(this.operationScene?.plan.motorService){registerMotorGuideFrame(this);syncZMotorWorkingView(this);for(const [i,guide]of this.guideGroups.entries())guide.visible=Boolean(i===this.activeOperation&&this.labels&&this.operationProgress<1);}
  }
@@ -523,7 +523,7 @@ export class PrinterViewer{
   localizePartMetadata();
   this.calloutLayout=null;
   this.sceneActors?.forEach((a,i)=>{a.label=this.operationScene.plan.actors[sourceIndex(a,i)].label;});
-  this.guideLabels?.forEach(({el,index,inspection})=>{if(inspection){el.textContent=this.operationScene.plan.inspectionLabel;return;}const actor=this.sceneActors[index];el.textContent=`${sourceIndex(actor,index)+1}  ${actor.label}`;});
+  this.guideLabels?.forEach(({el,index,inspection})=>{if(inspection){el.textContent=tr(this.operationScene.plan.inspectionLabel);return;}const actor=this.sceneActors[index];el.textContent=`${sourceIndex(actor,index)+1}  ${tr(actor.label)}`;});
   this.updateOperationUI(true);this.setInteraction(this.interactionEnabled);this.dirty=true;
  }
  updateOperationUI(force=false){
@@ -592,7 +592,7 @@ export class PrinterViewer{
   if(!this.calloutLayout){const base=this.container.getBoundingClientRect?.(),obstacles=[];if(base)for(const el of this.container.parentElement.querySelectorAll('.stage-tools,.stage-caption,.touch-model-toggle,.resource-monitor,.view-controls,.drag-help,.work-detail:not([hidden])')){const r=el.getBoundingClientRect();if(r.width&&r.height)obstacles.push({left:r.left-base.left-4,right:r.right-base.left+4,top:r.top-base.top-4,bottom:r.bottom-base.top+4});}this.calloutLayout={obstacles,measurements:new WeakMap()};}
   for(const {el,point,index,inspection,avoidWorldPoints} of this.guideLabels||[]){
    const p=point.clone().project(this.camera),actor=this.sceneActors[index];
-   el.hidden=!inspection&&(this.operationProgress>=1&&!actor?.cableApproach&&!actor?.inspection&&!actor?.keepGuide||index!==this.activeOperation)||p.z>1||Math.abs(p.x)>1||Math.abs(p.y)>1;
+   el.hidden=actor?.motorOperation==='zmFlip'||!inspection&&(this.operationProgress>=1&&!actor?.cableApproach&&!actor?.inspection&&!actor?.keepGuide||index!==this.activeOperation)||p.z>1||Math.abs(p.x)>1||Math.abs(p.y)>1;
    if(el.hidden)continue;
    let size=this.calloutLayout.measurements.get(el);
    if(!size||size.text!==el.textContent){size={text:el.textContent,width:el.offsetWidth||Math.min(200,w*.6),height:el.offsetHeight||60};this.calloutLayout.measurements.set(el,size);}

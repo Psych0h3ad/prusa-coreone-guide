@@ -25,7 +25,7 @@ const feedStamp=(viewer,u)=>[viewer.state?.flow,viewer.state?.index,viewer.state
 function restoreOriginalTube(viewer,api){
  const e=api.tube;if(!e||e.mesh.userData.sidePtfeJoin!==api.joinTag)return;
  if(!viewer.disposed&&e.sample===api.tubeSample&&e.geometry===api.tubeGeometry&&e.mesh.geometry===api.tubeGeometry){const q=e.mesh.userData.flexState;e.points.set((api.active?api.tubeSample:api.tubeSourceSample||api.tubeSample).call(e,q.phase,q.amount,new Float32Array(e.points.length)));e.surface.update(e.points);e.lastKey='';}
- delete e.mesh.userData.sidePtfeJoin;api.tailKey=undefined;api.feedApplied=undefined;
+ delete e.mesh.userData.sidePtfeJoin;api.tailKey=undefined;api.feedApplied=undefined;api.appliedTerminalSection=undefined;
 }
 function collet(part,c,a,profile){
  // Authored split flexible sleeve/reference gripping lip. Dimensions fit the measured
@@ -111,8 +111,18 @@ export function followSidePtfeCompletion(viewer){
  if(!mounted||!body||api.baseGeometries.get(body)!==body.geometry){restoreOriginalTube(viewer,api);api.lastReport={active:false,reason:!mounted?'Source-specific unmated context retained':!body?'No visible compatible source port in this workspace':'Foreign source-body geometry retained'};return;}
  if(!api.tube){api.tube=e;api.tubeSample=e.sample;api.tubeGeometry=e.geometry;api.joinTag={source:'native R1/R2 common socket',materialLengthMM:710};}
  if(e.sample!==api.tubeSample||e.geometry!==api.tubeGeometry||e.mesh.geometry!==api.tubeGeometry||e.mesh.userData.sidePtfeJoin&&e.mesh.userData.sidePtfeJoin!==api.joinTag)return;
- let delta=new T.Matrix4();if(body&&!(s.flow==='build'&&step.chapter===6&&step.officialStep===21)){body.updateMatrix();delta.copy(body.matrix).multiply(api.baseMatrices.get(body).clone().invert());}const key=(kitBuild(viewer)?'kit:':'')+delta.elements.join(',');
- if(api.tailKey!==key){api.tailKey=key;const mm=delta.clone();for(const i of [12,13,14])mm.elements[i]*=1000;api.staticTail=reconstructSidePtfeTail(e.sample(5,1,new Float32Array(e.points.length)),seats.long,{kit642:kitBuild(viewer)?KIT642:null,transformPoint:p=>vec(p).applyMatrix4(mm).toArray()});}
+ const kit=kitBuild(viewer),panelReseat=kit&&step.officialId===997446&&s.comparison==='after'&&!s.explore;
+ let delta=new T.Matrix4();if(body&&!(s.flow==='build'&&step.chapter===6&&step.officialStep===21)){body.updateMatrix();delta.copy(body.matrix).multiply(api.baseMatrices.get(body).clone().invert());}const key=(panelReseat?'reseat:':kit?'kit:':'')+delta.elements.join(',');
+ if(api.tailKey!==key){api.tailKey=key;const mm=delta.clone();for(const i of [12,13,14])mm.elements[i]*=1000;api.staticTail=reconstructSidePtfeTail(e.sample(5,1,new Float32Array(e.points.length)),seats.long,{kit642:kit?KIT642:null,transformPoint:p=>vec(p).applyMatrix4(mm).toArray(),panelReseat});}
  const q=api.staticTail;api.lastReport={...q,points:undefined};
- if(!q.ok)return;if(e.points.at(-1)!==q.points.at(-1)||e.points.at(-2)!==q.points.at(-2)){e.points.set(q.points);e.surface.update(e.points);}Object.assign(api.joinTag,{mated:true,anchor:q.anchor,stockRedistribution:q.stockRedistribution,joinPortCADMM:[...seats.long.mouthCADMM],note:'Actual mounted frame follower; selected contact evidence does not qualify the whole continuous motion'});e.mesh.userData.sidePtfeJoin=api.joinTag;
+ if(!q.ok)return;
+ if(api.appliedTerminalSection!==(panelReseat?q:undefined)||q.points.some((x,i)=>x!==e.points[i])){
+  // Orient the terminal tessellation to the split collet. The stock radii
+  // stay nominal and neither mesh is cut back to clear coplanar facets.
+  const axis=vec(seats.long.axisOutCAD);
+  const terminalSection=panelReseat?new T.Vector3(1,0,0).addScaledVector(axis,-axis.x).transformDirection(delta):undefined;
+  e.points.set(q.points);e.surface.update(e.points,terminalSection);
+  api.appliedTerminalSection=panelReseat?q:undefined;
+ }
+ Object.assign(api.joinTag,{mated:true,anchor:q.anchor,stockRedistribution:q.stockRedistribution,joinPortCADMM:[...seats.long.mouthCADMM],note:'Actual mounted frame follower; selected contact evidence does not qualify the whole continuous motion'});e.mesh.userData.sidePtfeJoin=api.joinTag;
 }

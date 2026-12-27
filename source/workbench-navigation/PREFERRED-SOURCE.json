@@ -89,19 +89,19 @@
   "hosts": [
     {
       "path": "dist/index.html",
-      "sha256": "16ad1ce4e79600df7e55557b1c84ea7bba6941e7ddb3a6914732b719d90512b1"
+      "sha256": "3d62d66f6e8d6ee25f8eb7c77a742aa011ece87f327c8d16a452c8a029045e6d"
     },
     {
       "path": "dist/original.html",
-      "sha256": "1fbdcb3dd6fa6ecab5d57595129e66e5ac3edc75da2e1d56f421c01da8d8ba5c"
+      "sha256": "2e35bc026fef2459176a3291e5834eafb62a48d3a51fab86026a0ff920057c82"
     },
     {
       "path": "dist/gen2.html",
-      "sha256": "4b08a1aab92371ced9d6a959dd4bc8d67c666458495b441b7822dbe590d582e9"
+      "sha256": "5ecd73d32af760090cef2c4b0638f9751b3792c2c6cb140f64b32500218ea976"
     },
     {
       "path": "dist/maintenance.html",
-      "sha256": "7782f9fbdff1e97afb2bab9165d3313ac36dee7ae6a1e118c5167cebd58f8c14"
+      "sha256": "0a019f26e9067dc9521ee104120a8911679b6b8ff30dbbf274d7cd780e6cd2fd"
     },
     {
       "path": "dist/app.js",
@@ -117,7 +117,7 @@
     },
     {
       "path": "dist/maintenance.css",
-      "sha256": "bdb6d334ab8b36a0915b3811873dc3bfa14f3a3151b67a7d11bea865822c3678"
+      "sha256": "4c3af2b6c23868ddf3e28e39423a3dad89c7c41d6bfb9f445e0d0f9785f33b5b"
     },
     {
       "path": "dist/original/bootstrap.js",

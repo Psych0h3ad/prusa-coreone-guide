@@ -117,3 +117,28 @@
 
 .service-reference:has(.assembly-return){flex-wrap:wrap;row-gap:0}
 .assembly-return{display:inline-flex;align-items:center;min-height:44px;font-size:13px;line-height:1.4;color:#913600;text-underline-offset:2px}
+/* Keep the current operation and the next-step controls on screen together. */
+@media (min-width:961px) and (min-height:601px) and (max-height:900px) {
+  body .service-header {height:60px;min-height:60px;padding-block:5px}
+  body .service-header .brand img {width:60px;max-height:36px}
+  body .service-shell {min-height:0;height:calc(100dvh - 60px)}
+  .service-workspace .task-heading {padding:7px 18px;gap:12px}
+  .task-heading > div {display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
+  .task-heading h2 {order:-1;font-size:19px;line-height:1.35}
+  .task-heading #task-category {margin:0;line-height:1.4}
+  .task-heading #task-interval {max-width:34%;line-height:1.35}
+  .service-workspace .z-motor-choice {grid-template-columns:auto minmax(22%,1fr) minmax(0,auto);padding:4px 18px}
+  .service-workspace .z-motor-choice p {grid-column:auto;max-width:32ch}
+  .service-workspace .service-share-preview {padding:4px 18px;line-height:1.4}
+  .service-workspace .service-reference {min-height:45px;padding:0 18px;gap:8px}
+  .service-body {grid-template-rows:minmax(0,1fr)}
+  .service-body .service-model {min-height:0}
+  .service-body .service-cad-heading {padding:0 12px;min-height:45px}
+  .service-body .stage {min-height:152px}
+  .service-body .service-model {overflow-y:auto;overscroll-behavior:contain}
+  .service-body .service-guide #service-step-title {font-size:22px;line-height:1.45;overflow-wrap:anywhere}
+  .service-workspace .service-bottom {position:relative;z-index:1}
+  .service-body .operation-panel {padding:5px 12px;flex:none}
+  .service-workspace .service-bottom {padding:6px 18px}
+  .service-body .service-guide {padding:18px 20px}
+}

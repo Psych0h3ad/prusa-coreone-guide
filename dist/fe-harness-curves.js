@@ -20,10 +20,10 @@ export function createFEField(referenceData){
  const wire23=solveStraightTerminalEntry({THREE:T,end:end23,away:new T.Vector3(0,0,-1),stockMM:stock23,solveBody:({end,stockMM})=>solveFe23(new T.Vector3(113,178.55,-1),end,new T.Vector3(0,0,-1),new T.Vector3(0,0,-1),stockMM)});
  const freeReference=withFEClearColumn(originalReference,0,1);let reference=freeReference,corridor=1,clearance=0;
  function updateReference(){reference=clearance===0&&corridor===1?freeReference:clearance===0&&corridor===0?originalReference:withFEClearColumn(originalReference,clearance,Math.max(clearance,corridor));reference.feClearanceAmount=clearance;reference.feCorridorAmount=corridor;}
- function wire45(pose,ringDelta=new T.Vector3()){
+ function wire45(pose,ringDelta=new T.Vector3(),rearGuide,extraStraightMM=0){
   const r=ringDelta.lengthSq()===0?reference:{...reference,data:{...reference.data,points:reference.data.points.map((p,i)=>i?p:new T.Vector3(...p).add(ringDelta).toArray())}},start=new T.Vector3(...r.data.points[0]),end=pose.port;
-  const result=solveStraightTerminalEntry({THREE:T,end,away:pose.outward,stockMM:365,solveBody:({end,stockMM})=>solveGuidedFe5Feed408({reference:r,ports:[start,end],tangents:[new T.Vector3(0,0,-1),pose.outward],value5:pose.value5,entrySide:pose.entrySide,target:stockMM},{stockMM})});
-  return {...result,report:{targetMM:365,lengthMM:result.lengthMM,errorMM:result.residualMM,entryMM:6.2,box1Guide:result.body?.report?.box1GuideMix??0},writeTube(entity){writeTube(entity,result.curve,end);}};
+  const result=solveStraightTerminalEntry({THREE:T,end,away:pose.outward,stockMM:365,entryMM:6.2+extraStraightMM,solveBody:({end,stockMM})=>solveGuidedFe5Feed408({reference:r,ports:[start,end],tangents:[new T.Vector3(0,0,-1),pose.outward],value5:pose.value5,entrySide:pose.entrySide,target:stockMM,rearGuide},{stockMM})});
+  return {...result,report:{targetMM:365,lengthMM:result.lengthMM,errorMM:result.residualMM,entryMM:result.entryMM,box1Guide:result.body?.report?.box1GuideMix??0},writeTube(entity){writeTube(entity,result.curve,end);}};
  }
  return {get reference(){return reference;},wire23,end23,wire45,get clearanceAmount(){return clearance;},get corridorAmount(){return corridor;},setCorridorAmount(amount){if(!Number.isFinite(amount)||amount<0||amount>1)throw Error('FE corridor amount');if(amount===corridor)return;corridor=amount;updateReference();},setClearanceAmount(amount){if(!Number.isFinite(amount)||amount<0||amount>1)throw Error('FE storage amount');if(amount===clearance)return;clearance=amount;updateReference();}};
 }
