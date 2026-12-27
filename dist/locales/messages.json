@@ -1,4 +1,14 @@
 {
+  "立てたCoreXYの{axis}モーターを支える": [
+    "Hold the {axis} motor against the upright CoreXY frame",
+    "Přidržte motor {axis} u svisle postaveného rámu CoreXY",
+    "Den {axis}-Motor am aufrecht stehenden CoreXY-Rahmen festhalten"
+  ],
+  "裏側からM3×35を締める（{n}/4）": [
+    "Tighten M3×35 screw {n} of 4 from the underside",
+    "Ze spodní strany utáhněte šroub M3×35 ({n}/4)",
+    "M3×35-Schraube {n} von 4 von der Unterseite festziehen"
+  ],
   "M3x8rT 1/4：ゆるめて抜き、保管する": [
     "M3x8rT 1/4: loosen, remove and keep",
     "M3x8rT 1/4: povolte, vyjměte a uschovejte",

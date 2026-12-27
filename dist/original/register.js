@@ -61,6 +61,20 @@ export function installOriginal(){
   const id=source.officialId;plan=withOriginalRodHolders(withOriginalHeatbed(withOriginalBedMount(plan,id),id),source);
   if(source.chapter===4){delete plan.linearRailAssembly;plan.workpiecePoses=plan.workpiecePoses?.filter(p=>!p.linearRailPose);plan=linearRailPlan(plan,'original2251',id,source.officialStep);}
   if(row.status==='AUDIT_SOURCE_DELTA_REQUIRED'&&row.plusDeclaredActors&&!auditNotes[id])throw Error('Unreviewed mechanical delta '+id);
+  if(id===839934){
+   // The flat grid is the bench workpiece. The later placement actor takes
+   // ownership of this same grid, lead and tie via its fan-grid scope.
+   plan.seed=[71];
+   plan.solidRefs=[71];
+   plan.pose='handheld-fan-grid';
+   plan.camera='back';
+   // Clear the free plug's 30 mm drop as the sensor is threaded.
+   plan.benchLift=32;
+   plan.actors[0].cameraDirectionCAD=[0,1,.21];
+   plan.actors[1].cameraDirectionCAD=[-.18,-1,.25];
+   for(const actor of plan.actors)actor.focusRefs=[71];
+   plan.actors[1].showBefore=true;
+  }
   if(id===842794)plan.detachedBedPacket=true;
   if(id===857078){plan.actors[2].refs=[861];plan.actors[2].label='原版の右プリントヘッドカバー';}
   if(id===844964){

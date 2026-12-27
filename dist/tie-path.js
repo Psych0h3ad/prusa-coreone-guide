@@ -52,11 +52,15 @@ export class TieRoute {
   const entry=d.strap?left-1.35:left+1.35;
   if(d.strap){if(d.flareRight)line(right+d.flareRight,lead+2);const curve=new T.CubicBezierCurve3(this.points.at(-1),this.point(right+(d.flareRight||0),height+8),this.point(entry,height+8),this.point(entry,height));for(let i=1;i<=72;i++)this.points.push(curve.getPoint(i/72));}
   else {
-   const top=Math.max(height,headHeight+2.5),entryHeight=headHeight+1.35,crown=(right+headLeft)*.5,span=right-headLeft,handle=Math.max(span*.28,Math.sqrt((top-entryHeight)*span)*(d.roundedLoop?.65:.45));
+   // Rear bundle locks have a straight feed through both lips. End the
+   // curved return before the inlet and meet the moulded slot centre (Z=1).
+   const feedLead=d.lockFeedLead??0,entryHeight=headHeight+(feedLead?1:1.35),inlet=headLeft+feedLead;
+   const top=Math.max(height,headHeight+2.5),crown=(right+headLeft)*.5,span=right-headLeft,handle=Math.max(span*.28,Math.sqrt((top-entryHeight)*span)*(d.roundedLoop?.65:.45));
    // Matching crown tangents AND normal curvature avoid a flat shelf followed
    // by a sudden crease. The endpoints still follow the passage and lock axes.
-   const curves=[new T.CubicBezierCurve3(this.points.at(-1),this.point(right,entryHeight),this.point(crown+handle,top),this.point(crown,top)),new T.CubicBezierCurve3(this.point(crown,top),this.point(crown-handle,top),this.point(headLeft+2,entryHeight),this.point(headLeft,entryHeight))];
+   const curves=[new T.CubicBezierCurve3(this.points.at(-1),this.point(right,entryHeight),this.point(crown+handle,top),this.point(crown,top)),new T.CubicBezierCurve3(this.point(crown,top),this.point(crown-handle,top),this.point(inlet+2,entryHeight),this.point(inlet,entryHeight))];
    for(const curve of curves)for(let i=1;i<=64;i++)this.points.push(curve.getPoint(i/64));
+   if(feedLead)line(headLeft,entryHeight);
   }
   // While the head is being brought to the workpiece, the free tip stays to
   // one side. It enters the lock only after the head has reached its seat.
@@ -79,7 +83,7 @@ export class TieRoute {
     const lengths=this.wrapLengths,points=this.wrapPoints;if(x>=lengths.at(-1))return out.copy(points.at(-1)).addScaledVector(this.V,x-lengths.at(-1));let lo=0,hi=lengths.length-1;while(hi-lo>1){const mid=(lo+hi)>>1;if(lengths[mid]<x)lo=mid;else hi=mid;}return out.lerpVectors(points[lo],points[hi],(x-lengths[lo])/(lengths[hi]-lengths[lo]||1));
    }if(this.def.apexHead)return this.baseTail(x,out);
    if(wrapped){const radius=Math.max(5,this.def.rise*.7),a=x/radius;return out.copy(this.entry).addScaledVector(this.U,radius*(1-Math.cos(a))).addScaledVector(this.V,radius*Math.sin(a)).addScaledVector(this.W,x*.035);}
-   return this.extension(this.entry,x,this.def.apexHead?this.V.toArray():this.def.tailDirection,out,this.def.apexHead?this.feedAxis:this.U.clone().negate(),this.def.tailBend??(this.def.apexHead?5:3),this.def.apexHead?9:undefined);
+   return this.extension(this.entry,x,this.def.apexHead?this.V.toArray():this.def.tailDirection,out,this.def.apexHead?this.feedAxis:this.U.clone().negate(),this.def.tailBend??(this.def.apexHead?5:3),this.def.apexHead?9:this.def.lockFeedLead);
   }
   let lo=0,hi=this.lengths.length-1;while(hi-lo>1){const mid=(lo+hi)>>1;if(this.lengths[mid]<distance)lo=mid;else hi=mid;}
   return out.lerpVectors(this.points[lo],this.points[hi],(distance-this.lengths[lo])/(this.lengths[hi]-this.lengths[lo]||1));

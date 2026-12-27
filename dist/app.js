@@ -14,6 +14,7 @@ import {encodeOriginalProgress} from './original-progress.js';
 import {FLOWS,PARTS} from './data.js?v=20261112-113';
 import {icon,renderIcons} from './icons.js?v=20261111-94';
 import {createViewerLoader} from './viewer-loader.js?v=20261113-118';
+import {withCoreXYMotorScrews} from './corexy-motor-screws.js';
 import {ASSEMBLY_PLAN as sourceAssemblyPlan} from './assembly-plan-runtime.js?v=20261113-116';
 import {composeFE203GuideMetadata} from './fe-guide-sourcecarry.js';
 import {COMPACT_QUERY,navigationState} from './mobile.js?v=20261111-94';
@@ -24,7 +25,7 @@ import {createProgressTransfer} from './progress-transfer.js?v=guide-1452c1ff01c
 import {JAPANESE_SOURCES} from './manual-ja-sources.js?v=20261111-94';
 import {createManualReference,stepInstructions,supplyItems} from './manual-reference.js?v=20261112-113';
 for(const flow of Object.values(FLOWS))for(const step of flow.steps)step.source=JAPANESE_SOURCES[step.officialId]||step.source;
-const ASSEMBLY_PLAN=composeFE203GuideMetadata(sourceAssemblyPlan,FLOWS);
+const ASSEMBLY_PLAN=composeFE203GuideMetadata(withCoreXYMotorScrews(sourceAssemblyPlan,FLOWS),FLOWS);
 if(ASSEMBLY_PLAN!==sourceAssemblyPlan)for(const step of FLOWS.build.steps)if([986513,986567,986601,986647,992670,998504].includes(step.officialId)&&!step.verificationRevision.endsWith(':fe-harness-v1'))step.verificationRevision+=':fe-harness-v1';
 let initialLanguageError;
 await initializeLocalization({flows:FLOWS,parts:PARTS,plan:ASSEMBLY_PLAN},{persist:!new URL(location.href).searchParams.has('step')}).catch(error=>{initialLanguageError=languageLoadError(error.requestedLanguage);});

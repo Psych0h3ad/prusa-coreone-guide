@@ -91,6 +91,38 @@ class MeanMetres extends T.Curve{
  getTangent(t,out=new T.Vector3()){out.set(0,0,0);for(const p of this.owner.paths)out.add(p.getTangentAt(t));return out.normalize();}getTangentAt(t,out){return this.getTangent(t,out);}
  getLength(){let L=0,a=this.getPoint(0);for(let k=1;k<=1024;k++){const b=this.getPoint(k/1024);L+=a.distanceTo(b);a=b;}return L;}
 }
+// Park the loose lead outside the upright frame while fastening the Y motor.
+// Replace its 6 mm straight exit with an equal-length circular bend. All four
+// exits lie on one X-axis, so the remaining stock moves as a single rigid bundle.
+class ParkedLead extends T.Curve {
+ constructor(path, wire, degrees) {
+  super();
+  this.path=path;
+  this.measuredMM=path.measuredMM;
+  this.angle=T.MathUtils.degToRad(degrees);
+  this.radius=6/this.angle;
+  this.start=V([X[wire],Y,Z]);
+  this.hinge=V([X[wire],Y+6,Z]);
+  this.rotation=new T.Quaternion().setFromAxisAngle(V([1,0,0]),this.angle);
+  this.exit=this.bend(this.angle,new T.Vector3());
+ }
+ bend(angle,out) {
+  return out.set(0,this.radius*Math.sin(angle),this.radius*(1-Math.cos(angle))).add(this.start);
+ }
+ getLength(){return this.path.getLength();}
+ getPointAt(t,out=new T.Vector3()){
+  const length=t*this.getLength();
+  if(length<=6)return this.bend(length/this.radius,out);
+  return this.path.getPointAt(t,out).sub(this.hinge).applyQuaternion(this.rotation).add(this.exit);
+ }
+ getTangentAt(t,out=new T.Vector3()){
+  const length=t*this.getLength();
+  if(length<=6)return out.set(0,Math.cos(length/this.radius),Math.sin(length/this.radius));
+  return this.path.getTangentAt(t,out).applyQuaternion(this.rotation);
+ }
+ getPoint(t,out){return this.getPointAt(t,out);}
+ getTangent(t,out){return this.getTangentAt(t,out);}
+}
 export class MotorYLead{
  constructor(def){
   Object.assign(this,def);this.radius=D.radiusMM;this.stockMM=D.referenceStockMM?[...D.referenceStockMM]:makeStock();this.paths=[];this.samples=D.samples;this.geometry=new T.BufferGeometry();this.curve=new MeanMetres(this);
@@ -105,6 +137,7 @@ export class MotorYLead{
   const own=owners.get(this);if(!own||this.mesh.geometry!==own.geometry||this.geometry.attributes.position!==own.p||this.geometry.attributes.normal!==own.n||this.geometry.index!==own.index)return;
   const amount=T.MathUtils.clamp(from+(to-from)*S(t),0,1),key=String(amount);if(this.lastKey===key)return;this.lastKey=key;
   this.paths=this.stockMM.map((stock,i)=>{const p=prefix(i,amount),tail=tailParts(i,p,amount),bank=new MotorBank({...tail.bank,stock:stock-p.getLength()-totalLength(tail.before)-totalLength(tail.after)});return new Join([p,...tail.before,bank,...tail.after]);});
+  if(own.parkDegrees)this.paths=this.paths.map((path,i)=>new ParkedLead(path,i,own.parkDegrees));
   const N=D.samples,R=D.sides,p=own.p,n=own.n,normalMatrix=own.fromCAD?new T.Matrix3().getNormalMatrix(own.fromCAD):null;
   const write=(index,point,normal)=>{const q=point.clone().multiplyScalar(.001),nn=normal.clone();if(own.fromCAD){q.applyMatrix4(own.fromCAD);nn.applyMatrix3(normalMatrix).normalize();}p.setXYZ(index,q.x,q.y,q.z);n.setXYZ(index,nn.x,nn.y,nn.z);};
   for(let wire=0;wire<4;wire++){const c=this.paths[wire],f=c.computeFrenetFrames(N,false),base=wire*this.perWireVertices;for(let k=0;k<=N;k++){const centre=c.getPointAt(k/N);for(let j=0;j<=R;j++){const angle=j/R*Math.PI*2,radial=f.normals[k].clone().multiplyScalar(-Math.cos(angle)).addScaledVector(f.binormals[k],Math.sin(angle)),point=centre.clone().addScaledVector(radial,D.radiusMM),q=base+k*(R+1)+j;write(q,point,radial);}}
@@ -126,5 +159,10 @@ export function followMotorYLead(viewer){
  const e=viewer.fasteners?.entities.get('motorYWire'),own=owners.get(e);if(!own||e.mesh.geometry!==own.geometry||viewer.disposed)return;
  const motor=viewer.meshes.find(m=>m.userData.cadIndex===567);if(!motor)return;
  if(!own.fromCAD){own.toCAD=new T.Matrix4().compose(motor.userData.restPosition,motor.userData.restQuaternion,motor.scale);own.fromCAD=own.toCAD.clone().invert();own.toCAD.decompose(e.mesh.userData.restPosition,e.mesh.userData.restQuaternion,e.mesh.scale);const state=e.mesh.userData.flexState;e.lastKey='';e.update(state.from,state.to,state.t);}
+ const parkDegrees=viewer.operationScene?.full?0:viewer.operationScene?.plan.motorYLeadParkDegrees||0;
+ if(parkDegrees!==(own.parkDegrees||0)){
+  own.parkDegrees=parkDegrees;
+  const state=e.mesh.userData.flexState;e.lastKey='';e.update(state.from,state.to,state.t);
+ }
  motor.updateWorldMatrix(true,false);e.mesh.parent.updateWorldMatrix(true,false);const pose=e.mesh.parent.matrixWorld.clone().invert().multiply(motor.matrixWorld);pose.decompose(e.mesh.position,e.mesh.quaternion,e.mesh.scale);e.mesh.matrixAutoUpdate=false;e.mesh.matrix.copy(pose);e.mesh.matrixWorldNeedsUpdate=true;let show=true;for(let m=motor;m&&m!==viewer.printer;m=m.parent)if(!m.visible)show=false;e.mesh.visible=show;
 }

@@ -76,7 +76,7 @@ class FlexibleTie {
   // Before that instant the strip keeps its original material length.
   const detached=q.cut&&t<1,drop=ease((t-.94)/.06),excess=Math.max(0,route.length-route.loopLength-2.5);
   for(let i=0;i<=tailSegments;i++){const f=i/tailSegments,p=this.offcut.points[i];if(detached){route.at(route.loopLength+2.5+f*excess,p);p.addScaledVector(this.V,drop*30);}else p.copy(this.loop.points[0]);}
-  const cutSection=this.id==='motorY'&&detached?{tangent:this.loop.tangent,side:this.loop.side,offset:this.loop.offset+this.loop.count*ribbonStride,translation:this.V.clone().multiplyScalar(drop*30)}:null;
+  const cutSection=(this.id==='motorY'||this.lockFeedLead)&&detached?{tangent:this.loop.tangent,side:this.loop.side,offset:this.loop.offset+this.loop.count*ribbonStride,translation:this.V.clone().multiplyScalar(drop*30)}:null;
   this.offcut.write(this.offcut.points,this.W,detached?1:0,!this.strap,cutSection);
   const head=route.at(q.start),pos=this.ribbonGeometry.attributes.position,headW=this.loop.firstSide,root=this.id==='motorY'?route.rootAxis.clone():this.loop.firstTangent.clone().negate();if(this.strap&&Math.abs(q.start)<1e-6)root.copy(this.U);
   const headV=this.strap?root:new T.Vector3().crossVectors(headW,root),headU=new T.Vector3().crossVectors(headV,headW);if(this.strap){headU.negate();head.addScaledVector(root,1.6);}

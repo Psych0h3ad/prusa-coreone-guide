@@ -1,3 +1,4 @@
+import {withHotendThumbscrewMotion} from './hotend-thumbscrew-motion.js';
 import {installPartPicking} from './part-pick-gesture.js?v=pick-c4f683dc48f513';
 import {registerMotorGuideFrame,syncMotorGuideFrame} from './z-aperture-workview.js';
 import {retireXBuddyCompleteOwner,followXBuddyCompleteOwner} from './xbuddy-complete-owner.js';
@@ -303,7 +304,12 @@ export class PrinterViewer{
   this.sideSensorHardware=await createSideSensorAssembly(this.meshes);adopt(this.sideSensorHardware.meshes);
   loadingUI.items('axes',9,9);
   loadingUI.items('cables',0,8);if(!await loadingUI.paint())return;this.mainLoom=createMainLoomAssembly();this.retainPreparationGeometries();loadingUI.items('cables',1,8);if(!await loadingUI.paint())return;
-  this.fasteners=createFasteners([...this.ptfeHardware.entities,...this.mainLoom.entities,...this.sideSensorHardware.entities],{excludedCableIds:this.sharedFE?['earthL','earthR']:[]});
+  const additions=[...this.ptfeHardware.entities,...this.mainLoom.entities,...this.sideSensorHardware.entities];
+  if(FLOWS.build.manualID===2251){
+   const {OriginalGridLead}=await import('./original/grid-lead.js');
+   additions.push(new OriginalGridLead());
+  }
+  this.fasteners=createFasteners(additions,{excludedCableIds:this.sharedFE?['earthL','earthR']:[]});
   this.retainPreparationGeometries();loadingUI.items('cables',2,8);if(!await loadingUI.paint())return;
   adopt(createOriginalTensionerParts(this));
   loadingUI.items('cables',3,8);
@@ -381,6 +387,7 @@ export class PrinterViewer{
   if(scene.plan.pose==='underside')this.printer.rotation.set(Math.PI/2,0,0);
   if(scene.plan.pose==='top-outside')this.printer.rotation.set(-Math.PI/2,0,0);
   if(scene.plan.pose==='back-inner'||scene.plan.workspace==='fan-grid')this.printer.rotation.set(Math.PI,0,0);
+  if(scene.plan.pose==='handheld-fan-grid')this.printer.rotation.set(-Math.PI/2,0,0);
   if(!this.rearSupports){this.rearSupports=createRearSupports();this.printer.add(this.rearSupports);}
   this.rearSupports.visible=scene.plan.pose==='printer-back';
   if(scene.plan.pose==='printer-back')this.printer.rotation.set(Math.PI,0,0);
@@ -407,7 +414,9 @@ export class PrinterViewer{
   const localBox=nodes=>{const b=new THREE.Box3();for(const m of nodes){b.union(meshBounds(m.geometry).clone().applyMatrix4(m.matrixWorld).applyMatrix4(inv));}return b;};
   const allActors=new Set(scene.actors.flatMap(a=>a.nodes));
   const contextBox=localBox(scene.visible.filter(m=>!allActors.has(m)));
-  for(const actor of scene.actors){
+  const hotendInstall=state.flow==='build'&&sourceStep.officialId===995148;
+  for(const sourceActor of scene.actors){
+   const actor=hotendInstall?withHotendThumbscrewMotion(sourceActor):sourceActor;
    let box,path,focusBox;
    if(actor.flex){
     this.fasteners.animate(actor,1);box=localBox(actor.nodes);focusBox=box.clone();this.fasteners.animate(actor,0);box.union(localBox(actor.nodes));
@@ -522,6 +531,7 @@ export class PrinterViewer{
    for(const child of this.guideGroups?.[i]?.children||[])if(child.userData.motionHighlight){child.matrix.copy(this.printer.matrixWorld).multiply(new THREE.Matrix4().makeTranslation(...pivot.clone().add(offset).toArray())).multiply(new THREE.Matrix4().makeRotationFromQuaternion(rotation)).multiply(new THREE.Matrix4().makeTranslation(...pivot.clone().negate().toArray()));}
    for(const mesh of actor.nodes){if(before&&(posed.has(mesh)||actor.carry||actor.reuse&&previewed.has(mesh)))continue;mesh.visible=(!before||actor.showBefore===true)&&!(actor.remove&&t>=1&&!actor.keepRemoved);mesh.position.copy(mesh.userData.sceneRestPosition||mesh.userData.restPosition);if(actor.carriedOffsets){const carried=actor.carriedOffsets.get(mesh);if(!carried)throw Error('Incomplete rigid carry');mesh.position.add(carried);}mesh.position.sub(pivot).applyQuaternion(rotation).add(pivot).add(offset);mesh.quaternion.copy(rotation).multiply(mesh.userData.sceneRestQuaternion||mesh.userData.restQuaternion);mesh.userData.active=!actor.handling&&i===current.index&&this.operationProgress<1;if(!before)posed.add(mesh);else if(actor.showBefore)previewed.add(mesh);
    }
+   if(!before)actor.applyThreadRotation?.(offset);
    if(this.guideGroups?.[i]){this.guideGroups[i].visible=Boolean(i===current.index&&this.labels&&(this.operationProgress<1||actor.inspection||actor.keepGuide));for(const child of this.guideGroups[i].children)if(child.userData.targetGhost)child.visible=t<.98;}
   });
   followIdlerPresentation(this,current);

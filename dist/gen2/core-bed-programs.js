@@ -24,10 +24,17 @@ export function gen2CoreBedProgram(id,{heatbedTransferPrimitive}={}){
  }
  if(id===1122677){
   const actors=[];
-  for(const j of core.joints){const p=jointID(j);actors.push(
-   act(id,1122707,[p+'WasherUpper'],gen2JointLabel(j.name)+'：上側ワッシャーを持ち上げて溝を入れる隙間を作る',{distance:0,handling:true,showBefore:true,motionPivot:[0,0,0],posePath:[{offset:[0,0,-1.2],rotation:[0,0,0]},{offset:[0,0,0],rotation:[0,0,0]}]}),
+  for(const j of core.joints){
+   const p=jointID(j),[x,y,z]=j.carrierPortMM,[dx,dy]=j.slotMouthDirectionCAD;
+   // Keep the washer, the shoulder and the entire 20 mm slide in a single shot.
+   const bx=x-10*dx,by=y-10*dy,rx=7+10*Math.abs(dx),ry=7+10*Math.abs(dy);
+   const detail={focusBounds:[bx-rx,by-ry,z-2,bx+rx,by+ry,z+9],focusPadding:1.5,
+    guideRadius:2.25,guideTube:.18,guideArrowLength:5,guideGhost:false,
+    focusMinDistance:65,cameraDirectionCAD:[.48*dx-.75*dy,.48*dy+.75*dx,1]};
+   actors.push(
+   act(id,1122707,[p+'WasherUpper'],gen2JointLabel(j.name)+'：上側ワッシャーを持ち上げて溝を入れる隙間を作る',{...detail,distance:0,handling:true,showBefore:true,motionPivot:[0,0,0],posePath:[{offset:[0,0,-1.2],rotation:[0,0,0]},{offset:[0,0,0],rotation:[0,0,0]}]}),
    // axis offsets the starting pose from the seat. Advance mouth-first toward the fixed shoulder.
-   act(id,1122707,[p],gen2JointLabel(j.name)+'：溝を外へ向け、ワッシャーの間へ滑り込ませる',{axis:j.slotMouthDirectionCAD.map(component=>-component),distance:20})
+   act(id,1122707,[p],gen2JointLabel(j.name)+'：溝を外へ向け、ワッシャーの間へ滑り込ませる',{...detail,axis:j.slotMouthDirectionCAD.map(component=>-component),distance:20})
   );}
   return plan(id,9,actors,{gen2BedBuilt:false,washerHandlingQualification:'Rigid authored1.2mm upper-washer lift separates the source stacked-washer phase from the source joint-between-washers phase. All eight previously installed upper washers stay shown before their own handling; the final offset is exactly zero against their authored rest, avoiding a subtract/add return. No factory compliance/loaded-contact certification.'});
  }

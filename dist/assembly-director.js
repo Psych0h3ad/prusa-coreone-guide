@@ -6,6 +6,7 @@ import {withGluedInstalledPose} from './glued-handle-plan.js';
 import {originalTensionerScene} from './original-tensioner-state.js';
 import {gluedHandlePose} from './glued-handle-motion.js';
 import {FLOWS,PARTS} from './data.js?v=20261112-113';
+import {withCoreXYMotorScrews} from './corexy-motor-screws.js';
 import {ASSEMBLY_PLAN} from './assembly-plan-runtime.js?v=20261113-116';
 import {SENSOR_ASSEMBLY} from './sensor-assembly-data.js?v=20261111-94';
 
@@ -23,8 +24,9 @@ export class AssemblyDirector {
   if(flow==='upgrade')this.compile('build',variant);
   let flexStates=flow==='upgrade'?{...this.finalFlexStates}:{};
   if(flow==='upgrade')for(const m of ownedMeshes)if(!m.userData.manualExcluded&&!m.userData.toolOnly&&(!PARTS[m.userData.part]?.plus||PARTS[m.userData.part]?.reused)&&m.userData.part!=='alternate')owner.set(m,'printer');
+  const bank=withCoreXYMotorScrews(ASSEMBLY_PLAN,FLOWS);
   const scenes=FLOWS[flow].steps.map(step=>{
-   const sourcePlan=ASSEMBLY_PLAN[flow][step.officialId],plan=this.planProvider?this.planProvider(sourcePlan,step,flow):sourcePlan;
+   const sourcePlan=bank[flow][step.officialId],plan=this.planProvider?this.planProvider(sourcePlan,step,flow):sourcePlan;
    if(step.variant&&step.variant!==variant)return {plan,visible:[],actors:[]};
    for(const key of plan.releaseRest||[])delete restPoses[key];
    for(const m of this.resolve(plan.seed))owner.set(m,plan.workspace);
