@@ -58,7 +58,7 @@ function foldLoosePacket(v,height,leads){
   loosePackets.set(v,packet);
  }
  if(!packet.some(row=>row.id==='bedWire')||packet.some(row=>!row.ready))return null;
- settleBedLeads(packet,height,!!v.operationScene.plan.gen2Source);
+ settleBedLeads(packet,height,!!v.operationScene.plan.gen2Source,sourceId(v)===988314);
  for(const {geometry,folded} of packet){
   for(const key of ['position','normal']){
    geometry.attributes[key].array=folded[key];

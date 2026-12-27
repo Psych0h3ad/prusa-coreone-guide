@@ -42,14 +42,26 @@ function sourceGroundFrames(end,back,entryDelta){
  return roundedCablePath(leadPoints(end,back,(lo+hi)/2,entryDelta).map(p=>new T.Vector3(...p))).computeFrenetFrames(128,false);
 }
 
+function screwApproachRelief(viewer){
+ const plan=viewer.operationScene?.plan;
+ if(plan?.originalSource?.stepID!==841382&&plan?.gen2Source?.stepID!==1121948)return 0;
+ const actors=viewer.sceneActors,index=actors.findIndex(a=>a.refs?.includes('feGroundScrew'));
+ if(index<0)return 0;
+ // Dress the slack before the screw reaches the wire plane. Release it
+ // once the head is below the loop, with zero speed at both handoffs.
+ const t=viewer.operationProgress*actors.length-index;
+ return 6*T.MathUtils.smootherstep(t,0,.45)*(1-T.MathUtils.smootherstep(t,.86,1));
+}
+
 export function followFeHardware(viewer){
  const hardware=viewer.feHardware;if(!hardware||!hardware.ring.visible)return;
  if(hardware.serviceFollow){hardware.serviceFollow(viewer);return;}
  const frame=nativeFeApertureFrame(viewer),end=new T.Vector3(...FE_GROUND.wireEnd).multiplyScalar(mm).applyMatrix4(frame).multiplyScalar(1000),back=new T.Vector3(0,0,-1).transformDirection(frame);
  const entryDelta=viewer.operationScene?.plan.serviceTask==='xbuddy'?end.clone().sub(new T.Vector3(...FE_GROUND.wireEnd)):new T.Vector3();
- const signature=end.toArray().join(',')+'|'+back.toArray().join(',')+'|'+entryDelta.toArray().join(',')+'|'+frame.elements.join(',');if(signature===hardware.lastPose&&nativeFeFrameCurrent(hardware))return;
+ const relief=screwApproachRelief(viewer);
+ const signature=relief+'|'+end.toArray().join(',')+'|'+back.toArray().join(',')+'|'+entryDelta.toArray().join(',')+'|'+frame.elements.join(',');if(signature===hardware.lastPose&&nativeFeFrameCurrent(hardware))return;
  // A loose return bend pays out instead of stretching the wire as the lug
  // moves. Its 110 mm length is illustrative, not a cable specification.
- const {curve:route,receipt}=nativeGroundLeadRoute(end,back,FE_GROUND.leadLength);hardware.leadLength=route.getLength();hardware.groundRouteReceipt=receipt;
+ const {curve:route,receipt}=nativeGroundLeadRoute(end,back,FE_GROUND.leadLength,relief);hardware.leadLength=route.getLength();hardware.groundRouteReceipt=receipt;
  writeNativeFeApertureFrame(viewer,route,sourceGroundFrames(end,back,entryDelta),frame);hardware.lead.geometry.parameters.path=route;hardware.lastPose=signature;
 }

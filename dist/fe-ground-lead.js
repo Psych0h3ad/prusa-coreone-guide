@@ -18,10 +18,19 @@ class FirstQuarter extends T.Curve{
  getTangent(t,out=new T.Vector3()){if(t<=0)return out.set(0,0,1);if(t>=1)return out.set(1,0,0);const a=Math.PI-t*Math.PI/2;return out.set(Math.sin(a),0,-Math.cos(a));}
 }
 class Ellipse extends T.Curve{
- constructor(width,begin,x,y){super();this.width=width;this.begin=begin;this.x=x;this.y=y;this.arcLengthDivisions=1024;}
- getPoint(t,out=new T.Vector3()){const a=this.begin+(Math.PI-this.begin)*t;return out.set(this.x+this.width*Math.sin(a),this.y,31-8*Math.cos(a));}
- getTangent(t,out=new T.Vector3()){if(t>=1)return out.set(-1,0,0);const a=this.begin+(Math.PI-this.begin)*t;return out.set(this.width*Math.cos(a),0,8*Math.sin(a)).normalize();}
- curvatureAt(a){const d=V([this.width*Math.cos(a),0,8*Math.sin(a)]),dd=V([-this.width*Math.sin(a),0,8*Math.cos(a)]),t=d.clone().normalize();return dd.addScaledVector(t,-dd.dot(t)).multiplyScalar(1/d.lengthSq());}
+ constructor(width,begin,x,y,relief){super();Object.assign(this,{width,begin,x,y,relief});this.arcLengthDivisions=1024;}
+ // Skew the return away from the screw. The crimp-side join retains its
+ // horizontal tangent, and the width solver still accounts for the whole lead.
+ getPoint(t,out=new T.Vector3()){
+  const a=this.begin+(Math.PI-this.begin)*t;
+  return out.set(this.x+this.width*Math.sin(a)-this.relief*(1-Math.cos(a))/2,this.y,31-8*Math.cos(a));
+ }
+ derivative(a,out=new T.Vector3()){return out.set(this.width*Math.cos(a)-this.relief*Math.sin(a)/2,0,8*Math.sin(a));}
+ getTangent(t,out=new T.Vector3()){if(t>=1)return out.set(-1,0,0);return this.derivative(this.begin+(Math.PI-this.begin)*t,out).normalize();}
+ curvatureAt(a){
+  const d=this.derivative(a),dd=V([-this.width*Math.sin(a)-this.relief*Math.cos(a)/2,0,8*Math.cos(a)]),t=d.clone().normalize();
+  return dd.addScaledVector(t,-dd.dot(t)).multiplyScalar(1/d.lengthSq());
+ }
 }
 class EndQuarter extends T.Curve{
  constructor(B,Tn,right){super();Object.assign(this,{B,Tn,right});this.arcLengthDivisions=512;this.centre=B.clone().addScaledVector(right,-3);}
@@ -38,14 +47,14 @@ class InsetTail extends Quintic{
  getPoint(t,out=new T.Vector3()){super.getPoint(t,out);out.y-=this.insetMM*64*t*t*t*(1-t)*(1-t)*(1-t);return out;}
  getTangent(t,out=new T.Vector3()){const u=1-t,w=[u**4,4*u**3*t,6*u*u*t*t,4*u*t**3,t**4];out.set(0,0,0);for(let i=0;i<5;i++)out.addScaledVector(new T.Vector3().subVectors(this.P[i+1],this.P[i]),5*w[i]);out.y-=this.insetMM*192*t*t*u*u*(1-2*t);return out.normalize();}
 }
-function atRadius(width,end,back,prefix){
- const first=new FirstQuarter(prefix.centreX,prefix.planeY),theta=4/width,ellipse=new Ellipse(width,theta,prefix.centreX,prefix.planeY),E=ellipse.getPoint(0),join=new Quintic(first.getPoint(1),E,V([4,0,0]),ellipse.getTangent(0).multiplyScalar(4),V([0,0,-4]),ellipse.curvatureAt(theta).multiplyScalar(16));
+function atRadius(width,end,back,prefix,relief){
+ const first=new FirstQuarter(prefix.centreX,prefix.planeY),theta=4/width,ellipse=new Ellipse(width,theta,prefix.centreX,prefix.planeY,relief),E=ellipse.getPoint(0),join=new Quintic(first.getPoint(1),E,V([4,0,0]),ellipse.getTangent(0).multiplyScalar(4),V([0,0,-4]),ellipse.curvatureAt(theta).multiplyScalar(16));
  const Tn=back.clone().negate(),right=V([1,-S((191.628278-end.y)/(191.628278-167.2)),0]).projectOnPlane(Tn);if(right.lengthSq()===0)right.set(0,1,0).projectOnPlane(Tn);right.normalize();const B=end.clone().addScaledVector(back,1.5),last=new EndQuarter(B,Tn,right),travel=S((191.628278-end.y)/(191.628278-167.2)),inset=48*travel*(1-travel),tail=new InsetTail(ellipse.getPoint(1),last.getPoint(0),V([-10,0,0]),right.clone().multiplyScalar(12),V([0,0,-8*100/(width*width)]),Tn.clone().multiplyScalar(144/3),inset);
  const curve=new T.CurvePath();curve.arcLengthDivisions=2048;for(const c of[prefix,first,join,ellipse,tail,last,new T.LineCurve3(B,end.clone())])curve.add(c);const original=curve.getTangent.bind(curve);curve.getTangent=(t,out=new T.Vector3())=>t<=0?out.copy(U):t>=1?out.copy(Tn):original(t,out);return {curve,length:curve.getLength(),radius:width};
 }
-export function nativeGroundLeadRoute(end,back,stockMM=110){
- const entry=new SourceHandoff(),F=U.clone().negate(),Y=V([0,1,0]),Z=V([0,0,1]),s1=new CircleTurn(entry.getPoint(1),F,Y,2.3,Math.PI/2,Y),s2=new CircleTurn(s1.getPoint(1),Y,F,2.3,Math.PI/2,F),N=Z.clone().addScaledVector(F,-F.dot(Z)).normalize(),lift=new CircleTurn(s2.getPoint(1),F,N,7,Math.acos(F.dot(Z)),Z),G=lift.getPoint(1),prefix=new T.CurvePath();prefix.arcLengthDivisions=2048;for(const c of[entry,s1,s2,lift,new T.LineCurve3(G,V([G.x,G.y,19]))])prefix.add(c);prefix.centreX=G.x+4;prefix.planeY=G.y;let lo=atRadius(8,end,back,prefix),hi=atRadius(40,end,back,prefix);if(!(lo.length<=stockMM&&hi.length>=stockMM))throw Error('Native ground source endpoints cannot bracket retained stock');let best=lo;
- for(let i=0;i<44;i++){let w=lo.radius+(stockMM-lo.length)*(hi.radius-lo.radius)/(hi.length-lo.length);if(!(w>lo.radius&&w<hi.radius)||i%4===3)w=(lo.radius+hi.radius)/2;if(w===lo.radius||w===hi.radius)break;const q=atRadius(w,end,back,prefix);if(Math.abs(q.length-stockMM)<Math.abs(best.length-stockMM))best=q;if(q.length===stockMM){best=q;break;}if(q.length<stockMM)lo=q;else hi=q;}
+export function nativeGroundLeadRoute(end,back,stockMM=110,relief=0){
+ const entry=new SourceHandoff(),F=U.clone().negate(),Y=V([0,1,0]),Z=V([0,0,1]),s1=new CircleTurn(entry.getPoint(1),F,Y,2.3,Math.PI/2,Y),s2=new CircleTurn(s1.getPoint(1),Y,F,2.3,Math.PI/2,F),N=Z.clone().addScaledVector(F,-F.dot(Z)).normalize(),lift=new CircleTurn(s2.getPoint(1),F,N,7,Math.acos(F.dot(Z)),Z),G=lift.getPoint(1),prefix=new T.CurvePath();prefix.arcLengthDivisions=2048;for(const c of[entry,s1,s2,lift,new T.LineCurve3(G,V([G.x,G.y,19]))])prefix.add(c);prefix.centreX=G.x+4;prefix.planeY=G.y;let lo=atRadius(8,end,back,prefix,relief),hi=atRadius(40,end,back,prefix,relief);if(!(lo.length<=stockMM&&hi.length>=stockMM))throw Error('Native ground source endpoints cannot bracket retained stock');let best=lo;
+ for(let i=0;i<44;i++){let w=lo.radius+(stockMM-lo.length)*(hi.radius-lo.radius)/(hi.length-lo.length);if(!(w>lo.radius&&w<hi.radius)||i%4===3)w=(lo.radius+hi.radius)/2;if(w===lo.radius||w===hi.radius)break;const q=atRadius(w,end,back,prefix,relief);if(Math.abs(q.length-stockMM)<Math.abs(best.length-stockMM))best=q;if(q.length===stockMM){best=q;break;}if(q.length<stockMM)lo=q;else hi=q;}
  return {curve:best.curve,receipt:{kind:'Source prefix, broad elliptical return and C2 terminal quarter approach',stockMM,measuredRuntimeCurveMM:best.length,stockResidualMM:best.length-stockMM,returnMajorMM:best.radius,returnMinorMM:8,sourceStartTangent:U.toArray(),sourceHandoffRadiusMM:1.7,sourceSCurveRadiusMM:2.3,sourceLiftRadiusMM:7,returnPlaneYMM:prefix.planeY,firstQuarterRadiusMM:4,terminalQuarterRadiusMM:3,inwardSweep:{maximumMM:12,displacementDirection:[0,-1,0],boundaryDerivativeOrder:2,driver:"actual source terminal outlet Y"},terminalApproachDirection:[1,-S((191.628278-end.y)/(191.628278-167.2)),0],approachFrameTransport:{coordinate:"source terminal outlet Y",looseOutletYMM:191.628278,installedOutletYMM:167.2,interpolation:"quintic continuous frame"},endStraightMM:1.5,wireRadiusMM:1,samples:128,sides:8,physicalMeasurement:false,qualification:'Retained authored110mm material stock, not OEM metrology. Runtime sampled curve length; no force/continuous clearance certificate.'}};
 }
 export function writeNativeGroundLead(g,curve,sourceFrames,inverseFrame){

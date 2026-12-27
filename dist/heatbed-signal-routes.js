@@ -10,7 +10,7 @@ import {HEATBED_ASSEMBLY as D} from './heatbed-assembly-data.js';
 
 import {V,Q,ArcCurve,Joined,slice,cubic,matchBight,roundedMaterialBight} from './heatbed-material-curves.js';
 
-import {createBedRouteFamily} from './r15-bed-route.js';
+import {rearTrayEntry} from './r15-bed-route.js';
 
 import {sampleDirectControls} from './r16-frame-controls.js';
 
@@ -18,7 +18,7 @@ const stocks={rgb:1223.1456626350944,ntc:1129.2201835163805};
 
 function externalPacking(family,kind){
 
- const arc=new ArcCurve(t=>{const a=t*Math.PI/2;return V([91.00061307+12*Math.cos(a),165.5+12*Math.sin(a),270.54599205]);},256),end=cubic(V([91.00061307,177.5,270.54599205]),V([-1,0,0]),V([64,164,268]),V([-1,0,0]),13,14),centre=new Joined([arc,end]),C=family.controls.C,R=513,previous={};
+ const centre=rearTrayEntry,C=family.controls.C,R=513,previous={};
 
  const nearest=(row,p)=>{let min=Infinity,out,index,lo=previous[row]===undefined?180:Math.max(0,previous[row]-2),hi=previous[row]===undefined?400:Math.min(512,previous[row]+6);for(let i=lo;i<hi;i++){const k=(row*R+i)*3,a=new T.Vector3().fromArray(C,k),v=new T.Vector3().fromArray(C,k+3).sub(a),f=T.MathUtils.clamp(p.clone().sub(a).dot(v)/v.lengthSq(),0,1),q=a.addScaledVector(v,f),d=q.distanceToSquared(p);if(d<min){min=d;out=q;index=i;}}previous[row]=index;return out;},points=[];
 

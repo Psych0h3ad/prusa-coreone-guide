@@ -426,7 +426,14 @@ export class PrinterViewer{
      focusBox=box.clone();this.fasteners.animate(actor,0);
     }
     path=[new THREE.Vector3(),new THREE.Vector3()];
-   }else{box=localBox(actor.nodes);path=actor.waypoints?actor.waypoints.map(p=>vec(p).multiplyScalar(.001)):approachPath(box,contextBox,actor.axis,actor.distance,actor.seat);}
+   }else{
+    box=localBox(actor.nodes);
+    // Loose leads keep their last bend until the first pose is applied.
+    // Size the carrier's insertion stroke from its rigid CAD members.
+    const approachBox=sourceStep?.officialId===988314&&actor.scope==='carrier'
+     ?localBox(actor.nodes.filter(m=>Number.isInteger(m.userData.cadIndex))):box;
+    path=actor.waypoints?actor.waypoints.map(p=>vec(p).multiplyScalar(.001)):approachPath(approachBox,contextBox,actor.axis,actor.distance,actor.seat);
+   }
    const label=scene.plan.actors[actor.sourceIndex]?.label??actor.label;
    const looseRodFeed=actor.looseRodFeed&&{supportIndex:actor.looseRodFeed.supportIndex,nodes:this.director.resolve(actor.looseRodFeed.refs)};
    this.sceneActors.push({...actor,looseRodFeed,label,box,focusBox,path,contextBox:contextBox.clone()});
@@ -510,7 +517,10 @@ export class PrinterViewer{
    for(const point of ringPoints){
     const ring=new THREE.Mesh(new THREE.TorusGeometry(actor.guideRadius??Math.min(radius,Math.max(4,travel*.45)),actor.guideTube??(actor.anchors ? .55 : 1.1),6,32),new THREE.MeshBasicMaterial({color:0xfd5000,transparent:true,depthTest:false,depthWrite:false}));ring.position.copy(point);ring.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),dir.lengthSq()?dir:new THREE.Vector3(0,1,0));ring.renderOrder=21;ring.userData.ownedGeometry=true;guide.add(ring);
    }
-   if(actor.guideGhost!==false&&!actor.remove&&!actor.spin&&!actor.handling)for(const mesh of actor.nodes){const ghost=new THREE.Mesh(mesh.geometry,new THREE.MeshBasicMaterial({color:0xfd5000,transparent:true,opacity:.12,depthWrite:false,depthTest:false}));ghost.matrixAutoUpdate=false;const endPose=rigidMotion(actor,1),transform=new THREE.Matrix4().makeTranslation(...endPose.pivot.clone().add(endPose.offset).toArray()).multiply(new THREE.Matrix4().makeRotationFromQuaternion(endPose.rotation)).multiply(new THREE.Matrix4().makeTranslation(...endPose.pivot.clone().negate().toArray()));ghost.matrix.copy(this.printer.matrixWorld).multiply(transform).multiply(this.printer.matrixWorld.clone().invert()).multiply(mesh.matrixWorld);ghost.userData.targetGhost=true;ghost.renderOrder=8;addBearingGhost(this,mesh,ghost);guide.add(ghost);}
+   if(actor.guideGhost!==false&&!actor.remove&&!actor.spin&&!actor.handling)for(const mesh of actor.nodes){
+    // Only rigid parts have a fixed landing outline. Loose leads change shape as the bed descends.
+    if(keepLeadColour(this,mesh))continue;
+    const ghost=new THREE.Mesh(mesh.geometry,new THREE.MeshBasicMaterial({color:0xfd5000,transparent:true,opacity:.12,depthWrite:false,depthTest:false}));ghost.matrixAutoUpdate=false;const endPose=rigidMotion(actor,1),transform=new THREE.Matrix4().makeTranslation(...endPose.pivot.clone().add(endPose.offset).toArray()).multiply(new THREE.Matrix4().makeRotationFromQuaternion(endPose.rotation)).multiply(new THREE.Matrix4().makeTranslation(...endPose.pivot.clone().negate().toArray()));ghost.matrix.copy(this.printer.matrixWorld).multiply(transform).multiply(this.printer.matrixWorld.clone().invert()).multiply(mesh.matrixWorld);ghost.userData.targetGhost=true;ghost.renderOrder=8;addBearingGhost(this,mesh,ghost);guide.add(ghost);}
    const el=document.createElement('div');el.className='operation-callout';el.textContent=`${sourceIndex(actor,i)+1}  ${actor.label}`;document.getElementById('hotspots').append(el);this.guideLabels.push({el,point:end,index:i});
   });
   if(this.operationScene?.plan.motorService){registerMotorGuideFrame(this);syncZMotorWorkingView(this);for(const [i,guide]of this.guideGroups.entries())guide.visible=Boolean(i===this.activeOperation&&this.labels&&this.operationProgress<1);}

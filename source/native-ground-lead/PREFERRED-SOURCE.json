@@ -8,7 +8,7 @@
   "applicationPreferredForm": [
     {
       "path": "dist/fe-ground-lead.js",
-      "sha256": "24e8e4f9d4aaa5dbe2c93651cc655fc6304bf9ba2373d3fffaa51a0381b9ec01"
+      "sha256": "0a95677150265958d97037c6543a9239a3c35a35515122b91f63d9883f392866"
     },
     {
       "path": "dist/fe-ground-frame.js",
@@ -16,7 +16,7 @@
     },
     {
       "path": "dist/fe-hardware.js",
-      "sha256": "5a8cb24e98ef6379f349c86566ef7d284e407e5761b4102dac13f635cdd3f402"
+      "sha256": "97dfb4518a570653356cd294d1c45092d8fd2c89b48d1749e7ebc0b44b8adc50"
     },
     {
       "path": "dist/xbuddy-pe-free-bank.js",

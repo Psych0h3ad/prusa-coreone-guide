@@ -123,7 +123,7 @@ function carrierFrames(axis){
   return {p,across:across.clone(),up:up.clone()};
  });
 }
-function route(row,axis,h,exitY,gen2){
+function route(row,axis,h,exitY,gen2,foot){
  const {side,level,fan}=lanes[row.id];
  const path=[],stations=[];
  const p0=row.centres[row.start];
@@ -150,7 +150,7 @@ function route(row,axis,h,exitY,gen2){
   // A supported tangent turns smoothly towards gravity. The two bends
   // touch tangentially when there is no vertical span left. The remaining
   // stock unrolls on the bench rather than stretching or passing through it.
-  const origin=path.at(-1),r=98+fan*10,ground=-64-h,foot=26;
+  const origin=path.at(-1),r=98+fan*10,ground=-64-h;
   for(let k=1;k<=32;k++){
    const a=k*Math.PI/64;
    add(V(origin.x,origin.y-r*Math.sin(a),origin.z-r*(1-Math.cos(a))));
@@ -176,9 +176,9 @@ function route(row,axis,h,exitY,gen2){
  return {path,stations};
 }
 
-function writePose(row,axis,h,exitY,gen2){
+function writePose(row,axis,h,exitY,gen2,foot=26){
  const {source,folded,start,centres,distances,stride,geometry}=row;
- const {path,stations}=route(row,axis,h,exitY,gen2);
+ const {path,stations}=route(row,axis,h,exitY,gen2,foot);
  if(!row.sections)prepareSections(row);
  const points=row.points;
  let budget=distances[rows]-distances[start];
@@ -236,13 +236,16 @@ function writePose(row,axis,h,exitY,gen2){
  measureFoldedBounds(row);
 }
 
-export function settleBedLeads(packet,h,gen2){
+export function settleBedLeads(packet,h,gen2,plusInsertion){
  h=Math.max(0,h);
- if(packet.height===h&&packet.gen2===gen2)return;
+ // The RGB plug projects beyond the final cable ring. Start turning the
+ // hanging lead earlier, easing back to the seated 26 mm bend at touchdown.
+ const rgbFoot=26+(plusInsertion?24*smooth(h,0,65):0);
+ if(packet.height===h&&packet.gen2===gen2&&packet.rgbFoot===rgbFoot)return;
  const axis=carrierFrames(spine(h,gen2));
  const sleeve=packet.find(row=>row.id==='bedWire');
  if(!sleeve)return;
  writePose(sleeve,axis,h,0,gen2);
- for(const row of packet)if(row!==sleeve)writePose(row,axis,h,sleeve.exitY,gen2);
- packet.height=h;packet.gen2=gen2;
+ for(const row of packet)if(row!==sleeve)writePose(row,axis,h,sleeve.exitY,gen2,row.id==='rgbWire'?rgbFoot:26);
+ packet.height=h;packet.gen2=gen2;packet.rgbFoot=rgbFoot;
 }

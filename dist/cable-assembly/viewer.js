@@ -13,6 +13,31 @@ import{createModelLoading}from'../model-loading.js';
 // run together; ready still waits for the complete model and native owners.
 export class PrinterViewer extends SourceViewer{
  constructor(container,pick,onReady){super(container,pick,ok=>{if(!ok){onReady?.(false);return;}if(this.disposed)return;installStep349WithComponent13(this,{inputs:this.step349Inputs,native:this.step349PreparedNative});installStep349WorkingView(this);this.step349PreparedNative=undefined;onReady?.(true);});}
+ setProgress(progress){
+  const scene=this.operationScene,actors=this.sceneActors,last=actors?.at(-1);
+  if(!last?.motorReturn||scene.full)return super.setProgress(progress);
+  // Rotate the common printer root. Native meshes, loose conductors and fitted
+  // hardware keep their local frames even on a direct or reverse seek.
+  if(this.motorReturnScene!==scene){
+   this.motorReturnScene=scene;
+   this.motorReturnOrigin=this.printer.position.clone();
+  }
+  const t=Math.min(1,Math.max(0,progress*actors.length-(actors.length-1)));
+  const angle=Math.PI/2*t*t*(3-2*t),sin=Math.sin(angle),cos=Math.cos(angle);
+  const [supportY,lowZ]=scene.plan.motorReturnBounds;
+  this.printer.rotation.set(Math.PI+angle,0,0);
+  this.printer.position.copy(this.motorReturnOrigin);
+  // Keep the lowest corner of the swept CAD envelope above the bench;
+  // centre the turn in depth so the assembly stays in the overview.
+  this.printer.position.y+=supportY*(cos-1)-lowZ*sin;
+  this.printer.position.z+=350*(cos-1);
+  this.printer.updateMatrixWorld(true);
+  super.setProgress(progress);
+  const i=actors.length-1;
+  if(this.guideGroups?.[i])this.guideGroups[i].visible=false;
+  const callout=this.guideLabels?.find(label=>label.index===i);
+  if(callout)callout.el.style.visibility='hidden';
+ }
  async load(){
   const loadingUI=createModelLoading(this.container,{stage:'network',withCableInputs:true});this.loadingUI=loadingUI;const loading=loadingUI.element;this.loadingElement=loading;
   let inputsReady=false,files=0;

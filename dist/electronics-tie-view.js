@@ -23,10 +23,9 @@ function pose(v,index=v.activeOperation||0){
  const sensor=sensorTie(plan,id);
  let box,direction;
  if(sensor){
-  // Rear panel 66 has two 3.2 mm holes at x=-20.4 and 9.6, z=262.7.
-  // The main view frames both attachment positions and the holes below the loom.
-  // The detail camera still looks through the opening in the active locking head.
-  box=new T.Box3(new T.Vector3(-.030,.156,.251),new T.Vector3(.070,.189,.304)).applyMatrix4(v.printer.matrixWorld);
+  // Centre the two loops at X=15 and 60 mm, including the loose cut end.
+  // Keep a stable frame as the action advances from one lock to the other.
+  box=new T.Box3(new T.Vector3(-.009,.156,.251),new T.Vector3(.084,.194,.304)).applyMatrix4(v.printer.matrixWorld);
   direction=new T.Vector3(.035,1,.11).transformDirection(v.printer.matrixWorld);
  }else{
   direction=electronicsTieDirection(e,plan);if(!direction)return null;

@@ -1,4 +1,5 @@
 {
+  "CoreXYを水平に戻す": ["Return the CoreXY frame to horizontal", "Vraťte rám CoreXY do vodorovné polohy", "Den CoreXY-Rahmen wieder waagerecht ablegen"],
   "立てたCoreXYの{axis}モーターを支える": [
     "Hold the {axis} motor against the upright CoreXY frame",
     "Přidržte motor {axis} u svisle postaveného rámu CoreXY",

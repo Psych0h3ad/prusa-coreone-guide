@@ -41,10 +41,14 @@ class RearExitArc extends T.Curve{
  getPointAt(t,out){return this.getPoint(t,out);}getTangentAt(t,out){return this.getTangent(t,out);}getLength(){return 6*Math.PI;}
 }
 const cubic=points=>{const c=new T.CubicBezierCurve3(...points.map(V));c.arcLengthDivisions=4096;return c;};
-const external=new Joined([new RearExitArc(),
- cubic([[91.00061307,177.5,270.54599205],[78,177.5,270.54599205],[78,164,268],[64,164,268]]),
- new T.LineCurve3(V([64,164,268]),V([-38,164,268])),
- cubic([[-38,164,268],[-62,164,268],[-68.2994,184,270],[-68.2994,184,252]]),
+// Carry the power pair above the folded mounting lip across the rear tray.
+const trayPoint=x=>[x,164,273.5];
+export const rearTrayEntry=new Joined([new RearExitArc(),
+ cubic([[91.00061307,177.5,270.54599205],[78,177.5,270.54599205],trayPoint(78),trayPoint(64)])]);
+// Start the down-bend early enough to keep both leads slack at full bed lift.
+const external=new Joined([rearTrayEntry,
+ new T.LineCurve3(V(trayPoint(64)),V(trayPoint(-25))),
+ cubic([trayPoint(-25),trayPoint(-53),[-68.2994,184,270],[-68.2994,184,252]]),
  new T.LineCurve3(V([-68.2994,184,252]),V([-68.2994,184,235])),
  cubic([[-68.2994,184,235],[-68.2994,184,221],[-68,187,219],[-68,187,205]]),
  new T.LineCurve3(V([-68,187,205]),V([-68,187,165]))]);
