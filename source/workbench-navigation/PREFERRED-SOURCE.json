@@ -28,7 +28,7 @@
     {
       "source": "source/workbench-navigation/runtime/model-reading.css",
       "distribution": "dist/model-reading.css",
-      "sha256": "5a4c5bcc9b2818eed25163f29b32022fd8697cbf680b5f769e12fc11946fd188"
+      "sha256": "5e6511c4927853686689709feafbf5ae0ed634f4c98c78dc7a3f5481fc8b71a5"
     },
     {
       "source": "source/workbench-navigation/runtime/service-task-finder.js",
@@ -89,19 +89,19 @@
   "hosts": [
     {
       "path": "dist/index.html",
-      "sha256": "e801b34011566ae3cafeb88eeb15cad36b3209d9c85ea0486dd68413a6384c0b"
+      "sha256": "bd8f580a5fac222923cf43301d1a3c72237e88cb16bffa40eab8fd80bbf136da"
     },
     {
       "path": "dist/original.html",
-      "sha256": "8f5aa3631bd0e473c2a366caa8628ce10e308a7d03a6ebf02b7d03cf2b2765ac"
+      "sha256": "8e5be4a7b03b8439cc2019b37a38aed0bcd4ad3c50b1b4a7a8e50f538c955c6f"
     },
     {
       "path": "dist/gen2.html",
-      "sha256": "c0c273a5afffed0c468d92237cf32ac039c63f89f32795638860ba674254dad8"
+      "sha256": "0c650305b40bcca5a08f8262472971d8eec9f64f49a81e7ee90091cd16ff9fac"
     },
     {
       "path": "dist/maintenance.html",
-      "sha256": "a0aacf60b3e9567145bcc8ced94e6c176af490e421581e66e9bba36c0e33c922"
+      "sha256": "2ff74f37f573ee11217f5c74aebbb0dbbdcdbc71c874c7a625e9d7cdd4ceefc9"
     },
     {
       "path": "dist/app.js",

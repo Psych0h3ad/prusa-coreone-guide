@@ -26,6 +26,7 @@
 @media (max-width:760px), (max-width:1000px) and (max-height:600px) and (pointer:coarse) {
   .cad-view #stage:has(.model-loading, > #webgl-error:not([hidden])) {
     display:grid;
+    grid-template-columns:minmax(0,1fr);
     grid-template-rows:auto minmax(0,1fr);
   }
   .cad-view #stage:has(.model-loading, > #webgl-error:not([hidden])) > .stage-utilities {
@@ -37,6 +38,7 @@
   .cad-view #stage:has(.model-loading, > #webgl-error:not([hidden])) :is(#touch-model-toggle,.stage-tools,.view-controls,.compact-view-toggle) { display:none; }
   .cad-view #stage:has(.model-loading) > #canvas-container {
     grid-area:2 / 1;
+    min-width:0;
     position:relative;
     min-height:0;
     height:auto;
@@ -48,6 +50,7 @@
   }
   .cad-view #stage > #webgl-error:not([hidden]) {
     grid-area:2 / 1;
+    min-width:0;
     position:relative;
     inset:auto;
     transform:none;

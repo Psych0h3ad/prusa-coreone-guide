@@ -5636,8 +5636,8 @@
     },
     {
       "path": "dist/gen2.html",
-      "bytes": 285178,
-      "sha256": "c0c273a5afffed0c468d92237cf32ac039c63f89f32795638860ba674254dad8"
+      "bytes": 285257,
+      "sha256": "0c650305b40bcca5a08f8262472971d8eec9f64f49a81e7ee90091cd16ff9fac"
     },
     {
       "path": "dist/gen2/base-programs.js",
@@ -6575,8 +6575,8 @@
     },
     {
       "path": "dist/index.html",
-      "bytes": 76116,
-      "sha256": "e801b34011566ae3cafeb88eeb15cad36b3209d9c85ea0486dd68413a6384c0b"
+      "bytes": 76124,
+      "sha256": "bd8f580a5fac222923cf43301d1a3c72237e88cb16bffa40eab8fd80bbf136da"
     },
     {
       "path": "dist/initial-setup-data.js",
@@ -7221,8 +7221,8 @@
     },
     {
       "path": "dist/maintenance.html",
-      "bytes": 67994,
-      "sha256": "a0aacf60b3e9567145bcc8ced94e6c176af490e421581e66e9bba36c0e33c922"
+      "bytes": 68002,
+      "sha256": "2ff74f37f573ee11217f5c74aebbb0dbbdcdbc71c874c7a625e9d7cdd4ceefc9"
     },
     {
       "path": "dist/maintenance.js",
@@ -7278,8 +7278,8 @@
     {
       "noticeScope": "SPDX:MIT",
       "path": "dist/model-reading.css",
-      "bytes": 7901,
-      "sha256": "5a4c5bcc9b2818eed25163f29b32022fd8697cbf680b5f769e12fc11946fd188"
+      "bytes": 7976,
+      "sha256": "5e6511c4927853686689709feafbf5ae0ed634f4c98c78dc7a3f5481fc8b71a5"
     },
     {
       "noticeScope": "SPDX:MIT",
@@ -7514,8 +7514,8 @@
     },
     {
       "path": "dist/original.html",
-      "bytes": 74995,
-      "sha256": "8f5aa3631bd0e473c2a366caa8628ce10e308a7d03a6ebf02b7d03cf2b2765ac"
+      "bytes": 75003,
+      "sha256": "8e5be4a7b03b8439cc2019b37a38aed0bcd4ad3c50b1b4a7a8e50f538c955c6f"
     },
     {
       "path": "dist/original/alignment.js",
@@ -8748,8 +8748,8 @@
     },
     {
       "path": "dist/z-motor-working-view.js",
-      "bytes": 9664,
-      "sha256": "6cae2a802c505944f028ff78880994d3f8b3c4847d264e2ce948015dfed7d2a5",
+      "bytes": 10293,
+      "sha256": "e2d80bb79760d49a7b6e70796ea9bed2fa8c0ca0ac278fe772d5b51e708fd131",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -14878,7 +14878,7 @@
       "noticeScope": "SPDX:MIT",
       "path": "source/workbench-navigation/PREFERRED-SOURCE.json",
       "bytes": 5419,
-      "sha256": "4a93b76569e328511b63115bfdebd5fe1336f6cf7d62e6a05b21097abd04b193"
+      "sha256": "f3560dc03497298ff973fce66d6cfc5e822096bf3c0e65b0ea4b493914fcf476"
     },
     {
       "noticeScope": "SPDX:MIT",
@@ -14913,8 +14913,8 @@
     {
       "noticeScope": "SPDX:MIT",
       "path": "source/workbench-navigation/runtime/model-reading.css",
-      "bytes": 7901,
-      "sha256": "5a4c5bcc9b2818eed25163f29b32022fd8697cbf680b5f769e12fc11946fd188"
+      "bytes": 7976,
+      "sha256": "5e6511c4927853686689709feafbf5ae0ed634f4c98c78dc7a3f5481fc8b71a5"
     },
     {
       "noticeScope": "SPDX:MIT",

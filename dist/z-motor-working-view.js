@@ -83,7 +83,19 @@ function cameraPose(v,f){
  return frameBox(f.box,f.direction,fov,(rect.r-rect.l)/(rect.b-rect.t),1.18,180);
 }
 export function focusZMotorWorkingView(v,index,instant=false){
- if(v.manualCamera)return false;const a=v.sceneActors?.[index],f=zMotorWorkingFrame(v,a);if(!f){clearZMotorWorkingProjection(v);return false;}
+ if(v.manualCamera)return false;
+ const a=v.sceneActors?.[index];
+ if(a?.motorOperation==='zmFlip' && v.operationScene?.plan.motorService){
+  // The entire enclosure turns around the printer origin. Keep the bench and
+  // both end poses in frame instead of following the rear motor proxy.
+  clearZMotorWorkingProjection(v);tracking.delete(v);
+  const centre=v.printer.getWorldPosition(new T.Vector3());
+  const envelope=new T.Box3(V([-232,-215,-552]),V([232,552,225])).translate(centre);
+  v.lastOperationFocus=index;v.lastFocusSettled=false;v.controls.minDistance=140;
+  v.moveCamera(frameBox(envelope,V([1,.46,.6]),v.camera.fov,v.camera.aspect,1.13,140),instant);
+  return true;
+ }
+ const f=zMotorWorkingFrame(v,a);if(!f){clearZMotorWorkingProjection(v);return false;}
  v.controls.minDistance=f.kind==='plug'?90:140;v.lastOperationFocus=index;v.lastFocusSettled=false;
  tracking.set(v,{plan:v.operationScene.plan,actor:a,index});v.moveCamera(cameraPose(v,f),instant);return true;
 }
