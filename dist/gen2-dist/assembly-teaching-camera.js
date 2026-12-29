@@ -10,13 +10,24 @@ const visible=m=>{for(let p=m;p;p=p.parent)if(!p.visible)return false;return tru
 const localBox=(v,min,max)=>new T.Box3(new T.Vector3(...min).multiplyScalar(.001),new T.Vector3(...max).multiplyScalar(.001)).applyMatrix4(v.printer.matrixWorld);
 function selectedBox(v,refs){const b=new T.Box3();for(const m of v.director.resolve(refs).filter(visible))b.union(new T.Box3().setFromObject(m));return b;}
 function target(v,index){
- if(v.disposed||!v.loaded||v.state?.flow!=='build'||v.state.explore||v.state.comparison==='before'||v.operationScene?.full)return null;
+ if(v.disposed||!v.loaded||!v.state||v.state.explore||v.state.comparison==='before'||v.operationScene?.full)return null;
+ if(v.state.flow==='upgrade'){
+  const p=v.operationScene?.plan,a=v.sceneActors?.[index],src=p?.gen2Source;
+  if(!a||src?.manualID!==2435)return null;
+  if(src.stepID===1111108&&index<5)return {kind:'clip-release',p,a,index};
+  if(src.stepID===1143900&&index===1)return {kind:'panel-slide',p,a,index};
+ }
+ if(v.state.flow!=='build')return null;
  const p=v.operationScene?.plan,a=v.sceneActors?.[index],kind=p?.teachingCamera;
  if(!a||!(kind==='gen2-z-sequence'&&p.gen2Source?.manualID===2454&&[1118596,1118674,1118718,1118780].includes(p.sourceStepID)||kind==='rear-z-screws'&&index===0||kind==='y-pulley-flat'&&index===0||kind==='idler-nut'&&index<=2||kind==='fe-front-exit'&&index===0))return null;
  return {p,a,kind,index};
 }
-function framing(v,box,direction,min=45){
- const w=v.container.clientWidth,h=v.container.clientHeight,rect=tieWorkingRectangle(v,unit,direction);
+export function detailWorkBox(v){return owners.get(v)?.fixed?.box;}
+function framing(v,box,direction,min=45,centered=false){
+ const w=v.container.clientWidth,h=v.container.clientHeight;
+ // In a short landscape viewport a narrow strip next to the view buttons
+ // can win the distance test. Keep these close-ups under the middle instead.
+ const rect=centered&&w>h*1.35&&h>155?{l:64,r:w-64,t:Math.min(59,h*.22),b:h-28}:tieWorkingRectangle(v,unit,direction);
  const fov=rect?T.MathUtils.radToDeg(2*Math.atan(Math.tan(T.MathUtils.degToRad(v.camera.fov/2))*(rect.b-rect.t)/h)):v.camera.fov,aspect=rect?(rect.r-rect.l)/(rect.b-rect.t):v.camera.aspect;
  return {pose:frameBox(box,direction,fov,aspect,1.12,min),rect,w,h,min};
 }
@@ -42,8 +53,18 @@ function idlerEntryFrame(v,s){
 }
 function pose(v,index=v.activeOperation||0){
  const s=target(v,index);if(!s||!v.container.clientWidth||!v.container.clientHeight||v.manualCamera)return null;
+ const prior=owners.get(v);
+ if(prior?.fixed?.kind===s.kind&&prior.fixed.index===index&&prior.width===v.container.clientWidth&&prior.height===v.container.clientHeight)return prior.fixed;
  v.printer.updateMatrixWorld(true);let box,direction;
- if(s.kind==='gen2-z-sequence'){
+ // Work in the displayed millimetre frame. The last action carries the
+ // removed parts to the bench and needs the normal wide view.
+ if(s.kind==='clip-release'){
+  box=new T.Box3(new T.Vector3(-86,400,39),new T.Vector3(-8,444,75));
+  direction=new T.Vector3(-1,.38,.265);
+ }else if(s.kind==='panel-slide'){
+  box=new T.Box3(new T.Vector3(110,25,-190),new T.Vector3(325,430,200));
+  direction=new T.Vector3(1,.18,.47);
+ }else if(s.kind==='gen2-z-sequence'){
   box=selectedBox(v,s.a.refs).expandByScalar(s.a.zSequenceFix?8:5);direction=s.a.zSequencePacket?(s.a.refs.includes(367)?new T.Vector3(450,160,-1100):s.a.refs.includes(311)?new T.Vector3(-1000,160,700):new T.Vector3(1000,160,700)):new T.Vector3(550,650,1100);
   return {...framing(v,box,direction,s.a.zSequenceFix?55:80),box,kind:s.kind,index};
  }else if(s.kind==='rear-z-screws'){
@@ -63,7 +84,8 @@ function pose(v,index=v.activeOperation||0){
   // Interpolate the projection offset as well, keeping the entry view unchanged.
   to.offsetScale=blend;to.box=detail;to.kind=s.kind;to.index=index;return to;
  }
- return {...framing(v,box,direction),box,kind:s.kind,index};
+ const fixed=s.kind==='clip-release'||s.kind==='panel-slide';
+ return {...framing(v,box,direction,45,fixed),fixed,box,kind:s.kind,index};
 }
 export function clearAssemblyTeachingCamera(v){
  const c=owners.get(v);if(!c)return;
@@ -72,6 +94,7 @@ export function clearAssemblyTeachingCamera(v){
  owners.delete(v);
 }
 function place(v,p,instant,c){
+ c.fixed=p.fixed?p:null;
  const scale=p.offsetScale??1;
  if(p.rect&&scale){v.camera.setViewOffset(p.w,p.h,(p.w-p.rect.l-p.rect.r)/2*scale,(p.h-p.rect.t-p.rect.b)/2*scale,p.w,p.h);c.projection=signature(v.camera);}
  else if(c.projection&&signature(v.camera)===c.projection){v.camera.clearViewOffset();c.projection=null;}

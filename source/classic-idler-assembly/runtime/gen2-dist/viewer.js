@@ -22,7 +22,7 @@ import {installMainLoomNative615,retireMainLoomNative615}from './main-loom-nativ
 import{createSideSensorInputPtfe}from'./side-sensor-ptfe.js';
 import {followSideIRService} from './side-ir-service-follow.js';
 import {prepareSidePtfeCompletion,followSidePtfeCompletion} from './side-ptfe-coupling.js';
-import {focusAssemblyTeachingCamera,followAssemblyTeachingCamera,clearAssemblyTeachingCamera} from './assembly-teaching-camera.js?v=20261113-116';
+import {detailWorkBox,focusAssemblyTeachingCamera,followAssemblyTeachingCamera,clearAssemblyTeachingCamera} from './assembly-teaching-camera.js?v=20261113-116';
 import {focusElectronicsTie,followElectronicsTie,clearElectronicsTie}from './electronics-tie-view.js?v=20261112-112';
 import {installRearMainForFlows}from './rear-main-flows.js?v=20261111-101';
 import {installCorexy577}from './corexy577.js?v=20261111-100';
@@ -366,8 +366,9 @@ export class PrinterViewer{
 
  setState(state){
   state={...state,edition:state.flow==='build'&&FLOWS.build.manualID===2251?'original2251':FLOWS[state.flow]?.edition??state.edition};
-  this.state=state;if(!this.loaded)return;syncRearFanHousing(this,state);this.gen2Runtime?.motorSignals?.sync(state);this.gen2Runtime?.nextruder?.sync(state);
+  this.state=state;if(!this.loaded)return;syncRearFanHousing(this,state);this.gen2Runtime?.motorSignals?.sync(state);
   const signature=[state.edition,state.flow,state.index,state.variant,state.comparison,state.explore].join(':');
+  this.gen2Runtime?.nextruder?.sync(state,signature!==this.sceneSignature);
   if(signature===this.sceneSignature)return;resetOriginalBedMountOpening(this);clearElectronicsTie(this);clearAssemblyTeachingCamera(this);
   this.sceneSignature=signature;syncKitRailStock(this,state.flow==='build'&&FLOWS.build.manualID===2454);this.controls.minDistance=140;this.playing=false;this.selected=null;this.explode=0;this.doorOpen=false;this.doorAngle=0;this.manualCamera=false;
   this.ventHardware?.apply(ventConfiguration(state,FLOWS[state.flow].steps[state.index]));
@@ -546,7 +547,7 @@ export class PrinterViewer{
    }
    const {offset,rotation,pivot}=rigidMotion(actor,t);
    for(const child of this.guideGroups?.[i]?.children||[])if(child.userData.motionHighlight){child.matrix.copy(this.printer.matrixWorld).multiply(new THREE.Matrix4().makeTranslation(...pivot.clone().add(offset).toArray())).multiply(new THREE.Matrix4().makeRotationFromQuaternion(rotation)).multiply(new THREE.Matrix4().makeTranslation(...pivot.clone().negate().toArray()));}
-   for(const mesh of actor.nodes){if(before&&(posed.has(mesh)||actor.carry||actor.reuse&&previewed.has(mesh)))continue;const showBefore=actor.showBefore===true||actor.showBeforeRefs?.includes(mesh.userData.component)===true;mesh.visible=(!before||showBefore)&&!(actor.remove&&t>=1&&!actor.keepRemoved);mesh.position.copy(mesh.userData.sceneRestPosition||mesh.userData.restPosition);if(actor.carriedOffsets){const carried=actor.carriedOffsets.get(mesh);if(!carried)throw Error('Incomplete rigid carry');mesh.position.add(carried);}mesh.position.sub(pivot).applyQuaternion(rotation).add(pivot).add(offset);mesh.quaternion.copy(rotation).multiply(mesh.userData.sceneRestQuaternion||mesh.userData.restQuaternion);mesh.userData.active=!actor.handling&&i===current.index&&this.operationProgress<1;if(!before)posed.add(mesh);else if(showBefore)previewed.add(mesh);
+   for(const mesh of actor.nodes){if(before&&(posed.has(mesh)||actor.carry||actor.reuse&&previewed.has(mesh)))continue;const showBefore=actor.showBefore===true||actor.showBeforeRefs?.includes(mesh.userData.component)===true;mesh.visible=(!before||showBefore)&&!(actor.remove&&t>=1&&!actor.keepRemoved);mesh.position.copy(mesh.userData.sceneRestPosition||mesh.userData.restPosition);if(actor.carriedOffsets){const carried=actor.carriedOffsets.get(mesh);if(!carried)throw Error('Incomplete rigid carry');mesh.position.add(carried);}mesh.position.sub(pivot).applyQuaternion(rotation).add(pivot).add(offset);mesh.quaternion.copy(rotation).multiply(mesh.userData.sceneRestQuaternion||mesh.userData.restQuaternion);mesh.userData.active=(!actor.handling||actor.emphasize===true)&&i===current.index&&this.operationProgress<1;if(!before)posed.add(mesh);else if(showBefore)previewed.add(mesh);
    }
    if(this.guideGroups?.[i]){this.guideGroups[i].visible=Boolean(i===current.index&&this.labels&&(this.operationProgress<1||actor.inspection||actor.keepGuide));for(const child of this.guideGroups[i].children)if(child.userData.targetGhost)child.visible=t<.98;}
   });
@@ -711,6 +712,12 @@ export class PrinterViewer{
    let size=this.calloutLayout.measurements.get(el);
    if(!size||size.text!==el.textContent){size={text:el.textContent,width:el.offsetWidth||Math.min(200,w*.6),height:el.offsetHeight||60};this.calloutLayout.measurements.set(el,size);}
    const obstacles=[...this.calloutLayout.obstacles],bounds=actor?.calloutAvoidBounds;
+   const work=detailWorkBox(this);
+   if(work){
+    const corners=[];
+    for(const x of [work.min.x,work.max.x])for(const y of [work.min.y,work.max.y])for(const z of [work.min.z,work.max.z])corners.push(new THREE.Vector3(x,y,z).project(this.camera));
+    const area=workAreaObstacle(corners,w,h);if(area)obstacles.push(area);
+   }
    if(avoidWorldPoints){const area=workAreaObstacle(avoidWorldPoints.map(p=>p.clone().project(this.camera)),w,h);if(area)obstacles.push(area);}
    if(bounds){
     const points=[];

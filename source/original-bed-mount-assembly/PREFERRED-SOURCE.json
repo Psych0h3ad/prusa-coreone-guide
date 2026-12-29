@@ -9,7 +9,7 @@
   "applicationPreferredForm": [
     {
       "path": "dist/assembly-director.js",
-      "sha256": "04218f0f0b346773d0dc1cf3c0a17658fbdbc9e68420d6723de747e356f265cd"
+      "sha256": "6cf3efe9928f38744f1718f1878d30f4f02652ccb76977fe7dbd7dae6875d479"
     },
     {
       "path": "dist/corexy-assembly.js",

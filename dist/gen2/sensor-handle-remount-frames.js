@@ -44,7 +44,8 @@ export function bindSensorHandlePoses(viewer,stock){
    // an OEM hinge/pin: it keeps the bottom outboard while the source's upward
    // engagement takes the attached sensor below, then into, the native XY slot.
    const box=new T.Box3().setFromPoints(panel),pivot=V([box.max.x,(box.min.y+box.max.y)/2,box.max.z]),tilt=new T.Matrix4().makeTranslation(...pivot.toArray()).multiply(new T.Matrix4().makeRotationY(T.MathUtils.degToRad(-20))).multiply(new T.Matrix4().makeTranslation(...pivot.clone().negate().toArray()));
-   rows.tiltLow=move([0,0,-20]).multiply(tilt);rows.tiltLowOutside=move([30,0,0]).multiply(rows.tiltLow);rows.tiltPreSeat=move([0,0,-2]).multiply(tilt);rows.tiltRotate=move([0,0,-3]).multiply(tilt);rows.rotateSeat=move([0,0,-3]);rows.leanLiftOut=move([30,0,35]).multiply(rows.lean);reports.entry={authoredTiltDegrees:-20,authoredDropMM:20,finalUpwardSeatMM:2,handlingReferenceMM:pivot.toArray(),qualification:'Authored unmated handling path, not a rigid OEM hinge/stroke. Full stock and exact final mounted frame retained.'};
+   rows.tiltLow=move([0,0,-20]).multiply(tilt);rows.tiltLowOutside=move([30,0,0]).multiply(rows.tiltLow);rows.leanLiftOut=move([30,0,35]).multiply(rows.lean);
+   reports.entry={authoredTiltDegrees:-20,authoredDropMM:20,finalUpwardSeatMM:2,handlingReferenceMM:pivot.toArray(),panelHeightMM:box.max.z-box.min.z,qualification:'Authored handling path with a nominal 2 mm upward finish, not an OEM hinge/stroke. Full stock and exact final mounted frame retained.'};
    cache={rows,reports,partSourceKeys:next};key=next;return cache;
   },retire(){if(!active)return;active=false;bindings.delete(director);key=cache=undefined;}
  };bindings.set(director,api);return api;
@@ -71,13 +72,56 @@ export function remountPose(director,name){
  if(name==='outboardUpright')return move([45,0,0]);
  if(name==='outboardEntry')return move([45,0,-2]);
  if(name==='leanLift')return move([0,0,35]).multiply(rows.lean);
- if(name==='preSeat')return move([0,0,-2]);
  if(name==='tubeOut')return move(P.axisOutCAD.map(v=>v*(P.referenceEngagementMM+6)));
  throw Error('Explicit retained stock pose missing: '+name);
 }
 export function workpiecePose(refs,M){const p=new T.Vector3().setFromMatrixPosition(M),q=new T.Quaternion().setFromRotationMatrix(M);return{refs:refs.slice(),pivot:[0,0,0],rotation:[0,0,0],quaternion:q.toArray(),offset:p.toArray()};}
+// 1143900: the top edge guides the attached sensor under the XY lip. Lift
+// the recessed lower edge above the base, then roll it slightly to clear
+// the three ties without lifting the sensor cover screw into that lip.
+// Cubic B-spline controls: tilt Y (deg), X/Z (mm), roll X and yaw Z (deg),
+// Y (mm). The final rise starts while the bottom is still outboard.
+const seatControls=[
+ [-20,0,-20],[-20,.06,-8],[-18,.1,-1.5],[-15,.08,.15],[-13,.06,.3],
+ [-11.8,.05,.4,-.12],[-11.15,.04,.7,-.38],[-10.6,.04,1.10,-.84],
+ [-10.25,.06,1.09,-.84,.01],[-9.8,.14,.83,-.63,.035],
+ [-9.3,.22,.78,-.68,.055,-.25],[-8.65,.26,.86,-.89,.069,-.65],
+ [-8.05,.26,.98,-.88,.069,-.72],[-7.6,.25,.66,-.47,.065,-.55],
+ [-7.3,.18,.34,-.27,.04],[-6,.09,-.45],[-4,.09,-1],[-2,.11,-1.8],
+ [-1,.15,-2.2],[-.48,.19,-2],[-.24,.22,-1.14],[-.10,.22,-.6],[0,.18,-.45],[0,0,0]
+];
+function panelSeatMotion({handlingReferenceMM,panelHeightMM}){
+ const top=V(handlingReferenceMM),rad=Math.PI/180,n=seatControls.length;
+ function sample(t){
+  const u=t*(n+1),k=Math.floor(u),s=u-k;
+  const weights=[(1-s)**3,4-6*s*s+3*s**3,1+3*s+3*s*s-3*s**3,s**3];
+  const values=[0,0,0,0,0,0];
+  for(let i=0;i<4;i++){
+   const row=seatControls[T.MathUtils.clamp(k+i-2,0,n-1)];
+   for(let j=0;j<row.length;j++)values[j]+=weights[i]*row[j]/6;
+  }
+  const [tilt,x,z,roll,yaw,y]=values;
+  const rotation=new T.Quaternion().setFromEuler(new T.Euler(roll*rad,tilt*rad,yaw*rad,'XYZ'));
+  return {rotation,at:top.clone().add(V([x,y,z]))};
+ }
+ // Space poses by distance travelled by the lower edge. More control
+ // points around the ties should not slow or stop the panel there.
+ const edge=new T.Curve();
+ edge.arcLengthDivisions=500;
+ edge.getPoint=t=>{
+  const {rotation,at}=sample(t);
+  return V([0,0,-panelHeightMM]).applyQuaternion(rotation).add(at);
+ };
+ return {rigidPose(u){
+  const {rotation,at}=sample(edge.getUtoTmapping(ease(u)));
+  const offset=at.sub(top.clone().applyQuaternion(rotation)).multiplyScalar(.001);
+  return {pivot:V([0,0,0]),rotation,offset};
+ }};
+}
 export function sensorHandleActorFields(spec,nodes,director){
- const d=spec.gen2RemountMotion;if(!d)return{};const matrices=[d.from,...(d.via||[]),d.to].map(name=>remountPose(director,name)),A=matrices[0],B=matrices.at(-1),src=points(nodes),center=new T.Box3().setFromPoints(src).getCenter(V([0,0,0])),qs=matrices.map(M=>new T.Quaternion().setFromRotationMatrix(M)),centers=matrices.map(M=>center.clone().applyMatrix4(M)),weights=matrices.slice(1).map((_,i)=>Math.max(.000001,centers[i].distanceTo(centers[i+1])+50*qs[i].angleTo(qs[i+1]))),total=weights.reduce((a,b)=>a+b,0),qa=qs[0],qb=qs.at(-1);
+ const d=spec.gen2RemountMotion;if(!d)return{};
+ if(d.panelSeat)return panelSeatMotion(sensorHandleFrames(director).reports.entry);
+ const matrices=[d.from,...(d.via||[]),d.to].map(name=>remountPose(director,name)),A=matrices[0],B=matrices.at(-1),src=points(nodes),center=new T.Box3().setFromPoints(src).getCenter(V([0,0,0])),qs=matrices.map(M=>new T.Quaternion().setFromRotationMatrix(M)),centers=matrices.map(M=>center.clone().applyMatrix4(M)),weights=matrices.slice(1).map((_,i)=>Math.max(.000001,centers[i].distanceTo(centers[i+1])+50*qs[i].angleTo(qs[i+1]))),total=weights.reduce((a,b)=>a+b,0),qa=qs[0],qb=qs.at(-1);
  const raw=(M,q)=>({pivot:V([0,0,0]),rotation:q.clone(),offset:new T.Vector3().setFromMatrixPosition(M).multiplyScalar(.001)});
  const fields={rigidPose(u){u=T.MathUtils.clamp(u,0,1);if(u===0)return raw(A,qa);if(u===1)return raw(B,qb);const t=ease(u);if(d.threadRef){const f=rightHandleScrewFrame(d.threadRef),distance=(d.threadMM||1)*(1-t),theta=rightHandThreadDegrees(360*(d.threadMM||1)/.5,d.threadMM||1)*(1-t),base=remountPose(director,'lean'),M=base.multiply(move(f.out.clone().multiplyScalar(distance).toArray())).multiply(move(f.pivot)).multiply(new T.Matrix4().makeRotationAxis(f.out,T.MathUtils.degToRad(theta))).multiply(move(f.pivot.map(v=>-v)));return raw(M,new T.Quaternion().setFromRotationMatrix(M));}let travelled=t*total,k=0;while(k<weights.length-1&&travelled>weights[k]){travelled-=weights[k];k++;}const f=travelled/weights[k],rotation=qs[k].clone().slerp(qs[k+1],f),at=centers[k].clone().lerp(centers[k+1],f);return{pivot:V([0,0,0]),rotation,offset:at.sub(center.clone().applyQuaternion(rotation)).multiplyScalar(.001)};}};
  if(spec.gen2RemountCarryScrew)fields.carriedOffsets=new Map(nodes.map(m=>[m,m.userData.cadPath?.includes(spec.gen2RemountCarryScrew)?rightHandleScrewFrame(spec.gen2RemountCarryScrew).out.multiplyScalar(.001):V([0,0,0])]));

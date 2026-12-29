@@ -48,8 +48,8 @@
     },
     {
       "path": "dist/assembly-director.js",
-      "bytes": 10907,
-      "sha256": "04218f0f0b346773d0dc1cf3c0a17658fbdbc9e68420d6723de747e356f265cd"
+      "bytes": 11147,
+      "sha256": "6cf3efe9928f38744f1718f1878d30f4f02652ccb76977fe7dbd7dae6875d479"
     },
     {
       "path": "dist/assembly-plan-compiled.js",
@@ -69,8 +69,8 @@
     },
     {
       "path": "dist/assembly-teaching-camera.js",
-      "bytes": 6919,
-      "sha256": "405e15e02320713b4a158f9d23b2ff796581efa877d7af0ee975cb3fbfbc9e5c",
+      "bytes": 8273,
+      "sha256": "f785b1f5715a3e97f69fc471475bf7308e1e8aa23226350d634a05daa8296453",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -4714,8 +4714,8 @@
     {
       "path": "dist/classic-idler-viewer.js",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
-      "bytes": 77196,
-      "sha256": "d2968f4a4a903fad4e3e2af13755bc21bf4f5496262b76ed996973758b31eaea"
+      "bytes": 78486,
+      "sha256": "964f7ada6d5f9150bae780f721670d16cbefe8b2158052cc914fe8f2690133fa"
     },
     {
       "path": "dist/classic-idler-words.js",
@@ -4813,8 +4813,8 @@
     },
     {
       "path": "dist/credits.html",
-      "bytes": 102486,
-      "sha256": "e8d7701dfd467a42ded25553498a06fc159923f07c763f9e941dc47f86bb8e18"
+      "bytes": 102518,
+      "sha256": "00c61c66e5e1eb4d4480f6dbe37375914cc197dc835dd0a45fd6f7fcad8f163d"
     },
     {
       "path": "dist/credits.js",
@@ -5101,20 +5101,20 @@
     },
     {
       "path": "dist/fe-source-carry-curves.js",
-      "bytes": 7242,
-      "sha256": "57a50291c2cd88417eb0fc5f22ecd2daeba6cc47518ddab845c87d86af955164",
+      "bytes": 12303,
+      "sha256": "9336bbe8cf5dbc7de4e43a40d61ed3bd3625aa4c38e2a3c3438aaefe453e6b78",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
       "path": "dist/fe-source-carry-plan.js",
-      "bytes": 4057,
-      "sha256": "53dafd4f3b62f1365573f95d4fd586d3e35fad0dc9c85a007945d3a5fd8e86f7",
+      "bytes": 4137,
+      "sha256": "e54ccb09ed1986fd045b5ec0840f2a63170ed0aca482b84d09b001861d396725",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
       "path": "dist/fe-source-carry.js",
-      "bytes": 11696,
-      "sha256": "35ae18d8f7e5a4401b8490f49260c3eb8e455fa39dc6358c40f57ca5d31e44b6",
+      "bytes": 11652,
+      "sha256": "f25b6bc0a27b283aff14a36d3b9628883610116ed736a24862ee27dd23df9cc6",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -5326,8 +5326,8 @@
     },
     {
       "path": "dist/gen2-dist/assembly-teaching-camera.js",
-      "bytes": 7420,
-      "sha256": "f451aae22d36aea635f8cfcff0e18bda8e8cca4ee2fdcb521f5bd162a6f75dce"
+      "bytes": 8777,
+      "sha256": "43b249de1a718d6ce835ea118ad3d077e25b2b00260f932490ac7580d0a35224"
     },
     {
       "path": "dist/gen2-dist/cable-assembly/controller.js",
@@ -5407,7 +5407,7 @@
     {
       "path": "dist/gen2-dist/i18n.js",
       "bytes": 10056,
-      "sha256": "9c128effc7a9a39662d2fc8daa41804b3abc04c99172f0bc871b3edc64e3c6d4"
+      "sha256": "6f9d9d58a3e294fe2a6f3f0c52d7cbc548c2c121389583d9b6344f605742065e"
     },
     {
       "path": "dist/gen2-dist/linear-rail-data.js",
@@ -5561,8 +5561,8 @@
     },
     {
       "path": "dist/gen2-dist/viewer.js",
-      "bytes": 83691,
-      "sha256": "f809c33047a56555168e59cfd51c98a7a8fad988005f551802ebb0190efcfc2e"
+      "bytes": 84098,
+      "sha256": "f53b866b6667ce13e2029ec198e48ce014fab1eb9de52abaa0ac3f917bb12823"
     },
     {
       "path": "dist/gen2-dist/work-detail.js",
@@ -5636,8 +5636,8 @@
     },
     {
       "path": "dist/gen2.html",
-      "bytes": 286742,
-      "sha256": "5ecd73d32af760090cef2c4b0638f9751b3792c2c6cb140f64b32500218ea976"
+      "bytes": 288170,
+      "sha256": "3bbd4c2cca2672213a3ac3469d7e2b6eaa6c2dc69024bbfc3dd8311e23927603"
     },
     {
       "path": "dist/gen2/base-programs.js",
@@ -5874,13 +5874,13 @@
     },
     {
       "path": "dist/gen2/nextruder-programmes.js",
-      "bytes": 6810,
-      "sha256": "1e9b159e6644d79d00fb50d10e2db9cf2c6daf57ddde542387827cd144b3be70"
+      "bytes": 8430,
+      "sha256": "bd7859873ea4676f2206f4ed96cf9cebeb1c5921d982b03a0f1b886825a0bdb7"
     },
     {
       "path": "dist/gen2/nextruder-runtime.js",
-      "bytes": 20970,
-      "sha256": "39b3f9d20cc4dd93d14323ea1958c37afc09436909b28a8fa6ac24ad6d180a6c"
+      "bytes": 21669,
+      "sha256": "33f89ae48e91babd34d38095a5c7ca97126cf5871b6399cba142deb316695487"
     },
     {
       "path": "dist/gen2/nextruder-state.js",
@@ -5889,8 +5889,8 @@
     },
     {
       "path": "dist/gen2/ntc-paired-material.js",
-      "bytes": 8436,
-      "sha256": "281643d620cf9b8cd275da582ea7459b34c50c3a798a3417b3013c8f67f096b8"
+      "bytes": 9327,
+      "sha256": "cded3e94b4b300d105a930b40cfa6799ba7d63b7b6f98663df98d90b684bfc05"
     },
     {
       "path": "dist/gen2/ntc-paired-route.js",
@@ -5909,8 +5909,8 @@
     },
     {
       "path": "dist/gen2/public-display.js",
-      "bytes": 97322,
-      "sha256": "cc2be55504c6098444d26d8b5285aea4cfbbaa3eccf8d668ff02b885c992bf0f"
+      "bytes": 97465,
+      "sha256": "fdde36f4f1d9da5f78610451139dcc62fc9569a394afbd77185645889b8fe450"
     },
     {
       "path": "dist/gen2/public-headers.js",
@@ -6014,13 +6014,13 @@
     },
     {
       "path": "dist/gen2/sensor-handle-remount-frames.js",
-      "bytes": 15371,
-      "sha256": "850963d42bf44c3f9d8f4aefecfb17d36e31ae0aed6f88856ac9d174c119025c"
+      "bytes": 17372,
+      "sha256": "2dbfaa972acdfb7ee39570fa3f173ec2d4f4518c7b11e8f66438ae76076aae55"
     },
     {
       "path": "dist/gen2/sensor-handle-remount-program.js",
-      "bytes": 8561,
-      "sha256": "868abcf59b90a4418af1704c35ea307f0ce52f5eff77bc8ac73549bd8575bd48"
+      "bytes": 8534,
+      "sha256": "9233863121a9252352f83278e4073ad49faf98de45c49049764c4cd31b36d47e"
     },
     {
       "path": "dist/gen2/sensor-handle-remount-state.js",
@@ -6029,8 +6029,8 @@
     },
     {
       "path": "dist/gen2/sensor-handle-remount-tether.js",
-      "bytes": 1380,
-      "sha256": "fb77fb488fda4f0f6f3e98b5b78c6fca3fdec66f6820eac1ab7cd07ff38b09a1"
+      "bytes": 1783,
+      "sha256": "b499ab00f58b809050fdfc33491e2844342d607dc7ee35dd3bb0e8b10119e961"
     },
     {
       "path": "dist/gen2/source-bindings.js",
@@ -6553,7 +6553,7 @@
     {
       "path": "dist/i18n.js",
       "bytes": 9654,
-      "sha256": "c08567e8b22fd45afb6243b213dd00f8579e832bd2de1db95708b21ced965df3"
+      "sha256": "d1f9696db3ac3803a925798464b40a569b0ace1c0010c7bb3750290c8be37d6d"
     },
     {
       "path": "dist/icons.js",
@@ -6575,8 +6575,8 @@
     },
     {
       "path": "dist/index.html",
-      "bytes": 77030,
-      "sha256": "3d62d66f6e8d6ee25f8eb7c77a742aa011ece87f327c8d16a452c8a029045e6d"
+      "bytes": 77216,
+      "sha256": "1f098ac94c147f81d62d26bb5873c815cd406184a77656f6a138382138da483f"
     },
     {
       "path": "dist/initial-setup-data.js",
@@ -6868,8 +6868,8 @@
     },
     {
       "path": "dist/locales/messages.json",
-      "bytes": 1059028,
-      "sha256": "9c53fae51f19ddad8c0c055bd13b5acaed1920c611a7a5422c81a53689f1429b"
+      "bytes": 1059096,
+      "sha256": "69e854509ca5699f0b4f11fec6ef868190aaa5e1606fd309a361bdf4365adb64"
     },
     {
       "path": "dist/locales/original2251-authored-cs.json",
@@ -7221,8 +7221,8 @@
     },
     {
       "path": "dist/maintenance.html",
-      "bytes": 68019,
-      "sha256": "0a019f26e9067dc9521ee104120a8911679b6b8ff30dbbf274d7cd780e6cd2fd"
+      "bytes": 68051,
+      "sha256": "653c90cedd9add353cdbe6b1e6842d6a470671fbe2b6260160323e1d3036d1bd"
     },
     {
       "path": "dist/maintenance.js",
@@ -7514,8 +7514,8 @@
     },
     {
       "path": "dist/original.html",
-      "bytes": 75909,
-      "sha256": "2e35bc026fef2459176a3291e5834eafb62a48d3a51fab86026a0ff920057c82"
+      "bytes": 76095,
+      "sha256": "eef168ecd257b26e9db2d3254759b437f63faafe396c80eb5b840c9dbad52b1f"
     },
     {
       "path": "dist/original/alignment.js",
@@ -10260,7 +10260,7 @@
       "path": "source/classic-idler-assembly/PREFERRED-SOURCE.json",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
       "bytes": 1934,
-      "sha256": "c6fda8cf144ee724beebbe3634e9d76fd3589050e9608b69b22eca0782de0910"
+      "sha256": "10f4617fce91f1f56d90283e4e939571b2883bcd97037c838d80a0d3b509acb9"
     },
     {
       "path": "source/classic-idler-assembly/SOURCES.json",
@@ -10295,8 +10295,8 @@
     {
       "path": "source/classic-idler-assembly/runtime/classic-idler-viewer.js",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
-      "bytes": 77196,
-      "sha256": "d2968f4a4a903fad4e3e2af13755bc21bf4f5496262b76ed996973758b31eaea"
+      "bytes": 78486,
+      "sha256": "964f7ada6d5f9150bae780f721670d16cbefe8b2158052cc914fe8f2690133fa"
     },
     {
       "path": "source/classic-idler-assembly/runtime/classic-idler-words.js",
@@ -10313,8 +10313,8 @@
     {
       "path": "source/classic-idler-assembly/runtime/gen2-dist/viewer.js",
       "noticeScope": "per-file-notices-no-repository-wide-grant",
-      "bytes": 83691,
-      "sha256": "f809c33047a56555168e59cfd51c98a7a8fad988005f551802ebb0190efcfc2e"
+      "bytes": 84098,
+      "sha256": "f53b866b6667ce13e2029ec198e48ce014fab1eb9de52abaa0ac3f917bb12823"
     },
     {
       "path": "source/connector-loaded-curved/CC-BY-SA-4.0.txt",
@@ -10914,7 +10914,7 @@
     {
       "path": "source/fe-harness-runtime/PREFERRED-SOURCE.json",
       "bytes": 10209,
-      "sha256": "ada90898d98fedd0bd495b149f204f0c577161d7e12abb0be0a6a8e352b9e2af",
+      "sha256": "a877c84e1b871d944dc0a44a97f09197337445a46d6e243496e75903c5dda24f",
       "noticeScope": "per-file-notices-no-repository-wide-grant"
     },
     {
@@ -11888,7 +11888,7 @@
     {
       "path": "source/original-bed-mount-assembly/PREFERRED-SOURCE.json",
       "bytes": 4614,
-      "sha256": "1de2e58b1b69ba14dae8dde136067be6fa991d08a443785328e55131f41c9fad"
+      "sha256": "cb5c35f9a1b2e72dfe09dc660e77e3baf9a1dc6993318800a9a0f3996e14aecf"
     },
     {
       "path": "source/original-bed-mount-assembly/README.txt",
@@ -14878,7 +14878,7 @@
       "noticeScope": "SPDX:MIT",
       "path": "source/workbench-navigation/PREFERRED-SOURCE.json",
       "bytes": 5419,
-      "sha256": "0aa37255a308c0e20b925832270eca3092299260832edf60698fedfa1d43d2fe"
+      "sha256": "048db28e5fe9b13fc9d3076afe6f63e58c91bbe09f3f3ac5bb340db2dd0d2430"
     },
     {
       "noticeScope": "SPDX:MIT",
@@ -15339,13 +15339,28 @@
     },
     {
       "path": "dist/gen2/left-cover-screw-pivot.js",
-      "bytes": 695,
-      "sha256": "78b5af015692e66d448fe50dc65e0bb8c22277fb9d3fdce3f0a91e0d122a9b5d"
+      "bytes": 919,
+      "sha256": "c95a9ebc193b28fa2b4fbaaa1b772c20353df03d28b04e6a3e3d758691e22eea"
     },
     {
       "path": "dist/glued-work-position.js",
       "bytes": 692,
       "sha256": "63a36f24adf2c76da66bc2d7357d5f718d30f8cdad461519d60e6972fe0f1125"
+    },
+    {
+      "path": "dist/gen2/upgrade-clip-ntc.js",
+      "bytes": 4423,
+      "sha256": "8257cf084389879fbe137e77327437437d3b4e74c4c8b4f6abb97125222b7e4a"
+    },
+    {
+      "path": "dist/gen2/upgrade-clip-release.js",
+      "bytes": 4883,
+      "sha256": "692d2e7e89a9934ba7da6c993529013e8c9b2b02a399a402267906ad121bbe93"
+    },
+    {
+      "path": "dist/xlcd-faston-motion.js",
+      "bytes": 2112,
+      "sha256": "263d5748db80dfca54e08560331af7bbb954c00a3cf7a2cf9a656ca81d25a59d"
     }
   ]
 }

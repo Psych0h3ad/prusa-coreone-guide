@@ -46,7 +46,7 @@ export function withSupportedHandleRemoval(id,base){
 export function withRemountedMetalReturn(id,base){
  if(id!==D.restoreStep||!base?.gen2UpgradeRightMetalRestore)return base;
  const attachments=remountAttachmentRefs(),parts=base.gen2CarrierRestore.parts.map(p=>({...p,attachmentSource:{firstStep:1143818,stepID:1143872,refs:attachments.slice()}}));
- const actors=base.actors.map((a,i)=>i<2?{...a,refs:[...D.coreRefs,...attachments,...D.panelHardwareRefs],posePath:undefined,rigidPose:undefined,gen2RemountMotion:i===0?{from:'lean',via:['leanLiftOut','tiltLowOutside'],to:'tiltLow'}:{from:'tiltLow',via:['tiltRotate','rotateSeat','preSeat'],to:'identity'},gen2SensorTetherBlend:i===0?[1,1]:[1,0],gen2CarrierCoreRefs:D.coreRefs.slice(),gen2CarrierAttachmentRefs:attachments.slice()}:a);
+ const actors=base.actors.map((a,i)=>i<2?{...a,refs:[...D.coreRefs,...attachments,...D.panelHardwareRefs],posePath:undefined,rigidPose:undefined,gen2RemountMotion:i===0?{from:'lean',via:['leanLiftOut','tiltLowOutside'],to:'tiltLow'}:{from:'tiltLow',panelSeat:true,to:'identity'},gen2SensorTetherBlend:i===0?[1,1]:[1,0],gen2CarrierCoreRefs:D.coreRefs.slice(),gen2CarrierAttachmentRefs:attachments.slice()}:a);
  return{...base,actors,gen2CarrierRestore:{...base.gen2CarrierRestore,parts},gen2AttachedHandleSource:1143872,gen2RetainedPanelHardware:{refs:D.panelHardwareRefs.slice(),source:D.panelHardwareSource},note:'センサーとハンドルを固定した同じパネル一式を戻します。配線を引っ張らずに支え、左上から同じリベットで固定します。'};
 }
 // Ownership markers are per actual primary source, not a whole-flow animation.

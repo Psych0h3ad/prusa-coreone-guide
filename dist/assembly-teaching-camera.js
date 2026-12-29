@@ -1,3 +1,4 @@
+import {FLOWS} from './data.js?v=20261112-113';
 import * as T from 'three';
 import {frameBox} from './camera.js?v=20261111-94';
 import {motionBounds} from './assembly-director.js?v=20261113-116';
@@ -12,11 +13,20 @@ function selectedBox(v,refs){const b=new T.Box3();for(const m of v.director.reso
 function target(v,index){
  if(v.disposed||!v.loaded||v.state?.flow!=='build'||v.state.explore||v.state.comparison==='before'||v.operationScene?.full)return null;
  const p=v.operationScene?.plan,a=v.sceneActors?.[index],kind=p?.teachingCamera;
+ const id=FLOWS.build.steps[v.state.index]?.officialId;
+ if(a&&index<2){
+  if(id===986513)return {kind:'earth-feed',p,a,index};
+  if(id===998264||id===853343)return {kind:'display-tab',p,a,index};
+ }
  if(!a||!(kind==='rear-z-screws'&&index===0||kind==='y-pulley-flat'&&index===0||kind==='idler-nut'&&index<=2||kind==='fe-front-exit'&&index===0))return null;
  return {p,a,kind,index};
 }
-function framing(v,box,direction,min=45){
- const w=v.container.clientWidth,h=v.container.clientHeight,rect=tieWorkingRectangle(v,unit,direction);
+export function detailWorkBox(v){return owners.get(v)?.fixed?.box;}
+function framing(v,box,direction,min=45,centered=false){
+ const w=v.container.clientWidth,h=v.container.clientHeight;
+ // In a short landscape viewport a narrow strip next to the view buttons
+ // can win the distance test. Keep these close-ups under the middle instead.
+ const rect=centered&&w>h*1.35&&h>155?{l:64,r:w-64,t:Math.min(59,h*.22),b:h-28}:tieWorkingRectangle(v,unit,direction);
  const fov=rect?T.MathUtils.radToDeg(2*Math.atan(Math.tan(T.MathUtils.degToRad(v.camera.fov/2))*(rect.b-rect.t)/h)):v.camera.fov,aspect=rect?(rect.r-rect.l)/(rect.b-rect.t):v.camera.aspect;
  return {pose:frameBox(box,direction,fov,aspect,1.12,min),rect,w,h,min};
 }
@@ -42,8 +52,20 @@ function idlerEntryFrame(v,s){
 }
 function pose(v,index=v.activeOperation||0){
  const s=target(v,index);if(!s||!v.container.clientWidth||!v.container.clientHeight||v.manualCamera)return null;
+ const prior=owners.get(v);
+ if(prior?.fixed?.kind===s.kind&&prior.fixed.index===index&&prior.width===v.container.clientWidth&&prior.height===v.container.clientHeight)return prior.fixed;
  v.printer.updateMatrixWorld(true);let box,direction;
- if(s.kind==='rear-z-screws'){
+ // Fixed work envelopes keep both sides of the joint in shot when a
+ // shared action starts halfway through or the timeline is scrubbed.
+ if(s.kind==='earth-feed'){
+  box=new T.Box3(new T.Vector3(-153,89,142),new T.Vector3(-94,126,245));
+  direction=new T.Vector3(.72,.45,1);
+ }else if(s.kind==='display-tab'){
+  box=index===0
+   ? new T.Box3(new T.Vector3(17,34,19),new T.Vector3(56,65,32))
+   : new T.Box3(new T.Vector3(31,28,15),new T.Vector3(56,63,34));
+  direction=new T.Vector3(-.87,.94,-.50);
+ }else if(s.kind==='rear-z-screws'){
   box=motionBounds(s.a).applyMatrix4(v.printer.matrixWorld).expandByScalar(4);direction=new T.Vector3(550,1100,850);
  }else if(s.kind==='y-pulley-flat'){
   // Shaft/root working envelope, in the same source-mm frame as the retained pulley.
@@ -60,7 +82,8 @@ function pose(v,index=v.activeOperation||0){
   // Interpolate the projection offset as well, keeping the entry view unchanged.
   to.offsetScale=blend;to.box=detail;to.kind=s.kind;to.index=index;return to;
  }
- return {...framing(v,box,direction),box,kind:s.kind,index};
+ const fixed=s.kind==='display-tab'||s.kind==='earth-feed';
+ return {...framing(v,box,direction,45,fixed),fixed,box,kind:s.kind,index};
 }
 export function clearAssemblyTeachingCamera(v){
  const c=owners.get(v);if(!c)return;
@@ -69,6 +92,7 @@ export function clearAssemblyTeachingCamera(v){
  owners.delete(v);
 }
 function place(v,p,instant,c){
+ c.fixed=p.fixed?p:null;
  const scale=p.offsetScale??1;
  if(p.rect&&scale){v.camera.setViewOffset(p.w,p.h,(p.w-p.rect.l-p.rect.r)/2*scale,(p.h-p.rect.t-p.rect.b)/2*scale,p.w,p.h);c.projection=signature(v.camera);}
  else if(c.projection&&signature(v.camera)===c.projection){v.camera.clearViewOffset();c.projection=null;}

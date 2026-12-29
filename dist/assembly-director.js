@@ -10,6 +10,7 @@ import {withCoreXYMotorScrews} from './corexy-motor-screws.js';
 import {ASSEMBLY_PLAN} from './assembly-plan-runtime.js?v=20261113-116';
 import {SENSOR_ASSEMBLY} from './sensor-assembly-data.js?v=20261111-94';
 import {splitterZrLiftAlongFe} from './splitter-zr-lift.js';
+import {xlcdFastonScrewMotion} from './xlcd-faston-motion.js';
 
 const assemblyVariantMatches=(m,flow,variant,original=false)=>originalBedMountVariant(m,FLOWS[flow]?.manualID===2251)&&(m.userData.legacyDoorHandle?original||flow!=='build'||variant!=='screw':!m.userData.assemblyVariant||!original&&flow==='build'&&m.userData.assemblyVariant===variant);
 
@@ -38,7 +39,9 @@ export class AssemblyDirector {
     const fromStates=spec.flex?Object.fromEntries(spec.flex.map(id=>[id,flexStates[id]||0])):undefined;
     if(spec.flex)for(const id of spec.flex)flexStates[id]=spec.to;
     for(const m of nodes)owner.set(m,spec.destination||(spec.remove?'removed':plan.workspace));
-    const motion=plan.sharedPhysicalFE348&&spec.authoredLoosePlaneYMM===182?splitterZrLiftAlongFe(spec):spec;
+    let motion=plan.sharedPhysicalFE348&&spec.authoredLoosePlaneYMM===182?splitterZrLiftAlongFe(spec):spec;
+    if(flow==='build'&&(step.officialId===998264||step.officialId===853343)&&sourceIndex===1&&nodes[0]?.userData.cadIndex===607)
+     motion=xlcdFastonScrewMotion(spec,nodes[0]);
     return {...motion,nodes,fromStates,sourceIndex};
    }).filter(a=>a.nodes.length);
    const visible=ownedMeshes.filter(m=>(!m.userData.workspaceOnly||m.userData.workspaceOnly===plan.workspace)&&(owner.get(m)===plan.workspace||plan.contextOwners?.includes(owner.get(m))||actors.some(a=>a.nodes.includes(m))));

@@ -3,7 +3,7 @@
     {
       "distribution": "dist/classic-idler-viewer.js",
       "source": "source/classic-idler-assembly/runtime/classic-idler-viewer.js",
-      "sha256": "d2968f4a4a903fad4e3e2af13755bc21bf4f5496262b76ed996973758b31eaea"
+      "sha256": "964f7ada6d5f9150bae780f721670d16cbefe8b2158052cc914fe8f2690133fa"
     },
     {
       "distribution": "dist/cable-assembly/classic-idler-text.js",
@@ -33,7 +33,7 @@
     {
       "distribution": "dist/gen2-dist/viewer.js",
       "source": "source/classic-idler-assembly/runtime/gen2-dist/viewer.js",
-      "sha256": "f809c33047a56555168e59cfd51c98a7a8fad988005f551802ebb0190efcfc2e"
+      "sha256": "f53b866b6667ce13e2029ec198e48ce014fab1eb9de52abaa0ac3f917bb12823"
     },
     {
       "distribution": "dist/gen2-dist/cable-assembly/text.js",

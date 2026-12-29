@@ -92,17 +92,17 @@
     {
       "path": "dist/fe-source-carry-curves.js",
       "bytes": 7107,
-      "sha256": "57a50291c2cd88417eb0fc5f22ecd2daeba6cc47518ddab845c87d86af955164"
+      "sha256": "9336bbe8cf5dbc7de4e43a40d61ed3bd3625aa4c38e2a3c3438aaefe453e6b78"
     },
     {
       "path": "dist/fe-source-carry-plan.js",
       "bytes": 4057,
-      "sha256": "53dafd4f3b62f1365573f95d4fd586d3e35fad0dc9c85a007945d3a5fd8e86f7"
+      "sha256": "e54ccb09ed1986fd045b5ec0840f2a63170ed0aca482b84d09b001861d396725"
     },
     {
       "path": "dist/fe-source-carry.js",
       "bytes": 10466,
-      "sha256": "35ae18d8f7e5a4401b8490f49260c3eb8e455fa39dc6358c40f57ca5d31e44b6"
+      "sha256": "f25b6bc0a27b283aff14a36d3b9628883610116ed736a24862ee27dd23df9cc6"
     },
     {
       "path": "dist/fe-source-state.js",

@@ -12978,10 +12978,10 @@
     "Protáhněte FE④ otvorem zcela vlevo ve spodním panelu a zatím jej nepřipojujte",
     "FE④ durch die Öffnung ganz links im Bodenblech führen und noch nicht anschließen"
   ],
-  "FE⑤を同じ穴へ通し、接続せずに残す": [
-    "Pass FE⑤ through the same opening; leave it disconnected",
-    "Protáhněte FE⑤ stejným otvorem; zatím jej nepřipojujte",
-    "FE⑤ durch dieselbe Öffnung führen und noch nicht anschließen"
+  "FE⑤を底板の左端の穴に通す。まだ接続しない": [
+    "Pass FE⑤ through the leftmost hole in the bottom panel. Leave it disconnected",
+    "Protáhněte FE⑤ otvorem zcela vlevo ve spodním panelu. Zatím jej nepřipojujte",
+    "FE⑤ durch das Loch ganz links im Bodenblech führen. Noch nicht anschließen"
   ],
   "本体を支えながら脚の上へ戻す": [
     "Support the printer and return it to its feet",
