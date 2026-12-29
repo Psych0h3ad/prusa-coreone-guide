@@ -2,6 +2,7 @@
   "name": "guide-bundle",
   "private": true,
   "dependencies": {
-    "@rollup/wasm-node": "4.71.1"
+    "@rollup/wasm-node": "4.71.1",
+    "terser": "5.44.1"
   }
 }

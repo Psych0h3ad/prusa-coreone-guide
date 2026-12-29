@@ -145,6 +145,12 @@ async function ensureViewer(retry=false){
  let imported=false;
  const preflight=new AbortController(),initial=moduleLoading;
  import('./core-cad-transfer.js').then(m=>m.prepareCoreCAD(preflight.signal,initial)).catch(()=>{});
+ // Start both independent route tables during the viewer import. Only a
+ // model request reaches this point. The viewer awaits the same modules.
+ const device=globalThis.navigator;
+ if(!device?.connection?.saveData&&!(device?.deviceMemory<=2)){
+  void Promise.all([import('./j-family-bank.js'),import('./global-local-bank.js')]).catch(()=>{});
+ }
  try{const {PrinterViewer}=await loadViewer();if(attempt!==viewerAttempt)return;imported=true;moduleLoading?.remove();moduleLoading=undefined;viewer=new PrinterViewer($('#canvas-container'),(key,mesh)=>{if(attempt===viewerAttempt)selectPart(key,mesh);},ok=>{
   if(attempt!==viewerAttempt)return;
   if(!ok){modelFailed();return;}

@@ -4,6 +4,27 @@ import {splitTop,smoothCreases} from './surface-geometry.js?v=20261111-94';
 import {registerThermalPad,THERMAL_PAD_FREE_THICKNESS,fittedBoardThickness} from './thermal-pads.js?v=20261111-94';
 import {XBUDDY_SENSOR_COMPONENTS,XBUDDY_WIFI_RECEPTACLE as WIFI}from './xbuddy-layout.js?v=20261111-94';
 
+// Build independent boards while the chassis is being prepared. The
+// original owner still adopts them in order. Release unclaimed textures
+// and geometry even when their loaders finish after a cancelled attempt.
+export function stageBoard(factory,signal,release){
+ let claimed=false;
+ const result=factory().then(value=>({value}),error=>({error}));
+ const cancel=()=>result.then(({value})=>{
+  if(!claimed&&value)release(value.meshes??value);
+ });
+ signal.addEventListener('abort',cancel,{once:true});
+ if(signal.aborted)cancel();
+ return async()=>{
+  const entry=await result;
+  signal.removeEventListener('abort',cancel);
+  signal.throwIfAborted();
+  if('error' in entry)throw entry.error;
+  claimed=true;
+  return entry.value;
+ };
+}
+
 // Supplemental assembly illustrations. Mounting centres use the original CAD;
 // footprints use the official manual photos. Heights are illustrative.
 export async function createElectronics(){

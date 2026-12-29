@@ -35,7 +35,7 @@ export function createSurfacePool({concurrency=surfaceConcurrency(),onActivity=(
   if(slot.failed||typeof Worker!=='function')return false;
   try{
    if(!slot.worker){
-    const w=new Worker(new URL('./surface-worker.js?v=guide-92aca784649698',import.meta.url),{type:'module'});slot.worker=w;
+    const w=new Worker(new URL('./surface-worker.js?v=guide-d032753a2dbca6',import.meta.url),{type:'module'});slot.worker=w;
     w.onmessage=({data})=>{
      if(closed||w!==slot.worker)return;
      const job=data.id===slot.job?.id?slot.job:slot.ahead;
@@ -50,8 +50,8 @@ export function createSurfacePool({concurrency=surfaceConcurrency(),onActivity=(
    slot.worker.postMessage({id:job.id,url:job.url,options:job.options});return true;
   }catch{return false;}
  }
- // On a single worker hide network latency behind another surface. Keep at
- // most two requests in flight and never pair two large decoded buffers.
+ // Keep at most two jobs on each worker. With two workers, only
+ // overlap small pairs (at most 1 MiB extra per worker).
  const small=job=>job.options.decodedBytes>0&&job.options.decodedBytes<=1024*1024;
  function pump(){
   if(closed)return;
@@ -60,7 +60,8 @@ export function createSurfacePool({concurrency=surfaceConcurrency(),onActivity=(
     slot.job=queue.shift();
     if(!worker(slot,slot.job))fallback(slot);
    }
-   if(overlapSmall&&limit===1&&slot.worker&&slot.job&&!slot.ahead&&queue.length&&(small(slot.job)||small(queue[0]))){
+   if(overlapSmall&&slot.worker&&slot.job&&!slot.ahead&&queue.length&&
+      (limit===1?small(slot.job)||small(queue[0]):small(slot.job)&&small(queue[0]))){
     slot.ahead=queue.shift();
     if(!worker(slot,slot.ahead))fallback(slot);
    }

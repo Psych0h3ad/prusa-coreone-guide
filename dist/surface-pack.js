@@ -12,3 +12,54 @@ export function decodeSurfacePack(buffer,spec){
  if(first*3!==vertices)throw Error('Prepared CAD solid ranges do not cover the surface');
  return {positions:new Float32Array(buffer,32,vertices*3),normals:new Float32Array(buffer,32+pBytes,vertices*3),solidRanges};
 }
+
+// Stream into the final transferable buffer. Some hosts already decode gzip.
+// Only an interrupted response body is a retryable TypeError, never a broken
+// gzip stream, invalid length or failed integrity check.
+export async function readPackedResponse(response,{decodedBytes,sha256},signal){
+ if(!Number.isSafeInteger(decodedBytes)||decodedBytes<1||!response.body)throw Error('Incomplete surface data');
+ signal?.throwIfAborted();
+ const source=response.body.getReader(),initial=[];
+ let count=0,reader,networkError;
+ async function next(){
+  try{return await source.read();}
+  catch(error){networkError=error;throw error;}
+ }
+ try{
+  const prefix=new Uint8Array(2);
+  while(count<2){
+   const {done,value}=await next();
+   if(done)break;
+   if(!value.length)continue;
+   prefix.set(value.subarray(0,2-count),count);
+   initial.push(value);count+=value.length;
+  }
+  const stream=new ReadableStream({
+   start(controller){for(const chunk of initial)controller.enqueue(chunk);},
+   async pull(controller){const {done,value}=await next();if(done)controller.close();else controller.enqueue(value);},
+   cancel(reason){return source.cancel(reason);}
+  });
+  const gzip=prefix[0]===0x1f&&prefix[1]===0x8b;
+  reader=(gzip?stream.pipeThrough(new DecompressionStream('gzip')):stream).getReader();
+  const bytes=new Uint8Array(decodedBytes);
+  let offset=0;
+  for(;;){
+   const {done,value}=await reader.read();
+   if(done)break;
+   if(value.length>decodedBytes-offset)throw Error('Incomplete surface data');
+   bytes.set(value,offset);offset+=value.length;
+  }
+  if(offset!==decodedBytes)throw Error('Incomplete surface data');
+  signal?.throwIfAborted();
+  if(sha256&&globalThis.crypto?.subtle){
+   const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+   if(Array.from(digest,n=>n.toString(16).padStart(2,'0')).join('')!==sha256)throw Error('Surface data checksum mismatch');
+  }
+  signal?.throwIfAborted();
+  return bytes.buffer;
+ }catch(error){
+  await (reader??source).cancel(error).catch(()=>{});
+  if(error instanceof TypeError&&error!==networkError)throw new Error('Invalid packed data',{cause:error});
+  throw error;
+ }
+}

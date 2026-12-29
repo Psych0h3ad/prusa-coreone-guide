@@ -100,7 +100,11 @@ export function followStepperSplitter(viewer){
  if(signature===hardware.lastPose)return;hardware.lastPose=signature;
  hardware.connections.forEach((c,index)=>{
   const plug=viewer.meshes.find(m=>m.userData.part===c.key),end=new T.Vector3(...c.end).applyQuaternion(plug.quaternion).add(plug.position),out=new T.Vector3(...c.outward).applyQuaternion(plug.quaternion);
-  let prefix=hardware.routes[c.id].map(p=>new T.Vector3(...p).multiplyScalar(.001));
+  const besideRibbon=c.id==='J6'&&viewer.sharedFE&&!hardware.j6ServiceTailOffsetMM;
+  // Run J6 below the folded ribbon, inward of J7 through the three ties.
+  // Leave room for the ribbon's bend immediately beyond the front tie.
+  const route=besideRibbon?[[-182,151,-9],[-179,122.9,-9.1],[-179,2.9,-9.1],[-179,-117.1,-9.1],[-178,-122,-11.1],[-167,-130,-12.7],[-130,-126,-12.7],[-130,-185,-8]]:hardware.routes[c.id];
+  let prefix=route.map(p=>new T.Vector3(...p).multiplyScalar(.001));
   if(c.id==='J6'){if(hardware.j6ServiceTailOffsetMM){for(const p of prefix)p.z=-.0105;prefix.splice(5,3,...[[-181.3,-135,-30],[-167,-140,-30],[-130,-140,-30],[-130,-185,-30]].map(p=>new T.Vector3(...p).multiplyScalar(.001)));}prefix[prefix.length-1].add(new T.Vector3(...j6Tail).multiplyScalar(.001));}
   if(c.id==='J6'){
    const plug=hardware.zrPlug,free=new T.Vector3(...SPLITTER_ZR.end).multiplyScalar(.001).applyQuaternion(plug.quaternion).add(plug.position),back=new T.Vector3(0,1,0).applyQuaternion(plug.quaternion);
@@ -112,7 +116,16 @@ export function followStepperSplitter(viewer){
    // their own lane. Keep the service fixture on its existing lane.
    const hole=new T.Vector3(service?-.139:-.128,service?.1665:.173,-.008),lead=free.clone().addScaledVector(back,service?.005:.006);
    const under=new T.Vector3(-.151,.157,service?-.0105:-.005);
-   if(free.z>=.008-1e-12){
+   // With the loose housing in the oval, pass down its front edge and
+   // turn below the plate. Pay out the bend as the plug comes through.
+   const pass=besideRibbon?through*(1-T.MathUtils.smoothstep(Math.hypot(free.x+.130,free.y-.170,Math.max(0,free.z-.008)),0,.003)):0;
+   if(pass>0){
+    const exit=lead.clone().lerp(free.clone().addScaledVector(back,.0012),pass);
+    const bend=exit.clone().add(new T.Vector3(0,-.0038,-.0048).multiplyScalar(pass));
+    const lip=exit.clone().add(new T.Vector3(0,-.0055,-.0108).multiplyScalar(pass));
+    const corner=exit.clone().lerp(new T.Vector3(-.148,.164,Math.min(lip.z,-.007)),pass);
+    prefix=[free,exit,bend,lip,corner,under,...prefix.slice(1)];
+   }else if(free.z>=.008-1e-12){
     // Once the tail is above the plate, the through-hole stays fixed. Form
     // the loose bend above that hole, then carry it around the PE lead.
     const gate=new T.Vector3(hole.x,hole.y,.006);
@@ -164,7 +177,7 @@ export function followStepperSplitter(viewer){
    const a=points[gate],b=points[gate+1];
    // Let the unsupported middle hang below its guides. The length solve
    // trades lateral spread for the drop as the ZR end takes up the slack.
-   const loose=[[-55,130,-11],[-55,60,-23],[-158,60,-23],[-166,144,-14],[-181.3,144,-8]].map(p=>hardware.j6ServiceTailOffsetMM?[p[0],p[1],-10.5]:p);
+   const loose=besideRibbon?[[-55,130,-11],[-55,60,-23],[-158,60,-23],[-156,140,-10],[-176,135,-10]]:[[-55,130,-11],[-55,60,-23],[-158,60,-23],[-166,144,-14],[-181.3,144,-8]].map(p=>hardware.j6ServiceTailOffsetMM?[p[0],p[1],-10.5]:p);
    const fractions=[.15,.3,.5,.75,.85];
    const withSlack=amount=>[...points.slice(0,gate+1),...loose.map((p,i)=>a.clone().lerp(b,fractions[i]).lerp(new T.Vector3(...p).multiplyScalar(.001),amount)),...points.slice(gate+1)].filter((p,i,ps)=>!i||p.distanceTo(ps[i-1])>1e-9).map(p=>p.clone().multiplyScalar(1000));
    let lo=0,hi=1;for(let i=0;i<15;i++){const mid=(lo+hi)/2;if(roundedLength(withSlack(mid).map(p=>p.toArray()),1,j6Trim)<730)lo=mid;else hi=mid;}

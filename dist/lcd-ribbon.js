@@ -60,6 +60,15 @@ export class LcdRibbonCable {
   this.follow(new T.Matrix4().fromArray(REST),0,false);
  }
  update(from,to,t){const key=`${from}:${to}:${t}`;if(this.lastKey===key)return;this.lastKey=key;const amount=from?1:smooth(t,0,1);this.geometry.setDrawRange(0,amount===1?this.geometry.index.count:Math.floor(SAMPLES*amount)*RING*6);this.mesh.userData.flexState={from,to,t,amount};}
+ // Keep the folded section behind both FE legs as they rise through the
+ // oval. Rejoin the three existing base ties before the adjustable tail.
+ useFeRoute(){
+  if(this.feRoute)return;
+  const rear=[[-110,173,15],[-110,173,10],[-110,173,4],[-110,173,-2],[-113,178,-6],[-122,184,-7],[-147.4,184,-7],[-169,162,-5]];
+  this.prefix=new T.CatmullRomCurve3([...rear.map(v),...this.prefix.points.slice(6)],false,'centripetal');
+  this.prefix.arcLengthDivisions=1024;this.prefixLength=this.prefix.getLength();
+  this.feRoute=true;this.poseKey='';
+ }
  follow(matrix,amount,active){
   const key=[...matrix.elements,amount,active].join(':');if(key===this.poseKey)return;this.poseKey=key;
   // Matrix maps cover-local mm to current source-frame mm.
@@ -76,12 +85,21 @@ export class LcdRibbonCable {
   const base=points((low+high)/2),tail=roundedCablePath([...base.map(v),...contact],.4),baseLength=roundedLength(base,4,.4),tailLength=tail.getLength(),total=this.prefixLength+tailLength,endAxis=new T.Vector3(0,1,0).transformDirection(matrix);
   this.tail=tail;this.attachmentReference=reference.multiplyScalar(.001);this.route=new T.CurvePath();this.route.add(this.prefix);this.route.add(tail);this.mesh.userData.routingLengthError=tailLength-LCD_RIBBON_LENGTH;
   const pos=this.geometry.attributes.position,norm=this.geometry.attributes.normal,axis=new T.Vector3(),normal=new T.Vector3(),x=new T.Vector3(1,0,0),z=new T.Vector3(0,0,1);
+  const transported=x.clone(),previous=new T.Vector3(0,0,-1),turn=new T.Quaternion();
   for(let i=0;i<=SAMPLES;i++){
    let c,tangent,s;
    if(i<PREFIX){const t=i/PREFIX;c=this.prefix.getPointAt(t);tangent=this.prefix.getTangentAt(t).normalize();s=t*this.prefixLength;}
    else{const k=i-PREFIX,d=k<FREE?k/FREE*(tailLength-32):tailLength-32+(k-FREE)/END*32,t=d/tailLength;c=tail.getPoint(t);tangent=tail.getTangent(t).normalize();s=this.prefixLength+d;}
    const fromBase=s-this.prefixLength,front=smooth(fromBase,baseLength-100,baseLength-60),twist=1-smooth(total-s,4,8);
-   axis.crossVectors(z,tangent).normalize().lerp(x,front).lerp(endAxis,twist).addScaledVector(tangent,-axis.dot(tangent)).normalize();if(axis.lengthSq()<1e-8)axis.copy(x).addScaledVector(tangent,-x.dot(tangent)).normalize();normal.crossVectors(tangent,axis).normalize();
+   axis.crossVectors(z,tangent).normalize();
+   if(this.feRoute&&s<110){
+    // Transport the folds through the vertical tangent, where Z cross
+    // tangent reverses. Ease back to the base orientation before the tie.
+    transported.applyQuaternion(turn.setFromUnitVectors(previous,tangent));previous.copy(tangent);
+    const roll=Math.atan2(normal.crossVectors(transported,axis).dot(tangent),transported.dot(axis));
+    axis.copy(transported).applyAxisAngle(tangent,roll*smooth(s,25,110));
+   }
+   axis.lerp(x,front).lerp(endAxis,twist).addScaledVector(tangent,-axis.dot(tangent)).normalize();if(axis.lengthSq()<1e-8)axis.copy(x).addScaledVector(tangent,-x.dot(tangent)).normalize();normal.crossVectors(tangent,axis).normalize();
    const distance=total-s,angle=Math.PI*smooth(distance,.5,3),accordion=1-smooth(fromBase,0,60),profile=accordion>1e-8?baseRibbonProfile(angle,accordion):angle>Math.PI-1e-8?foldedProfile:ribbonProfile(angle);
    for(let j=0;j<RING;j++){
     const r=profile[j<ACROSS?j:RING-1-j],side=j<ACROSS?-1:1,du=-Math.sin(r.phi)*side,dw=Math.cos(r.phi)*side,u=r.u+du*.4,w=r.w+dw*.4,k=i*RING+j;
@@ -101,5 +119,6 @@ export function followLcdRibbon(viewer){
  if(!connected)matrix.fromArray(REST);
  let amount=connected?1:0;
  if(!scene.full&&viewer.state.flow==='build'&&plan.chapter===8&&plan.step===22){const index=viewer.sceneActors.findIndex(a=>a.flex?.includes('lcdWire'));amount=smooth(viewer.operationProgress*viewer.sceneActors.length-Math.max(0,index),0,1);}
+ if(viewer.sharedFE)cable.useFeRoute();
  cable.follow(matrix,amount,connected);
 }

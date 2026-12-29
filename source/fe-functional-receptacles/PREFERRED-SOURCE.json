@@ -122,7 +122,7 @@
     {
       "path": "dist/fe-functional-receptacles.js",
       "bytes": 3227,
-      "sha256": "056d168d449038e91d740d9f735042c997d5623cb0d1bae68edf2227a1c3acee"
+      "sha256": "32ac5d4310abca49738748587c16351d2b3cf494775f7c88cc135181958622ce"
     },
     {
       "path": "dist/fe-terminal-entry.js",

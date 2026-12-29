@@ -58,7 +58,7 @@ import {placeCallout,workAreaObstacle}from './callout-layout.js?v=20261111-94';
 import {finishCAD,finishMotor,createDisplayPanel} from './cad-finishes.js?v=20261113-118';
 import {installPartMarkings,syncPartMarkings} from './part-markings.js?v=20261111-94';
 import {cadDisplayName} from './cad-names.js?v=20261111-94';
-import {createElectronics} from './electronics.js?v=20261111-94';
+import {createElectronics,stageBoard} from './electronics.js?v=20261111-94';
 import {createXbuddyNfc,followXbuddyNfc}from './xbuddy-nfc.js?v=20261111-94';
 import {createXbuddyWifi}from './xbuddy-wifi.js?v=20261111-94';
 import {followThermalPads} from './thermal-pads.js?v=20261111-94';
@@ -202,6 +202,7 @@ export class PrinterViewer{
    node.children.forEach(n=>walk(n,key,name,ids,displayName));
   };walk(gltf.scene);
   let preparedParts=0;loadingUI.parts(0,pending.length);if(!await loadingUI.paint())return;
+  let lastPaint=performance.now();
   for(const item of pending){
    const {node,name,displayName,ids,matrix}=item;
    // Original nuts move with the old sensor and are removed before the new body.
@@ -226,12 +227,19 @@ export class PrinterViewer{
    node.material=Array.isArray(node.material)?finish:finish[0];finishMotor(node,name);node.userData.manualExcluded=ids.includes(189)||ids.includes(891)||ids.includes(77)||ids.some(id=>[228,230].includes(id))||[617,619,621,623,625].includes(ids.at(-1));this.meshes.push(node);
    this.records.push({key,name:displayName.replace(/\s+v\d+(?:\.\d+)?/g,'').replace(/:\d+$/,''),sourceName:name,mesh:node,id:node.uuid});
    loadingUI.parts(++preparedParts,pending.length);
-   if(preparedParts%32===0&&!await loadingUI.paint())return;
+   if(preparedParts%32===0&&performance.now()-lastPaint>=10){
+    if(!await loadingUI.paint())return;
+    lastPaint=performance.now();
+   }
   }
   this.pendingCAD=undefined;
   loadingUI.stage('surfaces');
   if(!await loadingUI.paint())return;
-  const surfacesReady=await restoreCADSurfaces(this.meshes,{...cadRequests,onProgress:p=>loadingUI.items('surfaces',p.done,p.total),onActivity:s=>{this.surfacePreparationStats=s;loadingUI.workers(s.workerActive,s.workers);},onPool:pool=>{this.surfacePreparationPool=pool;},isCurrent:()=>!this.disposed});if(!surfacesReady||this.disposed)return;
+  const stage=factory=>stageBoard(factory,controller.signal,meshes=>{
+   releaseUnadoptedCAD({traverse:visit=>meshes.forEach(mesh=>mesh.traverse(visit))},this.retiredResources??=new WeakSet());
+  });
+  const boards=stage(createElectronics),nfc=stage(createXbuddyNfc),wifi=stage(createXbuddyWifi);
+  const surfacesReady=await restoreCADSurfaces(this.meshes,{...cadRequests,warm:this.warmSurfaces,onProgress:p=>loadingUI.items('surfaces',p.done,p.total),onActivity:s=>{this.surfacePreparationStats=s;loadingUI.workers(s.workerActive,s.workers);},onPool:pool=>{this.surfacePreparationPool=pool;},isCurrent:()=>!this.disposed});this.warmSurfaces=undefined;if(!surfacesReady||this.disposed)return;
   loadingUI.stage('hardware');
   if(!await loadingUI.paint())return;
   let hardwareDone=0;const hardwareTotal=Object.keys(upgradeFiles).length+12,hardwareProgress=()=>loadingUI.items('hardware',++hardwareDone,hardwareTotal);loadingUI.items('hardware',0,hardwareTotal);
@@ -287,14 +295,14 @@ export class PrinterViewer{
   hardwareProgress();
   this.splitterHardware=await createStepperSplitter();adopt(this.splitterHardware.meshes);
   hardwareProgress();
-  loadingUI.items('electronics',0,7);if(!await loadingUI.paint())return;adopt(await createElectronics());loadingUI.items('electronics',1,7);adopt(await createNextruder());loadingUI.items('electronics',2,7);adopt(await createNextruderSensor({signal:controller.signal,onRetry:loadingUI.retry}));loadingUI.items('electronics',3,7);
+  loadingUI.items('electronics',0,7);if(!await loadingUI.paint())return;adopt(await boards());loadingUI.items('electronics',1,7);adopt(await createNextruder());loadingUI.items('electronics',2,7);adopt(await createNextruderSensor({signal:controller.signal,onRetry:loadingUI.retry}));loadingUI.items('electronics',3,7);
   adopt([createIdlerSwivelSpacer()]);
   loadingUI.items('electronics',4,7);
   adopt(createIdlerSprings());
   loadingUI.items('electronics',5,7);
-  this.nfcHardware=await createXbuddyNfc();adopt(this.nfcHardware.meshes);
+  this.nfcHardware=await nfc();adopt(this.nfcHardware.meshes);
   loadingUI.items('electronics',6,7);
-  this.wifiHardware=await createXbuddyWifi();adopt(this.wifiHardware.meshes);
+  this.wifiHardware=await wifi();adopt(this.wifiHardware.meshes);
   loadingUI.items('electronics',7,7);
   loadingUI.items('axes',0,9);if(!await loadingUI.paint())return;adopt(await createCoreXYParts(this.meshes,{isCurrent:()=>!this.disposed}));loadingUI.items('axes',1,9);
   adopt(await createBedstopHardware(this.meshes));loadingUI.items('axes',2,9);adopt(createPulleySetupHardware(this));loadingUI.items('axes',3,9);adopt(createXPulleySetupHardware(this));loadingUI.items('axes',4,9);

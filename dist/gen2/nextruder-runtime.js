@@ -19,8 +19,44 @@ import {leftCoverScrewPivotMM} from './left-cover-screw-pivot.js';
 import {HEAD_SOURCE,HEAD_REFS} from './nextruder-programmes.js';
 import {writeParkedMotorLead,clearParkedLoadedLead,createRetainedMaterialWriter,motorUnplugGuide} from './nextruder-material.js';
 const owners=new WeakMap(),V=a=>new T.Vector3(...a),I=()=>new T.Matrix4(),move=a=>new T.Matrix4().makeTranslation(...a),ease=u=>(u=T.MathUtils.clamp(u,0,1))*u*(3-2*u);
-export function sourceMatrix(viewer,m){viewer.printer.updateMatrixWorld(true);m.updateMatrix();return viewer.printer.matrixWorld.clone().invert().multiply(m.parent.matrixWorld).multiply(new T.Matrix4().compose(m.userData.sourceRestPosition??m.userData.restPosition??m.position,m.userData.sourceRestQuaternion??m.userData.restQuaternion??m.quaternion,m.scale));}
-function points(viewer,refs){const b=new T.Box3();for(const m of viewer.director.resolve(refs).filter(m=>!m.userData.workspaceOnly||m.userData.workspaceOnly==='printer')){const M=sourceMatrix(viewer,m),p=m.geometry.attributes.position;for(let i=0;i<p.count;i++)b.expandByPoint(new T.Vector3().fromBufferAttribute(p,i).applyMatrix4(M).multiplyScalar(1000));}return b;}
+function restMatrix(m,inverse){return inverse.multiply(m.parent.matrixWorld).multiply(new T.Matrix4().compose(m.userData.sourceRestPosition??m.userData.restPosition??m.position,m.userData.sourceRestQuaternion??m.userData.restQuaternion??m.quaternion,m.scale));}
+export function sourceMatrix(viewer,m){viewer.printer.updateMatrixWorld(true);m.updateMatrix();return restMatrix(m,viewer.printer.matrixWorld.clone().invert());}
+// Same operation order as Vector3.applyMatrix4 followed by the mm conversion.
+// Only use direct reads for tightly packed, unnormalized float positions.
+function packedBounds(p,M){
+ const a=p.array,e=M.elements;
+ let minX=Infinity,minY=Infinity,minZ=Infinity,maxX=-Infinity,maxY=-Infinity,maxZ=-Infinity;
+ for(let i=0,n=p.count*3;i<n;i+=3){
+  const x=a[i],y=a[i+1],z=a[i+2],w=1/(e[3]*x+e[7]*y+e[11]*z+e[15]);
+  const X=(e[0]*x+e[4]*y+e[8]*z+e[12])*w*1000;
+  const Y=(e[1]*x+e[5]*y+e[9]*z+e[13])*w*1000;
+  const Z=(e[2]*x+e[6]*y+e[10]*z+e[14])*w*1000;
+  minX=Math.min(minX,X);minY=Math.min(minY,Y);minZ=Math.min(minZ,Z);
+  maxX=Math.max(maxX,X);maxY=Math.max(maxY,Y);maxZ=Math.max(maxZ,Z);
+ }
+ return new T.Box3(new T.Vector3(minX,minY,minZ),new T.Vector3(maxX,maxY,maxZ));
+}
+function points(viewer,refs,batch){
+ const bounds=new T.Box3();
+ for(const m of viewer.director.resolve(refs)){
+  if(m.userData.workspaceOnly&&m.userData.workspaceOnly!=='printer')continue;
+  let box=batch?.boxes.get(m);
+  if(!box){
+   const M=batch?restMatrix(m,batch.inverse.clone()):sourceMatrix(viewer,m),p=m.geometry.attributes.position;
+   if(batch&&!p.isInterleavedBufferAttribute&&!p.normalized&&p.itemSize===3&&p.array instanceof Float32Array){
+    box=packedBounds(p,M);
+   }else{
+    box=new T.Box3();
+    const point=new T.Vector3();
+    for(let i=0;i<p.count;i++)box.expandByPoint(point.fromBufferAttribute(p,i).applyMatrix4(M).multiplyScalar(1000));
+   }
+   batch?.boxes.set(m,box);
+  }
+  // Callers transform the result in place. Keep the source bounds untouched.
+  bounds.union(box);
+ }
+ return bounds;
+}
 export function poseRecord(refs,M){return{refs:refs.slice(),pivot:[0,0,0],rotation:[0,0,0],quaternion:new T.Quaternion().setFromRotationMatrix(M).toArray(),offset:new T.Vector3().setFromMatrixPosition(M).toArray(),gen2NextruderCarry:true};}
 function poseFields(M){return{pivot:V([0,0,0]),rotation:new T.Quaternion().setFromRotationMatrix(M),offset:new T.Vector3().setFromMatrixPosition(M).multiplyScalar(.001)};}
 function interpolate(ms,u,pivot=V([0,0,0])){if(u<=0)return ms[0].clone();if(u>=1)return ms.at(-1).clone();const j=Math.min(ms.length-2,Math.floor(u*(ms.length-1))),t=ease(u*(ms.length-1)-j),q=ms.map(M=>new T.Quaternion().setFromRotationMatrix(M));if(q[j].equals(q[j+1])&&q[j].equals(new T.Quaternion())){const p=ms.map(M=>new T.Vector3().setFromMatrixPosition(M));return move(p[j].clone().lerp(p[j+1],t).toArray());}const p=ms.map(M=>pivot.clone().applyMatrix4(M)),Q=q[j].clone().slerp(q[j+1],t),anchor=p[j].clone().lerp(p[j+1],t);return new T.Matrix4().compose(anchor,Q,V([1,1,1])).multiply(move(pivot.clone().negate().toArray()));}
@@ -36,15 +72,21 @@ export function bindGen2NextruderRuntime(viewer,runtime){
  const resources=[],supports=[];
  function support(id,centre,size,label){const g=new T.BoxGeometry(...size.map(v=>v*.001)),m=new T.Mesh(g,new T.MeshStandardMaterial({color:'#a9855b',roughness:1}));m.position.copy(V(centre).multiplyScalar(.001));m.userData={part:'gen2HeadSupport',component:id,gen2Support:true,illustration:true,supplement:true,componentOnly:true,toolOnly:true,cadName:label,sourceHandlingReference:'Authored support dimensions and placement; not OEM geometry or measurement'};m.userData.restPosition=m.position.clone();m.userData.restQuaternion=m.quaternion.clone();viewer.group('gen2HeadSupport').add(m);viewer.meshes.push(m);const row={key:'gen2HeadSupport',name:label,mesh:m,id:m.uuid};viewer.records.push(row);supports.push({id,mesh:m,row,geometry:g,material:m.material});resources.push(g,m.material);return m;}
  const floor=runtime.intro.receipt.floorCADMM,top=floor+5;
- function storage(key,refs,centre,rotation=0,axis=[1,0,0]){const box=points(viewer,refs),q=new T.Quaternion().setFromAxisAngle(V(axis),rotation),b=box.clone().applyMatrix4(new T.Matrix4().makeRotationFromQuaternion(q)),target=V([centre[0]-(b.min.x+b.max.x)/2,centre[1]-(b.min.y+b.max.y)/2,top-b.min.z]);frames[key]=new T.Matrix4().compose(target,q,V([1,1,1]));support('gen2Support'+key,[centre[0]+30,centre[1],floor+2.5],[Math.max(150,b.max.x-b.min.x+140),Math.max(70,b.max.y-b.min.y+20),5],'外した部品を置く保護材');}
+ // Source parents stay fixed while we add the supports. Only share measurements
+ // in this synchronous pass, never across later clip deformation or playback.
+ viewer.printer.updateMatrixWorld(true);
+ const batch={inverse:viewer.printer.matrixWorld.clone().invert(),boxes:new Map()};
+ function storage(key,refs,centre,rotation=0,axis=[1,0,0]){const box=points(viewer,refs,batch),q=new T.Quaternion().setFromAxisAngle(V(axis),rotation),b=box.clone().applyMatrix4(new T.Matrix4().makeRotationFromQuaternion(q)),target=V([centre[0]-(b.min.x+b.max.x)/2,centre[1]-(b.min.y+b.max.y)/2,top-b.min.z]);frames[key]=new T.Matrix4().compose(target,q,V([1,1,1]));support('gen2Support'+key,[centre[0]+30,centre[1],floor+2.5],[Math.max(150,b.max.x-b.min.x+140),Math.max(70,b.max.y-b.min.y+20),5],'外した部品を置く保護材');}
  storage('leftStored',[858],[-520,-220]);storage('rightStored',['ventLever'],[-520,-40]);storage('clipStored',[857],[-520,130]);storage('fanStored',[791],[440,-260]);const motorBack=V([9.05642,-32.895251293034846,393.5]),bodyQ=new T.Quaternion().setFromAxisAngle(V([1,0,0]),-Math.PI/2),bodyAnchor=motorBack.clone().applyQuaternion(bodyQ);frames.bodyStored=new T.Matrix4().compose(V([-450-bodyAnchor.x,-450-bodyAnchor.y,top-bodyAnchor.z]),bodyQ,V([1,1,1]));support('gen2SupportbodyStored',[-450,-450,floor+2.5],[24,24,5],'モーター背面を支える保護材（位置・寸法は参考）');frames.bodyOverPad=frames.bodyStored.clone();frames.bodyOverPad.elements[14]+=180;storage('shroudStored',[886,833],[440,-520]);
- const bed=points(viewer,[659]),bedZ=bed.max.z+runtime.intro.bed.workOffsetMM,boxHeight=45,boxTop=bedZ+boxHeight;support('gen2LoveBoardBox',[-45,30,bedZ+boxHeight/2],[250,230,boxHeight],'ヒートベッドを保護する空箱（寸法は参考）');
- const board=points(viewer,[859,860]),rot=new T.Matrix4().makeRotationX(Math.PI/2),turned=board.clone().applyMatrix4(rot),offset=V([-65-(turned.min.x+turned.max.x)/2,85-(turned.min.y+turned.max.y)/2,boxTop-turned.min.z]);frames.boardBox=move(offset.toArray()).multiply(rot);frames.boardAboveBox=frames.boardBox.clone();frames.boardAboveBox.elements[14]+=80;
+ const bed=points(viewer,[659],batch),bedZ=bed.max.z+runtime.intro.bed.workOffsetMM,boxHeight=45,boxTop=bedZ+boxHeight;support('gen2LoveBoardBox',[-45,30,bedZ+boxHeight/2],[250,230,boxHeight],'ヒートベッドを保護する空箱（寸法は参考）');
+ const board=points(viewer,[859,860],batch),rot=new T.Matrix4().makeRotationX(Math.PI/2),turned=board.clone().applyMatrix4(rot),offset=V([-65-(turned.min.x+turned.max.x)/2,85-(turned.min.y+turned.max.y)/2,boxTop-turned.min.z]);frames.boardBox=move(offset.toArray()).multiply(rot);frames.boardAboveBox=frames.boardBox.clone();frames.boardAboveBox.elements[14]+=80;
  const screwFrames={879:'leftOut',870:'rightOut',872:'rightOut',795:'clipOut',882:'clipOut',884:'clipOut',819:'fanOut',821:'fanOut',823:'bodyOut',825:'bodyOut',827:'bodyOut',841:'shroudOut',843:'shroudOut'};
  const looseOffsets={879:[-20,0,0],870:[15,0,0],872:[15,0,0],795:[-20,0,0],882:[0,-20,0],884:[0,-20,0],819:[0,-25,0],821:[0,-25,0],823:[0,-22,0],825:[0,-22,0],827:[0,-22,0],841:[80,-60,0],843:[80,-60,0],862:[0,4,0],868:[0,4,0]};
  for(const[id,key]of Object.entries(screwFrames))frames['screw'+id]=frames[key].clone().multiply(move(looseOffsets[id]));frames.screw862=frames.screw868=move([0,4,0]);
  const groups={leftStored:{refs:[858],screws:[879]},rightStored:{refs:['ventLever'],screws:[870,872]},clipStored:{refs:[857],screws:[795,882,884]},fanStored:{refs:[791],screws:[819,821]},bodyStored:{refs:[790,794,'mainPlate','hotend'],screws:[823,825,827]},shroudStored:{refs:[886,833],screws:[841,843]}},storedOffsets={};
- for(const[key,g]of Object.entries(groups)){const M=frames[key],q=new T.Quaternion().setFromRotationMatrix(M),part=points(viewer,g.refs).applyMatrix4(M);storedOffsets[key]={};for(const[id,j]of g.screws.map((id,j)=>[id,j])){const b=points(viewer,[id]).applyMatrix4(M),delta=V([part.max.x+10+j*12-b.min.x,(part.min.y+part.max.y-b.min.y-b.max.y)/2,top-b.min.z]);storedOffsets[key][id]=delta.applyQuaternion(q.clone().invert()).toArray();}}
+ for(const[key,g]of Object.entries(groups)){const M=frames[key],q=new T.Quaternion().setFromRotationMatrix(M),part=points(viewer,g.refs,batch).applyMatrix4(M);storedOffsets[key]={};for(const[id,j]of g.screws.map((id,j)=>[id,j])){const b=points(viewer,[id],batch).applyMatrix4(M),delta=V([part.max.x+10+j*12-b.min.x,(part.min.y+part.max.y-b.min.y-b.max.y)/2,top-b.min.z]);storedOffsets[key][id]=delta.applyQuaternion(q.clone().invert()).toArray();}}
+ batch.boxes.clear();
+ viewer.printer.updateMatrixWorld(true);
  captureThermistorParkingSource(viewer);
  const printFan=kitPrintFanWiring(viewer);
  const printRoot=createKitPrintRoot(viewer);

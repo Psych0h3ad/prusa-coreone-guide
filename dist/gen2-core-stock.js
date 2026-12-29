@@ -41,11 +41,28 @@ export async function createGen2CoreStock(viewer){
  for(const[prefix,m]of manifests)for(const part of m.parts)assets.set(part.key,{...part,url:new URL(prefix+part.file.replace(/^\.\//,''),import.meta.url)});
  group=viewer.group('gen2Hardware');
  PARTS.gen2Hardware??={name:'Gen2の部品',en:'Gen2 components',icon:'wrench',color:'#9ba09e',gen2:true};
- const loader=new GLTFLoader();
+ // Fetch independent parts in small groups. Track every completed scene
+ // before checking for cancellation, and settle the group before cleanup.
+ // Frame registration below still follows the original source order.
+ const loader=new GLTFLoader(),roles=[...new Set(core.frames.map(f=>f.geometryRole).filter(key=>!key.startsWith('native-full:')))];
+ for(let i=0;i<roles.length;i+=4){
+  const results=await Promise.allSettled(roles.slice(i,i+4).map(async role=>{
+   const spec=assets.get(role);
+   if(!spec)throw Error('Missing complete geometry role '+role);
+   const {scene}=await loader.loadAsync(spec.url.href);
+   trackScene(scene);
+   assertOpen();
+   scene.updateMatrixWorld(true);
+   return [role,scene];
+  }));
+  assertOpen();
+  const failed=results.find(r=>r.status==='rejected');
+  if(failed)throw failed.reason;
+  for(const r of results)models.set(...r.value);
+ }
   for(const frame of core.frames){
    if(frame.geometryRole.startsWith('native-full:')){const id=Number(frame.geometryRole.split(':')[1]),nodes=viewer.director.resolve([id]);if(nodes.length!==1)throw Error('Complete native fastener is not a single source leaf: '+id);native.set(frame.id,{frame,mesh:nodes[0]});borrowed.push(nodes[0]);continue;}
    const spec=assets.get(frame.geometryRole);if(!spec)throw Error('Missing complete geometry role '+frame.geometryRole);
-   if(!models.has(spec.key)){const gltf=await loader.loadAsync(spec.url.href);trackScene(gltf.scene);assertOpen();gltf.scene.updateMatrixWorld(true);models.set(spec.key,gltf.scene);}
    const meshes=[],placement=new T.Matrix4().fromArray(frame.matrixColumnMajorMetres);
    models.get(spec.key).traverse(source=>{if(!source.isMesh)return;
     const material=Array.isArray(source.material)?source.material.map(m=>m.clone()):source.material.clone();for(const m of Array.isArray(material)?material:[material]){ownedMaterial.add(m);if(frame.displayColor)m.color.set(frame.displayColor);m.userData.originalColor=m.color.clone();m.userData.originalOpacity=m.opacity;}

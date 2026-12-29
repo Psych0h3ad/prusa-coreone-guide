@@ -16,9 +16,24 @@ const mm=.001,V=p=>new T.Vector3(...p),D=new T.Vector3(0,0,-1);let dataPending;
 const decode=b=>JSON.parse(new TextDecoder().decode(b));
 export function prepareSharedFE(read){if(!isPhysicalFEPlus(FLOWS))throw Error('Shared FE preparation requires the Plus source manual');return dataPending??=load(read).catch(e=>{dataPending=undefined;throw e;});}
 async function load(read){
- const base=new URL('./assets/fe-harness/',import.meta.url),manifest=decode(await read(new URL('manifest.json',base))),data={};
- for(const[k,s]of Object.entries(manifest.buffers)){const b=await read(new URL(s.path,base));if(b.byteLength!==s.bytes)throw Error('FE owned asset length');data[k]=k==='reference45'?decode(b):s.dtype==='Uint32Array'?new Uint32Array(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength)):new Float32Array(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength));}
- const prepared=await loadFEReceptacleBuffers({fetcher:async url=>new Response(await read(url),{status:200})}),frames=decode(await read(new URL('./assets/fe-receptacles/frames.json',import.meta.url))).frames;
+ const base=new URL('./assets/fe-harness/',import.meta.url);
+ // The two manifests and the mounting frames are independent. Each group
+ // is small and fixed (seven harness buffers and two sets of three contacts).
+ const [[manifest,data],prepared,frames]=await Promise.all([
+  (async()=>{
+   const manifest=decode(await read(new URL('manifest.json',base)));
+   const entries=await Promise.all(Object.entries(manifest.buffers).map(async([key,spec])=>{
+    const b=await read(new URL(spec.path,base));
+    if(b.byteLength!==spec.bytes)throw Error('FE owned asset length');
+    if(key==='reference45')return [key,decode(b)];
+    const copy=b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength);
+    return [key,spec.dtype==='Uint32Array'?new Uint32Array(copy):new Float32Array(copy)];
+   }));
+   return [manifest,Object.fromEntries(entries)];
+  })(),
+  loadFEReceptacleBuffers({fetcher:async url=>new Response(await read(url),{status:200})}),
+  Promise.resolve(read(new URL('./assets/fe-receptacles/frames.json',import.meta.url))).then(b=>decode(b).frames)
+ ]);
  return{manifest,data,prepared,frames};
 }
 function frame5(pose){return{originMM:pose.port.toArray(),basisColumns:[[0,-1,0],[1,0,0],[0,0,1]].map(p=>V(p).applyQuaternion(pose.rotation).toArray())};}

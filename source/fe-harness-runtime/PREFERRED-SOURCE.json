@@ -77,7 +77,7 @@
     {
       "path": "dist/fe-harness-owner.js",
       "bytes": 13517,
-      "sha256": "0024de9cd731ee706c8469e4f0290fbf1dad9be643ed9e51c7d5ba715f9152be"
+      "sha256": "d38c3454074ee37082f1c97358b4abeac8d9f4c4f1961409a11368411a844f02"
     },
     {
       "path": "dist/fe-harness-plan.js",
@@ -92,7 +92,7 @@
     {
       "path": "dist/fe-source-carry-curves.js",
       "bytes": 7107,
-      "sha256": "9336bbe8cf5dbc7de4e43a40d61ed3bd3625aa4c38e2a3c3438aaefe453e6b78"
+      "sha256": "d00affb12d4f5025985f11f09ebc57b4d0541d0328cca744e57ed85a4af433b8"
     },
     {
       "path": "dist/fe-source-carry-plan.js",
@@ -272,7 +272,7 @@
     {
       "path": "dist/fe-case-free-return.js",
       "bytes": 4919,
-      "sha256": "764a512559cb8d558039082ba58899b4654addef75853466dfe8013faffd572e"
+      "sha256": "fcd6d15d4e479d6d5891d32d66ed8428c5d2c6ffc2c467b23e9bd90a53f41171"
     },
     {
       "path": "source/fe-harness-runtime/fe-case-free-return.js",

@@ -120,12 +120,14 @@ export function earlySourceSpan45(reference,A,end,t=0){
  };
  // Match the prepared curve at material stations on the upper bight,
  // its vertical legs, and the terminal return. All dimensions are in mm.
- const I=ref(186),J=ref(310),Q=ref(140),qT=reference.getTangentAt(140/stock);
+ // Join the straight return above the bend around the prepared Box 4 tie.
+ const returnStation=245;
+ const I=ref(186),J=ref(returnStation),Q=ref(140),qT=reference.getTangentAt(140/stock);
  const across=I.clone().sub(J).setZ(0),r=across.length()/2;
  const turn=z=>new Arc(I.clone().lerp(J,.5).setZ(z),across.clone().normalize(),up,r,Math.PI);
  const exit=point(-119,185,23),tv=point(0,.55,1).normalize();
  const run=path([join(R,up,exit,tv,10),join(exit,tv,Q,qT,30)]);
- const over=path([run,section(140,186),turn(I.z),line(J.clone().setZ(I.z),J),section(310,stock-grip)]);
+ const over=path([run,section(140,186),turn(I.z),line(J.clone().setZ(I.z),J),section(returnStation,stock-grip)]);
  if(t<.825){
   // Sweep around the exposed tips of the two ties before drawing the
   // surplus back alongside the board. Keep the straight crimp separate.
@@ -138,7 +140,7 @@ export function earlySourceSpan45(reference,A,end,t=0){
   const approach=path([join(R,up,mid,slope,10),join(mid,slope,near,last,8),section(353,stock-grip)]);
   const lower=through([[-118,188,24],[-94,221,47],[-89,247,71],[-108,256,74],[-122,233,58],[-128,197,49],[-135,192,42]],345);
   const upper=through([[-118,188,24],[-105,206,63],[-116,245,105],[-133,256,111],[-146,241,92]],310);
-  const arch=through([[-119,185,23],[-111,197,102],[-125,199,116],[-140,202,128],[-149,205,116]],310);
+  const arch=through([[-119,185,23],[-111,197,102],[-125,199,116],[-137,197,120],[-142,206,117]],310);
   let route=blend(toPort,approach,ease(t,.28,.32));
   route=blend(route,lower,pull(t,.32,.58));
   route=blend(route,upper,pull(t,.58,.68));
@@ -152,7 +154,7 @@ export function earlySourceSpan45(reference,A,end,t=0){
  const raised=path([line(A,lead),cubic(lead,lead.clone().addScaledVector(down,11),point(-137,188,6),pivot),join(pivot,up,Q,qT,30)]);
  const emerging=blend(path([cross,fold,run]),raised,pull(t,.85,.925));
  const prefix=blend(emerging,section(0,140),pull(t,.925,1));
- const hold=path([prefix,section(140,186)]),tail=section(310,stock);
+ const hold=path([prefix,section(140,186)]),tail=section(returnStation,stock);
  const surplus=stock-hold.getLength()-Math.PI*r-tail.getLength()-I.z+J.z;
  if(surplus < -1e-7)throw Error('FE45 top return exceeds stock');
  const top=I.z+Math.max(0,surplus)/2;

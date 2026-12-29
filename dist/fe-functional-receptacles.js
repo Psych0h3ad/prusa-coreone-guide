@@ -4,18 +4,17 @@ export const FE_RECEPTACLE_PROFILES=Object.freeze({FE1:'single',FE3:'dual',FE5:'
 // Async preparation belongs to the caller's existing load/cancel owner.
 // This data-only helper has no Three import, top-level await or global cache.
 export async function loadFEReceptacleBuffers({fetcher=fetch,baseURL=new URL('./assets/fe-receptacles/',import.meta.url)}={}){
- const manifest=await(await fetcher(new URL('manifest.json',baseURL))).json(),profiles={};
- for(const model of manifest.models){
-  const buffers={};
-  for(const[key,spec]of Object.entries(model.buffers)){
+ const manifest=await(await fetcher(new URL('manifest.json',baseURL))).json();
+ const pairs=await Promise.all(manifest.models.map(async model=>{
+  const entries=await Promise.all(Object.entries(model.buffers).map(async([key,spec])=>{
    const response=await fetcher(new URL(spec.path,baseURL));if(!response.ok)throw Error('FE reference asset '+response.status);
    const data=await response.arrayBuffer();if(data.byteLength!==spec.bytes)throw Error('FE reference byte count');
    if(globalThis.crypto?.subtle){const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),x=>x.toString(16).padStart(2,'0')).join('');if(digest!==spec.sha256)throw Error('FE reference checksum');}
-   buffers[key]=key==='index'?new Uint32Array(data):new Float32Array(data);
-  }
-  profiles[model.profile]={model,buffers};
- }
- return {manifest,profiles};
+   return [key,key==='index'?new Uint32Array(data):new Float32Array(data)];
+  }));
+  return [model.profile,{model,buffers:Object.fromEntries(entries)}];
+ }));
+ return {manifest,profiles:Object.fromEntries(pairs)};
 }
 
 export function createFEReceptacle({THREE,kind,prepared,frame}){

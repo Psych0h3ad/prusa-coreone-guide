@@ -26,8 +26,18 @@ class SpatialTurn extends T.Curve{
 export function caseFreeReturn(reference,b,down,side,{lengthMM,direction,bendRadius=3,verticalRadius=bendRadius,spatial=false,shiftMM=[0,0]}){
  const d=down.clone().normalize(),front=new T.Vector3().crossVectors(d,side).normalize(),out=direction?direction.clone().normalize():front.clone().multiplyScalar(3).sub(side).normalize(),G=reference.trunk.getPoint(0),Tg=reference.trunk.getTangent(0),shift=side.clone().multiplyScalar(shiftMM[0]).addScaledVector(front,shiftMM[1]),S=b.clone().addScaledVector(out,2*bendRadius).add(shift),E=S.clone().addScaledVector(d,-2),J=new T.Vector3(-147.6,201,b.z+16),K=new T.Vector3(-147.6,S.y,b.z+8),pole=new T.Vector3(-149,201,J.z+8),P=pole.clone().setZ(Math.max(G.z,pole.z)+8),start=new T.Vector3(G.x,G.y,P.z),w=start.clone().sub(P),r=w.length()/2;
  if(!(r>1.1))throw Error('FE upper return must contain the complete wire section');
- const fixed=[...tangentBiarc(pole,J,D),...tangentBiarc(J,K,D),...tangentBiarc(K,E,D),new T.LineCurve3(E,S),spatial?new SpatialTurn(b,side,front,d,bendRadius,verticalRadius,Math.atan2(out.dot(front),out.dot(side)),shift):verticalRadius===bendRadius?new Arc(b.clone().addScaledVector(out,bendRadius),out,d,bendRadius,Math.PI):new EllipticTurn(b.clone().addScaledVector(out,bendRadius),out,d,bendRadius,verticalRadius)];
- const atHeight=z=>{const A=new T.Vector3(G.x,G.y,z),B=new T.Vector3(P.x,P.y,z);return path([join(G,Tg,A,U,Math.min(4,G.distanceTo(A)/3)),new Arc(A.clone().lerp(B,.5),w.clone().normalize(),U,r,Math.PI),new T.LineCurve3(B,pole),...fixed]);};
+ // Keep the descending leg clear of the prepared Box 4 tie while the
+ // receptacle is parked. Ease back onto the case route as the feed starts.
+ const bypass=1-T.MathUtils.smoothstep(b.z,29,49),pass=[];
+ let descent=pole;
+ if(bypass>0){
+  const low=pole.clone().setZ(74),near=new T.Vector3(pole.x+4*bypass,pole.y+3*bypass,90);
+  const far=near.clone().setZ(107);
+  descent=pole.clone().setZ(121.5);
+  pass.push(...tangentBiarc(descent,far,D),new T.LineCurve3(far,near),...tangentBiarc(near,low,D),new T.LineCurve3(low,pole));
+ }
+ const fixed=[...pass,...tangentBiarc(pole,J,D),...tangentBiarc(J,K,D),...tangentBiarc(K,E,D),new T.LineCurve3(E,S),spatial?new SpatialTurn(b,side,front,d,bendRadius,verticalRadius,Math.atan2(out.dot(front),out.dot(side)),shift):verticalRadius===bendRadius?new Arc(b.clone().addScaledVector(out,bendRadius),out,d,bendRadius,Math.PI):new EllipticTurn(b.clone().addScaledVector(out,bendRadius),out,d,bendRadius,verticalRadius)];
+ const atHeight=z=>{const A=new T.Vector3(G.x,G.y,z),B=new T.Vector3(P.x,P.y,z);return path([join(G,Tg,A,U,Math.min(4,G.distanceTo(A)/3)),new Arc(A.clone().lerp(B,.5),w.clone().normalize(),U,r,Math.PI),new T.LineCurve3(B,descent),...fixed]);};
  const minimum=atHeight(P.z),gap=(lengthMM-minimum.getLength())/2,lift=gap<=0?0:gap>=2?gap:gap*gap*(4-gap)/4,height=P.z+lift;
  if(!Number.isFinite(lengthMM)||!(lengthMM>0))throw Error('FE source return allocation must be finite and positive');
  return atHeight(height);

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+import {readPackedResponse} from './surface-pack.js';
 // The Pages build fills this table from the verified distribution files.
 // A source checkout and browsers without streaming gzip use the original URLs.
 const packs={};
@@ -17,13 +18,11 @@ function lookup(url){
 async function unpack([digest,size],signal){
  const url=new URL('assets/transfer/'+digest+'.gz',base);
  const response=await fetch(url,{signal});
- if(!response.ok||!response.body)throw Error('Compressed file unavailable');
- const stream=response.body.pipeThrough(new DecompressionStream('gzip'));
- const buffer=await new Response(stream).arrayBuffer();
- if(buffer.byteLength!==size)throw Error('Incomplete geometry');
- const bytes=new Uint8Array(await crypto.subtle.digest('SHA-256',buffer));
- if(bytes.some((b,i)=>b!==parseInt(digest.slice(2*i,2*i+2),16)))throw Error('Geometry hash mismatch');
- return buffer;
+ if(!response.ok){
+  try{await response.body?.cancel();}catch{}
+  throw Error('Compressed file unavailable');
+ }
+ return readPackedResponse(response,{sha256:digest,decodedBytes:size},signal);
 }
 // Only after the user opens the model. Stage order follows the shared assembly
 // pipeline. Missing packs and variant-specific parts stay on demand.
@@ -73,7 +72,8 @@ export function prepareHardware(){
    queue.splice(index,1);
   }
   pump();
-  return job;
+  // A stopped prefetch must not start a fresh raw download on its way out.
+  return job?.then(buffer=>{owner.signal.throwIfAborted();return buffer;});
  };
  pump();
  return ()=>{
@@ -117,7 +117,7 @@ export async function readBinary(url,original,signal){
    const buffer=await (current?.(entry)??unpack(entry,signal));
    signal?.throwIfAborted();
    if(buffer)return buffer;
-  }catch{signal?.throwIfAborted();}
+  }catch(error){signal?.throwIfAborted();if(error?.name==='AbortError')throw error;}
  }
  // Preserve caller retry, cancellation and status handling on fallback.
  if(original)return original();

@@ -120,11 +120,12 @@ def add_transfer_copies(web):
     prefixes = ('assets/nextruder/', 'assets/sensor/', 'assets/molex/', 'assets/corexy/',
                 'assets/hotend/', 'assets/loaded-curved/', 'cable-assembly/native/models/', 'assets/door/',
                 'assets/xy-mount/', 'assets/upgrade/', 'assets/hardware/', 'assets/j13/',
+                'assets/fe-harness/', 'assets/fe-receptacles/',
                 'cable-assembly/boundary/frozen-boundary-v1/')
     for path, raw in sorted(web.items()):
         supported = path.startswith(prefixes) and path.endswith(('.stl', '.glb', '.bin'))
         routing = path in ('cable-assembly/boundary/frozen-boundary-v1/material.json',
-                           'cable-assembly/event-fe.bin')
+                           'cable-assembly/event-fe.bin', 'assets/fe-harness/rest-data.json')
         if not (supported or routing) or len(raw) < 32768:
             continue
         packed = gzip.compress(raw, compresslevel=6, mtime=0)

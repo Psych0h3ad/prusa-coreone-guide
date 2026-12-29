@@ -1,3 +1,4 @@
+import {readPackedResponse} from './surface-pack.js';
 const pending=new Map();
 async function responseBytes(url){const response=await fetch(url);if(!response.ok)throw Error('Cable data unavailable');return new Uint8Array(await response.arrayBuffer());}
 async function checked(buffer,spec){
@@ -8,15 +9,17 @@ async function checked(buffer,spec){
 async function load(spec){
  if(typeof DecompressionStream==='function'){
   try{
-   let packed=await responseBytes(spec.compressed);
-   // Hosts may already decode Content-Encoding before exposing the body.
-   if(packed[0]===0x1f&&packed[1]===0x8b)packed=new Uint8Array(await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
-   if(packed.length!==spec.bytes+16)throw Error('Incomplete packed cable data');
+   const response=await fetch(spec.compressed,{cache:globalThis.crypto?.subtle?'force-cache':'default'});
+   if(!response.ok)throw Error('Cable data unavailable');
+   const packed=new Uint8Array(await readPackedResponse(response,{decodedBytes:spec.bytes+16}));
    const header=new DataView(packed.buffer,packed.byteOffset,16),count=spec.bytes/8;
    if(header.getUint32(0,true)!==0x31464252||header.getUint32(4,true)!==count||header.getUint32(8,true)!==spec.stride||header.getUint32(12,true)!==spec.bytes)throw Error('Invalid packed cable data');
    const bytes=new Uint8Array(spec.bytes);
    for(let p=0;p<8;p++){const start=16+p*count;for(let i=0;i<count;i++)bytes[i*8+p]=packed[start+i];}
-   const stride=spec.stride*8;for(let i=stride;i<bytes.length;i++)bytes[i]^=bytes[i-stride];
+   // Each difference spans a complete Float64 lane. XOR is bitwise, so
+   // reconstruction can process four bytes per iteration on either endian.
+   const words=new Uint32Array(bytes.buffer),stride=spec.stride*2;
+   for(let i=stride;i<words.length;i++)words[i]^=words[i-stride];
    return await checked(bytes.buffer,spec);
   }catch{}
  }

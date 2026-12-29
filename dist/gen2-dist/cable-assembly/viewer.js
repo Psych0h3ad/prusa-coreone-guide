@@ -1,3 +1,4 @@
+import {beginSurfaceRead} from '../../cad-surfaces.js';
 import {readBinary,prepareHardware} from '../../packed-binary.js';
 import{installStep349WorkingView}from'./camera/working-view.js?v=20261113-116';
 import{PrinterViewer as SourceViewer}from'../assembly-viewer.js?v=20261113-118';
@@ -18,6 +19,7 @@ export class PrinterViewer extends SourceViewer{
   const cad=this.loadSourceCAD(loadingUI.transfer,loadingUI.stage).then(gltf=>{preparedCAD=gltf;if(this.disposed)release();else if(!inputsReady)loadingUI.stage('inputs');return gltf;});
   try{
   const inputsJob=prepareStep349Inputs(async url=>{const b=new Uint8Array(await readBinary(url));loadingUI.files(++files);return b;}).then(inputs=>{inputsReady=true;return inputs;});
+  this.warmSurfaces=beginSurfaceRead((this.loadController??=new AbortController()).signal);
   const [gltf,inputs]=await Promise.all([cad,inputsJob]);if(this.disposed){release();return;}this.step349Inputs=inputs;loadingUI.stage('routes');if(!await loadingUI.paint()){release();return;}
   const native=await createNativeJoinConsumer({root:this.printer,source:this.step349Inputs.boundary.seatedProxyReference,packetOptions:this.step349Inputs.packetOptions});
   if(this.disposed){native.dispose();release();return;}native.packet.group.visible=false;native.packet.group.removeFromParent();this.step349PreparedNative=native;
